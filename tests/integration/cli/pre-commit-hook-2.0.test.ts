@@ -135,6 +135,33 @@ describe('installed pre-commit hook (2.0)', () => {
     expect(result.output).toMatch(/Duplicate ID: 0001/);
   });
 
+  it('treats a letter suffix as part of the id (0657 and 0657E are distinct)', () => {
+    // duplicate-detector.ts: E = external/imported, other letters = variants.
+    writeIncrement('0657', 'dark-theme', { 'metadata.json': '{}\n', 'spec.md': '# S\n' });
+    writeIncrement('0657E', 'dark-theme-followup', { 'metadata.json': '{}\n', 'spec.md': '# S\n' });
+    const abandoned = path.join(repo, '.specweave', 'increments', '_abandoned', '0402E-toggle');
+    fs.mkdirSync(abandoned, { recursive: true });
+    fs.writeFileSync(path.join(abandoned, 'metadata.json'), '{}\n');
+    writeIncrement('0402', 'sync-fixes', { 'metadata.json': '{}\n', 'spec.md': '# S\n' });
+    git('add', '-A');
+
+    const result = tryCommit('0657: work');
+    expect(result.output).toMatch(/No duplicates found/);
+    expect(result.ok).toBe(true);
+  });
+
+  it('blocks a duplicate that differs only in suffix case or zero padding', () => {
+    writeIncrement('0713B', 'rollout', { 'metadata.json': '{}\n', 'spec.md': '# S\n' });
+    writeIncrement('713b', 'rollout-again', { 'metadata.json': '{}\n', 'spec.md': '# S\n' });
+    git('add', '-A');
+
+    const result = tryCommit('0713B: work');
+    expect(result.ok).toBe(false);
+    expect(result.output).toMatch(/Duplicate ID: 0713B/);
+    expect(result.output).toContain('0713B-rollout');
+    expect(result.output).toContain('713b-rollout-again');
+  });
+
   it('still blocks genuine increment-root pollution', () => {
     writeIncrement('0001', 'live', {
       'metadata.json': '{}\n',

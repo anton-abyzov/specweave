@@ -20,7 +20,7 @@ import { incrementRootFilesShellPattern } from '../../../core/increment/incremen
  * changes behaviour so already-installed hooks in user repos get refreshed
  * instead of being left on a stale (1.x) body forever.
  */
-export const PRE_COMMIT_HOOK_VERSION = '2.0.0';
+export const PRE_COMMIT_HOOK_VERSION = '2.0.1';
 
 const HOOK_MARKER = 'SpecWeave Pre-Commit Hook';
 const HOOK_VERSION_RE = /^#\s*Version:\s*([0-9]+\.[0-9]+\.[0-9]+)\s*$/m;
