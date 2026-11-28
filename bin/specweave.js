@@ -265,7 +265,7 @@ program
   .description('Create an increment: metadata.json and spec.md (Problem, Scope, ACs, Approach, Tasks). Short form: specweave create-increment "Add login form"')
   .option('--id <increment-id>', 'Increment ID (e.g., "0042-my-feature")')
   .option('--auto-id', 'Auto-generate next available increment ID (default when --id is absent)')
-  .option('--name <name>', 'Increment name suffix (defaults to a slug of the title)')
+  .option('--name <name>', 'Increment name suffix, 3 to 5 words (e.g. "card-answer-provenance"); defaults to a short name from the title. Capped at 5 words and 40 characters')
   .option('--title <title>', 'Feature title (defaults to the positional argument)')
   .option('--description <description>', 'Feature description (defaults to the title)')
   .option('--project <project-id>', 'Project ID (defaults to config project.name, else the folder name)')

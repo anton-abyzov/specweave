@@ -109,6 +109,32 @@ describe('create-increment --auto-id', () => {
     expect(fs.existsSync(path.join(incrementsPath, '0001-add-login-form'))).toBe(true);
   });
 
+  it('makes a short folder name from a long title, and caps a long --name (1555)', async () => {
+    const { createIncrementCommand } = await import(
+      '../../../../src/cli/commands/create-increment.js'
+    );
+
+    await createIncrementCommand({
+      title: 'Card answers record where they came from and person-only cards need the person',
+      projectRoot: tempDir,
+    } as any);
+    expect(fs.existsSync(path.join(incrementsPath, '0001-card-answers-record-came-person'))).toBe(true);
+
+    await createIncrementCommand({
+      title: 'Card answer provenance',
+      name: 'card-answer-provenance',
+      projectRoot: tempDir,
+    } as any);
+    expect(fs.existsSync(path.join(incrementsPath, '0002-card-answer-provenance'))).toBe(true);
+
+    await createIncrementCommand({
+      title: 'Long name',
+      name: 'one-two-three-four-five-six-seven',
+      projectRoot: tempDir,
+    } as any);
+    expect(fs.existsSync(path.join(incrementsPath, '0003-one-two-three-four-five'))).toBe(true);
+  });
+
   it('derives the name from the title when --auto-id has no --name', async () => {
     const { createIncrementCommand } = await import(
       '../../../../src/cli/commands/create-increment.js'
