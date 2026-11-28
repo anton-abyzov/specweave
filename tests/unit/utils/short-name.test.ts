@@ -30,6 +30,17 @@ describe('shortName (1555)', () => {
     expect(shortName('x'.repeat(60))).toBe('x'.repeat(40));
   });
 
+  it('keeps every word of a title of 5 words or fewer (AC-01)', () => {
+    expect(shortName('Fix CAN bus error')).toBe('fix-can-bus-error');
+    expect(shortName('Fix the login form')).toBe('fix-the-login-form');
+  });
+
+  it('kebab-cases a chosen name', () => {
+    expect(shortName('my_feature', { from: 'name' })).toBe('my-feature');
+    expect(shortName('Card-Answer', { from: 'name' })).toBe('card-answer');
+    expect(shortName('---', { from: 'name' })).toBe('');
+  });
+
   it('keeps the words of a title that is all fillers', () => {
     expect(shortName('To be or not')).toBe('to-be-or-not');
   });

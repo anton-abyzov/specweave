@@ -2,8 +2,8 @@
  * Short names for folders and files.
  *
  * The rule: kebab-case, at most 5 words and at most 40 characters, cut at a
- * word boundary. A name made from a sentence (a title) also drops filler words
- * when at least two other words remain. A name someone typed keeps its words
+ * word boundary. A title longer than 5 words also drops filler words when at
+ * least two other words remain; a shorter one keeps every word. A name someone typed keeps its words
  * and is only capped. Number prefixes (`1555-`), dates and keys sit outside
  * the cap.
  *
@@ -63,7 +63,8 @@ export function shortName(text: string, options: ShortNameOptions = {}): string 
   const maxWords = options.maxWords ?? SHORT_NAME_MAX_WORDS;
   const maxLength = options.maxLength ?? SHORT_NAME_MAX_LENGTH;
   if (options.from === 'name') {
-    const words = text.trim().split('-').filter(Boolean);
+    // Kebab-case it first: `my_feature` and `Card-Answer` become `my-feature` and `card-answer`.
+    const words = text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     return capWords(words, maxWords, maxLength);
   }
   // A hyphenated compound ("sign-in", "person-only") is one token for the
@@ -76,7 +77,10 @@ export function shortName(text: string, options: ShortNameOptions = {}): string 
     .split(/\s+/)
     .map((token) => token.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''))
     .filter(Boolean);
+  const parts = (list: readonly string[]) => list.flatMap((token) => token.split('-'));
+  // A title that already fits keeps every word; fillers go only from a longer one.
+  if (parts(tokens).length <= maxWords) return capWords(parts(tokens), maxWords, maxLength);
   const content = tokens.filter((token) => !FILLER_WORDS.has(token));
   const picked = content.length >= 2 ? content : tokens;
-  return capWords(picked.flatMap((token) => token.split('-')), maxWords, maxLength);
+  return capWords(parts(picked), maxWords, maxLength);
 }

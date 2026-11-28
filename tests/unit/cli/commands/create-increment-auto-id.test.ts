@@ -133,6 +133,13 @@ describe('create-increment --auto-id', () => {
       projectRoot: tempDir,
     } as any);
     expect(fs.existsSync(path.join(incrementsPath, '0003-one-two-three-four-five'))).toBe(true);
+
+    await createIncrementCommand({ title: 'Snake', name: 'my_feature', projectRoot: tempDir } as any);
+    expect(fs.existsSync(path.join(incrementsPath, '0004-my-feature'))).toBe(true);
+
+    await expect(
+      createIncrementCommand({ title: 'Empty', name: '---', projectRoot: tempDir } as any),
+    ).rejects.toThrow(/has no letters or digits/);
   });
 
   it('derives the name from the title when --auto-id has no --name', async () => {

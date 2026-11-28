@@ -123,8 +123,11 @@ export async function createIncrementCommand(options: CreateIncrementOptions): P
   const name = options.name !== undefined
     ? shortName(options.name, { from: 'name' })
     : (autoId ? shortName(title) : undefined);
-  if (options.name !== undefined && name && name !== options.name.trim()) {
-    console.error(chalk.yellow(`Shortened --name to "${name}": increment names are at most ${SHORT_NAME_MAX_WORDS} words and ${SHORT_NAME_MAX_LENGTH} characters.`));
+  if (autoId && options.name !== undefined && !name) {
+    throw new Error(`--name "${options.name}" has no letters or digits; pass a kebab-case name such as card-answer-provenance.`);
+  }
+  if (autoId && options.name !== undefined && name && name !== options.name.trim()) {
+    console.error(chalk.yellow(`Using --name "${name}": increment names are kebab-case, at most ${SHORT_NAME_MAX_WORDS} words and ${SHORT_NAME_MAX_LENGTH} characters.`));
   }
   if (autoId && !name) {
     throw new Error('Could not derive an increment name from the title; pass --name.');
