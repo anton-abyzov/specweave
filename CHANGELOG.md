@@ -1,3 +1,11 @@
+## [3.2.6] - 2026-11-28
+
+### Changed
+
+- 1555: short increment folder names (5 words, 40 characters) (#2331)
+- Pre-commit hook: suffixed increment IDs are not duplicates
+- Site events carry the campaign source (utm_source) (#2329)
+
 ## [3.2.5] - 2026-11-25
 
 ### Changed
