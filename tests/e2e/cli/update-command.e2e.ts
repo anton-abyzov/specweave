@@ -249,7 +249,7 @@ describe('e2e: specweave update refreshes a stale 1.x pre-commit hook', () => {
 
     const output = await runUpdate();
     expect(output).toMatch(/pre-commit hook refreshed \(v1\.0\.0 → v2\.0\.0\)/);
-    expect(fs.readFileSync(hookPath(), 'utf-8')).toContain('# Version: 2.0.0');
+    expect(fs.readFileSync(hookPath(), 'utf-8')).toContain('# Version: 2.0.1');
 
     writeIncrement();
     git('add', '-A');
@@ -321,6 +321,6 @@ describe('e2e: specweave update refreshes a stale 1.x pre-commit hook', () => {
       timeout: 120_000,
     });
     expect(`${fix.stdout ?? ''}`).toMatch(/refreshed v1\.0\.0 → v2\.0\.0/);
-    expect(fs.readFileSync(hookPath(), 'utf-8')).toContain('# Version: 2.0.0');
+    expect(fs.readFileSync(hookPath(), 'utf-8')).toContain('# Version: 2.0.1');
   });
 });
