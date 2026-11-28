@@ -2,7 +2,7 @@
 description: Plan work as a SpecWeave increment - one spec.md with Problem, Scope, numbered ACs, Approach and Tasks - before writing code. Use for "plan a feature", "new increment", "let's build X".
 argument-hint: "\"<title>\" [--supersedes NNNN]"
 metadata:
-  version: "3.1.1"
+  version: "3.1.2"
 ---
 
 # sw-increment: plan the unit of work
@@ -47,11 +47,15 @@ writing ACs. `planning.deepInterview` sets the depth: `critical` (default) as be
 ## Create it
 
 `specweave create-increment "Add rate limiting"` prints the new folder with a scaffolded
-spec.md; replace every `[bracket]`. Add `--supersedes 0031` when this replaces an older
+spec.md; replace every `[bracket]`. Folder names are short: 3 to 5 words that name the
+subject, at most 40 characters. When the title is a sentence, pass the name yourself:
+`specweave create-increment "Card answers record where they came from" --name card-answer-provenance`.
+Without `--name` the CLI drops filler words from the title and stops at 5 words; a longer
+`--name` is cut to the same cap. Add `--supersedes 0031` when this replaces an older
 increment (that one is abandoned for you), `--planned` for backlog work.
 
 Manual path (no CLI): next id = highest folder number + 1, zero-padded to 4. Create
-`NNNN-kebab-slug/` with `spec.md`, an empty `ledger.jsonl` and this `metadata.json`:
+`NNNN-kebab-slug/` (3 to 5 words, at most 40 characters) with `spec.md`, an empty `ledger.jsonl` and this `metadata.json`:
 
 ```json
 {"id":"0042-ledger-fold","status":"active","type":"feature","created":"2026-09-02T10:00:00Z","lastActivity":"2026-09-02T10:00:00Z"}

@@ -20,7 +20,7 @@ import { LifecycleHookDispatcher } from '../../core/hooks/LifecycleHookDispatche
 import { readConfig } from '../../core/config/config-manager.js';
 import type { DeepInterviewMode } from '../../core/config/types.js';
 import { findEffectiveRoot } from '../../utils/find-project-root.js';
-import { slugify } from '../../utils/string-utils.js';
+import { shortName, SHORT_NAME_MAX_LENGTH, SHORT_NAME_MAX_WORDS } from '../../utils/short-name.js';
 import { supersedeIncrement, setParentIncrement } from '../../core/tasks/supersede.js';
 import { detectSessionId } from '../../core/tasks/ledger.js';
 import { recordIncrementWork } from '../../core/tasks/work-session.js';
@@ -117,9 +117,18 @@ export async function createIncrementCommand(options: CreateIncrementOptions): P
   }
 
   // `specweave create-increment "Add login form"` is the short form: no --id means
-  // auto-id, and the folder suffix is a slug of the title.
+  // auto-id, and the folder suffix is a short name made from the title: at most
+  // 5 words and 40 characters, fillers dropped. A --name is kept, only capped.
   const autoId = id ? false : true;
-  const name = options.name ?? (autoId ? slugify(title) : undefined);
+  const name = options.name !== undefined
+    ? shortName(options.name, { from: 'name' })
+    : (autoId ? shortName(title) : undefined);
+  if (autoId && options.name !== undefined && !name) {
+    throw new Error(`--name "${options.name}" has no letters or digits; pass a kebab-case name such as card-answer-provenance.`);
+  }
+  if (autoId && options.name !== undefined && name && name !== options.name.trim()) {
+    console.error(chalk.yellow(`Using --name "${name}": increment names are kebab-case, at most ${SHORT_NAME_MAX_WORDS} words and ${SHORT_NAME_MAX_LENGTH} characters.`));
+  }
   if (autoId && !name) {
     throw new Error('Could not derive an increment name from the title; pass --name.');
   }

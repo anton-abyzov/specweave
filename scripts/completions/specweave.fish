@@ -168,7 +168,7 @@ complete -c specweave -n "__fish_seen_subcommand_from glossary" -l workspace -d 
 # create-increment
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l id -d "Increment ID (e.g., \"0042-my-feature\")"
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l auto-id -d "Auto-generate next available increment ID (default when --id is absent)"
-complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l name -d "Increment name suffix (defaults to a slug of the title)"
+complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l name -d "Increment name suffix, 3 to 5 words (e.g. \"card-answer-provenance\"); defaults to a short name from the title. Capped at 5 words and 40 characters"
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l title -d "Feature title (defaults to the positional argument)"
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l description -d "Feature description (defaults to the title)"
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l project -d "Project ID (defaults to config project.name, else the folder name)"
