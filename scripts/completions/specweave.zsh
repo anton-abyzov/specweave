@@ -212,7 +212,7 @@ _specweave() {
                     _arguments \
                         '--id[Increment ID (e.g., "0042-my-feature")]' \
                         '--auto-id[Auto-generate next available increment ID (default when --id is absent)]' \
-                        '--name[Increment name suffix (defaults to a slug of the title)]' \
+                        '--name[Increment name suffix, 3 to 5 words (e.g. "card-answer-provenance"); defaults to a short name from the title. Capped at 5 words and 40 characters]' \
                         '--title[Feature title (defaults to the positional argument)]' \
                         '--description[Feature description (defaults to the title)]' \
                         '--project[Project ID (defaults to config project.name, else the folder name)]' \
