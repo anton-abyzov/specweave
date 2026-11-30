@@ -35,18 +35,6 @@ export const DESKTOP_LATEST_ASSETS = [
   'SpecWithCode-arm64.deb',
 ];
 
-/**
- * The file an Insiders download takes on each platform, by installer key
- * (specwithcodeInstaller.ts), from the prerelease's versioned names.
- */
-export const INSIDERS_FILES = [
-  ['mac', (v) => `SpecWithCode-${v}-arm64.dmg`],
-  ['windows-x64', (v) => `SpecWithCode-${v}-x64.exe`],
-  ['windows-arm64', (v) => `SpecWithCode-${v}-arm64.exe`],
-  ['linux-x64', (v) => `SpecWithCode-${v}-x86_64.AppImage`],
-  ['linux-arm64', (v) => `SpecWithCode-${v}-arm64.AppImage`],
-];
-
 export const parseVersion = (text) => {
   const match = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(text ?? '');
   return match ? match.slice(1).map(Number) : null;
@@ -75,7 +63,7 @@ const readyAt = (release) =>
     .sort()
     .pop() ?? null;
 
-/** From this version only the daily train makes a release stable, once all its files are attached. */
+/** From this version a release becomes stable only once all its files are attached. */
 export const TRAIN_VERSION = '1.1.0';
 
 /**
@@ -107,16 +95,11 @@ const published = (releases, prerelease) =>
  * serves that release's version-free installers and keeps serving them until a
  * newer complete one replaces it: the release is the newest stable one by
  * version and by creation (GitHub's Latest), carries all six version-free
- * files, and is 1.1.0 or later. From 1.1.0 only the daily train makes a release
- * stable, and only once its Windows and Linux files are attached; before that a
+ * files, and is 1.1.0 or later. From 1.1.0 a release is made stable only once
+ * its Windows and Linux files are attached; before that a
  * new release is Latest about twenty minutes before those files arrive, so a
  * page built with latest links would 404 in that window. Until then the links
  * stay on the versioned files of the newest complete release.
- *
- * `insiders` is the newest Insiders build: a published prerelease with a plain
- * X.Y.Z version (the daily train's builds from 1.1.0) newer than both stable
- * releases the page shows, with the installer keys whose file it carries. Null
- * when none is.
  */
 export function pickReleases(releases) {
   const stable = published(releases, false);
@@ -139,15 +122,5 @@ export function pickReleases(releases) {
     }
     if (mac && desktop) break;
   }
-  let insiders = null;
-  for (const {version, sizes} of published(releases, true)) {
-    // Never older than a Stable button beside it: the Mac and the Windows and Linux releases differ while files attach.
-    if ([mac, desktop].some((picked) => picked && compareVersions(version, picked.version) <= 0)) break;
-    const files = INSIDERS_FILES.filter(([, file]) => sizes.get(file(version)) > MIN_BYTES).map(([key]) => key);
-    if (files.length > 0) {
-      insiders = {version, files};
-      break;
-    }
-  }
-  return {mac, desktop, insiders};
+  return {mac, desktop};
 }

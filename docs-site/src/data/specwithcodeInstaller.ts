@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {translate} from '@docusaurus/Translate';
 import {SPECWITHCODE_RELEASE, type SpecWithCodeMacRelease} from './specwithcodeRelease';
-import {BUILT_DOWNLOADS, currentInsiders, useSpecWithCodeRelease, type SpecWithCodeDownloads} from './specwithcodeLiveRelease';
+import {BUILT_DOWNLOADS, useSpecWithCodeRelease, type SpecWithCodeDownloads} from './specwithcodeLiveRelease';
 import {detectVisitorPlatform, type VisitorPlatform} from '../lib/visitorPlatform';
 
 /**
@@ -50,18 +50,9 @@ export interface InstallerChoice {
   archGuessed?: boolean;
   /** The same platform's other CPU (Windows arm64 next to x64), kept one click away. */
   otherArch?: {label: string; file: string; url: string; size: string};
-  /** The newest Insiders build of this installer, when one is newer than Stable and carries it. */
-  insiders?: {file: string; url: string; version: string};
 }
 
 export function chooseInstaller(platform: VisitorPlatform | null, downloads: SpecWithCodeDownloads = BUILT_DOWNLOADS): InstallerChoice {
-  const choice = chooseStable(platform, downloads);
-  const insiders = currentInsiders(downloads);
-  const file = choice.unsupported ? undefined : insiders?.downloads[choice.installer.key];
-  return file && insiders ? {...choice, insiders: {...file, version: insiders.version}} : choice;
-}
-
-function chooseStable(platform: VisitorPlatform | null, downloads: SpecWithCodeDownloads): InstallerChoice {
   const {release, desktop} = downloads;
   const mac = release === SPECWITHCODE_RELEASE ? MAC_INSTALLER : macInstaller(release);
   if (!platform) return {installer: mac, detected: false};

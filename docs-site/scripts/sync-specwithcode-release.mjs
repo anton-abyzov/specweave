@@ -52,9 +52,9 @@ const formatBytes = (bytes) => String(bytes).replace(/\B(?=(\d{3})+$)/g, '_');
 /**
  * `source` with each picked release written in. A picked stable release older
  * than the one recorded is ignored, so a release withdrawn from GitHub never
- * moves the page back. The Insiders build is written as picked, none included.
+ * moves the page back.
  */
-export function applyReleases(source, {mac, desktop, insiders = null}) {
+export function applyReleases(source, {mac, desktop}) {
   let next = source;
   for (const [versionName, picked] of [['VERSION', mac], ['DESKTOP_VERSION', desktop]]) {
     if (!picked) continue;
@@ -64,12 +64,6 @@ export function applyReleases(source, {mac, desktop, insiders = null}) {
     for (const [name, bytes] of Object.entries(picked.bytes)) next = writeConstant(next, name, formatBytes(bytes));
     // For the same release too: a newer stable one without these files moves the links off latest.
     if (picked === desktop) next = writeConstant(next, 'DESKTOP_LATEST', picked.latest === true ? 'true' : 'false');
-  }
-  // Insiders follows GitHub both ways, cleared too: a pulled build must not stay a dead button.
-  // Only from a read that found a stable release, so a failed or empty read changes nothing.
-  if (mac || desktop) {
-    next = writeConstant(next, 'INSIDERS_VERSION', `'${insiders?.version ?? ''}'`);
-    next = writeConstant(next, 'INSIDERS_FILES', `'${insiders?.files.join(',') ?? ''}'`);
   }
   return next;
 }
@@ -159,9 +153,8 @@ async function main() {
   const source = fs.readFileSync(DATA_FILE, 'utf8');
   const next = applyReleases(source, picked);
   const recorded = (name) => readConstant(next, name).replace(/'/g, '');
-  const insidersVersion = recorded('INSIDERS_VERSION');
   const summary = `Mac ${recorded('VERSION')}, Windows and Linux ${recorded('DESKTOP_VERSION')}` +
-    `${recorded('DESKTOP_LATEST') === 'true' ? ' (latest links)' : ''}, Insiders ${insidersVersion || 'none'}`;
+    `${recorded('DESKTOP_LATEST') === 'true' ? ' (latest links)' : ''}`;
   if (next === source) {
     console.log(`SpecWithCode downloads: already current (${summary}).`);
     return;
