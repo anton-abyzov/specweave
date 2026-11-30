@@ -4253,10 +4253,6 @@
     "message": "스킬을 한곳에서 관리",
     "description": "Benefit row on the SpecWithCode page: heading of the skills row. Keep product names in English"
   },
-  "code.download.hero.insidersButton": {
-    "message": "Insiders {version}",
-    "description": "Secondary download button for the newest Insiders build; {version} is its version. Keep Insiders in English"
-  },
   "code.download.hero.macAppleSiliconButton": {
     "message": "Mac, Apple silicon 전용 ({size})",
     "description": "Secondary button for the Mac download shown to Windows and Linux visitors; {size} is the download size. Keep product names in English"
@@ -4264,10 +4260,6 @@
   "code.download.hero.macAppleSiliconOnly": {
     "message": "Apple silicon 전용 (M1 이상), macOS 13 이상.",
     "description": "Mac system requirements next to the Mac button. Keep product names in English"
-  },
-  "code.download.hero.insidersNote": {
-    "message": "Insiders {version}은 가장 새로운 빌드이며, 하루 동안 테스트한 뒤 Stable에 반영됩니다. 설치한 뒤 Settings › Update track에서 Insiders를 선택하면 계속 Insiders 업데이트를 받습니다.",
-    "description": "One line explaining the Insiders download; {version} is its version. Keep Insiders, Stable and the Settings path in English"
   },
   "code.download.intelMac.willNotRun": {
     "message": "이 Mac에서는 SpecWithCode가 실행되지 않습니다.",

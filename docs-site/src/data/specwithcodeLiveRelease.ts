@@ -1,13 +1,10 @@
 import {useEffect, useSyncExternalStore} from 'react';
 import {
-  SPECWITHCODE_INSIDERS,
   SPECWITHCODE_RELEASE,
   SPECWITHCODE_WINDOWS_LINUX,
   buildDesktopRelease,
-  buildInsidersRelease,
   buildMacRelease,
   type SpecWithCodeDesktopRelease,
-  type SpecWithCodeInsidersRelease,
   type SpecWithCodeMacRelease,
 } from './specwithcodeRelease';
 import {
@@ -35,18 +32,15 @@ import {
 export interface SpecWithCodeDownloads {
   readonly release: SpecWithCodeMacRelease;
   readonly desktop: SpecWithCodeDesktopRelease;
-  /** The newest Insiders build; null when there is none. Shown only while newer than `release`. */
-  readonly insiders: SpecWithCodeInsidersRelease | null;
 }
 
 /** What the deploy build recorded: the server render and the fallback. */
 export const BUILT_DOWNLOADS: SpecWithCodeDownloads = {
   release: SPECWITHCODE_RELEASE,
   desktop: SPECWITHCODE_WINDOWS_LINUX,
-  insiders: SPECWITHCODE_INSIDERS,
 };
 
-/** Thirty releases back: from 1.1 most releases are Insiders pre-releases, which the page skips, and a stable one can sit a day of them back. */
+/** Thirty releases back: a release stays a prerelease, which the page skips, until all its files are attached. */
 export const LIVE_RELEASES_URL = `https://api.github.com/repos/${SPECWITHCODE_REPO}/releases?per_page=30`;
 /** One read per visitor in this time, also after a failed one (GitHub allows 60 an hour per address). */
 export const LIVE_TTL_MS = 5 * 60_000;
@@ -72,8 +66,8 @@ const validBytes = (bytes: unknown, names: readonly string[]): boolean =>
  */
 export function applyPicked(shown: SpecWithCodeDownloads, picked: PickedReleases | null | undefined): SpecWithCodeDownloads {
   if (!picked) return shown;
-  let {release, desktop, insiders} = shown;
-  const {mac, desktop: desktopPick, insiders: insidersPick} = picked;
+  let {release, desktop} = shown;
+  const {mac, desktop: desktopPick} = picked;
   if (mac && newer(mac.version, release.version) && validBytes(mac.bytes, ['DMG_BYTES'])) {
     release = buildMacRelease(mac.version, mac.bytes.DMG_BYTES);
   }
@@ -83,32 +77,7 @@ export function applyPicked(shown: SpecWithCodeDownloads, picked: PickedReleases
       desktop = buildDesktopRelease(desktopPick.version, desktopPick.bytes, latest);
     }
   }
-  // Insiders follows GitHub both ways: a newer build, more files for the same one, or none at all.
-  // Only from a read that found a stable release, as at build time: an empty or error answer changes nothing.
-  if (!mac && !desktopPick) {
-    // Keep what is shown.
-  } else if (insidersPick === null || insidersPick === undefined) {
-    insiders = null;
-  } else if (
-    Array.isArray(insidersPick.files) &&
-    parseVersion(insidersPick.version) !== null &&
-    (insiders === null ||
-      insidersPick.version !== insiders.version ||
-      [...insidersPick.files].sort().join(',') !== Object.keys(insiders.downloads).sort().join(','))
-  ) {
-    insiders = buildInsidersRelease(insidersPick.version, insidersPick.files);
-  }
-  return release === shown.release && desktop === shown.desktop && insiders === shown.insiders ? shown : {release, desktop, insiders};
-}
-
-/**
- * The Insiders build to offer beside Stable: only while it is newer than both
- * stable releases shown (Mac, and Windows and Linux), so it is never a
- * downgrade from the Stable button beside it and a train that caught up hides it.
- */
-export function currentInsiders(downloads: SpecWithCodeDownloads): SpecWithCodeInsidersRelease | null {
-  const {insiders, release, desktop} = downloads;
-  return insiders && newer(insiders.version, release.version) && newer(insiders.version, desktop.version) ? insiders : null;
+  return release === shown.release && desktop === shown.desktop ? shown : {release, desktop};
 }
 
 interface CachedRead {

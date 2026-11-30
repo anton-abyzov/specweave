@@ -4253,10 +4253,6 @@
     "message": "Les skills, gérées au même endroit",
     "description": "Benefit row on the SpecWithCode page: heading of the skills row. Keep product names in English"
   },
-  "code.download.hero.insidersButton": {
-    "message": "Insiders {version}",
-    "description": "Secondary download button for the newest Insiders build; {version} is its version. Keep Insiders in English"
-  },
   "code.download.hero.macAppleSiliconButton": {
     "message": "Mac, Apple silicon uniquement ({size})",
     "description": "Secondary button for the Mac download shown to Windows and Linux visitors; {size} is the download size. Keep product names in English"
@@ -4264,10 +4260,6 @@
   "code.download.hero.macAppleSiliconOnly": {
     "message": "Apple silicon uniquement (M1 ou plus récent), macOS 13 ou plus récent.",
     "description": "Mac system requirements next to the Mac button. Keep product names in English"
-  },
-  "code.download.hero.insidersNote": {
-    "message": "Insiders {version} est la version la plus récente ; Stable la reçoit après une journée de tests. Après l'installation, choisissez Insiders dans Settings › Update track pour continuer à recevoir les mises à jour Insiders.",
-    "description": "One line explaining the Insiders download; {version} is its version. Keep Insiders, Stable and the Settings path in English"
   },
   "code.download.intelMac.willNotRun": {
     "message": "SpecWithCode ne fonctionnera pas sur ce Mac.",

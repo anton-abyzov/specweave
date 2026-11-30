@@ -231,13 +231,12 @@ function downloadLd(release: SpecWithCodeMacRelease, pageUrl: string, codeUrl: s
   Linux visitors get theirs, matched to x64 or arm64 where the browser reports it.
 */
 function HeroDownload() {
-  const {installer, detected, unsupported, archGuessed, otherArch, insiders} = useSpecWithCodeInstaller();
+  const {installer, detected, unsupported, archGuessed, otherArch} = useSpecWithCodeInstaller();
   const {release, desktop} = useSpecWithCodeRelease();
   const isMac = installer.key === 'mac';
   return <>
     <div className={styles.actions}>
       <a className={clsx('wv-btn', unsupported ? 'wv-btn--secondary' : 'wv-btn--primary', 'wv-btn--lg')} href={installer.url} data-track="download_click" data-placement="download-page" data-os={installer.key} data-testid="download-stable"><Download {...btnIcon} />{installer.label} ({installer.size})</a>
-      {insiders && <a className="wv-btn wv-btn--secondary wv-btn--lg" href={insiders.url} data-track="download_click" data-placement="download-page-insiders" data-os={installer.key} data-testid="download-insiders"><Download {...btnIcon} /><Translate id="code.download.hero.insidersButton" description="Secondary download button for the newest Insiders build; {version} is its version. Keep Insiders in English" values={{version: insiders.version}}>{'Insiders {version}'}</Translate></a>}
       {installer.alt && <a className="wv-btn wv-btn--secondary wv-btn--lg" href={installer.alt.url} data-track="download_click" data-placement="download-page-alt" data-os={installer.key}><Download {...btnIcon} />{installer.alt.label} ({installer.alt.size})</a>}
       {otherArch && <a className="wv-btn wv-btn--secondary wv-btn--lg" href={otherArch.url} data-track="download_click" data-placement="download-page-other-arch" data-os={installer.key === 'windows-arm64' ? 'windows-x64' : 'windows-arm64'} data-testid="download-other-arch"><Download {...btnIcon} />{otherArch.label} ({otherArch.size})</a>}
       {!isMac && <a className="wv-btn wv-btn--secondary wv-btn--lg" href={release.dmgUrl} data-track="download_click" data-placement="download-page-mac" data-os="mac"><Download {...btnIcon} /><Translate id="code.download.hero.macAppleSiliconButton" description="Secondary button for the Mac download shown to Windows and Linux visitors; {size} is the download size. Keep product names in English" values={{size: release.size}}>{'Mac, Apple silicon only ({size})'}</Translate></a>}
@@ -250,9 +249,6 @@ function HeroDownload() {
         : <Translate id="code.download.hero.picked" description="Shown when the installer was picked for the visitor; {link} jumps to other platforms" values={{link: <a className="wv-link" href={ALL_DOWNLOADS_ANCHOR}><Translate id="code.download.hero.otherPlatforms" description="Link to the downloads for other platforms">Other platforms</Translate></a>}}>{'Picked for your computer. {link}.'}</Translate>}</>}
       {' '}<a className="wv-link" href={isMac ? release.notesUrl : desktop.notesUrl}><Translate id="code.download.releaseNotes" description="Link to the release notes">Release notes</Translate></a> · <a className="wv-link" href={isMac ? release.sumsUrl : desktop.sumsUrl}>SHA256SUMS</a>
     </p>
-    {insiders && <p className={styles.requirements} data-testid="download-insiders-note">
-      <Translate id="code.download.hero.insidersNote" description="One line explaining the Insiders download; {version} is its version. Keep Insiders, Stable and the Settings path in English" values={{version: insiders.version}}>{'Insiders {version} is the newest build; Stable gets it after a day of testing. After installing, choose Insiders in Settings › Update track to keep getting Insiders updates.'}</Translate>
-    </p>}
     {unsupported === 'intel-mac' && <div className={clsx('wv-note', styles.qualification)} role="note">
       <Info {...icon} />
       <p><strong><Translate id="code.download.intelMac.willNotRun" description="Bold lead of the Intel Mac notice. Keep product names in English">SpecWithCode will not run on this Mac.</Translate></strong>{' '}<Translate id="code.download.intelMac.plainBody" description="Intel Mac notice; {link} jumps to the Windows and Linux downloads. Keep product names in English" values={{link: <a className="wv-link" href={ALL_DOWNLOADS_ANCHOR}><Translate id="code.download.intelMac.link" description="Link to the Windows and Linux downloads. Keep product names in English">Windows and Linux</Translate></a>}}>{'Your browser reports an Intel chip, and the Mac app runs only on Apple silicon (M1 or later); there is no Intel build. A Windows or Linux computer can run it instead, see {link}.'}</Translate></p>
