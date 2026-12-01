@@ -4298,11 +4298,11 @@
     "description": "Card title in the no-lock-in section: several providers"
   },
   "code.lockin.fine": {
-    "message": "Excel や Word のファイルに上書き保存する前に、グラフやピボットテーブルなど、見つかった保持できない機能をアプリが一覧で示します。チャットの記録はあなた自身のマシン上の SQLite データベースに保存されます。SpecWithCode Connect を使う場合、そのホスト型リレーがスマートフォン向けにプロジェクトとスレッドのタイトルと状態を保存することもあります。クラウドモデルには、選んだプロバイダーを通じてプロンプトと関連するコンテキストが送られます。",
+    "message": "Excel や Word のファイルに上書き保存する前に、グラフやピボットテーブルなど、見つかった保持できない機能をアプリが一覧で示します。チャットの記録はあなた自身のマシン上の SQLite データベースに保存されます。SpecWithCode Connect を使う場合、そのホスト型リレーがスマートフォン向けにプロジェクトのタイトル、スレッドのタイトル、スレッドの活動状態を保存することもあります。クラウドモデルには、選んだプロバイダーを通じてプロンプトと関連するコンテキストが送られます。",
     "description": "Fine print under the no-lock-in section"
   },
   "code.lockin.folder.body": {
-    "message": "プロジェクトで作ったデザイン、シート、ドキュメント、ホワイトボードはそのフォルダ内のファイルなので、git でコードと一緒にバージョン管理できます。ドキュメントとホワイトボードは最初から .docx と .excalidraw で、デザインとシートはアプリの JSON ファイルとして保存され、上の形式に書き出せます。オプションの SpecWeave CLI は、仕様とタスクの証跡を Markdown でそこに残します。アプリ自体もオープンソース（MIT）です。",
+    "message": "プロジェクトで作ったデザイン、シート、ドキュメント、ホワイトボードはそのフォルダ内のファイルなので、git でコードと一緒にバージョン管理できます。ドキュメントとホワイトボードは最初から .docx と .excalidraw で、デザインとシートはアプリ独自の JSON ファイルとして保存されます。オプションの SpecWeave CLI は、仕様とタスクの証跡を Markdown でそこに残します。アプリ自体もオープンソース（MIT）です。",
     "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
   },
   "code.lockin.folder.title": {
@@ -4322,7 +4322,7 @@
     "description": "Card title in the no-lock-in section: open file formats"
   },
   "code.lockin.intro": {
-    "message": "エージェントアプリは今や、ひとつの目標を並列スレッドに分けてプロジェクト全体を進めます。プロジェクトを移す前に、その作業がどこに保存されるかを確かめてください。SpecWithCode では、作業はあなたのコンピュータ上のプロジェクトフォルダに残り、ほかのツールでも開ける形式で持ち出せます。",
+    "message": "エージェントアプリは今や、ひとつの目標を並列スレッドに分けてプロジェクト全体を進めます。プロジェクトを移す前に、その作業がどこに保存されるかを確かめてください。SpecWithCode では、プロジェクトが作るファイルはあなたのコンピュータ上のプロジェクトフォルダに残り、ほかのツールでも開ける形式で持ち出せます。",
     "description": "Intro of the no-lock-in section. Keep product names in English"
   },
   "code.lockin.os.body": {

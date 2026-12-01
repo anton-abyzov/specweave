@@ -4298,11 +4298,11 @@
     "description": "Card title in the no-lock-in section: several providers"
   },
   "code.lockin.fine": {
-    "message": "Antes de guardar sobre un archivo de Excel o Word, la app enumera las funciones que encontró y no puede conservar, como gráficos o tablas dinámicas. Las conversaciones se guardan en una base de datos SQLite en tu propio equipo; con SpecWithCode Connect, su relay alojado también puede guardar los títulos de proyectos e hilos y su estado para tu móvil. Los modelos en la nube siguen recibiendo los prompts y el contexto relevante a través del proveedor que elijas.",
+    "message": "Antes de guardar sobre un archivo de Excel o Word, la app enumera las funciones que encontró y no puede conservar, como gráficos o tablas dinámicas. Las conversaciones se guardan en una base de datos SQLite en tu propio equipo; con SpecWithCode Connect, su relay alojado también puede guardar los títulos de proyectos, los títulos de hilos y el estado de actividad de los hilos para tu móvil. Los modelos en la nube siguen recibiendo los prompts y el contexto relevante a través del proveedor que elijas.",
     "description": "Fine print under the no-lock-in section"
   },
   "code.lockin.folder.body": {
-    "message": "Los diseños, hojas, documentos y pizarras que creas en un proyecto son archivos de su carpeta, así que git puede versionarlos junto al código. Documentos y pizarras ya son .docx y .excalidraw; diseños y hojas son archivos JSON de la app y se exportan a los formatos de arriba. La CLI opcional de SpecWeave guarda ahí las especificaciones y las pruebas de cada tarea en Markdown. La app es de código abierto (MIT).",
+    "message": "Los diseños, hojas, documentos y pizarras que creas en un proyecto son archivos de su carpeta, así que git puede versionarlos junto al código. Documentos y pizarras ya son .docx y .excalidraw; diseños y hojas se guardan como archivos JSON propios de la app. La CLI opcional de SpecWeave guarda ahí las especificaciones y las pruebas de cada tarea en Markdown. La app es de código abierto (MIT).",
     "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
   },
   "code.lockin.folder.title": {
@@ -4322,7 +4322,7 @@
     "description": "Card title in the no-lock-in section: open file formats"
   },
   "code.lockin.intro": {
-    "message": "Las apps de agentes ya ejecutan proyectos enteros: un objetivo dividido en hilos en paralelo. Antes de llevar un proyecto a una de ellas, pregunta dónde vivirá su trabajo. En SpecWithCode vive en la carpeta de tu proyecto, en ordenadores que son tuyos, y sale en formatos que abren otras herramientas.",
+    "message": "Las apps de agentes ya ejecutan proyectos enteros: un objetivo dividido en hilos en paralelo. Antes de llevar un proyecto a una de ellas, pregunta dónde vivirá su trabajo. En SpecWithCode, los archivos que crea un proyecto viven en la carpeta de tu proyecto, en ordenadores que son tuyos, y salen en formatos que abren otras herramientas.",
     "description": "Intro of the no-lock-in section. Keep product names in English"
   },
   "code.lockin.os.body": {

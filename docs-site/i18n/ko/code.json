@@ -4298,11 +4298,11 @@
     "description": "Card title in the no-lock-in section: several providers"
   },
   "code.lockin.fine": {
-    "message": "Excel이나 Word 파일에 덮어쓰기 전에, 앱은 차트나 피벗 테이블처럼 찾아낸 기능 중 유지할 수 없는 것을 알려 줍니다. 채팅 기록은 내 컴퓨터의 SQLite 데이터베이스에 저장됩니다. SpecWithCode Connect를 쓰면 호스팅 릴레이가 휴대폰에 보여 주기 위해 프로젝트와 스레드 제목, 상태를 보관할 수도 있습니다. 클라우드 모델은 선택한 제공자를 통해 프롬프트와 관련 컨텍스트를 받습니다.",
+    "message": "Excel이나 Word 파일에 덮어쓰기 전에, 앱은 차트나 피벗 테이블처럼 찾아낸 기능 중 유지할 수 없는 것을 알려 줍니다. 채팅 기록은 내 컴퓨터의 SQLite 데이터베이스에 저장됩니다. SpecWithCode Connect를 쓰면 호스팅 릴레이가 휴대폰에 보여 주기 위해 프로젝트 제목, 스레드 제목과 스레드 활동 상태를 보관할 수도 있습니다. 클라우드 모델은 선택한 제공자를 통해 프롬프트와 관련 컨텍스트를 받습니다.",
     "description": "Fine print under the no-lock-in section"
   },
   "code.lockin.folder.body": {
-    "message": "프로젝트에서 만든 디자인, 시트, 문서, 화이트보드는 그 폴더의 파일이라 git으로 코드와 함께 버전을 관리할 수 있습니다. 문서와 화이트보드는 처음부터 .docx와 .excalidraw이고, 디자인과 시트는 앱의 JSON 파일로 저장되며 위 형식으로 내보낼 수 있습니다. 선택 사항인 SpecWeave CLI는 스펙과 작업 증거를 그곳에 Markdown으로 남깁니다. 앱 자체도 오픈 소스(MIT)입니다.",
+    "message": "프로젝트에서 만든 디자인, 시트, 문서, 화이트보드는 그 폴더의 파일이라 git으로 코드와 함께 버전을 관리할 수 있습니다. 문서와 화이트보드는 처음부터 .docx와 .excalidraw이고, 디자인과 시트는 앱 고유의 JSON 파일로 저장됩니다. 선택 사항인 SpecWeave CLI는 스펙과 작업 증거를 그곳에 Markdown으로 남깁니다. 앱 자체도 오픈 소스(MIT)입니다.",
     "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
   },
   "code.lockin.folder.title": {
@@ -4322,7 +4322,7 @@
     "description": "Card title in the no-lock-in section: open file formats"
   },
   "code.lockin.intro": {
-    "message": "에이전트 앱은 이제 하나의 목표를 병렬 스레드로 나눠 프로젝트 전체를 진행합니다. 프로젝트를 옮기기 전에 그 작업이 어디에 남는지 확인하세요. SpecWithCode에서는 작업이 내 컴퓨터의 프로젝트 폴더에 남고, 다른 도구로도 열리는 형식으로 내보낼 수 있습니다.",
+    "message": "에이전트 앱은 이제 하나의 목표를 병렬 스레드로 나눠 프로젝트 전체를 진행합니다. 프로젝트를 옮기기 전에 그 작업이 어디에 남는지 확인하세요. SpecWithCode에서는 프로젝트가 만드는 파일이 내 컴퓨터의 프로젝트 폴더에 남고, 다른 도구로도 열리는 형식으로 내보낼 수 있습니다.",
     "description": "Intro of the no-lock-in section. Keep product names in English"
   },
   "code.lockin.os.body": {

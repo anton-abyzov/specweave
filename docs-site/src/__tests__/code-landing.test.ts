@@ -211,8 +211,11 @@ describe('SpecWithCode landing page', () => {
     expect(visible).not.toMatch(/Designs (and slides )?export to PowerPoint/);
     expect(visible).toMatch(/such as charts or pivot tables\./);
     expect(visible).not.toMatch(/pivot tables or comments/);
-    expect(visible).toMatch(/hosted relay can also keep project and thread titles/);
+    expect(visible).toMatch(/hosted relay can also keep project titles, thread titles and thread activity status/);
     expect(visible).toMatch(/a selection of the recent conversation/);
+    // Only the files a project makes live in its folder; chat transcripts do not.
+    expect(visible).toMatch(/the files a project makes live in your project folder/);
+    expect(visible).not.toMatch(/it lives in your project folder/);
     expect(visible).toMatch(/Cloud models still receive prompts and relevant context/);
     expect(visible).toMatch(/Chat transcripts are stored in a SQLite database on your own machine/);
     // No "all formats", no savings, no other product's feature by name, no fork wording, no em dash.

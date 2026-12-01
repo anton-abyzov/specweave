@@ -45,7 +45,7 @@ export default function NoLockIn() {
   return <section id="no-lock-in" className={styles.section} aria-labelledby="no-lock-in-title">
     <div className={styles.head}>
       <h2 id="no-lock-in-title"><Translate id="code.lockin.title.main" description="First part of the no-lock-in section heading">No vendor lock-in.</Translate> <em><Translate id="code.lockin.title.emphasis" description="Second, emphasized part of the no-lock-in section heading">Your work stays in files you own.</Translate></em></h2>
-      <p><Translate id="code.lockin.intro" description="Intro of the no-lock-in section. Keep product names in English">Agent apps now run whole projects, with one goal split into parallel threads. Before a project moves into one, ask where its work will live. In SpecWithCode it lives in your project folder on computers you own, and leaves in formats other tools open.</Translate></p>
+      <p><Translate id="code.lockin.intro" description="Intro of the no-lock-in section. Keep product names in English">Agent apps now run whole projects, with one goal split into parallel threads. Before a project moves into one, ask where its work will live. In SpecWithCode, the files a project makes live in your project folder on computers you own, and leave in formats other tools open.</Translate></p>
     </div>
     <ul className={styles.grid}>
       <li className={styles.card}>
@@ -77,12 +77,12 @@ export default function NoLockIn() {
       <li className={styles.card}>
         <span className={styles.icon}><FolderGit2 size={20} strokeWidth={1.75} aria-hidden="true" /></span>
         <h3><Translate id="code.lockin.folder.title" description="Card title in the no-lock-in section: work kept as files in the project">Kept in your project folder</Translate></h3>
-        <p><Translate id="code.lockin.folder.body" description="Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English">Designs, sheets, documents and whiteboards you make in a project are files in its folder, so git can version them with the code. Documents and whiteboards are .docx and .excalidraw already; designs and sheets are the app's JSON files and export to the formats above. The optional SpecWeave CLI keeps specs and task evidence there as Markdown. The app itself is open source (MIT).</Translate></p>
+        <p><Translate id="code.lockin.folder.body" description="Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English">Designs, sheets, documents and whiteboards you make in a project are files in its folder, so git can version them with the code. Documents and whiteboards are .docx and .excalidraw already; designs and sheets are saved as the app's own JSON files. The optional SpecWeave CLI keeps specs and task evidence there as Markdown. The app itself is open source (MIT).</Translate></p>
         <ul className={styles.tree} aria-hidden="true">
           {FOLDER.map(f => <li key={f}><code>{f}</code></li>)}
         </ul>
       </li>
     </ul>
-    <p className={styles.fine}><Translate id="code.lockin.fine" description="Fine print under the no-lock-in section">Before it saves over an Excel or Word file, the app lists the features it found that it cannot keep, such as charts or pivot tables. Chat transcripts are stored in a SQLite database on your own machine; with SpecWithCode Connect, its hosted relay can also keep project and thread titles and their status for your phone. Cloud models still receive prompts and relevant context through the provider you choose.</Translate></p>
+    <p className={styles.fine}><Translate id="code.lockin.fine" description="Fine print under the no-lock-in section">Before it saves over an Excel or Word file, the app lists the features it found that it cannot keep, such as charts or pivot tables. Chat transcripts are stored in a SQLite database on your own machine; with SpecWithCode Connect, its hosted relay can also keep project titles, thread titles and thread activity status for your phone. Cloud models still receive prompts and relevant context through the provider you choose.</Translate></p>
   </section>;
 }
