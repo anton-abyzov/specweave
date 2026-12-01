@@ -26,9 +26,9 @@ specweave init .
 
 `init` writes `AGENTS.md` (read by Codex, Grok, Cursor, Gemini and Copilot), a two-line `CLAUDE.md` that imports it, and the skills for Claude Code and Codex. Nothing else runs in the background.
 
-## SpecWithCode: the free workspace on top
+## SpecWithCode: a desktop app for your coding agents
 
-[SpecWithCode](https://specwithcode.com) is a desktop app built on SpecWeave. Describe the work once and a coordinator splits it across Claude Code, Codex, Grok or Cursor workers on your own machines, with the spec, evidence and handoff in git. It is free for every developer and team: no markup, no token resale, no seat fee to run agents on your own machines. Early access, for Apple silicon Macs, Windows 10 and 11, and Linux. [Download SpecWithCode](https://specwithcode.com) · [Pricing](https://spec-weave.com/pricing)
+[SpecWithCode](https://github.com/anton-abyzov/specwithcode) is an open-source (MIT) desktop app that keeps its specs in SpecWeave format. Describe the work once and a coordinator splits it across Claude Code, Codex, Grok or Cursor workers on your own machines, with the spec, evidence and handoff in git. It is free for every developer and team: no markup, no token resale, no seat fee to run agents on your own machines. Early access, for Apple silicon Macs, Windows 10 and 11, and Linux. [Download SpecWithCode](https://specwithcode.com) · [Source on GitHub](https://github.com/anton-abyzov/specwithcode) · [Pricing](https://spec-weave.com/pricing)
 
 ## Keep your repositories where they are
 
