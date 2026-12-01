@@ -191,4 +191,48 @@ describe('SpecWithCode landing page', () => {
       expect(ids.map(id => msgs[id].message).join('')).not.toContain('—');
     }
   });
+
+  it('keeps the no-lock-in section inside what the released app writes (1586)', () => {
+    const src = read('components/code/NoLockIn.tsx');
+    const visible = src.slice(src.indexOf('const FORMATS'));
+    expect(page).toContain('<NoLockIn />');
+    expect(page.indexOf('<NoLockIn />')).toBeGreaterThan(page.indexOf('<Benefits />'));
+    expect(page.indexOf('<NoLockIn />')).toBeLessThan(page.indexOf('id="start"'));
+    expect(page).toMatch(/'no-lock-in'\]\) brokenLinks\.collectAnchor\(id\)/);
+    expect(src).toContain('id="no-lock-in"');
+    expect(visible).toMatch(/>No vendor lock-in\.</);
+    // Only formats v1.1.4 reads or writes (reports/claims.md in increment 1586).
+    const formats = visible.match(/const FORMATS = \[([^\]]+)\]/)?.[1].match(/'([^']+)'/g)?.map(f => f.slice(1, -1));
+    expect(formats).toEqual(['.xlsx', '.csv', '.docx', '.pdf', '.md', '.excalidraw', '.pptx', '.svg', '.png', '.html']);
+    // Sheets and designs export; only an opened .xlsx saves in place; the Excel caveat and cloud line stay.
+    expect(visible).toMatch(/Sheets export to Excel \(\.xlsx\) and \.csv, and edits to an \.xlsx you open are saved back to the same file/);
+    expect(visible).toMatch(/Designs and slides export to PowerPoint/);
+    expect(visible).toMatch(/charts, pivot tables or comments/);
+    expect(visible).toMatch(/Cloud models still receive prompts and relevant context/);
+    expect(visible).toMatch(/Chat history is stored in a SQLite database on your own machine/);
+    // No "all formats", no savings, no other product's feature by name, no fork wording, no em dash.
+    expect(visible).not.toMatch(/\ball (well-known |open )?formats\b|every format|any format/i);
+    expect(visible).not.toMatch(/T3|fork|Claude Projects|Projects in Claude|cheaper|save money|unlimited/i);
+    expect(visible.match(/(message: '[^']*'|>[^<>{}]+<\/Translate>)/g)?.join('') ?? '').not.toContain('—');
+    // Each named agent shows its own mark from the shared provider logos.
+    for (const mark of ['claude', 'openai', 'copilot', 'gemini', 'cursor', 'opencode', 'deepseek']) {
+      expect(visible).toContain(`{mark: '${mark}'`);
+      expect(fs.existsSync(path.resolve(__dirname, '../../static/img/studio/providers', `${mark}.svg`))).toBe(true);
+    }
+    // The FAQ says what does not come out as files.
+    expect(copy).toMatch(/Can I leave SpecWithCode and keep my work\?/);
+    expect(copy).toMatch(/the app has no export for it yet/);
+  });
+
+  it('carries every no-lock-in string in every locale', () => {
+    const src = read('components/code/NoLockIn.tsx') + page;
+    const ids = [...new Set([...src.matchAll(/id[:=] ?['"](code\.(?:lockin|faq\.lockin)\.[\w.]+)['"]/g)].map(m => m[1]))];
+    expect(ids.length).toBe(17);
+    for (const loc of ['de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN']) {
+      const msgs = JSON.parse(read(`../i18n/${loc}/code.json`));
+      expect(ids.filter(id => !msgs[id]?.message), loc).toEqual([]);
+      expect(ids.map(id => msgs[id].message).join(''), loc).not.toContain('—');
+      expect(msgs['code.lockin.formats.body'].message, loc).toContain('.excalidraw');
+    }
+  });
 });

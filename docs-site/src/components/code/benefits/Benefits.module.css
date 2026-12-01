@@ -49,8 +49,8 @@
 .stage code { padding: 0; border: 0; background: none; font: 500 12px/18px var(--wv-font-mono); color: var(--wv-ink); }
 
 .logo { flex: none; padding: 3px; border-radius: 6px; background: var(--wv-sunken); box-sizing: content-box; }
-.logoDark { background: #241523; }
-.logoLight { background: #f4f2f1; }
+.logo.logoDark { background: #241523; }
+.logo.logoLight { background: #f4f2f1; }
 .brand { flex: none; }
 .swap { animation: swapIn .35s ease both; }
 @keyframes swapIn { from { opacity: 0; transform: translateY(6px); } }

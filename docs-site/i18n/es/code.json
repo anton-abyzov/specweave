@@ -4276,5 +4276,73 @@
   "installer.windowsArm64.otherArch": {
     "message": "Windows en Arm",
     "description": "Secondary button for the Windows arm64 installer, shown to Windows x64 visitors. Keep product names in English"
+  },
+  "code.faq.lockin.a": {
+    "message": "Sí. Tu código sigue en tu repositorio git, y la CLI opcional de SpecWeave guarda ahí las especificaciones y las pruebas de cada tarea en Markdown. Diseños, hojas, documentos y pizarras son archivos en la carpeta de tu proyecto: los documentos son archivos de Word (.docx), las pizarras son archivos .excalidraw, las hojas se exportan a .xlsx y .csv, y los diseños a PowerPoint, PDF, SVG, PNG y HTML. El historial de chat se guarda en una base de datos SQLite en tu propio equipo, y la app todavía no tiene exportación para él. SpecWithCode es de código abierto con licencia MIT.",
+    "description": "FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English"
+  },
+  "code.faq.lockin.q": {
+    "message": "¿Puedo dejar SpecWithCode y conservar mi trabajo?",
+    "description": "FAQ question. Keep product names in English"
+  },
+  "code.lockin.agents.body": {
+    "message": "Cada agente usa tu propia cuenta o clave de API. Pasa un hilo a otro agente y sigue con la conversación reciente. Añade o quita una suscripción y el proyecto sigue igual.",
+    "description": "Card text in the no-lock-in section: several providers. Keep product names in English"
+  },
+  "code.lockin.agents.label": {
+    "message": "Agentes de código compatibles",
+    "description": "Accessible label of the list of coding agents in the no-lock-in section"
+  },
+  "code.lockin.agents.title": {
+    "message": "Cambia de agente sin empezar de cero",
+    "description": "Card title in the no-lock-in section: several providers"
+  },
+  "code.lockin.fine": {
+    "message": "Antes de guardar sobre un archivo de Excel o Word, la app te dice qué partes no puede conservar, como gráficos, tablas dinámicas o comentarios. Los modelos en la nube siguen recibiendo los prompts y el contexto relevante a través del proveedor que elijas.",
+    "description": "Fine print under the no-lock-in section"
+  },
+  "code.lockin.folder.body": {
+    "message": "Diseños, hojas, documentos y pizarras son archivos del proyecto, así que git puede versionarlos junto al código. La CLI opcional de SpecWeave guarda ahí las especificaciones y las pruebas de cada tarea en Markdown. El historial de chat se guarda en una base de datos SQLite en tu propio equipo. La app es de código abierto (MIT).",
+    "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
+  },
+  "code.lockin.folder.title": {
+    "message": "Guardado en la carpeta de tu proyecto",
+    "description": "Card title in the no-lock-in section: work kept as files in the project"
+  },
+  "code.lockin.formats.body": {
+    "message": "Las hojas se exportan a Excel (.xlsx) y .csv, y los cambios en un .xlsx que abres se guardan en el mismo archivo. Los documentos son archivos de Word (.docx) que también se exportan a PDF y Markdown. Las pizarras son archivos .excalidraw normales. Los diseños y diapositivas se exportan a PowerPoint, PDF, SVG, PNG y HTML.",
+    "description": "Card text in the no-lock-in section: open file formats. Keep product names and file extensions in English"
+  },
+  "code.lockin.formats.label": {
+    "message": "Formatos de archivo",
+    "description": "Accessible label of the list of file extensions in the no-lock-in section"
+  },
+  "code.lockin.formats.title": {
+    "message": "Archivos que abren Excel, Word y Excalidraw",
+    "description": "Card title in the no-lock-in section: open file formats"
+  },
+  "code.lockin.intro": {
+    "message": "Las apps de agentes ya ejecutan proyectos enteros: un objetivo dividido en hilos en paralelo. Antes de llevar un proyecto a una de ellas, pregunta dónde vivirá su trabajo. En SpecWithCode vive en la carpeta de tu proyecto, en formatos que abren otras herramientas, en ordenadores que son tuyos.",
+    "description": "Intro of the no-lock-in section. Keep product names in English"
+  },
+  "code.lockin.os.body": {
+    "message": "La misma app funciona en un Mac con Apple silicon, un PC con Windows y un equipo Linux, y las apps para iPhone y Android siguen tu trabajo desde el móvil. Cambia de ordenador y conserva tus herramientas.",
+    "description": "Card text in the no-lock-in section: operating systems. Keep product names in English"
+  },
+  "code.lockin.os.label": {
+    "message": "Sistemas de escritorio",
+    "description": "Accessible label of the list of operating systems in the no-lock-in section"
+  },
+  "code.lockin.os.title": {
+    "message": "Mac, Windows y Linux",
+    "description": "Card title in the no-lock-in section: operating systems"
+  },
+  "code.lockin.title.emphasis": {
+    "message": "Tu trabajo queda en archivos que son tuyos.",
+    "description": "Second, emphasized part of the no-lock-in section heading"
+  },
+  "code.lockin.title.main": {
+    "message": "Sin dependencia de un proveedor.",
+    "description": "First part of the no-lock-in section heading"
   }
 }
