@@ -206,10 +206,15 @@ describe('SpecWithCode landing page', () => {
     expect(formats).toEqual(['.xlsx', '.csv', '.docx', '.pdf', '.md', '.excalidraw', '.pptx', '.svg', '.png', '.html']);
     // Sheets and designs export; only an opened .xlsx saves in place; the Excel caveat and cloud line stay.
     expect(visible).toMatch(/Sheets export to Excel \(\.xlsx\) and \.csv, and edits to an \.xlsx you open are saved back to the same file/);
-    expect(visible).toMatch(/Designs and slides export to PowerPoint/);
-    expect(visible).toMatch(/charts, pivot tables or comments/);
+    // PowerPoint is a slide-deck export only; the xlsx loss check does not catch every comment kind.
+    expect(visible).toMatch(/slide decks also to PowerPoint/);
+    expect(visible).not.toMatch(/Designs (and slides )?export to PowerPoint/);
+    expect(visible).toMatch(/such as charts or pivot tables\./);
+    expect(visible).not.toMatch(/pivot tables or comments/);
+    expect(visible).toMatch(/hosted relay can also keep project and thread titles/);
+    expect(visible).toMatch(/a selection of the recent conversation/);
     expect(visible).toMatch(/Cloud models still receive prompts and relevant context/);
-    expect(visible).toMatch(/Chat history is stored in a SQLite database on your own machine/);
+    expect(visible).toMatch(/Chat transcripts are stored in a SQLite database on your own machine/);
     // No "all formats", no savings, no other product's feature by name, no fork wording, no em dash.
     expect(visible).not.toMatch(/\ball (well-known |open )?formats\b|every format|any format/i);
     expect(visible).not.toMatch(/T3|fork|Claude Projects|Projects in Claude|cheaper|save money|unlimited/i);
@@ -221,7 +226,9 @@ describe('SpecWithCode landing page', () => {
     }
     // The FAQ says what does not come out as files.
     expect(copy).toMatch(/Can I leave SpecWithCode and keep my work\?/);
-    expect(copy).toMatch(/the app has no export for it yet/);
+    expect(copy).toMatch(/the app has no export for them yet/);
+    expect(copy).toMatch(/slide decks also to PowerPoint/);
+    expect(copy).not.toMatch(/designs export to PowerPoint/);
   });
 
   it('carries every no-lock-in string in every locale', () => {

@@ -4278,7 +4278,7 @@
     "description": "Secondary button for the Windows arm64 installer, shown to Windows x64 visitors. Keep product names in English"
   },
   "code.faq.lockin.a": {
-    "message": "네. 코드는 git 저장소에 그대로 있고, 선택 사항인 SpecWeave CLI는 스펙과 작업 증거를 그곳에 Markdown으로 남깁니다. 디자인, 시트, 문서, 화이트보드는 프로젝트 폴더의 파일입니다. 문서는 Word 파일(.docx), 화이트보드는 .excalidraw 파일이고, 시트는 .xlsx와 .csv로, 디자인은 PowerPoint, PDF, SVG, PNG, HTML로 내보낼 수 있습니다. 채팅 기록은 내 컴퓨터의 SQLite 데이터베이스에 저장되며, 아직 내보내기 기능은 없습니다. SpecWithCode는 MIT 라이선스의 오픈 소스입니다.",
+    "message": "네. 코드는 git 저장소에 그대로 있고, 선택 사항인 SpecWeave CLI는 스펙과 작업 증거를 그곳에 Markdown으로 남깁니다. 프로젝트에서 만든 디자인, 시트, 문서, 화이트보드는 그 폴더의 파일입니다. 문서는 Word 파일(.docx), 화이트보드는 .excalidraw 파일이고, 시트는 .xlsx와 .csv로, 디자인은 PDF, SVG, PNG, HTML로, 슬라이드 덱은 PowerPoint로도 내보낼 수 있습니다. 채팅 기록은 내 컴퓨터의 SQLite 데이터베이스에 저장되며, 아직 내보내기 기능은 없습니다. SpecWithCode는 MIT 라이선스의 오픈 소스입니다.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English"
   },
   "code.faq.lockin.q": {
@@ -4286,7 +4286,7 @@
     "description": "FAQ question. Keep product names in English"
   },
   "code.lockin.agents.body": {
-    "message": "각 에이전트는 내 계정이나 API 키로 실행됩니다. 스레드를 다른 에이전트로 옮기면 최근 대화를 이어서 계속합니다. 구독을 추가하거나 해지해도 프로젝트는 그대로입니다.",
+    "message": "각 에이전트는 내 계정이나 API 키로 실행됩니다. 스레드를 다른 에이전트로 옮기면 최근 대화 중 선택된 내용을 이어받습니다. 구독을 추가하거나 해지해도 프로젝트는 그대로입니다.",
     "description": "Card text in the no-lock-in section: several providers. Keep product names in English"
   },
   "code.lockin.agents.label": {
@@ -4298,11 +4298,11 @@
     "description": "Card title in the no-lock-in section: several providers"
   },
   "code.lockin.fine": {
-    "message": "Excel이나 Word 파일에 덮어쓰기 전에, 앱은 차트, 피벗 테이블, 메모처럼 유지할 수 없는 부분을 알려 줍니다. 클라우드 모델은 선택한 제공자를 통해 프롬프트와 관련 컨텍스트를 받습니다.",
+    "message": "Excel이나 Word 파일에 덮어쓰기 전에, 앱은 차트나 피벗 테이블처럼 찾아낸 기능 중 유지할 수 없는 것을 알려 줍니다. 채팅 기록은 내 컴퓨터의 SQLite 데이터베이스에 저장됩니다. SpecWithCode Connect를 쓰면 호스팅 릴레이가 휴대폰에 보여 주기 위해 프로젝트와 스레드 제목, 상태를 보관할 수도 있습니다. 클라우드 모델은 선택한 제공자를 통해 프롬프트와 관련 컨텍스트를 받습니다.",
     "description": "Fine print under the no-lock-in section"
   },
   "code.lockin.folder.body": {
-    "message": "디자인, 시트, 문서, 화이트보드는 프로젝트 안의 파일이라 git으로 코드와 함께 버전을 관리할 수 있습니다. 선택 사항인 SpecWeave CLI는 스펙과 작업 증거를 그곳에 Markdown으로 남깁니다. 채팅 기록은 내 컴퓨터의 SQLite 데이터베이스에 저장됩니다. 앱 자체도 오픈 소스(MIT)입니다.",
+    "message": "프로젝트에서 만든 디자인, 시트, 문서, 화이트보드는 그 폴더의 파일이라 git으로 코드와 함께 버전을 관리할 수 있습니다. 문서와 화이트보드는 처음부터 .docx와 .excalidraw이고, 디자인과 시트는 앱의 JSON 파일로 저장되며 위 형식으로 내보낼 수 있습니다. 선택 사항인 SpecWeave CLI는 스펙과 작업 증거를 그곳에 Markdown으로 남깁니다. 앱 자체도 오픈 소스(MIT)입니다.",
     "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
   },
   "code.lockin.folder.title": {
@@ -4310,7 +4310,7 @@
     "description": "Card title in the no-lock-in section: work kept as files in the project"
   },
   "code.lockin.formats.body": {
-    "message": "시트는 Excel(.xlsx)과 .csv로 내보낼 수 있고, 연 .xlsx의 변경 사항은 같은 파일에 저장됩니다. 문서는 Word 파일(.docx)이며 PDF와 Markdown으로도 내보낼 수 있습니다. 화이트보드는 일반 .excalidraw 파일입니다. 디자인과 슬라이드는 PowerPoint, PDF, SVG, PNG, HTML로 내보낼 수 있습니다.",
+    "message": "시트는 Excel(.xlsx)과 .csv로 내보낼 수 있고, 연 .xlsx의 변경 사항은 같은 파일에 저장됩니다. 문서는 Word 파일(.docx)이며 PDF와 Markdown으로도 내보낼 수 있습니다. 화이트보드는 일반 .excalidraw 파일입니다. 디자인은 PDF, SVG, PNG, HTML로, 슬라이드 덱은 PowerPoint로도 내보낼 수 있습니다.",
     "description": "Card text in the no-lock-in section: open file formats. Keep product names and file extensions in English"
   },
   "code.lockin.formats.label": {
@@ -4322,7 +4322,7 @@
     "description": "Card title in the no-lock-in section: open file formats"
   },
   "code.lockin.intro": {
-    "message": "에이전트 앱은 이제 하나의 목표를 병렬 스레드로 나눠 프로젝트 전체를 진행합니다. 프로젝트를 옮기기 전에 그 작업이 어디에 남는지 확인하세요. SpecWithCode에서는 작업이 내 프로젝트 폴더에, 다른 도구로도 열리는 형식으로, 내 컴퓨터에 남습니다.",
+    "message": "에이전트 앱은 이제 하나의 목표를 병렬 스레드로 나눠 프로젝트 전체를 진행합니다. 프로젝트를 옮기기 전에 그 작업이 어디에 남는지 확인하세요. SpecWithCode에서는 작업이 내 컴퓨터의 프로젝트 폴더에 남고, 다른 도구로도 열리는 형식으로 내보낼 수 있습니다.",
     "description": "Intro of the no-lock-in section. Keep product names in English"
   },
   "code.lockin.os.body": {

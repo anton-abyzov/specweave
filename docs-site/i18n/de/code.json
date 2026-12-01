@@ -4278,7 +4278,7 @@
     "description": "Secondary button for the Windows arm64 installer, shown to Windows x64 visitors. Keep product names in English"
   },
   "code.faq.lockin.a": {
-    "message": "Ja. Ihr Code bleibt in Ihrem git-Repository, und die optionale SpecWeave CLI legt Specs und Aufgabennachweise dort als Markdown ab. Designs, Tabellen, Dokumente und Whiteboards sind Dateien in Ihrem Projektordner: Dokumente sind Word-Dateien (.docx), Whiteboards sind .excalidraw-Dateien, Tabellen lassen sich als .xlsx und .csv exportieren, und Designs als PowerPoint, PDF, SVG, PNG und HTML. Der Chatverlauf liegt in einer SQLite-Datenbank auf Ihrem eigenen Rechner, und die App hat dafür noch keinen Export. SpecWithCode ist Open Source unter der MIT-Lizenz.",
+    "message": "Ja. Ihr Code bleibt in Ihrem git-Repository, und die optionale SpecWeave CLI legt Specs und Aufgabennachweise dort als Markdown ab. Designs, Tabellen, Dokumente und Whiteboards, die Sie in einem Projekt anlegen, sind Dateien in seinem Ordner: Dokumente sind Word-Dateien (.docx), Whiteboards sind .excalidraw-Dateien, Tabellen lassen sich als .xlsx und .csv exportieren, Designs als PDF, SVG, PNG und HTML und Foliensätze zusätzlich als PowerPoint. Chatverläufe liegen in einer SQLite-Datenbank auf Ihrem eigenen Rechner, und die App hat dafür noch keinen Export. SpecWithCode ist Open Source unter der MIT-Lizenz.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English"
   },
   "code.faq.lockin.q": {
@@ -4286,7 +4286,7 @@
     "description": "FAQ question. Keep product names in English"
   },
   "code.lockin.agents.body": {
-    "message": "Jeder Agent läuft mit Ihrem eigenen Konto oder API-Schlüssel. Verschieben Sie einen Thread zu einem anderen Agenten, und er macht mit dem jüngsten Gesprächsverlauf weiter. Fügen Sie ein Abo hinzu oder kündigen Sie eins, das Projekt bleibt dasselbe.",
+    "message": "Jeder Agent läuft mit Ihrem eigenen Konto oder API-Schlüssel. Verschieben Sie einen Thread zu einem anderen Agenten, und er übernimmt eine Auswahl des jüngsten Gesprächs. Fügen Sie ein Abo hinzu oder kündigen Sie eins, das Projekt bleibt dasselbe.",
     "description": "Card text in the no-lock-in section: several providers. Keep product names in English"
   },
   "code.lockin.agents.label": {
@@ -4298,11 +4298,11 @@
     "description": "Card title in the no-lock-in section: several providers"
   },
   "code.lockin.fine": {
-    "message": "Bevor die App eine Excel- oder Word-Datei überschreibt, sagt sie Ihnen, welche Teile sie nicht behalten kann, etwa Diagramme, Pivot-Tabellen oder Kommentare. Cloud-Modelle erhalten weiterhin Prompts und relevanten Kontext über den Anbieter, den Sie wählen.",
+    "message": "Bevor die App eine Excel- oder Word-Datei überschreibt, listet sie die gefundenen Funktionen auf, die sie nicht behalten kann, etwa Diagramme oder Pivot-Tabellen. Chatverläufe liegen in einer SQLite-Datenbank auf Ihrem eigenen Rechner; mit SpecWithCode Connect kann dessen gehostetes Relay außerdem Projekt- und Thread-Titel und ihren Status für Ihr Telefon speichern. Cloud-Modelle erhalten weiterhin Prompts und relevanten Kontext über den Anbieter, den Sie wählen.",
     "description": "Fine print under the no-lock-in section"
   },
   "code.lockin.folder.body": {
-    "message": "Designs, Tabellen, Dokumente und Whiteboards sind Dateien im Projekt, also kann git sie mit dem Code versionieren. Die optionale SpecWeave CLI legt Specs und Aufgabennachweise dort als Markdown ab. Der Chatverlauf liegt in einer SQLite-Datenbank auf Ihrem eigenen Rechner. Die App selbst ist Open Source (MIT).",
+    "message": "Designs, Tabellen, Dokumente und Whiteboards, die Sie in einem Projekt anlegen, sind Dateien in seinem Ordner, also kann git sie mit dem Code versionieren. Dokumente und Whiteboards sind bereits .docx und .excalidraw; Designs und Tabellen sind JSON-Dateien der App und lassen sich in die Formate oben exportieren. Die optionale SpecWeave CLI legt Specs und Aufgabennachweise dort als Markdown ab. Die App selbst ist Open Source (MIT).",
     "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
   },
   "code.lockin.folder.title": {
@@ -4310,7 +4310,7 @@
     "description": "Card title in the no-lock-in section: work kept as files in the project"
   },
   "code.lockin.formats.body": {
-    "message": "Tabellen lassen sich als Excel (.xlsx) und .csv exportieren, und Änderungen an einer geöffneten .xlsx werden in dieselbe Datei gespeichert. Dokumente sind Word-Dateien (.docx), die sich auch als PDF und Markdown exportieren lassen. Whiteboards sind einfache .excalidraw-Dateien. Designs und Folien lassen sich als PowerPoint, PDF, SVG, PNG und HTML exportieren.",
+    "message": "Tabellen lassen sich als Excel (.xlsx) und .csv exportieren, und Änderungen an einer geöffneten .xlsx werden in dieselbe Datei gespeichert. Dokumente sind Word-Dateien (.docx), die sich auch als PDF und Markdown exportieren lassen. Whiteboards sind einfache .excalidraw-Dateien. Designs lassen sich als PDF, SVG, PNG und HTML exportieren, Foliensätze zusätzlich als PowerPoint.",
     "description": "Card text in the no-lock-in section: open file formats. Keep product names and file extensions in English"
   },
   "code.lockin.formats.label": {
@@ -4322,7 +4322,7 @@
     "description": "Card title in the no-lock-in section: open file formats"
   },
   "code.lockin.intro": {
-    "message": "Agent-Apps führen inzwischen ganze Projekte: ein Ziel, aufgeteilt in parallele Threads. Bevor ein Projekt in eine davon umzieht, fragen Sie, wo seine Arbeit liegen wird. In SpecWithCode liegt sie in Ihrem Projektordner, in Formaten, die andere Programme öffnen, auf Computern, die Ihnen gehören.",
+    "message": "Agent-Apps führen inzwischen ganze Projekte: ein Ziel, aufgeteilt in parallele Threads. Bevor ein Projekt in eine davon umzieht, fragen Sie, wo seine Arbeit liegen wird. In SpecWithCode liegt sie in Ihrem Projektordner auf Computern, die Ihnen gehören, und geht in Formaten hinaus, die andere Programme öffnen.",
     "description": "Intro of the no-lock-in section. Keep product names in English"
   },
   "code.lockin.os.body": {

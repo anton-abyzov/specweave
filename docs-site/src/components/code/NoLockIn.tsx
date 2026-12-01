@@ -17,7 +17,11 @@ import styles from './NoLockIn.module.css';
     and Markdown. A save says up front which Word features it drops.
   - Whiteboards are plain .excalidraw files. Designs are JSON in .specweave/design/ and EXPORT to
     PowerPoint, PDF, SVG, PNG and HTML; they do not save back to a .pptx.
-  - Chat history is in a SQLite database on the machine; the app has no thread export.
+  - Chat history is in a SQLite database on the machine; the app has no thread export. Connect's relay
+    can keep project and thread titles and status (agent awareness), so the fine print says so.
+  - PowerPoint export is offered only for slide decks (DesignEditor gates it on slides).
+  - The xlsx loss check misses threaded comments without a legacy comments part: never promise comments.
+  - A provider switch carries a selection of the recent conversation, never all of it.
   - Never claim "all formats", never name another product's projects feature, never say fork.
 */
 
@@ -41,13 +45,13 @@ export default function NoLockIn() {
   return <section id="no-lock-in" className={styles.section} aria-labelledby="no-lock-in-title">
     <div className={styles.head}>
       <h2 id="no-lock-in-title"><Translate id="code.lockin.title.main" description="First part of the no-lock-in section heading">No vendor lock-in.</Translate> <em><Translate id="code.lockin.title.emphasis" description="Second, emphasized part of the no-lock-in section heading">Your work stays in files you own.</Translate></em></h2>
-      <p><Translate id="code.lockin.intro" description="Intro of the no-lock-in section. Keep product names in English">Agent apps now run whole projects, with one goal split into parallel threads. Before a project moves into one, ask where its work will live. In SpecWithCode it lives in your project folder, in formats other tools open, on computers you own.</Translate></p>
+      <p><Translate id="code.lockin.intro" description="Intro of the no-lock-in section. Keep product names in English">Agent apps now run whole projects, with one goal split into parallel threads. Before a project moves into one, ask where its work will live. In SpecWithCode it lives in your project folder on computers you own, and leaves in formats other tools open.</Translate></p>
     </div>
     <ul className={styles.grid}>
       <li className={styles.card}>
         <span className={styles.icon}><FileSpreadsheet size={20} strokeWidth={1.75} aria-hidden="true" /></span>
         <h3><Translate id="code.lockin.formats.title" description="Card title in the no-lock-in section: open file formats">Files that open in Excel, Word and Excalidraw</Translate></h3>
-        <p><Translate id="code.lockin.formats.body" description="Card text in the no-lock-in section: open file formats. Keep product names and file extensions in English">Sheets export to Excel (.xlsx) and .csv, and edits to an .xlsx you open are saved back to the same file. Documents are Word files (.docx) that also export to PDF and Markdown. Whiteboards are plain .excalidraw files. Designs and slides export to PowerPoint, PDF, SVG, PNG and HTML.</Translate></p>
+        <p><Translate id="code.lockin.formats.body" description="Card text in the no-lock-in section: open file formats. Keep product names and file extensions in English">Sheets export to Excel (.xlsx) and .csv, and edits to an .xlsx you open are saved back to the same file. Documents are Word files (.docx) that also export to PDF and Markdown. Whiteboards are plain .excalidraw files. Designs export to PDF, SVG, PNG and HTML, and slide decks also to PowerPoint.</Translate></p>
         <ul className={styles.chips} aria-label={translate({id: 'code.lockin.formats.label', message: 'File formats', description: 'Accessible label of the list of file extensions in the no-lock-in section'})}>
           {FORMATS.map(f => <li key={f}><code>{f}</code></li>)}
         </ul>
@@ -55,7 +59,7 @@ export default function NoLockIn() {
       <li className={styles.card}>
         <span className={styles.icon}><Repeat size={20} strokeWidth={1.75} aria-hidden="true" /></span>
         <h3><Translate id="code.lockin.agents.title" description="Card title in the no-lock-in section: several providers">Change agents without starting over</Translate></h3>
-        <p><Translate id="code.lockin.agents.body" description="Card text in the no-lock-in section: several providers. Keep product names in English">Each agent runs on your own account or API key. Move a thread to another agent and it continues with the recent conversation. Add or drop a subscription and the project stays the same.</Translate></p>
+        <p><Translate id="code.lockin.agents.body" description="Card text in the no-lock-in section: several providers. Keep product names in English">Each agent runs on your own account or API key. Move a thread to another agent and it carries over a selection of the recent conversation. Add or drop a subscription and the project stays the same.</Translate></p>
         <ul className={styles.marks} aria-label={translate({id: 'code.lockin.agents.label', message: 'Supported coding agents', description: 'Accessible label of the list of coding agents in the no-lock-in section'})}>
           {AGENTS.map(a => <li key={a.mark}><img className={clsx(styles.mark, DARK.has(a.mark) && styles.markDark, LIGHT.has(a.mark) && styles.markLight)} src={`${providers}${a.mark}.svg?v=2`} alt="" width="18" height="18" loading="lazy" decoding="async" />{a.name}</li>)}
         </ul>
@@ -73,12 +77,12 @@ export default function NoLockIn() {
       <li className={styles.card}>
         <span className={styles.icon}><FolderGit2 size={20} strokeWidth={1.75} aria-hidden="true" /></span>
         <h3><Translate id="code.lockin.folder.title" description="Card title in the no-lock-in section: work kept as files in the project">Kept in your project folder</Translate></h3>
-        <p><Translate id="code.lockin.folder.body" description="Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English">Designs, sheets, documents and whiteboards are files in the project, so git can version them with the code. The optional SpecWeave CLI keeps specs and task evidence there as Markdown. Chat history is stored in a SQLite database on your own machine. The app itself is open source (MIT).</Translate></p>
+        <p><Translate id="code.lockin.folder.body" description="Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English">Designs, sheets, documents and whiteboards you make in a project are files in its folder, so git can version them with the code. Documents and whiteboards are .docx and .excalidraw already; designs and sheets are the app's JSON files and export to the formats above. The optional SpecWeave CLI keeps specs and task evidence there as Markdown. The app itself is open source (MIT).</Translate></p>
         <ul className={styles.tree} aria-hidden="true">
           {FOLDER.map(f => <li key={f}><code>{f}</code></li>)}
         </ul>
       </li>
     </ul>
-    <p className={styles.fine}><Translate id="code.lockin.fine" description="Fine print under the no-lock-in section">Before it saves over an Excel or Word file, the app tells you which parts it cannot keep, such as charts, pivot tables or comments. Cloud models still receive prompts and relevant context through the provider you choose.</Translate></p>
+    <p className={styles.fine}><Translate id="code.lockin.fine" description="Fine print under the no-lock-in section">Before it saves over an Excel or Word file, the app lists the features it found that it cannot keep, such as charts or pivot tables. Chat transcripts are stored in a SQLite database on your own machine; with SpecWithCode Connect, its hosted relay can also keep project and thread titles and their status for your phone. Cloud models still receive prompts and relevant context through the provider you choose.</Translate></p>
   </section>;
 }

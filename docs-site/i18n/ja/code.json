@@ -4278,7 +4278,7 @@
     "description": "Secondary button for the Windows arm64 installer, shown to Windows x64 visitors. Keep product names in English"
   },
   "code.faq.lockin.a": {
-    "message": "はい。コードは git リポジトリに残り、オプションの SpecWeave CLI は仕様とタスクの証跡を Markdown でそこに残します。デザイン、シート、ドキュメント、ホワイトボードはプロジェクトフォルダ内のファイルです。ドキュメントは Word ファイル（.docx）、ホワイトボードは .excalidraw ファイルで、シートは .xlsx と .csv に、デザインは PowerPoint、PDF、SVG、PNG、HTML に書き出せます。チャット履歴はあなた自身のマシン上の SQLite データベースに保存され、まだ書き出し機能はありません。SpecWithCode は MIT ライセンスのオープンソースです。",
+    "message": "はい。コードは git リポジトリに残り、オプションの SpecWeave CLI は仕様とタスクの証跡を Markdown でそこに残します。プロジェクトで作ったデザイン、シート、ドキュメント、ホワイトボードはそのフォルダ内のファイルです。ドキュメントは Word ファイル（.docx）、ホワイトボードは .excalidraw ファイルで、シートは .xlsx と .csv に、デザインは PDF、SVG、PNG、HTML に、スライドデッキはさらに PowerPoint に書き出せます。チャットの記録はあなた自身のマシン上の SQLite データベースに保存され、まだ書き出し機能はありません。SpecWithCode は MIT ライセンスのオープンソースです。",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English"
   },
   "code.faq.lockin.q": {
@@ -4286,7 +4286,7 @@
     "description": "FAQ question. Keep product names in English"
   },
   "code.lockin.agents.body": {
-    "message": "各エージェントはあなた自身のアカウントか API キーで動きます。スレッドを別のエージェントに移すと、直近の会話を引き継いで続けます。サブスクリプションを追加しても解約しても、プロジェクトはそのままです。",
+    "message": "各エージェントはあなた自身のアカウントか API キーで動きます。スレッドを別のエージェントに移すと、直近の会話から選んだ内容を引き継ぎます。サブスクリプションを追加しても解約しても、プロジェクトはそのままです。",
     "description": "Card text in the no-lock-in section: several providers. Keep product names in English"
   },
   "code.lockin.agents.label": {
@@ -4298,11 +4298,11 @@
     "description": "Card title in the no-lock-in section: several providers"
   },
   "code.lockin.fine": {
-    "message": "Excel や Word のファイルに上書き保存する前に、グラフ、ピボットテーブル、コメントなど、保持できない部分をアプリが知らせます。クラウドモデルには、選んだプロバイダーを通じてプロンプトと関連するコンテキストが送られます。",
+    "message": "Excel や Word のファイルに上書き保存する前に、グラフやピボットテーブルなど、見つかった保持できない機能をアプリが一覧で示します。チャットの記録はあなた自身のマシン上の SQLite データベースに保存されます。SpecWithCode Connect を使う場合、そのホスト型リレーがスマートフォン向けにプロジェクトとスレッドのタイトルと状態を保存することもあります。クラウドモデルには、選んだプロバイダーを通じてプロンプトと関連するコンテキストが送られます。",
     "description": "Fine print under the no-lock-in section"
   },
   "code.lockin.folder.body": {
-    "message": "デザイン、シート、ドキュメント、ホワイトボードはプロジェクト内のファイルなので、git でコードと一緒にバージョン管理できます。オプションの SpecWeave CLI は、仕様とタスクの証跡を Markdown でそこに残します。チャット履歴はあなた自身のマシン上の SQLite データベースに保存されます。アプリ自体もオープンソース（MIT）です。",
+    "message": "プロジェクトで作ったデザイン、シート、ドキュメント、ホワイトボードはそのフォルダ内のファイルなので、git でコードと一緒にバージョン管理できます。ドキュメントとホワイトボードは最初から .docx と .excalidraw で、デザインとシートはアプリの JSON ファイルとして保存され、上の形式に書き出せます。オプションの SpecWeave CLI は、仕様とタスクの証跡を Markdown でそこに残します。アプリ自体もオープンソース（MIT）です。",
     "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
   },
   "code.lockin.folder.title": {
@@ -4310,7 +4310,7 @@
     "description": "Card title in the no-lock-in section: work kept as files in the project"
   },
   "code.lockin.formats.body": {
-    "message": "シートは Excel（.xlsx）と .csv に書き出せます。開いた .xlsx への変更は同じファイルに保存されます。ドキュメントは Word ファイル（.docx）で、PDF と Markdown にも書き出せます。ホワイトボードは普通の .excalidraw ファイルです。デザインとスライドは PowerPoint、PDF、SVG、PNG、HTML に書き出せます。",
+    "message": "シートは Excel（.xlsx）と .csv に書き出せます。開いた .xlsx への変更は同じファイルに保存されます。ドキュメントは Word ファイル（.docx）で、PDF と Markdown にも書き出せます。ホワイトボードは普通の .excalidraw ファイルです。デザインは PDF、SVG、PNG、HTML に、スライドデッキはさらに PowerPoint に書き出せます。",
     "description": "Card text in the no-lock-in section: open file formats. Keep product names and file extensions in English"
   },
   "code.lockin.formats.label": {
@@ -4322,7 +4322,7 @@
     "description": "Card title in the no-lock-in section: open file formats"
   },
   "code.lockin.intro": {
-    "message": "エージェントアプリは今や、ひとつの目標を並列スレッドに分けてプロジェクト全体を進めます。プロジェクトを移す前に、その作業がどこに保存されるかを確かめてください。SpecWithCode では、作業はあなたのプロジェクトフォルダに、ほかのツールでも開ける形式で、あなたのコンピュータ上に残ります。",
+    "message": "エージェントアプリは今や、ひとつの目標を並列スレッドに分けてプロジェクト全体を進めます。プロジェクトを移す前に、その作業がどこに保存されるかを確かめてください。SpecWithCode では、作業はあなたのコンピュータ上のプロジェクトフォルダに残り、ほかのツールでも開ける形式で持ち出せます。",
     "description": "Intro of the no-lock-in section. Keep product names in English"
   },
   "code.lockin.os.body": {
