@@ -72,6 +72,8 @@ const sidebars: SidebarsConfig = {
         {type: 'doc', id: 'guides/codex-usage-limit', label: 'Codex usage limit'},
         {type: 'doc', id: 'guides/claude-code-auto-compact', label: 'Auto-compact at 400K'},
         {type: 'doc', id: 'guides/claude-code-projects', label: 'Claude Code Projects'},
+        {type: 'doc', id: 'guides/keep-your-work-portable', label: 'Keep your work portable'},
+        {type: 'doc', id: 'guides/keep-your-work-portable-evidence', label: 'Portability evidence'},
         {type: 'doc', id: 'integrations/generic-ai-tools', label: 'Codex, Grok and others'},
         {type: 'doc', id: 'guides/model-selection', label: 'Models and execution context'},
         {type: 'doc', id: 'guides/portable-projects', label: 'Project hub'},
