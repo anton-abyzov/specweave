@@ -4276,5 +4276,73 @@
   "installer.windowsArm64.otherArch": {
     "message": "Windows em Arm",
     "description": "Secondary button for the Windows arm64 installer, shown to Windows x64 visitors. Keep product names in English"
+  },
+  "code.faq.lockin.a": {
+    "message": "Sim. Seu código continua no seu repositório git, e a CLI opcional do SpecWeave guarda ali as specs e as evidências de cada tarefa em Markdown. Designs, planilhas, documentos e quadros brancos que você cria em um projeto são arquivos da pasta dele: documentos são arquivos do Word (.docx), quadros brancos são arquivos .excalidraw, planilhas são exportadas para .xlsx e .csv, designs para PDF, SVG, PNG e HTML, e apresentações também para PowerPoint. As conversas ficam em um banco de dados SQLite na sua própria máquina, e o app ainda não tem exportação para elas. O SpecWithCode é open source sob a licença MIT.",
+    "description": "FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English"
+  },
+  "code.faq.lockin.q": {
+    "message": "Posso sair do SpecWithCode e manter meu trabalho?",
+    "description": "FAQ question. Keep product names in English"
+  },
+  "code.lockin.agents.body": {
+    "message": "Cada agente roda na sua própria conta ou chave de API. Passe uma thread para outro agente e ela leva uma seleção da conversa recente. Adicione ou cancele uma assinatura e o projeto continua o mesmo.",
+    "description": "Card text in the no-lock-in section: several providers. Keep product names in English"
+  },
+  "code.lockin.agents.label": {
+    "message": "Agentes de código compatíveis",
+    "description": "Accessible label of the list of coding agents in the no-lock-in section"
+  },
+  "code.lockin.agents.title": {
+    "message": "Troque de agente sem começar de novo",
+    "description": "Card title in the no-lock-in section: several providers"
+  },
+  "code.lockin.fine": {
+    "message": "Antes de salvar por cima de um arquivo do Excel ou do Word, o app lista os recursos encontrados que ele não consegue manter, como gráficos ou tabelas dinâmicas. As conversas ficam em um banco de dados SQLite na sua própria máquina; com o SpecWithCode Connect, o relay hospedado também pode guardar títulos de projetos, títulos de threads e o status de atividade das threads para o seu celular. Os modelos na nuvem continuam recebendo prompts e o contexto relevante pelo provedor que você escolher.",
+    "description": "Fine print under the no-lock-in section"
+  },
+  "code.lockin.folder.body": {
+    "message": "Designs, planilhas, documentos e quadros brancos que você cria em um projeto são arquivos da pasta dele, então o git pode versioná-los junto com o código. Documentos e quadros brancos já são .docx e .excalidraw; designs e planilhas são salvos como arquivos JSON próprios do app. A CLI opcional do SpecWeave guarda ali as specs e as evidências de cada tarefa em Markdown. O app em si é open source (MIT).",
+    "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
+  },
+  "code.lockin.folder.title": {
+    "message": "Guardado na pasta do projeto",
+    "description": "Card title in the no-lock-in section: work kept as files in the project"
+  },
+  "code.lockin.formats.body": {
+    "message": "Planilhas são exportadas para Excel (.xlsx) e .csv, e as edições em um .xlsx aberto são salvas no mesmo arquivo. Documentos são arquivos do Word (.docx) que também são exportados para PDF e Markdown. Quadros brancos são arquivos .excalidraw comuns. Designs são exportados para PDF, SVG, PNG e HTML, e apresentações também para PowerPoint.",
+    "description": "Card text in the no-lock-in section: open file formats. Keep product names and file extensions in English"
+  },
+  "code.lockin.formats.label": {
+    "message": "Formatos de arquivo",
+    "description": "Accessible label of the list of file extensions in the no-lock-in section"
+  },
+  "code.lockin.formats.title": {
+    "message": "Arquivos que abrem no Excel, no Word e no Excalidraw",
+    "description": "Card title in the no-lock-in section: open file formats"
+  },
+  "code.lockin.intro": {
+    "message": "Os apps de agentes agora tocam projetos inteiros: um objetivo dividido em threads paralelas. Antes de levar um projeto para um deles, pergunte onde o trabalho vai ficar. No SpecWithCode, os arquivos que um projeto cria ficam na pasta do seu projeto, em computadores que são seus, e saem em formatos que outras ferramentas abrem.",
+    "description": "Intro of the no-lock-in section. Keep product names in English"
+  },
+  "code.lockin.os.body": {
+    "message": "O mesmo app roda em um Mac com Apple silicon, um PC com Windows e uma máquina Linux, e os apps para iPhone e Android acompanham seu trabalho pelo celular. Troque de computador e mantenha suas ferramentas.",
+    "description": "Card text in the no-lock-in section: operating systems. Keep product names in English"
+  },
+  "code.lockin.os.label": {
+    "message": "Sistemas de desktop",
+    "description": "Accessible label of the list of operating systems in the no-lock-in section"
+  },
+  "code.lockin.os.title": {
+    "message": "Mac, Windows e Linux",
+    "description": "Card title in the no-lock-in section: operating systems"
+  },
+  "code.lockin.title.emphasis": {
+    "message": "Seu trabalho fica em arquivos que são seus.",
+    "description": "Second, emphasized part of the no-lock-in section heading"
+  },
+  "code.lockin.title.main": {
+    "message": "Sem aprisionamento a um fornecedor.",
+    "description": "First part of the no-lock-in section heading"
   }
 }

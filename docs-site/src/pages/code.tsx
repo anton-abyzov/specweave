@@ -12,6 +12,7 @@ import {useSpecWithCodeRelease, type SpecWithCodeDownloads} from '../data/specwi
 import {useSpecWithCodeInstaller} from '../data/specwithcodeInstaller';
 import FlowStage from '../components/code/FlowStage';
 import Benefits from '../components/code/benefits/Benefits';
+import NoLockIn from '../components/code/NoLockIn';
 import {OS_ICON, type Os} from '../components/code/osIcons';
 import MobileStores from '../components/code/MobileStores';
 import {SPECS_URL} from '../components/code/BuiltWithItself';
@@ -140,6 +141,7 @@ const getFaq = (): {q: string; a: string}[] => [
   {q: translate({id: 'code.faq.limit.q', message: 'What happens when Claude Code hits its usage limit?', description: 'FAQ question. Keep product names in English'}), a: translate({id: 'code.faq.limit.a', message: 'The chat continues on the next agent you set up, such as Codex on a free ChatGPT account or DeepSeek, in the same thread and with its history. In our tests on 4 November 2026, with the Claude limit triggered by a test switch, Codex (SpecWithCode 1.0.191) and DeepSeek each still knew a code word given to Claude before the switch. For each project you choose whether SpecWithCode switches automatically, offers the switch, or waits for the limit to reset.', description: 'FAQ answer, also used in the FAQPage structured data. Keep product names in English'})},
   {q: translate({id: 'code.faq.paid.q', message: 'Do I need a paid Claude or ChatGPT plan?', description: 'FAQ question. Keep product names in English'}), a: translate({id: 'code.faq.paid.a', message: 'No. You can start with Codex on a free ChatGPT account and add DeepSeek as the fallback. If you already pay for Claude Code or ChatGPT, sign in to those too and keep DeepSeek as the fallback.', description: 'FAQ answer, also used in the FAQPage structured data. Keep product names in English'})},
   {q: translate({id: 'code.faq.local.q', message: 'Does everything stay on my machine?', description: 'FAQ question. Keep product names in English'}), a: translate({id: 'code.faq.local.a', message: 'No. Agent processes and project files live on your machine, but cloud models receive prompts and relevant context, which can include code and file contents, through the provider you chose.', description: 'FAQ answer, also used in the FAQPage structured data. Keep product names in English'})},
+  {q: translate({id: 'code.faq.lockin.q', message: 'Can I leave SpecWithCode and keep my work?', description: 'FAQ question. Keep product names in English'}), a: translate({id: 'code.faq.lockin.a', message: 'Yes. Your code stays in your git repository, and the optional SpecWeave CLI keeps specs and task evidence there as Markdown. Designs, sheets, documents and whiteboards you make in a project are files in its folder: documents are Word files (.docx), whiteboards are .excalidraw files, sheets export to .xlsx and .csv, designs export to PDF, SVG, PNG and HTML, and slide decks also to PowerPoint. Chat transcripts are stored in a SQLite database on your own machine, and the app has no export for them yet. SpecWithCode is open source under the MIT license.', description: 'FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English'})},
   {q: translate({id: 'code.faq.accounts.q', message: 'Should one machine switch between accounts of the same provider?', description: 'FAQ question. Keep product names in English'}), a: translate({id: 'code.faq.accounts.a', message: 'No. Keep each machine signed in to one account per provider. For more capacity, add a machine with its own accounts instead of switching accounts by hand, and follow each provider\'s terms.', description: 'FAQ answer, also used in the FAQPage structured data. Keep product names in English'})},
   {q: translate({id: 'code.faq.brand.q', message: 'Is Spec with Code the same as SpecWithCode?', description: 'FAQ question. Keep product names in English'}), a: translate({id: 'code.faq.brand.a', message: 'Yes. SpecWithCode is written as one word and pronounced Spec with Code. It is a free interface for the coding agents you already use. SpecWeave is the separate CLI that keeps specifications, task evidence and handoffs in git.', description: 'FAQ answer, also used in the FAQPage structured data. Keep product names in English'})},
   {q: translate({id: 'code.faq.harness.q', message: 'Is SpecWithCode a coding-agent harness?', description: 'FAQ question. Keep product names in English'}), a: translate({id: 'code.faq.harness.a', message: 'No. A harness is the agent loop, tools, permissions and sign-in a vendor builds around its model, and Claude Code, Codex and GitHub Copilot CLI are harnesses. SpecWithCode is an interface to those native harnesses: each one keeps running its own agent, and the app adds projects, worker threads, usage limits, machines and context handoffs on top.', description: 'FAQ answer, also used in the FAQPage structured data. Keep product names in English'})},
@@ -204,7 +206,7 @@ export default function Code() {
   // Other pages link to /code/#harnesses and #built-with-itself; section ids on a custom page must be declared to the link checker.
   const MORE = getMore();
   const brokenLinks = useBrokenLinks();
-  for (const id of [...MORE.map(m => m.id), 'harnesses', 'coordinator', 'machines', 'one-window', 'aide', 'designs']) brokenLinks.collectAnchor(id);
+  for (const id of [...MORE.map(m => m.id), 'harnesses', 'coordinator', 'machines', 'one-window', 'aide', 'designs', 'no-lock-in']) brokenLinks.collectAnchor(id);
   brokenLinks.collectAnchor('start');
   brokenLinks.collectAnchor('skills');
   brokenLinks.collectAnchor('questions');
@@ -269,6 +271,9 @@ export default function Code() {
 
       {/* ---------- What is in the app: seven rows, each with its drawing ---------- */}
       <Benefits />
+
+      {/* ---------- No vendor lock-in: open formats, any agent, any desktop, files in the project ---------- */}
+      <NoLockIn />
 
       {/* ---------- Three steps ---------- */}
       <section id="start" className={clsx(styles.shell, styles.section)} aria-labelledby="start-title">

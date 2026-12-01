@@ -4276,5 +4276,73 @@
   "installer.windowsArm64.otherArch": {
     "message": "Arm 版 Windows",
     "description": "Secondary button for the Windows arm64 installer, shown to Windows x64 visitors. Keep product names in English"
+  },
+  "code.faq.lockin.a": {
+    "message": "可以。你的代码一直在你的 git 仓库里，可选的 SpecWeave CLI 会把规格和任务证据以 Markdown 存在那里。你在项目中创建的设计、表格、文档和白板都是其文件夹里的文件：文档是 Word 文件（.docx），白板是 .excalidraw 文件，表格可导出为 .xlsx 和 .csv，设计可导出为 PDF、SVG、PNG 和 HTML，幻灯片还可导出为 PowerPoint。聊天记录保存在你自己电脑上的 SQLite 数据库中，应用暂时还不能导出它们。SpecWithCode 以 MIT 许可证开源。",
+    "description": "FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English"
+  },
+  "code.faq.lockin.q": {
+    "message": "离开 SpecWithCode 后，我的工作还能保留吗？",
+    "description": "FAQ question. Keep product names in English"
+  },
+  "code.lockin.agents.body": {
+    "message": "每个智能体都用你自己的账号或 API 密钥运行。把线程交给另一个智能体，它会带上最近对话中选出的内容。增加或退订一个订阅，项目保持不变。",
+    "description": "Card text in the no-lock-in section: several providers. Keep product names in English"
+  },
+  "code.lockin.agents.label": {
+    "message": "支持的编程智能体",
+    "description": "Accessible label of the list of coding agents in the no-lock-in section"
+  },
+  "code.lockin.agents.title": {
+    "message": "换智能体，不用从头开始",
+    "description": "Card title in the no-lock-in section: several providers"
+  },
+  "code.lockin.fine": {
+    "message": "在覆盖保存 Excel 或 Word 文件之前，应用会列出它发现但无法保留的功能，例如图表或数据透视表。聊天记录保存在你自己电脑上的 SQLite 数据库中；使用 SpecWithCode Connect 时，其托管中继也可能为你的手机保存项目标题、线程标题和线程的活动状态。云端模型仍会通过你选择的服务商收到提示词和相关上下文。",
+    "description": "Fine print under the no-lock-in section"
+  },
+  "code.lockin.folder.body": {
+    "message": "你在项目中创建的设计、表格、文档和白板都是其文件夹里的文件，所以 git 可以把它们和代码一起做版本管理。文档和白板本身就是 .docx 和 .excalidraw；设计和表格以应用自己的 JSON 文件保存。可选的 SpecWeave CLI 会把规格和任务证据以 Markdown 存在那里。应用本身是开源的（MIT）。",
+    "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
+  },
+  "code.lockin.folder.title": {
+    "message": "保存在项目文件夹中",
+    "description": "Card title in the no-lock-in section: work kept as files in the project"
+  },
+  "code.lockin.formats.body": {
+    "message": "表格可导出为 Excel（.xlsx）和 .csv，对打开的 .xlsx 所做的修改会保存回同一个文件。文档是 Word 文件（.docx），也可导出为 PDF 和 Markdown。白板是普通的 .excalidraw 文件。设计可导出为 PDF、SVG、PNG 和 HTML，幻灯片还可导出为 PowerPoint。",
+    "description": "Card text in the no-lock-in section: open file formats. Keep product names and file extensions in English"
+  },
+  "code.lockin.formats.label": {
+    "message": "文件格式",
+    "description": "Accessible label of the list of file extensions in the no-lock-in section"
+  },
+  "code.lockin.formats.title": {
+    "message": "Excel、Word 和 Excalidraw 都能打开的文件",
+    "description": "Card title in the no-lock-in section: open file formats"
+  },
+  "code.lockin.intro": {
+    "message": "智能体应用现在能运行整个项目：一个目标拆成多个并行线程。把项目搬进去之前，先问问它的工作会存在哪里。在 SpecWithCode 中，项目创建的文件存在你自己电脑上的项目文件夹里，并能以其他工具也能打开的格式导出。",
+    "description": "Intro of the no-lock-in section. Keep product names in English"
+  },
+  "code.lockin.os.body": {
+    "message": "同一个应用可在 Apple silicon Mac、Windows 电脑和 Linux 机器上运行，iPhone 和 Android 应用让你在手机上跟进工作。换电脑，工具不变。",
+    "description": "Card text in the no-lock-in section: operating systems. Keep product names in English"
+  },
+  "code.lockin.os.label": {
+    "message": "桌面系统",
+    "description": "Accessible label of the list of operating systems in the no-lock-in section"
+  },
+  "code.lockin.os.title": {
+    "message": "Mac、Windows 和 Linux",
+    "description": "Card title in the no-lock-in section: operating systems"
+  },
+  "code.lockin.title.emphasis": {
+    "message": "你的工作留在属于你的文件里。",
+    "description": "Second, emphasized part of the no-lock-in section heading"
+  },
+  "code.lockin.title.main": {
+    "message": "没有厂商锁定。",
+    "description": "First part of the no-lock-in section heading"
   }
 }

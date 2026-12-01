@@ -4276,5 +4276,73 @@
   "installer.windowsArm64.otherArch": {
     "message": "Windows на Arm",
     "description": "Secondary button for the Windows arm64 installer, shown to Windows x64 visitors. Keep product names in English"
+  },
+  "code.faq.lockin.a": {
+    "message": "Да. Код остаётся в вашем git-репозитории, а необязательный SpecWeave CLI хранит там же спеки и подтверждения задач в Markdown. Дизайны, таблицы, документы и доски, созданные в проекте, хранятся как файлы в его папке: документы в формате Word (.docx), доски в формате .excalidraw, таблицы экспортируются в .xlsx и .csv, дизайны в PDF, SVG, PNG и HTML, а презентации ещё и в PowerPoint. Переписка хранится в базе SQLite на вашем компьютере, экспорта для неё в приложении пока нет. Код SpecWithCode открыт по лицензии MIT.",
+    "description": "FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English"
+  },
+  "code.faq.lockin.q": {
+    "message": "Можно уйти из SpecWithCode и сохранить свою работу?",
+    "description": "FAQ question. Keep product names in English"
+  },
+  "code.lockin.agents.body": {
+    "message": "Каждый агент работает на вашем аккаунте или API-ключе. Переведите тред на другого агента, и он получит выборку из недавней переписки. Добавьте подписку или откажитесь от неё, а проект останется прежним.",
+    "description": "Card text in the no-lock-in section: several providers. Keep product names in English"
+  },
+  "code.lockin.agents.label": {
+    "message": "Поддерживаемые агенты для кода",
+    "description": "Accessible label of the list of coding agents in the no-lock-in section"
+  },
+  "code.lockin.agents.title": {
+    "message": "Смена агента без начала с нуля",
+    "description": "Card title in the no-lock-in section: several providers"
+  },
+  "code.lockin.fine": {
+    "message": "Перед сохранением поверх файла Excel или Word приложение перечисляет найденные возможности, которые оно не сможет сохранить, например диаграммы или сводные таблицы. Переписка хранится в базе SQLite на вашем компьютере; с SpecWithCode Connect его облачный релей тоже может хранить названия проектов, названия тредов и статус активности тредов для телефона. Облачные модели по-прежнему получают промпты и нужный контекст через выбранного вами провайдера.",
+    "description": "Fine print under the no-lock-in section"
+  },
+  "code.lockin.folder.body": {
+    "message": "Дизайны, таблицы, документы и доски, созданные в проекте, хранятся как файлы в его папке, поэтому git может версионировать их вместе с кодом. Документы и доски сразу в форматах .docx и .excalidraw, а дизайны и таблицы хранятся в собственных JSON-файлах приложения. Необязательный SpecWeave CLI хранит там же спеки и подтверждения задач в Markdown. Код самого приложения открыт (MIT).",
+    "description": "Card text in the no-lock-in section: work kept as files in the project; SpecWeave is a product name and SQLite a database format. Keep product names in English"
+  },
+  "code.lockin.folder.title": {
+    "message": "В папке проекта",
+    "description": "Card title in the no-lock-in section: work kept as files in the project"
+  },
+  "code.lockin.formats.body": {
+    "message": "Таблицы экспортируются в Excel (.xlsx) и .csv, а правки в открытом .xlsx сохраняются в тот же файл. Документы хранятся как файлы Word (.docx) и экспортируются ещё в PDF и Markdown. Доски хранятся как обычные файлы .excalidraw. Дизайны экспортируются в PDF, SVG, PNG и HTML, а презентации ещё и в PowerPoint.",
+    "description": "Card text in the no-lock-in section: open file formats. Keep product names and file extensions in English"
+  },
+  "code.lockin.formats.label": {
+    "message": "Форматы файлов",
+    "description": "Accessible label of the list of file extensions in the no-lock-in section"
+  },
+  "code.lockin.formats.title": {
+    "message": "Файлы, которые открывают Excel, Word и Excalidraw",
+    "description": "Card title in the no-lock-in section: open file formats"
+  },
+  "code.lockin.intro": {
+    "message": "Приложения с агентами теперь ведут целые проекты: одна цель делится на параллельные треды. Прежде чем переносить проект в одно из них, спросите, где будет лежать работа. В SpecWithCode файлы, которые создаёт проект, лежат в папке проекта на ваших компьютерах и выгружаются в форматах, которые открывают другие программы.",
+    "description": "Intro of the no-lock-in section. Keep product names in English"
+  },
+  "code.lockin.os.body": {
+    "message": "Одно и то же приложение работает на Mac с Apple silicon, на ПК с Windows и на Linux, а приложения для iPhone и Android показывают работу на телефоне. Меняйте компьютер, а инструменты остаются.",
+    "description": "Card text in the no-lock-in section: operating systems. Keep product names in English"
+  },
+  "code.lockin.os.label": {
+    "message": "Настольные системы",
+    "description": "Accessible label of the list of operating systems in the no-lock-in section"
+  },
+  "code.lockin.os.title": {
+    "message": "Mac, Windows и Linux",
+    "description": "Card title in the no-lock-in section: operating systems"
+  },
+  "code.lockin.title.emphasis": {
+    "message": "Ваша работа остаётся в ваших файлах.",
+    "description": "Second, emphasized part of the no-lock-in section heading"
+  },
+  "code.lockin.title.main": {
+    "message": "Без привязки к вендору.",
+    "description": "First part of the no-lock-in section heading"
   }
 }
