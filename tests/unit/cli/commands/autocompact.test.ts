@@ -45,19 +45,27 @@ describe('parseWindow', () => {
   });
 });
 
+// Forms outside the grammar. Claude Code 2.1.333 accepts some of them by rules of its own
+// (`250 000` is 250K, `550_700oops` is 550 tokens, `0.5junkm` is 500K, `0.00000001` is ignored).
+const UNREAD_FORMS = [
+  'abc', 'auto', '0', '-5', '0x100000', 'k', 'Infinity', '   ', '7e5', '1e6', '+700k', '.5m', '+.5M', '7e2k', '5.m', '1e3k',
+  '700 k', '700kk', '1e-1m', '5e5.5', '1_0_0k', '7e5k', '200kb', '250_000', '250,000', '250 000', '550_700oops',
+  '0.5junkm', '0.00000001', '400000.5', '0.0005k', '0.0000001m', '0k', '0.0m', '007k', '0400000', '4 00k', '400k!', '1m\n2m',
+];
+
 describe('parseEnvWindow', () => {
-  // Each case is what Claude Code 2.1.333 printed for that value of the variable.
+  // The accepted forms; each is what Claude Code 2.1.333 printed for that value of the variable.
   it.each([
-    ['200', 100000], ['99999', 100000], ['200k', 200000], ['200K', 200000], ['700000', 700000], ['7e5', 700000],
-    ['0.5m', 500000], ['300.5k', 300500], ['250_000', 250000], ['250,000', 250000], ['  300k ', 300000],
-    ['1M', 1000000], ['2000000', 1000000], ['1.5m', 1000000], ['200kb', 100000],
-    ['+700k', 700000], ['.5m', 500000], ['+.5M', 500000], ['7e2k', 700000], ['5.m', 1000000], ['1e3k', 1000000],
-    ['700 k', 700000], ['700kk', 700000], ['1e-1m', 100000], ['5e5.5', 100000], ['1_0_0k', 100000], ['7e5k', 1000000], ['1e6', 1000000],
+    ['400000', 400000], ['1', 100000], ['200', 100000], ['99999', 100000], ['100000', 100000], ['700000', 700000],
+    ['1000000', 1000000], ['1000001', 1000000], ['5000000', 1000000],
+    ['200k', 200000], ['200K', 200000], ['400k', 400000], ['1m', 1000000], ['1M', 1000000], ['1000k', 1000000], ['2m', 1000000],
+    ['0.5m', 500000], ['1.5m', 1000000], ['300.5k', 300500], ['250.5k', 250500], ['0.123456m', 123456],
+    ['0.001k', 100000], ['1.5k', 100000], ['100.000k', 100000], ['0.100m', 100000], ['  300k ', 300000],
   ])('%s → %d', (v, n) => {
     expect(parseEnvWindow(v)).toBe(n);
   });
-  it.each(['abc', 'auto', '', '0', '-5', '0x100000', 'k', 'Infinity'])('ignores %s', (v) => {
-    expect(parseEnvWindow(v)).toBeUndefined();
+  it.each(UNREAD_FORMS)('does not guess at %j', (v) => {
+    expect(parseEnvWindow(v)).toBe('unreadable');
   });
 });
 
@@ -114,11 +122,30 @@ describe('effectiveWindow', () => {
       .toEqual({ window: 700000, source: 'env', envFrom: 'shell', byModel: {}, notInForce: [] });
   });
 
-  it('reads the environment variable as Claude Code does: a too-small value is 100K, an unusable one is ignored', () => {
+  it('reads a too-small environment value as 100K', () => {
     write(projectFile(), { autoCompactWindow: 400000 });
     expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '200' })).toMatchObject({ window: 100000, source: 'env' });
-    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: 'abc' })).toMatchObject({ window: 400000, source: 'project' });
-    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '0' })).toMatchObject({ window: 400000, source: 'project' });
+  });
+
+  it('treats an empty environment value as not set, in the shell or from a settings file', () => {
+    write(projectFile(), { autoCompactWindow: 400000 });
+    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '' })).toEqual({ window: 400000, source: 'project', byModel: {}, notInForce: [] });
+    write(projectFile(), { autoCompactWindow: 400000, env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '' } });
+    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' })).toEqual({ window: 400000, source: 'project', byModel: {}, notInForce: [] });
+  });
+
+  it('keeps a value it cannot read apart from "not set"', () => {
+    write(projectFile(), { autoCompactWindow: 400000 });
+    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: 'abc' }))
+      .toEqual({ window: 400000, source: 'project', byModel: {}, notInForce: [], envUnreadable: { raw: 'abc', from: 'shell' } });
+    write(projectFile(), { autoCompactWindow: 400000, env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '0.5junkm' } });
+    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' }).envUnreadable).toEqual({ raw: '0.5junkm', from: 'project' });
+  });
+
+  it('reads a settings file value in place of a shell value it cannot read', () => {
+    write(projectFile(), { autoCompactWindow: 400000, env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' } });
+    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '7e5' }))
+      .toEqual({ window: 300000, source: 'env', envFrom: 'project', byModel: {}, notInForce: [] });
   });
 
   it('reads the variable from a settings file\'s env block, above the shell and the files below', () => {
@@ -399,6 +426,60 @@ describe('status', () => {
     const lines = status({ CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' });
     expect(lines[0]).toContain('compacts at 700K tokens');
     expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; CLAUDE_CODE_AUTO_COMPACT_WINDOW under "env" in ${projectFile()} replaces it.`);
+  });
+
+  describe('with the variable in a form it does not read', () => {
+    // A window stated as in force, or a command to run, in any line.
+    const claims = (lines: string[]) => lines.filter((l) => /^Claude Code: .*compacts at|specweave autocompact|is not in force|replaces/.test(l));
+    const layouts: Array<[string, () => void]> = [
+      ['a saved auto under a local window (review round 5)', () => {
+        write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 'auto' } } });
+        write(localFile(), { autoCompactWindow: 400000 });
+      }],
+      ['a saved 1M under a project window', () => {
+        write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 1000000 } } });
+        write(projectFile(), { autoCompactWindow: 400000 });
+      }],
+      ['nothing in any file', () => {}],
+    ];
+
+    it.each(layouts)('states no window in force and offers no command: %s', (_name, arrange) => {
+      arrange();
+      // The listed forms, then text built from the characters such values are made of.
+      let seed = 1601;
+      const next = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+      const alphabet = '0123456789.,_ +-ekmKMx';
+      const generated = Array.from({ length: 300 }, () => Array.from({ length: 1 + Math.floor(next() * 8) }, () => alphabet[Math.floor(next() * alphabet.length)]).join(''));
+      const values = [...UNREAD_FORMS, ...generated].filter((v) => parseEnvWindow(v) === 'unreadable');
+      expect(values.length).toBeGreaterThan(200);
+      for (const value of values) {
+        const lines = status({ CLAUDE_CODE_AUTO_COMPACT_WINDOW: value });
+        expect(lines[0], value).toContain(`CLAUDE_CODE_AUTO_COMPACT_WINDOW is set to ${JSON.stringify(value)} in this shell`);
+        expect(lines[0], value).toContain('cannot say which window is in force');
+        expect(lines[1], value).toMatch(/^ {2}If Claude Code ignores that value, it /);
+        expect(claims(lines), value).toEqual([]);
+        expect(lines, value).toHaveLength(3);
+      }
+    });
+
+    it('says what the files give only as the case where Claude Code ignores the value', () => {
+      write(projectFile(), { autoCompactWindow: 400000 });
+      const lines = status({ CLAUDE_CODE_AUTO_COMPACT_WINDOW: '250 000' });
+      expect(lines[1]).toBe(`  If Claude Code ignores that value, it compacts at 400K tokens, or the model's window if smaller (from ${projectFile()}).`);
+    });
+
+    it('names the settings file when the value comes from its env block', () => {
+      write(projectFile(), { autoCompactWindow: 400000, env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '0.5junkm' } });
+      expect(status({ CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' })[0]).toContain(`is set to "0.5junkm" under "env" in ${projectFile()}`);
+    });
+
+    it('reports a write without saying it is in force or how to make it so', async () => {
+      write(projectFile(), { autoCompactWindow: 400000 });
+      expect(await autocompactCommand('on', { home, cwd: proj, at: '1m', env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '250 000' } })).toBe(0);
+      expect(said()).toContain(`Wrote 1M to ${userFile()}.\nWhether it is in force is not known here: see the first line below.\n`);
+      expect(said()).not.toContain('--local');
+      expect(said()).not.toContain('still decides');
+    });
   });
 
   it('names the source and the Codex cap', () => {

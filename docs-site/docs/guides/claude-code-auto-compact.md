@@ -102,8 +102,8 @@ Claude Code will actually use, so a write that is not in force says so and names
 what decides. `specweave autocompact status` lists each per-model value that is
 set but replaced by a different window, the file it is in and what replaces it.
 For a value you saved with `/autocompact` it prints a command only when that one
-command would put the value back in force; behind a second override it prints
-none.
+command would put the value back in force; behind a second override, or while
+the variable is set in a form it does not read, it prints none.
 
 In SpecWithCode, set **Auto-compact after** to `1000000` on the Claude provider.
 The app passes its window with each session, so `/autocompact` does not change it
@@ -120,6 +120,16 @@ is a fine choice.
 `--at` takes `700k`, `1m` or a full token count. `/autocompact 700` means 700K,
 but `CLAUDE_CODE_AUTO_COMPACT_WINDOW=700` means 700 tokens, which Claude Code
 raises to its 100K minimum; write `700k` or `700000` there.
+
+`specweave autocompact status` reads the variable in those two forms only: a
+whole token count, or a size with `k` or `m` such as `700k`, `1m` or `0.5m`.
+Claude Code also accepts looser spellings, each by its own rule (`250 000` is
+250K, `0.5junkm` is 500K, `0.00000001` is ignored). For any other form `status`
+shows the value, says it cannot tell which window is in force, and points you to
+`/autocompact` in Claude Code, which reports the window it is using. It then
+adds what your settings files give if Claude Code ignores the value, and offers
+no command, because a variable it cannot read may override whatever a command
+writes.
 
 ## Compaction and handoffs
 

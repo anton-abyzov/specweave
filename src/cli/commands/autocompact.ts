@@ -40,22 +40,26 @@ export function parseWindow(value: string): number | undefined {
 }
 
 /**
- * CLAUDE_CODE_AUTO_COMPACT_WINDOW as Claude Code 2.1.333 reads it (each rule
- * is measured, see the env cases in the unit test). A trailing `k` or `m`
- * multiplies; `,` and `_` between groups of three digits are dropped; the rest
- * is a number (`7e5`, `.5`, `+700`) or, failing that, its leading integer
- * (`200kb` is 200). A bare number is tokens, so `200` is 200 tokens, unlike
- * `/autocompact 200`. Zero, a negative or a non-number is ignored; below the
- * minimum counts as 100K; above 1M is capped at the model's window.
+ * CLAUDE_CODE_AUTO_COMPACT_WINDOW, in the few forms whose reading is certain
+ * (each checked against Claude Code 2.1.333): a whole token count (`400000`)
+ * or a size with `k` or `m` (`400k`, `1M`, `0.5m`) that comes to a whole
+ * number of tokens. A bare number is tokens, so `200` is 200 tokens, unlike
+ * `/autocompact 200`. Below the minimum counts as 100K; above 1M is capped.
+ *
+ * Claude Code also accepts looser spellings (signs, exponents, separators,
+ * text after the number), each by its own rule, and a misread value here
+ * would hide a live override. So anything else is 'unreadable': status says
+ * so and names no window in force, and no command is offered.
  */
-export function parseEnvWindow(value: string): number | undefined {
-  let text = value.trim().toLowerCase();
-  const unit = text.endsWith('k') ? 1000 : text.endsWith('m') ? 1_000_000 : 1;
-  if (unit !== 1) text = text.slice(0, -1).trim();
-  text = text.replace(/(?<=\d)[,_](?=\d{3}(?:\D|$))/g, '');
-  const n = (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/.test(text) ? Number(text) : Number.parseInt(text, 10)) * unit;
-  if (!Number.isFinite(n) || n <= 0) return undefined;
-  return Math.min(Math.max(Math.round(n), MIN_AUTO_COMPACT_WINDOW), MAX_AUTO_COMPACT_WINDOW);
+export function parseEnvWindow(value: string): number | 'unreadable' {
+  const m = value.trim().toLowerCase().match(/^(0|[1-9]\d*)(?:\.(\d+))?(k|m)?$/);
+  if (!m) return 'unreadable';
+  const [, whole, decimals = '', unit] = m;
+  const shift = unit === 'm' ? 6 : unit === 'k' ? 3 : 0;
+  if (decimals.length > shift) return 'unreadable'; // a fraction of a token
+  const n = Number(whole + decimals.padEnd(shift, '0'));
+  if (n < 1) return 'unreadable';
+  return Math.min(Math.max(n, MIN_AUTO_COMPACT_WINDOW), MAX_AUTO_COMPACT_WINDOW);
 }
 
 function readSettingsFile(file: string): Settings | undefined {
@@ -104,6 +108,12 @@ export interface EffectiveWindow {
   byModel: Record<string, ModelWindow>;
   /** Per-model values that are set somewhere but not in force. */
   notInForce: ModelWindow[];
+  /**
+   * The variable is set in a form SpecWeave does not read. The other fields
+   * then say what the settings files give, which holds only if Claude Code
+   * ignores the value; nothing may be promised from them.
+   */
+  envUnreadable?: { raw: string; from: LayerName | 'shell' };
 }
 
 /** A settings file as read from disk; `settings` is undefined when it is not valid JSON. */
@@ -151,8 +161,9 @@ function resolveWindow(layers: LoadedLayer[], env: NodeJS.ProcessEnv): Effective
     const fromFile = (s.env as Record<string, unknown> | undefined)?.[ENV_KEY];
     if (typeof fromFile === 'string') { envValue = fromFile; envFrom = layer.name; }
   }
-  const fromEnv = envValue ? parseEnvWindow(envValue) : undefined;
-  if (fromEnv === undefined) return { window, source, byModel, notInForce };
+  if (!envValue) return { window, source, byModel, notInForce };
+  const fromEnv = parseEnvWindow(envValue);
+  if (fromEnv === 'unreadable') return { window, source, byModel, notInForce, envUnreadable: { raw: envValue, from: envFrom } };
   return { window: fromEnv, source: 'env', envFrom, byModel: {}, notInForce: [...notInForce, ...Object.values(byModel)] };
 }
 
@@ -188,7 +199,7 @@ export function codexCompactLimit(home: string): number | undefined {
   return undefined;
 }
 
-/** 400K, 1M, 250.5K: exact, as Claude Code prints sizes. */
+/** 400K, 1M, 250.5K: the exact token count, never rounded. */
 const fmt = (n: number) => (n % 1_000_000 === 0 ? `${n / 1_000_000}M` : `${n / 1000}K`);
 /** A window as an `--at` value that reads back to the same number. */
 const atArg = (n: number) => (n % 1000 === 0 ? fmt(n) : String(n));
@@ -243,7 +254,9 @@ export async function autocompactCommand(action = 'status', opts: AutocompactOpt
       say(`Wrote ${fmt(window)} to ${where}.`);
       const loaded = loadLayers(home, cwd);
       const eff = resolveWindow(loaded, env);
-      if (eff.source === 'env') {
+      if (eff.envUnreadable) {
+        say('Whether it is in force is not known here: see the first line below.');
+      } else if (eff.source === 'env') {
         say(`It is not in force: ${describeSource(eff, layers)} overrides every settings file.`);
       } else if (eff.window !== window) {
         say(`It is not in force in this project: ${describeSource(eff, layers)} still decides (${fmt(eff.window!)}).`);
@@ -290,8 +303,12 @@ function localFileGitNote(file: string, cwd: string): string | undefined {
 /** The file or variable that decides the window, as status names it. */
 function describeSource(eff: EffectiveWindow, layers: SettingsLayer[]): string {
   const file = (name: string) => layers.find((l) => l.name === name)!.file;
-  if (eff.source !== 'env') return file(eff.source);
-  return eff.envFrom === 'shell' ? `${ENV_KEY} in this shell` : `${ENV_KEY} under "env" in ${file(eff.envFrom!)}`;
+  return eff.source === 'env' ? `${ENV_KEY} ${envPlace(eff.envFrom!, layers)}` : file(eff.source);
+}
+
+/** Where the variable is set: the shell, or a settings file's `env` block. */
+function envPlace(from: LayerName | 'shell', layers: SettingsLayer[]): string {
+  return from === 'shell' ? 'in this shell' : `under "env" in ${layers.find((l) => l.name === from)!.file}`;
 }
 
 const sizeOf = (v: number | 'auto') => (v === 'auto' ? 'auto' : fmt(v));
@@ -301,13 +318,21 @@ export function autocompactStatus(home: string, projectRoot: string, env: NodeJS
   const loaded = loadLayers(home, projectRoot);
   const eff = resolveWindow(loaded, env);
   const file = (name: string) => loaded.find((l) => l.name === name)!.file;
-  const lines = [eff.window === undefined
-    ? 'Claude Code: picks its own window. From Claude Code 2.1.334 that is near 400K tokens on most current 1M-context models (rolling out); older versions wait until about 967K. `specweave autocompact on` sets 400K on any version, unless a project sets its own window.'
-    : `Claude Code: compacts at ${fmt(eff.window)} tokens, or the model's window if smaller (from ${describeSource(eff, loaded)}).`];
-  for (const m of Object.values(eff.byModel)) {
+  const ownWindow = 'picks its own window. From Claude Code 2.1.334 that is near 400K tokens on most current 1M-context models (rolling out); older versions wait until about 967K.';
+  const fromSettings = eff.window === undefined ? ownWindow
+    : `compacts at ${fmt(eff.window)} tokens, or the model's window if smaller (from ${describeSource(eff, loaded)}).`;
+  const unread = eff.envUnreadable;
+  const lines = unread
+    ? [
+      `Claude Code: ${ENV_KEY} is set to ${JSON.stringify(unread.raw)} ${envPlace(unread.from, loaded)}. SpecWeave reads a token count (400000) or a size with k or m (400k, 1m), not this form, so it cannot say which window is in force. Run /autocompact in Claude Code to see it.`,
+      `  If Claude Code ignores that value, it ${fromSettings}`,
+    ]
+    : [`Claude Code: ${fromSettings}${eff.window === undefined ? ' `specweave autocompact on` sets 400K on any version, unless a project sets its own window.' : ''}`];
+  // With an unread variable the per-model detail could be wrong too: the two lines above are all that is certain.
+  for (const m of unread ? [] : Object.values(eff.byModel)) {
     lines.push(`  ${m.model}: ${m.window === 'auto' ? 'its own window (auto)' : `${fmt(m.window)} tokens`} (set for that model in ${file(m.layer)}; replaces the value above)`);
   }
-  for (const m of eff.notInForce) {
+  for (const m of unread ? [] : eff.notInForce) {
     const winner = eff.byModel[m.model];
     if (m.window === windowFor(eff, m.model)) continue; // the same window decides: nothing lost
     const decider = winner ? `the value for that model in ${file(winner.layer)}` : describeSource(eff, loaded);
@@ -332,7 +357,7 @@ function restoreHint(m: ModelWindow, layers: LoadedLayer[], env: NodeJS.ProcessE
   if (m.layer !== 'user') return '';
   const restores = (name: LayerName, window: number | undefined) => {
     const got = resolveAfter(layers, env, name, window);
-    if (!got) return false;
+    if (!got || got.envUnreadable) return false; // an unread variable may override whatever the files say
     const now = windowFor(got, m.model);
     return m.window === 'auto' ? now === 'auto' || now === undefined : now === m.window;
   };
