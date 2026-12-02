@@ -40,20 +40,23 @@ export function parseWindow(value: string): number | undefined {
 }
 
 /**
- * CLAUDE_CODE_AUTO_COMPACT_WINDOW as Claude Code 2.1.333 reads it: `200k`,
- * `0.5m`, `250_000` and `7e5` are sizes; a bare number is tokens (`200` is 200
- * tokens, unlike `/autocompact 200`); trailing junk drops the suffix (`200kb`
- * is 200 tokens). Zero, a negative or a non-number is ignored; below the
+ * CLAUDE_CODE_AUTO_COMPACT_WINDOW as Claude Code 2.1.333 reads it (each rule
+ * is measured, see the env cases in the unit test). A trailing `k` or `m`
+ * multiplies; `,` and `_` between groups of three digits are dropped; the rest
+ * is a number (`7e5`, `.5`, `+700`) or, failing that, its leading integer
+ * (`200kb` is 200). A bare number is tokens, so `200` is 200 tokens, unlike
+ * `/autocompact 200`. Zero, a negative or a non-number is ignored; below the
  * minimum counts as 100K; above 1M is capped at the model's window.
  */
 export function parseEnvWindow(value: string): number | undefined {
-  const text = value.trim().toLowerCase().replace(/[,_]/g, '');
-  const m = text.match(/^(\d+(?:\.\d+)?)(k|m)$/);
-  const n = m ? Number(m[1]) * (m[2] === 'm' ? 1_000_000 : 1000) : Number.parseFloat(text);
+  let text = value.trim().toLowerCase();
+  const unit = text.endsWith('k') ? 1000 : text.endsWith('m') ? 1_000_000 : 1;
+  if (unit !== 1) text = text.slice(0, -1).trim();
+  text = text.replace(/(?<=\d)[,_](?=\d{3}(?:\D|$))/g, '');
+  const n = (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/.test(text) ? Number(text) : Number.parseInt(text, 10)) * unit;
   if (!Number.isFinite(n) || n <= 0) return undefined;
   return Math.min(Math.max(Math.round(n), MIN_AUTO_COMPACT_WINDOW), MAX_AUTO_COMPACT_WINDOW);
 }
-
 
 function readSettingsFile(file: string): Settings | undefined {
   if (!fs.existsSync(file)) return {};
@@ -103,6 +106,13 @@ export interface EffectiveWindow {
   notInForce: ModelWindow[];
 }
 
+/** A settings file as read from disk; `settings` is undefined when it is not valid JSON. */
+interface LoadedLayer extends SettingsLayer { settings: Settings | undefined }
+
+function loadLayers(home: string, projectRoot: string): LoadedLayer[] {
+  return settingsLayers(home, projectRoot).map((layer) => ({ ...layer, settings: readSettingsFile(layer.file) }));
+}
+
 /**
  * What Claude Code would use, following its own merge of settings files
  * (checked against Claude Code 2.1.333, see the auto-compact guide). A file's
@@ -112,14 +122,18 @@ export interface EffectiveWindow {
  * sets it too, above the shell's value.
  */
 export function effectiveWindow(home: string, projectRoot: string, env: NodeJS.ProcessEnv = process.env): EffectiveWindow {
+  return resolveWindow(loadLayers(home, projectRoot), env);
+}
+
+function resolveWindow(layers: LoadedLayer[], env: NodeJS.ProcessEnv): EffectiveWindow {
   let window: number | undefined;
   let source: EffectiveWindow['source'] = 'auto';
   let byModel: Record<string, ModelWindow> = {};
   const notInForce: ModelWindow[] = [];
   let envValue = env[ENV_KEY];
   let envFrom: EffectiveWindow['envFrom'] = 'shell';
-  for (const layer of settingsLayers(home, projectRoot)) {
-    const s = readSettingsFile(layer.file);
+  for (const layer of layers) {
+    const s = layer.settings;
     if (!s) continue;
     const top = validWindow(s.autoCompactWindow);
     if (top !== undefined) {
@@ -142,6 +156,25 @@ export function effectiveWindow(home: string, projectRoot: string, env: NodeJS.P
   return { window: fromEnv, source: 'env', envFrom, byModel: {}, notInForce: [...notInForce, ...Object.values(byModel)] };
 }
 
+/** The window one model gets: its own value where one is in force, else the general one. `undefined` and 'auto' both mean Claude Code picks. */
+function windowFor(eff: EffectiveWindow, model: string): number | 'auto' | undefined {
+  return eff.byModel[model]?.window ?? eff.window;
+}
+
+/**
+ * What would decide after `on` (a number) or `off` (undefined) at one layer,
+ * without touching a file. Undefined when that file is not valid JSON, where
+ * the command refuses to write.
+ */
+function resolveAfter(layers: LoadedLayer[], env: NodeJS.ProcessEnv, name: LayerName, window: number | undefined): EffectiveWindow | undefined {
+  if (layers.some((l) => l.name === name && !l.settings)) return undefined;
+  return resolveWindow(layers.map((l) => {
+    if (l.name !== name) return l;
+    const { autoCompactWindow: _dropped, ...rest } = l.settings!;
+    return { ...l, settings: window === undefined ? rest : { ...rest, autoCompactWindow: window } };
+  }), env);
+}
+
 /** Codex's own cap, from ~/.codex/config.toml, if one is set. */
 export function codexCompactLimit(home: string): number | undefined {
   try {
@@ -155,7 +188,8 @@ export function codexCompactLimit(home: string): number | undefined {
   return undefined;
 }
 
-const fmt = (n: number) => (n % 1_000_000 === 0 ? `${n / 1_000_000}M` : `${Math.round(n / 1000)}K`);
+/** 400K, 1M, 250.5K: exact, as Claude Code prints sizes. */
+const fmt = (n: number) => (n % 1_000_000 === 0 ? `${n / 1_000_000}M` : `${n / 1000}K`);
 /** A window as an `--at` value that reads back to the same number. */
 const atArg = (n: number) => (n % 1000 === 0 ? fmt(n) : String(n));
 
@@ -207,13 +241,20 @@ export async function autocompactCommand(action = 'status', opts: AutocompactOpt
       writeSettingsFile(target, s);
       // The write and what Claude Code will use are two facts: something above may still decide.
       say(`Wrote ${fmt(window)} to ${where}.`);
-      const eff = effectiveWindow(home, cwd, env);
-      const decides = layers.find((l) => l.name === eff.source);
+      const loaded = loadLayers(home, cwd);
+      const eff = resolveWindow(loaded, env);
       if (eff.source === 'env') {
         say(`It is not in force: ${describeSource(eff, layers)} overrides every settings file.`);
-      } else if (decides && decides.name !== layer.name && eff.window !== window) {
-        say(`It is not in force in this project: ${decides.file} still decides (${fmt(eff.window!)}).`);
-        say(`To use ${fmt(window)} here: specweave autocompact on --local --at ${atArg(window)}`);
+      } else if (eff.window !== window) {
+        say(`It is not in force in this project: ${describeSource(eff, layers)} still decides (${fmt(eff.window!)}).`);
+        // Offer the local file only when writing it would really make this the window here.
+        const after = opts.local ? undefined : resolveAfter(loaded, env, 'local', window);
+        if (after?.window === window) {
+          say(`To use ${fmt(window)} here for every model without its own value: specweave autocompact on --local --at ${atArg(window)}`);
+          for (const m of Object.values(after.byModel)) {
+            if (m.window !== window) say(`  ${m.model} would keep ${sizeOf(m.window)} (set for that model in ${layers.find((l) => l.name === m.layer)!.file}).`);
+          }
+        }
       }
       if (opts.local) {
         const note = localFileGitNote(target, cwd);
@@ -253,23 +294,24 @@ function describeSource(eff: EffectiveWindow, layers: SettingsLayer[]): string {
   return eff.envFrom === 'shell' ? `${ENV_KEY} in this shell` : `${ENV_KEY} under "env" in ${file(eff.envFrom!)}`;
 }
 
+const sizeOf = (v: number | 'auto') => (v === 'auto' ? 'auto' : fmt(v));
+
 /** What `autocompact status` prints. */
 export function autocompactStatus(home: string, projectRoot: string, env: NodeJS.ProcessEnv = process.env): string[] {
-  const eff = effectiveWindow(home, projectRoot, env);
-  const layers = settingsLayers(home, projectRoot);
-  const file = (name: string) => layers.find((l) => l.name === name)!.file;
-  const size = (v: number | 'auto') => (v === 'auto' ? 'auto' : fmt(v));
+  const loaded = loadLayers(home, projectRoot);
+  const eff = resolveWindow(loaded, env);
+  const file = (name: string) => loaded.find((l) => l.name === name)!.file;
   const lines = [eff.window === undefined
     ? 'Claude Code: picks its own window. From Claude Code 2.1.334 that is near 400K tokens on most current 1M-context models (rolling out); older versions wait until about 967K. `specweave autocompact on` sets 400K on any version, unless a project sets its own window.'
-    : `Claude Code: compacts at ${fmt(eff.window)} tokens, or the model's window if smaller (from ${describeSource(eff, layers)}).`];
+    : `Claude Code: compacts at ${fmt(eff.window)} tokens, or the model's window if smaller (from ${describeSource(eff, loaded)}).`];
   for (const m of Object.values(eff.byModel)) {
     lines.push(`  ${m.model}: ${m.window === 'auto' ? 'its own window (auto)' : `${fmt(m.window)} tokens`} (set for that model in ${file(m.layer)}; replaces the value above)`);
   }
   for (const m of eff.notInForce) {
     const winner = eff.byModel[m.model];
-    if (m.window === (winner ? winner.window : eff.window)) continue; // the same window decides: nothing lost
-    const decider = winner ? `the value for that model in ${file(winner.layer)}` : describeSource(eff, layers);
-    lines.push(`  ${m.model}: ${size(m.window)} (set for that model in ${file(m.layer)}) is not in force; ${decider} replaces it.${restoreHint(m, eff, winner)}`);
+    if (m.window === windowFor(eff, m.model)) continue; // the same window decides: nothing lost
+    const decider = winner ? `the value for that model in ${file(winner.layer)}` : describeSource(eff, loaded);
+    lines.push(`  ${m.model}: ${sizeOf(m.window)} (set for that model in ${file(m.layer)}) is not in force; ${decider} replaces it.${restoreHint(m, loaded, env)}`);
   }
   const codex = codexCompactLimit(home);
   lines.push(codex === undefined
@@ -279,20 +321,25 @@ export function autocompactStatus(home: string, projectRoot: string, env: NodeJS
 }
 
 /**
- * How to put a value you saved with `/autocompact` (user settings) back in
- * force in this project. Empty for values from other files, and where no
- * command of ours would do it.
+ * The one command that would put a value you saved with `/autocompact` (user
+ * settings) back in force for its model in this project. Each candidate is
+ * tried against the settings as they are, and printed only when the result
+ * gives that model the saved value: no command is promised on a guess, so a
+ * second override behind the first (another file, the variable, a per-model
+ * value in the local file) yields no hint rather than a wrong one.
  */
-function restoreHint(m: ModelWindow, eff: EffectiveWindow, winner: ModelWindow | undefined): string {
+function restoreHint(m: ModelWindow, layers: LoadedLayer[], env: NodeJS.ProcessEnv): string {
   if (m.layer !== 'user') return '';
-  if (eff.source === 'env') {
-    return eff.envFrom === 'shell' ? ' Unset the variable to use it.' : ' Remove the variable from that file to use it.';
+  const restores = (name: LayerName, window: number | undefined) => {
+    const got = resolveAfter(layers, env, name, window);
+    if (!got) return false;
+    const now = windowFor(got, m.model);
+    return m.window === 'auto' ? now === 'auto' || now === undefined : now === m.window;
+  };
+  if (m.window !== 'auto') {
+    return restores('local', m.window) ? ` To keep ${fmt(m.window)} in this project: specweave autocompact on --local --at ${atArg(m.window)}` : '';
   }
-  // A per-model value in the local file beats anything `--local` can write.
-  if (winner?.layer === 'local') return ' Change that value to use it.';
-  if (m.window !== 'auto') return ` To keep ${fmt(m.window)} in this project: specweave autocompact on --local --at ${atArg(m.window)}`;
-  if (winner) return ''; // a project per-model value: only editing that file restores auto
-  return eff.source === 'local'
-    ? ' To follow Claude Code\'s own window here: specweave autocompact off --local'
-    : ' To follow Claude Code\'s own window here: specweave autocompact off --project (for everyone who shares the project)';
+  if (restores('local', undefined)) return ' To follow Claude Code\'s own window here: specweave autocompact off --local';
+  if (restores('project', undefined)) return ' To follow Claude Code\'s own window here: specweave autocompact off --project (for everyone who shares the project)';
+  return '';
 }

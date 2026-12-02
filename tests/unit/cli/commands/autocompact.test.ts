@@ -51,10 +51,12 @@ describe('parseEnvWindow', () => {
     ['200', 100000], ['99999', 100000], ['200k', 200000], ['200K', 200000], ['700000', 700000], ['7e5', 700000],
     ['0.5m', 500000], ['300.5k', 300500], ['250_000', 250000], ['250,000', 250000], ['  300k ', 300000],
     ['1M', 1000000], ['2000000', 1000000], ['1.5m', 1000000], ['200kb', 100000],
+    ['+700k', 700000], ['.5m', 500000], ['+.5M', 500000], ['7e2k', 700000], ['5.m', 1000000], ['1e3k', 1000000],
+    ['700 k', 700000], ['700kk', 700000], ['1e-1m', 100000], ['5e5.5', 100000], ['1_0_0k', 100000], ['7e5k', 1000000], ['1e6', 1000000],
   ])('%s → %d', (v, n) => {
     expect(parseEnvWindow(v)).toBe(n);
   });
-  it.each(['abc', 'auto', '', '0', '-5', '0x100000'])('ignores %s', (v) => {
+  it.each(['abc', 'auto', '', '0', '-5', '0x100000', 'k', 'Infinity'])('ignores %s', (v) => {
     expect(parseEnvWindow(v)).toBeUndefined();
   });
 });
@@ -226,7 +228,15 @@ describe('a write that something above overrides', () => {
     const out = said();
     expect(out).toContain(`Wrote 1M to ${userFile()}.`);
     expect(out).toContain(`It is not in force in this project: ${projectFile()} still decides (400K).`);
-    expect(out).toContain('specweave autocompact on --local --at 1M');
+    expect(out).toContain('To use 1M here for every model without its own value: specweave autocompact on --local --at 1M');
+    expect(out).not.toContain('would keep');
+  });
+
+  it('offers the local file only when it would win: not behind a variable', async () => {
+    write(projectFile(), { autoCompactWindow: 400000, env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '700k' } });
+    expect(await autocompactCommand('on', { home, cwd: proj, at: '1m', env: {} })).toBe(0);
+    expect(said()).toContain('It is not in force: CLAUDE_CODE_AUTO_COMPACT_WINDOW under "env"');
+    expect(said()).not.toContain('specweave autocompact on --local');
   });
 
   it('reports the write plainly when the file above holds the same window', async () => {
@@ -311,7 +321,43 @@ describe('status', () => {
     write(localFile(), { modelSettings: { [opus]: { autoCompactWindow: 700000 } } });
     const lines = status();
     expect(lines).toContain(`  ${opus}: 700K tokens (set for that model in ${localFile()}; replaces the value above)`);
-    expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; the value for that model in ${localFile()} replaces it. Change that value to use it.`);
+    // `on --local --at 1M` would not help: the local file's own value for the model still wins. No command is offered.
+    expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; the value for that model in ${localFile()} replaces it.`);
+  });
+
+  it('offers no command when the local file\'s value for the model would survive it', async () => {
+    // Review round 2: a 400K project window and a local 700K for Opus. Claude Code 2.1.333 keeps 700k after `on --local --at 1M`.
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 1000000 } } });
+    write(projectFile(), { autoCompactWindow: 400000 });
+    write(localFile(), { modelSettings: { [opus]: { autoCompactWindow: 700000 } } });
+    expect(status().join('\n')).not.toContain('specweave autocompact on');
+    expect(await autocompactCommand('on', { home, cwd: proj, at: '1m', env: {} })).toBe(0);
+    const out = said();
+    expect(out).toContain(`It is not in force in this project: ${projectFile()} still decides (400K).`);
+    expect(out).toContain('To use 1M here for every model without its own value: specweave autocompact on --local --at 1M');
+    expect(out).toContain(`  ${opus} would keep 700K (set for that model in ${localFile()}).`);
+  });
+
+  it('offers no command for a saved auto when removing one window only exposes another', () => {
+    // Review round 2: saved auto, a 400K project window and a 600K local one. `off --local` would leave 400K.
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 'auto' } } });
+    write(projectFile(), { autoCompactWindow: 400000 });
+    write(localFile(), { autoCompactWindow: 600000 });
+    const line = status().find((l) => l.includes('not in force'))!;
+    expect(line).toBe(`  ${opus}: auto (set for that model in ${userFile()}) is not in force; ${localFile()} replaces it.`);
+  });
+
+  it('offers `off --project` for a saved auto only when that alone restores it', () => {
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 'auto' } } });
+    write(projectFile(), { autoCompactWindow: 400000 });
+    expect(status().join('\n')).toContain('specweave autocompact off --project (for everyone who shares the project)');
+    write(projectFile(), { autoCompactWindow: 400000, env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '700k' } });
+    expect(status().join('\n')).not.toContain('specweave autocompact off');
+  });
+
+  it('shows sizes exactly, as Claude Code does', () => {
+    write(userFile(), { autoCompactWindow: 250500 });
+    expect(status()[0]).toContain('compacts at 250.5K tokens');
   });
 
   it('points a saved auto under a local window at the local file', () => {
@@ -339,11 +385,20 @@ describe('status', () => {
     let lines = status({ CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' });
     expect(lines[0]).toContain('compacts at 300K tokens');
     expect(lines[0]).toContain('(from CLAUDE_CODE_AUTO_COMPACT_WINDOW in this shell)');
-    expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; CLAUDE_CODE_AUTO_COMPACT_WINDOW in this shell replaces it. Unset the variable to use it.`);
+    expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; CLAUDE_CODE_AUTO_COMPACT_WINDOW in this shell replaces it.`);
     write(projectFile(), { env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '700k' } });
     lines = status();
     expect(lines[0]).toContain(`(from CLAUDE_CODE_AUTO_COMPACT_WINDOW under "env" in ${projectFile()})`);
-    expect(lines.join('\n')).toContain('Remove the variable from that file to use it.');
+  });
+
+  it('promises nothing about clearing the variable, since another override may be behind it', () => {
+    // Review round 2: saved 1M, a 400K project window, project env 700k and shell 300k.
+    // Removing the project's variable exposes 300K, and unsetting the shell's exposes 400K.
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 1000000 } } });
+    write(projectFile(), { autoCompactWindow: 400000, env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '700k' } });
+    const lines = status({ CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' });
+    expect(lines[0]).toContain('compacts at 700K tokens');
+    expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; CLAUDE_CODE_AUTO_COMPACT_WINDOW under "env" in ${projectFile()} replaces it.`);
   });
 
   it('names the source and the Codex cap', () => {

@@ -1,6 +1,6 @@
 ---
 title: "Claude Code auto-compact: 400K, and how to keep the full 1M"
-description: "Claude Code 2.1.334 starts compacting 1M-context models near 400K by default. What SpecWeave and SpecWithCode already set, why /autocompact 1m does not lift a project's window, and the command that does. Codex keeps its own compaction."
+description: "Claude Code 2.1.334 starts compacting most current 1M-context models near 400K by default, as the change rolls out. What SpecWeave and SpecWithCode already set, why /autocompact 1m does not lift a project's window, and the command that does. Codex keeps its own compaction."
 slug: /guides/claude-code-auto-compact
 keywords: [claude code autocompact, claude code auto compact, /autocompact, /autocompact 1m, autoCompactWindow, claude code 400k auto-compact default, claude code 1m context usage, claude code compaction usage, claude code context window cost]
 ---
@@ -29,14 +29,17 @@ auto-compact is rolling out as the default for most 1M models, and that
 models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later, and put the
 compaction itself at about 367K tokens on the 400K window.
 
-Some sessions still run to 1M by default:
+Some sessions still run past 400K by default:
 
-- Claude Code older than 2.1.334, and accounts the rollout has not reached yet;
-- scheduled tasks in Claude Desktop and in the cloud, and self-hosted environments;
-- a conversation you resume when it is already past 400K, until it compacts;
+- Claude Code older than 2.1.334, and accounts the rollout has not reached yet,
+  keep the 1M window;
+- scheduled tasks in Claude Desktop and in the cloud, and self-hosted
+  environments, use 1M;
+- a conversation you resume when it is already past 400K uses 1M until it compacts;
 - sessions whose system prompt, tools and instructions take more than about 180K
-  tokens per request, where Claude Code raises the window;
-- Opus 4.6 and Sonnet 4.6 with `[1m]`, which are not in the list above.
+  tokens per request get a raised window for that conversation;
+- Opus 4.6 and Sonnet 4.6 with `[1m]` are not in the list above and compact at
+  their context limit.
 
 A window you set yourself holds in all of these, which is why SpecWeave keeps
 setting one.
@@ -48,7 +51,7 @@ setting one.
 | `specweave init` | Writes `"autoCompactWindow": 400000` to the new project's `.claude/settings.json`. It is committed, so teammates and cloud sessions get it too. |
 | `specweave autocompact on` | Writes the same to `~/.claude/settings.json`, for every project on this machine. `--at 600k` picks another window; `--project` writes the project file instead; `--local` writes `.claude/settings.local.json`, which is yours alone and outranks the project file. |
 | `specweave autocompact off` | Removes the window from that file, so Claude Code picks its own again. |
-| `specweave autocompact status` | Shows the window Claude Code will use and the file or variable it comes from, the per-model values in force with their files, the per-model values that are set but not in force, and Codex's cap. |
+| `specweave autocompact status` | Shows the window Claude Code will use and the file or variable it comes from, the per-model values in force with their files, the per-model values a different window replaces, and Codex's cap. |
 | SpecWithCode | Starts Claude sessions with a 400K window. Change it per Claude provider instance under **Auto-compact after**: `1000000` keeps the full 1M, `auto` leaves it to Claude Code. |
 
 Claude Code compacts at the smaller of the setting and the model's context window,
@@ -85,7 +88,7 @@ Pick the one that fits:
 
 | You want | Run |
 |---|---|
-| 1M for yourself in this project | `specweave autocompact on --local --at 1m` |
+| 1M for yourself in this project, for every model without its own value in the local file | `specweave autocompact on --local --at 1m` |
 | 1M for everyone in this project | `specweave autocompact on --project --at 1m` |
 | No window from the project, so each person's `/autocompact` applies | `specweave autocompact off --project` |
 
@@ -97,8 +100,10 @@ the shell or from the `env` block of a settings file, and a value set for one
 model in the local file itself. Every `on` reports the write and then what
 Claude Code will actually use, so a write that is not in force says so and names
 what decides. `specweave autocompact status` lists each per-model value that is
-set but not in force, the file it is in, what replaces it, and for a value you
-saved with `/autocompact` the command that restores it.
+set but replaced by a different window, the file it is in and what replaces it.
+For a value you saved with `/autocompact` it prints a command only when that one
+command would put the value back in force; behind a second override it prints
+none.
 
 In SpecWithCode, set **Auto-compact after** to `1000000` on the Claude provider.
 The app passes its window with each session, so `/autocompact` does not change it
