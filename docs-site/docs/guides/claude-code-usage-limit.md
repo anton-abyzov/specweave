@@ -86,7 +86,7 @@ Cloud sessions (Claude Code on the web, Projects threads, Codex cloud tasks) hav
 - **Keep the instruction file short.** Everything in `CLAUDE.md` is sent with every request. SpecWeave's `AGENTS.md` is about 760 tokens, and `CLAUDE.md` only imports it. See [AGENTS.md vs CLAUDE.md](/docs/guides/agents-md-vs-claude-md/).
 - **Disconnect MCP servers you aren't using.** Their tool definitions are sent every time.
 - **Work from a written spec.** A short `spec.md` with acceptance criteria means fewer rounds of "that's not what I meant".
-- **Compact at 400K on 1M-context models.** Each message resends the conversation so far, and Claude Code's default waits until about 967K tokens to summarize it. `specweave autocompact on` (or `/autocompact 400k`) keeps every turn under half that. See [Auto-compact at 400K](/docs/guides/claude-code-auto-compact/).
+- **Compact at 400K on 1M-context models.** Each message resends the conversation so far. Claude Code 2.1.334 starts summarizing near 400K by default on most current 1M models (rolling out); older versions wait until about 967K. `specweave autocompact on` (or `/autocompact 400k`) sets 400K on any version. See [Auto-compact at 400K](/docs/guides/claude-code-auto-compact/).
 - **Start a fresh session per task.** A long transcript makes every later step more expensive. With the task state in the repository, a new session needs one `specweave pickup` to catch up.
 
 :::tip Prefer a desktop app?
