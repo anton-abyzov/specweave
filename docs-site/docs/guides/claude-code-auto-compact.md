@@ -48,7 +48,7 @@ setting one.
 | `specweave init` | Writes `"autoCompactWindow": 400000` to the new project's `.claude/settings.json`. It is committed, so teammates and cloud sessions get it too. |
 | `specweave autocompact on` | Writes the same to `~/.claude/settings.json`, for every project on this machine. `--at 600k` picks another window; `--project` writes the project file instead; `--local` writes `.claude/settings.local.json`, which is yours alone and outranks the project file. |
 | `specweave autocompact off` | Removes the window from that file, so Claude Code picks its own again. |
-| `specweave autocompact status` | Shows the window Claude Code will use, which file it comes from, any per-model values saved by `/autocompact`, the saved values a higher file has taken out of force, and Codex's cap. |
+| `specweave autocompact status` | Shows the window Claude Code will use and the file or variable it comes from, the per-model values in force with their files, the per-model values that are set but not in force, and Codex's cap. |
 | SpecWithCode | Starts Claude sessions with a 400K window. Change it per Claude provider instance under **Auto-compact after**: `1000000` keeps the full 1M, `auto` leaves it to Claude Code. |
 
 Claude Code compacts at the smaller of the setting and the model's context window,
@@ -57,12 +57,14 @@ which is where the cost builds up.
 
 ## How Claude Code picks the window
 
-- `CLAUDE_CODE_AUTO_COMPACT_WINDOW` in the environment wins over every file.
+- `CLAUDE_CODE_AUTO_COMPACT_WINDOW` in the environment wins over every file. A
+  settings file can set it too, under `env`, and that beats the shell's value.
 - Otherwise settings files apply in order: `~/.claude/settings.json`, then the
   project's `.claude/settings.json`, then `.claude/settings.local.json`.
 - `/autocompact` saves a per-model value under `modelSettings` in your settings.
   In the same file it beats the top-level `autoCompactWindow`, but a higher file
-  that sets the top-level value replaces it.
+  that sets the top-level value replaces it. A per-model value in a higher file
+  stays in force for that model.
 
 So a project's 400K overrides a personal `/autocompact` saved in your user
 settings.
@@ -88,9 +90,15 @@ Pick the one that fits:
 | No window from the project, so each person's `/autocompact` applies | `specweave autocompact off --project` |
 
 `--local` writes `.claude/settings.local.json`. Keep that file out of Git; the
-command tells you when it is not ignored. `specweave autocompact status` names
-any `/autocompact` value that is saved but not in force, and prints the command
-that restores it.
+command tells you when it is tracked or not ignored.
+
+Two things still outrank that window: `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, from
+the shell or from the `env` block of a settings file, and a value set for one
+model in the local file itself. Every `on` reports the write and then what
+Claude Code will actually use, so a write that is not in force says so and names
+what decides. `specweave autocompact status` lists each per-model value that is
+set but not in force, the file it is in, what replaces it, and for a value you
+saved with `/autocompact` the command that restores it.
 
 In SpecWithCode, set **Auto-compact after** to `1000000` on the Claude provider.
 The app passes its window with each session, so `/autocompact` does not change it

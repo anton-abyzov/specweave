@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { spawnSync } from 'child_process';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
@@ -45,33 +46,50 @@ describe('parseWindow', () => {
 });
 
 describe('parseEnvWindow', () => {
-  // Claude Code 2.1.333: 200 "reads as 200 tokens, so Claude Code treats it as the 100k minimum";
-  // 2000000 is "capped to 1m by model"; abc "isn't a usable size, so Claude Code ignores it".
-  it.each([['200', 100000], ['200k', 200000], ['700000', 700000], ['2000000', 1000000]])('%s → %d', (v, n) => {
+  // Each case is what Claude Code 2.1.333 printed for that value of the variable.
+  it.each([
+    ['200', 100000], ['99999', 100000], ['200k', 200000], ['200K', 200000], ['700000', 700000], ['7e5', 700000],
+    ['0.5m', 500000], ['300.5k', 300500], ['250_000', 250000], ['250,000', 250000], ['  300k ', 300000],
+    ['1M', 1000000], ['2000000', 1000000], ['1.5m', 1000000], ['200kb', 100000],
+  ])('%s → %d', (v, n) => {
     expect(parseEnvWindow(v)).toBe(n);
   });
-  it.each(['abc', 'auto', ''])('ignores %s', (v) => {
+  it.each(['abc', 'auto', '', '0', '-5', '0x100000'])('ignores %s', (v) => {
     expect(parseEnvWindow(v)).toBeUndefined();
   });
 });
 
 describe('effectiveWindow', () => {
+  const opus = 'claude-opus-5-5';
+
   it('is Claude Code\'s own window when nothing is set', () => {
-    expect(effectiveWindow(home, proj, {})).toEqual({ source: 'auto', byModel: {}, overridden: {} });
+    expect(effectiveWindow(home, proj, {})).toEqual({ source: 'auto', byModel: {}, notInForce: [] });
   });
 
   it('lets a higher settings file replace the window and the per-model values below it', () => {
-    write(userFile(), { autoCompactWindow: 300000, modelSettings: { 'claude-opus-5-5': { autoCompactWindow: 600000 } } });
-    expect(effectiveWindow(home, proj, {})).toEqual({ window: 300000, source: 'user', byModel: { 'claude-opus-5-5': 600000 }, overridden: {} });
+    write(userFile(), { autoCompactWindow: 300000, modelSettings: { [opus]: { autoCompactWindow: 600000 } } });
+    const saved = { model: opus, window: 600000, layer: 'user' };
+    expect(effectiveWindow(home, proj, {})).toEqual({ window: 300000, source: 'user', byModel: { [opus]: saved }, notInForce: [] });
     write(projectFile(), { autoCompactWindow: 400000 });
-    expect(effectiveWindow(home, proj, {})).toEqual({ window: 400000, source: 'project', byModel: {}, overridden: { 'claude-opus-5-5': 600000 } });
+    expect(effectiveWindow(home, proj, {})).toEqual({ window: 400000, source: 'project', byModel: {}, notInForce: [saved] });
+  });
+
+  it('keeps a per-model value in force when the same file also sets the window', () => {
+    // Claude Code 2.1.333 with this local file reports "700k tokens (from settings)" for Opus 5.5.
+    write(localFile(), { autoCompactWindow: 1000000, modelSettings: { [opus]: { autoCompactWindow: 700000 } } });
+    const eff = effectiveWindow(home, proj, {});
+    expect(eff).toMatchObject({ window: 1000000, source: 'local' });
+    expect(eff.byModel[opus]).toEqual({ model: opus, window: 700000, layer: 'local' });
   });
 
   it('puts a per-model value back in force when a file above the window sets it again', () => {
     write(userFile(), { modelSettings: { a: { autoCompactWindow: 1000000 }, b: { autoCompactWindow: 'auto' } } });
     write(projectFile(), { autoCompactWindow: 400000 });
     write(localFile(), { modelSettings: { a: { autoCompactWindow: 800000 } } });
-    expect(effectiveWindow(home, proj, {})).toEqual({ window: 400000, source: 'project', byModel: { a: 800000 }, overridden: { b: 'auto' } });
+    const eff = effectiveWindow(home, proj, {});
+    expect(eff).toMatchObject({ window: 400000, source: 'project' });
+    expect(eff.byModel).toEqual({ a: { model: 'a', window: 800000, layer: 'local' } });
+    expect(eff.notInForce).toEqual([{ model: 'a', window: 1000000, layer: 'user' }, { model: 'b', window: 'auto', layer: 'user' }]);
   });
 
   it('lets the local file replace the project window', () => {
@@ -83,18 +101,31 @@ describe('effectiveWindow', () => {
   it('keeps lower per-model values when a higher file only sets per-model values', () => {
     write(userFile(), { modelSettings: { a: { autoCompactWindow: 'auto' } } });
     write(projectFile(), { modelSettings: { b: { autoCompactWindow: 500000 } } });
-    expect(effectiveWindow(home, proj, {}).byModel).toEqual({ a: 'auto', b: 500000 });
+    const eff = effectiveWindow(home, proj, {});
+    expect(Object.fromEntries(Object.values(eff.byModel).map((m) => [m.model, m.window]))).toEqual({ a: 'auto', b: 500000 });
+    expect(eff.notInForce).toEqual([]);
   });
 
   it('gives the environment variable the last word', () => {
     write(projectFile(), { autoCompactWindow: 400000 });
-    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '700000' })).toEqual({ window: 700000, source: 'env', byModel: {}, overridden: {} });
+    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '700000' }))
+      .toEqual({ window: 700000, source: 'env', envFrom: 'shell', byModel: {}, notInForce: [] });
   });
 
   it('reads the environment variable as Claude Code does: a too-small value is 100K, an unusable one is ignored', () => {
     write(projectFile(), { autoCompactWindow: 400000 });
     expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '200' })).toMatchObject({ window: 100000, source: 'env' });
     expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: 'abc' })).toMatchObject({ window: 400000, source: 'project' });
+    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '0' })).toMatchObject({ window: 400000, source: 'project' });
+  });
+
+  it('reads the variable from a settings file\'s env block, above the shell and the files below', () => {
+    // Claude Code 2.1.333: a project "env" of 700k beats a local window of 1M, a shell value of 300k and a user "env" of 500k.
+    write(userFile(), { env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '500k' } });
+    write(projectFile(), { env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '700k' } });
+    write(localFile(), { autoCompactWindow: 1000000 });
+    expect(effectiveWindow(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' }))
+      .toMatchObject({ window: 700000, source: 'env', envFrom: 'project' });
   });
 });
 
@@ -103,6 +134,8 @@ describe('autocompact on | off', () => {
     write(userFile(), { theme: 'dark', hooks: { Stop: [] } });
     expect(await autocompactCommand('on', { home, cwd: proj, env: {} })).toBe(0);
     expect(read(userFile())).toEqual({ theme: 'dark', hooks: { Stop: [] }, autoCompactWindow: 400000 });
+    expect(said()).toContain(`Wrote 400K to ${userFile()}.`);
+    expect(said()).toContain(`compacts at 400K tokens, or the model's window if smaller (from ${userFile()})`);
     expect(await autocompactCommand('off', { home, cwd: proj, env: {} })).toBe(0);
     expect(read(userFile())).toEqual({ theme: 'dark', hooks: { Stop: [] } });
   });
@@ -120,6 +153,15 @@ describe('autocompact on | off', () => {
     expect(await autocompactCommand('on', { home, cwd: proj, env: {} })).toBe(1);
     expect(fs.readFileSync(userFile(), 'utf8')).toBe('{ not json');
   });
+
+  it('off writes nothing when there is no window to remove, and still shows what decides', async () => {
+    write(projectFile(), { autoCompactWindow: 400000 });
+    expect(await autocompactCommand('off', { home, cwd: proj, local: true, env: {} })).toBe(0);
+    expect(fs.existsSync(localFile())).toBe(false);
+    expect(said()).toContain('nothing to remove');
+    expect(said()).not.toContain('picks its own');
+    expect(said()).toContain(`compacts at 400K tokens, or the model's window if smaller (from ${projectFile()})`);
+  });
 });
 
 describe('autocompact --local', () => {
@@ -130,8 +172,9 @@ describe('autocompact --local', () => {
     expect(read(localFile())).toEqual({ permissions: { allow: ['Bash(ls)'] }, autoCompactWindow: 1000000 });
     expect(read(projectFile())).toEqual({ autoCompactWindow: 400000 });
     expect(fs.existsSync(userFile())).toBe(false);
-    expect(said()).toContain('compacts at 1M tokens (.claude/settings.local.json');
-    expect(effectiveWindow(home, proj, {})).toMatchObject({ window: 1000000, source: 'local' });
+    expect(said()).toContain('Wrote 1M to .claude/settings.local.json');
+    expect(said()).not.toContain('not in force');
+    expect(said()).toContain(`compacts at 1M tokens, or the model's window if smaller (from ${localFile()})`);
     expect(await autocompactCommand('off', { home, cwd: proj, local: true, env: {} })).toBe(0);
     expect(read(localFile())).toEqual({ permissions: { allow: ['Bash(ls)'] } });
     expect(effectiveWindow(home, proj, {})).toMatchObject({ window: 400000, source: 'project' });
@@ -143,45 +186,73 @@ describe('autocompact --local', () => {
     expect(fs.existsSync(localFile())).toBe(false);
   });
 
-  it('says when git does not ignore the local file, and stays quiet when it does', async () => {
-    const { spawnSync } = await import('child_process');
-    if (spawnSync('git', ['init', '-q', proj]).status !== 0) return; // no git on this machine
-    // Only this repository's own ignore rules count, not the machine's global ones.
-    vi.stubEnv('GIT_CONFIG_GLOBAL', os.devNull);
-    vi.stubEnv('XDG_CONFIG_HOME', path.dirname(home));
-    await autocompactCommand('on', { home, cwd: proj, local: true, env: {} });
-    expect(said()).toContain('not ignored by git');
-    vi.mocked(process.stdout.write).mockClear();
-    fs.writeFileSync(path.join(proj, '.gitignore'), '.claude/settings.local.json\n');
-    await autocompactCommand('on', { home, cwd: proj, local: true, env: {} });
-    expect(said()).not.toContain('not ignored by git');
+  describe('in a git repository', () => {
+    const git = (...args: string[]) => spawnSync('git', args, { cwd: proj }).status;
+    let hasGit = false;
+    beforeEach(() => {
+      // Only this repository's own ignore rules count, not the machine's global ones.
+      vi.stubEnv('GIT_CONFIG_GLOBAL', os.devNull);
+      vi.stubEnv('XDG_CONFIG_HOME', path.dirname(home));
+      hasGit = git('init', '-q') === 0;
+    });
+
+    it('says when git does not ignore the local file, and stays quiet when it does', async () => {
+      if (!hasGit) return;
+      await autocompactCommand('on', { home, cwd: proj, local: true, env: {} });
+      expect(said()).toContain('not ignored by git');
+      vi.mocked(process.stdout.write).mockClear();
+      fs.writeFileSync(path.join(proj, '.gitignore'), '.claude/settings.local.json\n');
+      await autocompactCommand('on', { home, cwd: proj, local: true, env: {} });
+      expect(said()).not.toContain('git');
+    });
+
+    it('says when the local file is tracked, where ignoring it would not be enough', async () => {
+      if (!hasGit) return;
+      write(localFile(), {});
+      fs.writeFileSync(path.join(proj, '.gitignore'), '.claude/settings.local.json\n');
+      if (git('add', '-f', '.claude/settings.local.json') !== 0) return;
+      await autocompactCommand('on', { home, cwd: proj, local: true, env: {} });
+      expect(said()).toContain('tracked by git');
+      expect(said()).toContain('git rm --cached .claude/settings.local.json');
+    });
   });
 });
 
-describe('a window a higher file overrides', () => {
+describe('a write that something above overrides', () => {
   it('says which file still decides instead of claiming the new window', async () => {
     write(projectFile(), { autoCompactWindow: 400000 });
     expect(await autocompactCommand('on', { home, cwd: proj, at: '1m', env: {} })).toBe(0);
     expect(read(userFile())).toEqual({ autoCompactWindow: 1000000 });
     const out = said();
-    expect(out).not.toContain('now compacts at 1M');
-    expect(out).toContain(`${projectFile()} still decides in this project (400K)`);
+    expect(out).toContain(`Wrote 1M to ${userFile()}.`);
+    expect(out).toContain(`It is not in force in this project: ${projectFile()} still decides (400K).`);
     expect(out).toContain('specweave autocompact on --local --at 1M');
   });
 
   it('reports the write plainly when the file above holds the same window', async () => {
     write(projectFile(), { autoCompactWindow: 400000 });
     expect(await autocompactCommand('on', { home, cwd: proj, env: {} })).toBe(0);
-    expect(said()).toContain('now compacts at 400K tokens');
-    expect(said()).not.toContain('still decides');
+    expect(said()).not.toContain('not in force');
   });
 
-  it('prints a command that reads back to the exact saved value', () => {
-    write(userFile(), { modelSettings: { m: { autoCompactWindow: 250500 } } });
-    write(projectFile(), { autoCompactWindow: 400000 });
-    const line = autocompactStatus(home, proj, {}).find((l) => l.includes('not in force'))!;
-    expect(line).toContain('--at 250500');
-    expect(parseWindow('250500')).toBe(250500);
+  it('never claims 1M for a model whose own value in the same file still decides', async () => {
+    // Claude Code 2.1.333 keeps 700k for Opus 5.5 here; `on --local --at 1M` must not say otherwise.
+    write(localFile(), { modelSettings: { 'claude-opus-5-5': { autoCompactWindow: 700000 } } });
+    expect(await autocompactCommand('on', { home, cwd: proj, local: true, at: '1M', env: {} })).toBe(0);
+    const out = said();
+    expect(out).not.toContain('now compacts');
+    expect(out).toContain(`  claude-opus-5-5: 700K tokens (set for that model in ${localFile()}; replaces the value above)`);
+  });
+
+  it('says the variable overrides the write, from the shell or from a settings file', async () => {
+    expect(await autocompactCommand('on', { home, cwd: proj, local: true, at: '1M', env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' } })).toBe(0);
+    expect(said()).toContain('It is not in force: CLAUDE_CODE_AUTO_COMPACT_WINDOW in this shell overrides every settings file.');
+    expect(said()).toContain('compacts at 300K tokens');
+    vi.mocked(process.stdout.write).mockClear();
+    write(projectFile(), { env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '700k' } });
+    expect(await autocompactCommand('on', { home, cwd: proj, local: true, at: '1M', env: {} })).toBe(0);
+    expect(said()).toContain(`It is not in force: CLAUDE_CODE_AUTO_COMPACT_WINDOW under "env" in ${projectFile()} overrides every settings file.`);
+    expect(said()).toContain('compacts at 700K tokens');
   });
 });
 
@@ -196,8 +267,11 @@ describe('applyProjectDefault', () => {
 });
 
 describe('status', () => {
+  const opus = 'claude-opus-5-5';
+  const status = (env: NodeJS.ProcessEnv = {}) => autocompactStatus(home, proj, env);
+
   it('gives both of Claude Code\'s defaults when nothing is set', () => {
-    const [first] = autocompactStatus(home, proj, {});
+    const [first] = status();
     expect(first).toContain('picks its own window');
     expect(first).toContain('From Claude Code 2.1.334 that is near 400K tokens on most current 1M-context models (rolling out)');
     expect(first).toContain('older versions wait until about 967K');
@@ -205,32 +279,77 @@ describe('status', () => {
 
   it('names a /autocompact value the project pin replaces and the command that keeps it', () => {
     // Claude Code 2.1.333 under this layout: "set to 1m tokens, but a higher-priority override is active (400k tokens)".
-    write(userFile(), { modelSettings: { 'claude-opus-5-5': { autoCompactWindow: 1000000 }, 'claude-fable-5-2': { autoCompactWindow: 'auto' } } });
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 1000000 }, 'claude-fable-5-2': { autoCompactWindow: 'auto' } } });
     write(projectFile(), { autoCompactWindow: 400000 });
-    const lines = autocompactStatus(home, proj, {});
+    const lines = status();
     expect(lines[0]).toContain('400K');
-    expect(lines).toContain(`  claude-opus-5-5: /autocompact 1M is saved but not in force here; ${projectFile()} replaces it. To keep 1M in this project: specweave autocompact on --local --at 1M`);
-    expect(lines).toContain(`  claude-fable-5-2: /autocompact auto is saved but not in force here; ${projectFile()} replaces it.`);
+    expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; ${projectFile()} replaces it. To keep 1M in this project: specweave autocompact on --local --at 1M`);
+    expect(lines).toContain(`  claude-fable-5-2: auto (set for that model in ${userFile()}) is not in force; ${projectFile()} replaces it. To follow Claude Code's own window here: specweave autocompact off --project (for everyone who shares the project)`);
     expect(parseWindow('1M')).toBe(1000000);
   });
 
-  it('stays quiet about a saved value the window above already equals', () => {
-    write(userFile(), { modelSettings: { 'claude-opus-5-5': { autoCompactWindow: 1000000 } } });
-    write(localFile(), { autoCompactWindow: 1000000 });
-    expect(autocompactStatus(home, proj, {}).join('\n')).not.toContain('not in force');
+  it('the printed command really puts the saved value in force', async () => {
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 1000000 } } });
+    write(projectFile(), { autoCompactWindow: 400000 });
+    expect(await autocompactCommand('on', { home, cwd: proj, local: true, at: '1M', env: {} })).toBe(0);
+    expect(effectiveWindow(home, proj, {})).toMatchObject({ window: 1000000, source: 'local' });
+    expect(status().join('\n')).not.toContain('not in force');
   });
 
-  it('says a saved value is not in force while the environment variable is set', () => {
-    write(userFile(), { modelSettings: { 'claude-opus-5-5': { autoCompactWindow: 1000000 } } });
-    const lines = autocompactStatus(home, proj, { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' });
-    expect(lines[0]).toContain('300K');
-    expect(lines).toContain('  claude-opus-5-5: /autocompact 1M is saved but not in force while CLAUDE_CODE_AUTO_COMPACT_WINDOW is set.');
+  it('attributes each value to its own file and offers to restore only the saved one', () => {
+    // A saved 1M, a project value of 800K for the same model, a local window of 600K.
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 1000000 } } });
+    write(projectFile(), { modelSettings: { [opus]: { autoCompactWindow: 800000 } } });
+    write(localFile(), { autoCompactWindow: 600000 });
+    const lines = status();
+    expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; ${localFile()} replaces it. To keep 1M in this project: specweave autocompact on --local --at 1M`);
+    expect(lines).toContain(`  ${opus}: 800K (set for that model in ${projectFile()}) is not in force; ${localFile()} replaces it.`);
+  });
+
+  it('names a per-model value in a higher file as what replaces the saved one', () => {
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 1000000 } } });
+    write(localFile(), { modelSettings: { [opus]: { autoCompactWindow: 700000 } } });
+    const lines = status();
+    expect(lines).toContain(`  ${opus}: 700K tokens (set for that model in ${localFile()}; replaces the value above)`);
+    expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; the value for that model in ${localFile()} replaces it. Change that value to use it.`);
+  });
+
+  it('points a saved auto under a local window at the local file', () => {
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 'auto' } } });
+    write(localFile(), { autoCompactWindow: 600000 });
+    expect(status().join('\n')).toContain('To follow Claude Code\'s own window here: specweave autocompact off --local');
+  });
+
+  it('stays quiet about a saved value the window above already equals', () => {
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 1000000 } } });
+    write(localFile(), { autoCompactWindow: 1000000 });
+    expect(status().join('\n')).not.toContain('not in force');
+  });
+
+  it('prints a command that reads back to the exact saved value', () => {
+    write(userFile(), { modelSettings: { m: { autoCompactWindow: 250500 } } });
+    write(projectFile(), { autoCompactWindow: 400000 });
+    const line = status().find((l) => l.includes('not in force'))!;
+    expect(line).toContain('--at 250500');
+    expect(parseWindow('250500')).toBe(250500);
+  });
+
+  it('says a saved value is not in force while the environment variable is set, and where it is set', () => {
+    write(userFile(), { modelSettings: { [opus]: { autoCompactWindow: 1000000 } } });
+    let lines = status({ CLAUDE_CODE_AUTO_COMPACT_WINDOW: '300k' });
+    expect(lines[0]).toContain('compacts at 300K tokens');
+    expect(lines[0]).toContain('(from CLAUDE_CODE_AUTO_COMPACT_WINDOW in this shell)');
+    expect(lines).toContain(`  ${opus}: 1M (set for that model in ${userFile()}) is not in force; CLAUDE_CODE_AUTO_COMPACT_WINDOW in this shell replaces it. Unset the variable to use it.`);
+    write(projectFile(), { env: { CLAUDE_CODE_AUTO_COMPACT_WINDOW: '700k' } });
+    lines = status();
+    expect(lines[0]).toContain(`(from CLAUDE_CODE_AUTO_COMPACT_WINDOW under "env" in ${projectFile()})`);
+    expect(lines.join('\n')).toContain('Remove the variable from that file to use it.');
   });
 
   it('names the source and the Codex cap', () => {
     write(userFile(), { autoCompactWindow: 400000 });
     write(path.join(home, '.codex', 'config.toml'), 'model = "gpt"\nmodel_auto_compact_token_limit = 250000\n[profiles.x]\n');
-    const lines = autocompactStatus(home, proj, {});
+    const lines = status();
     expect(lines[0]).toContain('400K');
     expect(lines[0]).toContain(userFile());
     expect(lines.at(-1)).toContain('250K');
