@@ -403,9 +403,10 @@ program
   .description('on | off | status: where Claude Code summarizes a long session (default 400k)')
   .option('--at <tokens>', 'Window for `on`, 100k to 1M (default 400k)')
   .option('--project', 'Write .claude/settings.json in this project instead of ~/.claude/settings.json')
+  .option('--local', 'Write .claude/settings.local.json: this project on this machine, above the project file')
   .action(async (action, options) => {
     const { autocompactCommand } = await import('../dist/src/cli/commands/autocompact.js');
-    process.exitCode = await autocompactCommand(action, { at: options.at, project: options.project === true });
+    process.exitCode = await autocompactCommand(action, { at: options.at, project: options.project === true, local: options.local === true });
   });
 
 // Required increments - planning.requireIncrement and its Claude Code edit hook
