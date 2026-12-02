@@ -1,3 +1,13 @@
+## [3.2.7] - 2026-12-02
+
+### Changed
+
+- 1601: autocompact --local and honest status for Claude Code's 400K default (#2338)
+- README: link the SpecWithCode repository and drop built-on wording (#2337)
+- docs-site: Keep your work portable guide and its evidence page (#2336)
+- docs-site: No vendor lock-in section on the SpecWithCode page (#2335)
+- docs-site: remove the SpecWithCode Insiders download offer (#2334)
+
 ## [3.2.6] - 2026-11-28
 
 ### Changed
