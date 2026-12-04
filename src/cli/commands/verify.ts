@@ -24,6 +24,10 @@ export interface VerifyCommandOptions {
   reason?: string;
   /** Minutes each command may run before it is stopped (overrides config). */
   timeout?: string | number;
+  /** `--no-ci-proof` → false: force local execution of heavy ownerCommands. */
+  ciProof?: boolean;
+  /** Path to a `specweave-studio checks run` JSON receipt. */
+  checksReceipt?: string;
 }
 
 export async function verifyCommand(incrementId?: string, opts: VerifyCommandOptions = {}): Promise<number> {
@@ -58,6 +62,8 @@ export async function verifyCommand(incrementId?: string, opts: VerifyCommandOpt
     onCommand: (cmd) => { if (!opts.json) out(`▶ ${cmd}`); },
     reason: opts.reason,
     timeoutMs,
+    ciProof: opts.ciProof,
+    checksReceiptPath: opts.checksReceipt,
   });
   if (result.results.length === 0 && !result.report.reason) {
     err(`${NO_COMMANDS_MESSAGE} (${result.source}). Set testing.commands in .specweave/config.json, pass --cmd "<command>", or --reason "<why nothing runs>".`);
@@ -79,6 +85,7 @@ export async function verifyCommand(incrementId?: string, opts: VerifyCommandOpt
     }
     for (const s of report.skipped) out(`  skipped ${s.id}: ${s.reason ?? '(no reason recorded)'}`);
     for (const s of report.acceptedSkips ?? []) out(`  accepted skip ${s.ac} ${s.check}: ${s.reason} (accepted by ${s.acceptedBy} ${s.acceptedAt}; not verified)`);
+    for (const w of report.acWarnings ?? []) out(`  warning (${w.code}): ${w.message}`);
     if (report.ledgerMalformed) out(`  ${report.ledgerMalformed} malformed ledger line(s) skipped`);
     out(`${report.ok ? 'PASS' : 'FAIL'} → ${path.relative(cwd, result.mdPath).split(path.sep).join('/')}`);
     if (report.ok) out(`Next: specweave complete ${inc.id}`);

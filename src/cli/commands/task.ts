@@ -379,6 +379,8 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
       const reason = readableReason(note);
       if (!reason) return 2;
       if (heldByOther(task) && !opts.force) { err(refusal(task, taskId, leaseHours)); return EXIT_LOST_RACE; }
+      const started = ensureIncrementStarted(inc.dir);
+      if (started && !opts.json) out(started);
       append('block', taskId, { note: reason, ...card });
       out(`Blocked ${taskId}: ${reason}`);
       reportCommit(commitIncrement('block', [taskId]));
@@ -391,6 +393,8 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
       if (task.state.status === 'done') { err(`${taskId} is already done by ${task.state.by} — skip is for work that will not happen`); return 1; }
       if (heldByOther(task) && !opts.force) { err(refusal(task, taskId, leaseHours)); return EXIT_LOST_RACE; }
       const wasSkipped = task.state.status === 'skipped';
+      const started = ensureIncrementStarted(inc.dir);
+      if (started && !opts.json) out(started);
       append('skip', taskId, { note: reason });
       const skipState = stateOf(taskId);
       if (skipState.status !== 'skipped') {

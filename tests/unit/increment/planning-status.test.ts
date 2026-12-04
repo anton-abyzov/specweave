@@ -104,10 +104,10 @@ describe('PLANNED Status - State Transitions', () => {
       expect(isValidTransition(IncrementStatus.BACKLOG, IncrementStatus.PLANNED)).toBe(true);
     });
 
-    it('should reject ACTIVE → PLANNED (can only move forward)', () => {
+    it('should allow ACTIVE → PLANNED (demote unstarted increment via specweave plan)', () => {
       expect(() => {
         validateTransition(IncrementStatus.ACTIVE, IncrementStatus.PLANNED);
-      }).toThrow('Invalid transition: active → planned');
+      }).not.toThrow();
     });
 
     it('should reject COMPLETED → PLANNED', () => {

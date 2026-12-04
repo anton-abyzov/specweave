@@ -83,9 +83,10 @@ describe('MetadataManager', () => {
       expect(result.type).toBe(IncrementType.FEATURE);
     });
 
-    it('lazy initialization creates default metadata if missing', () => {
-      // Ensure metadata doesn't exist
+    it('lazy initialization creates default metadata if spec.md exists and metadata is missing', () => {
+      // Ensure metadata doesn't exist, but spec.md does
       expect(fs.existsSync(testMetadataPath)).toBe(false);
+      fs.writeFileSync(path.join(testIncrementPath, 'spec.md'), '# 0001 Test\n', 'utf-8');
 
       const result = MetadataManager.read(testIncrementId);
 
@@ -95,9 +96,33 @@ describe('MetadataManager', () => {
       expect(fs.existsSync(testMetadataPath)).toBe(true);
     });
 
-    it('lazy initialization does NOT update active increment state for PLANNING status', () => {
-      // Ensure metadata doesn't exist
+    it('refuses lazy initialization when spec.md is missing (no phantom metadata.json)', () => {
       expect(fs.existsSync(testMetadataPath)).toBe(false);
+      expect(fs.existsSync(path.join(testIncrementPath, 'spec.md'))).toBe(false);
+
+      expect(() => MetadataManager.read(testIncrementId)).toThrow(MetadataError);
+      expect(fs.existsSync(testMetadataPath)).toBe(false);
+    });
+
+    it('does not rewrite metadata.json on read when externalLinks is omitted', () => {
+      const original = JSON.stringify({
+        id: testIncrementId,
+        status: IncrementStatus.PLANNED,
+        type: IncrementType.FEATURE,
+        created: '2025-11-11T10:00:00Z',
+        lastActivity: '2025-11-11T10:00:00Z',
+      }, null, 2);
+      fs.writeFileSync(testMetadataPath, original, 'utf-8');
+
+      const result = MetadataManager.read(testIncrementId);
+      expect(result.externalLinks).toEqual({});
+      expect(fs.readFileSync(testMetadataPath, 'utf-8')).toBe(original);
+    });
+
+    it('lazy initialization does NOT update active increment state for PLANNING status', () => {
+      // Ensure metadata doesn't exist, but spec.md does
+      expect(fs.existsSync(testMetadataPath)).toBe(false);
+      fs.writeFileSync(path.join(testIncrementPath, 'spec.md'), '# 0001 Test\n', 'utf-8');
 
       // Ensure state directory exists
       const stateDir = path.join(testRootPath, '.specweave', 'state');

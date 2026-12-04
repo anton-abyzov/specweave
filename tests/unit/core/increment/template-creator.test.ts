@@ -211,7 +211,7 @@ describe('template-creator', () => {
       const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf-8'));
 
       expect(metadata.id).toBe('0001-test-feature');
-      expect(metadata.status).toBe('active');
+      expect(metadata.status).toBe('planned');
       expect(metadata.type).toBe('hotfix');
       expect(metadata.priority).toBe('P1');
       expect(metadata.title).toBe('Test Feature');
@@ -260,9 +260,9 @@ describe('template-creator', () => {
       expect(result.nextSteps[0]).toContain('## Decisions');
       expect(result.nextSteps[1]).toContain('spec.md');
       expect(result.nextSteps[1]).toContain('Tasks');
-      expect(result.nextSteps[2]).toContain('specweave task next');
+      expect(result.nextSteps[2]).toContain('specweave task next 0001-test-feature');
       // `task done` claims the task itself; a single agent never needs `task claim`.
-      expect(result.nextSteps[2]).toContain('specweave task done T-01 --run');
+      expect(result.nextSteps[2]).toContain('specweave task done 0001-test-feature T-01 --run');
       expect(result.nextSteps[2]).not.toContain('task claim');
       expect(result.nextSteps[3]).toContain('specweave complete');
     });

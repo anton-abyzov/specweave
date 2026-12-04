@@ -29,6 +29,7 @@ import { SpecFrontmatterUpdater } from './spec-frontmatter-updater.js';
 import { Logger, consoleLogger } from '../../utils/logger.js';
 import { getProjectRoot, resolveEffectiveRoot } from '../../utils/find-project-root.js';
 import { validateIncrementId, compareIncrementIds } from '../../utils/increment-id-validator.js';
+import { appendStatusEvent } from '../tasks/ledger.js';
 
 /**
  * Error thrown when metadata operations fail
@@ -138,13 +139,23 @@ export class MetadataManager {
   static read(incrementId: string, rootDir?: string): IncrementMetadata {
     const metadataPath = this.getMetadataPath(incrementId, rootDir);
 
-    // Lazy initialization: Create metadata if doesn't exist
+    // Lazy initialization: Create metadata if doesn't exist, ONLY when spec.md is present
+    // so stray/empty folders never get phantom metadata.json stubs fabricated on read.
     if (!fs.existsSync(metadataPath)) {
       // Check if increment folder exists
       const incrementPath = this.getIncrementPath(incrementId, rootDir);
       if (!fs.existsSync(incrementPath)) {
         throw new MetadataError(
           `Increment not found: ${incrementId}`,
+          incrementId
+        );
+      }
+      if (
+        !fs.existsSync(path.join(incrementPath, 'spec.md')) &&
+        !fs.existsSync(path.join(incrementPath, 'tasks.md'))
+      ) {
+        throw new MetadataError(
+          `Increment folder missing spec.md or tasks.md: ${incrementId}`,
           incrementId
         );
       }
@@ -426,6 +437,12 @@ export class MetadataManager {
     } else if (newStatus === IncrementStatus.PAUSED) {
       metadata.pausedReason = reason || 'No reason provided';
       metadata.pausedAt = new Date().toISOString();
+    } else if (newStatus === IncrementStatus.PLANNED) {
+      metadata.backlogReason = undefined;
+      metadata.backlogAt = undefined;
+      metadata.pausedReason = undefined;
+      metadata.pausedAt = undefined;
+      metadata.readyForReviewAt = undefined;
     } else if (newStatus === IncrementStatus.ACTIVE) {
       // Clear backlog/paused fields when activating
       metadata.backlogReason = undefined;
@@ -501,12 +518,21 @@ export class MetadataManager {
       activeManager.setActive(incrementId);
     } else if (
       newStatus === IncrementStatus.COMPLETED ||
+      newStatus === IncrementStatus.PLANNED ||
       newStatus === IncrementStatus.BACKLOG ||
       newStatus === IncrementStatus.PAUSED ||
       newStatus === IncrementStatus.ABANDONED
     ) {
       // Increment no longer active → smart update (find next active or clear)
       activeManager.smartUpdate();
+    }
+
+    // Record the status transition monotonically in ledger.jsonl when present.
+    try {
+      const incrementPath = this.getIncrementPath(incrementId, rootDir);
+      appendStatusEvent(incrementPath, newStatus, reason, metadata.lastActivity);
+    } catch {
+      // Non-fatal if the increment folder is read-only or test-mocked.
     }
 
     // 3.0: a status change never touches an external tracker. Issues are
@@ -861,10 +887,9 @@ export class MetadataManager {
       corrected = true;
     }
 
-    // --- externalLinks default ---
+    // --- externalLinks default (in-memory only; never dirty clean metadata.json on read) ---
     if (!metadata.externalLinks) {
       metadata.externalLinks = {};
-      corrected = true;
     }
 
     // --- normalizeExternalLinks: copy legacy github → externalLinks.github ---
@@ -929,7 +954,6 @@ export class MetadataManager {
 
     if (!metadata.priority) {
       metadata.priority = 'medium';
-      corrected = true;
     }
 
     if (!metadata.created) {

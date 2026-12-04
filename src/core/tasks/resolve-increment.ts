@@ -16,6 +16,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { resolveIncrementId } from '../../utils/resolve-increment-id.js';
 import { loadTaskBoard } from './task-board.js';
+import { appendStatusEvent } from './ledger.js';
 import { parseIncrementId, compareIncrementIds } from '../../utils/increment-id-validator.js';
 
 export interface ResolvedIncrement {
@@ -164,8 +165,18 @@ export function ensureIncrementStarted(incrementDir: string): string | undefined
   }
   const status = typeof meta.status === 'string' ? meta.status.trim().toLowerCase() : '';
   if (!STARTABLE_STATUSES.has(status)) return undefined;
+  const now = new Date().toISOString();
   meta.status = 'active';
-  meta.lastActivity = new Date().toISOString();
-  fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf-8');
+  meta.updated = now;
+  meta.lastActivity = now;
+  const tmpPath = path.join(incrementDir, `metadata.json.tmp.${process.pid}.${Date.now()}`);
+  try {
+    fs.writeFileSync(tmpPath, JSON.stringify(meta, null, 2) + '\n', 'utf-8');
+    fs.renameSync(tmpPath, metaPath);
+  } catch (err) {
+    try { fs.unlinkSync(tmpPath); } catch { /* ignore cleanup error */ }
+    throw err;
+  }
+  appendStatusEvent(incrementDir, 'active', `auto-started from ${status}`, now);
   return `Started ${path.basename(incrementDir)} (${status} → active)`;
 }

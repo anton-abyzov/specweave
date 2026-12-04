@@ -15,6 +15,7 @@ import { DisciplineChecker, buildWipNote } from './discipline-checker.js';
 import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
 import { readStrictClose } from '../tasks/strict-close.js';
 import { resolveIncrementId } from '../../utils/resolve-increment-id.js';
+import { hasTaskWorkEvents } from '../tasks/ledger.js';
 
 /**
  * Expand a bare 4-digit id (`0001`) to the folder name (`0001-add-login`).
@@ -43,6 +44,12 @@ export interface PauseOptions {
 
 export interface ResumeOptions {
   incrementId: string;
+}
+
+export interface PlanOptions {
+  incrementId: string;
+  reason?: string;
+  projectRoot?: string;
 }
 
 export interface AbandonOptions {
@@ -204,6 +211,48 @@ export async function startIncrement(options: ResumeOptions): Promise<void> {
     console.log(chalk.gray(`\n💡 Next: specweave task next\n`));
   } catch (error) {
     console.log(chalk.red(`\n❌ Failed to start increment: ${error instanceof Error ? error.message : String(error)}\n`));
+    process.exit(1);
+  }
+}
+
+/**
+ * Demote a not-yet-worked increment (`active`, `paused`, or `backlog`) back to
+ * `planned`. Refuses if `ledger.jsonl` already has any task work events
+ * (claim/done/release/block/skip/accept-skip); use `specweave pause <id>`
+ * instead once work has started.
+ */
+export async function planIncrement(options: PlanOptions): Promise<void> {
+  const rootDir = options.projectRoot ?? resolveEffectiveRoot();
+  const incrementId = expandIncrementId(options.incrementId, rootDir);
+  try {
+    const metadata = MetadataManager.read(incrementId, rootDir);
+    if (metadata.status === IncrementStatus.PLANNED) {
+      console.log(chalk.yellow(`ℹ️  Increment ${incrementId} is already planned`));
+      return;
+    }
+    if (
+      metadata.status !== IncrementStatus.ACTIVE &&
+      metadata.status !== IncrementStatus.PAUSED &&
+      metadata.status !== IncrementStatus.BACKLOG
+    ) {
+      console.log(chalk.red(`❌ Cannot move ${incrementId} to planned from status "${metadata.status}"`));
+      if (metadata.status === IncrementStatus.COMPLETED) {
+        console.log(chalk.gray(`   Use \`specweave reopen ${incrementId} --reason "..." --workspace <path>\` for completed increments.`));
+      }
+      process.exit(1);
+    }
+
+    const incrementDir = nodePath.join(rootDir, '.specweave', 'increments', incrementId);
+    if (hasTaskWorkEvents(incrementDir)) {
+      console.log(chalk.red(`❌ Cannot move ${incrementId} back to planned: ledger.jsonl already has task work events`));
+      console.log(chalk.gray(`   Use \`specweave pause ${incrementId} --reason "..."\` to park in-flight work.`));
+      process.exit(1);
+    }
+
+    MetadataManager.updateStatus(incrementId, IncrementStatus.PLANNED, options.reason, rootDir);
+    console.log(chalk.green(`✅ Increment ${incrementId} moved to planned (${metadata.status} → planned)`));
+  } catch (error) {
+    console.log(chalk.red(`\n❌ Failed to move increment to planned: ${error instanceof Error ? error.message : String(error)}\n`));
     process.exit(1);
   }
 }

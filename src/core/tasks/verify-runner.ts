@@ -16,6 +16,8 @@ import { runShell, MAX_TIMEOUT_MS } from './run-shell.js';
 import { loadTaskBoard, renderBoardTable, type TaskBoard } from './task-board.js';
 import { acCloses, deriveAcAcceptance, type AcAcceptance, type AcAcceptanceEntry, type AcWaiver } from './accepted-skip.js';
 import { readStrictClose, resolveOwnerChecks, type ScopedCheck } from './strict-close.js';
+import { createOwnerProofResolver, type ExternalCheckProof, type OwnerProofInput } from './ci-proof.js';
+import { lintSpecAcs, type AcLintWarning } from './spec-ac-lint.js';
 import type { AcceptedSkip } from './ledger.js';
 
 export interface VerifyCommandResult {
@@ -25,6 +27,7 @@ export interface VerifyCommandResult {
   exit: number;
   tail: string;
   ms: number;
+  proof?: ExternalCheckProof;
 }
 
 export interface VerifyReport {
@@ -35,8 +38,10 @@ export interface VerifyReport {
   ok: boolean;
   ranAt: string;
   increment: string;
-  commands: Array<{ cmd: string; exit: number; cwd?: string; source?: string }>;
+  commands: Array<{ cmd: string; exit: number; cwd?: string; source?: string; proof?: ExternalCheckProof }>;
   strictClose?: { errors: string[] };
+  /** Non-blocking warnings about AC count (> 8) or delivery-ceremony ACs. */
+  acWarnings?: AcLintWarning[];
   /**
    * `done` counts met ACs (mixed ones included, since their tasks met them);
    * accepted skips never add to it. `skippedAccepted` counts ACs closed only
@@ -203,6 +208,12 @@ export interface RunVerifyOptions {
   onCommand?: (cmd: string) => void;
   /** Accept an empty command list; recorded in verify.json as `reason`. */
   reason?: string;
+  /** Accept green GitHub CI or checks-run receipts for heavy `ownerCommands` (default true). */
+  ciProof?: boolean;
+  /** Optional path to a `specweave-studio checks run` receipt JSON. */
+  checksReceiptPath?: string;
+  /** Injectable proof lookup for deterministic tests. */
+  resolveOwnerProof?: (input: OwnerProofInput) => ExternalCheckProof | undefined;
 }
 
 export interface RunVerifyResult {
@@ -223,16 +234,41 @@ export async function runVerify(projectRoot: string, incrementId: string, increm
   checks.push(...(owners?.checks ?? []));
   if (strict) checks.push(...(opts.commands ?? []).map((cmd) => ({ cmd, cwd: '.', source: 'explicit' })));
   const timeoutMs = opts.timeoutMs ?? readCommandTimeoutMs(projectRoot);
+  const allowCiProof = opts.ciProof !== false;
+  const resolveProof = allowCiProof ? (opts.resolveOwnerProof ?? createOwnerProofResolver()) : undefined;
   const results: VerifyCommandResult[] = [];
   for (const { cmd, cwd, source } of checks) {
+    const resolvedCwd = path.resolve(projectRoot, cwd);
+    if (resolveProof && (source === 'config testing.ownerCommands' || source.startsWith('owner:'))) {
+      const proof = resolveProof({
+        projectRoot,
+        incrementDir,
+        repoDir: resolvedCwd,
+        cmd,
+        checksReceiptPath: opts.checksReceiptPath,
+      });
+      if (proof) {
+        opts.onCommand?.(`${cmd} [${proof.kind}]`);
+        results.push({
+          cmd,
+          ...(strict ? { cwd, source: `${source} (${proof.kind})` } : {}),
+          exit: 0,
+          tail: proof.summary,
+          ms: 0,
+          proof,
+        });
+        continue;
+      }
+    }
     opts.onCommand?.(cmd);
     const started = Date.now();
-    const r = await runShell(cmd, path.resolve(projectRoot, cwd), timeoutMs);
+    const r = await runShell(cmd, resolvedCwd, timeoutMs);
     results.push({ cmd, ...(strict ? { cwd, source } : {}), exit: r.code, tail: r.tail, ms: Date.now() - started });
   }
 
   const board = loadTaskBoard(incrementDir, { leaseHours: opts.leaseHours });
   const acs = deriveAcAcceptance(deriveAcStatus(readSpecAcs(incrementDir), board), board);
+  const acWarnings = lintSpecAcs(acs);
 
   // `ok` means "this increment is ready to close": the acceptance criteria in
   // spec.md ARE the definition of done. An AC is met when ticked by hand or
@@ -253,9 +289,15 @@ export async function runVerify(projectRoot: string, incrementId: string, increm
   const report: VerifyReport = {
     ok: commandsOk && acsOk && !owners?.errors.length,
     ...(owners ? { strictClose: { errors: owners.errors } } : {}),
+    ...(acWarnings.length ? { acWarnings } : {}),
     ranAt: new Date().toISOString(),
     increment: incrementId,
-    commands: results.map(({ cmd, exit, cwd, source }) => ({ cmd, exit, ...(strict ? { cwd, source } : {}) })),
+    commands: results.map(({ cmd, exit, cwd, source, proof }) => ({
+      cmd,
+      exit,
+      ...(strict ? { cwd, source } : {}),
+      ...(proof ? { proof } : {}),
+    })),
     acs: {
       total: acs.length,
       done: acs.filter((a) => a.done).length,
@@ -313,6 +355,12 @@ export function renderVerifyMd(report: VerifyReport, results: VerifyCommandResul
     L.push('| AC | Met | Acceptance | Text |');
     L.push('|---|---|---|---|');
     for (const a of acs) L.push(`| ${a.id} | ${a.done ? (a.via === 'ledger' ? 'x (tasks)' : 'x') : ' '} | ${a.acceptance ?? (a.done ? 'met' : 'open')} | ${a.text.replace(/\|/g, '\\|')} |`);
+    L.push('');
+  }
+  if (report.acWarnings?.length) {
+    L.push('### AC guidance warnings (non-blocking)');
+    L.push('');
+    for (const w of report.acWarnings) L.push(`- ${w.message}`);
     L.push('');
   }
   if (report.acceptedSkips?.length) {

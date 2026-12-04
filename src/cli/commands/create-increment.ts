@@ -63,10 +63,15 @@ export interface CreateIncrementOptions {
   withPlan?: boolean;
 
   /**
-   * Create the increment as `planned` instead of `active` (backlog work).
-   * `specweave start <id>` — or the first `specweave task claim` — activates it.
+   * Create the increment as `planned` (default).
+   * `specweave start <id>` — or the first task claim/work event — activates it.
    */
   planned?: boolean;
+
+  /**
+   * Create the increment directly as `active` instead of `planned`.
+   */
+  active?: boolean;
 
   /** `--no-commit` → false: skip the `git.autoCommitIncrement` commit. */
   commit?: boolean;
@@ -106,8 +111,10 @@ export async function createIncrementCommand(options: CreateIncrementOptions): P
     supersedes,
     parent,
     withPlan = false,
-    planned = false,
+    planned,
+    active = false,
   } = options;
+  const resolvedPlanned = active ? false : (planned ?? true);
 
   if (id && options.autoId) {
     throw new Error('Cannot use both --id and --auto-id. Use one or the other.');
@@ -179,7 +186,8 @@ export async function createIncrementCommand(options: CreateIncrementOptions): P
     autoId,
     name,
     withPlan,
-    planned,
+    planned: resolvedPlanned,
+    active,
   });
 
   if (!result.success) {

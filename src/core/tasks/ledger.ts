@@ -47,7 +47,7 @@ import { touchIncrementUpdated } from './increment-updated.js';
 import { recordIncrementWork } from './work-session.js';
 
 export type TaskEventType = 'claim' | 'done' | 'release' | 'block' | 'skip';
-export type IncrementEventType = 'note' | 'session' | 'handoff' | 'pickup' | 'wait';
+export type IncrementEventType = 'note' | 'session' | 'handoff' | 'pickup' | 'wait' | 'status';
 /** An AC-level event: a person accepted skipping one named check of an AC. */
 export type AcEventType = 'accept-skip';
 export type LedgerEventType = TaskEventType | IncrementEventType | AcEventType;
@@ -66,6 +66,8 @@ export interface LedgerEvent {
   at: string;
   /** Free-text note (block reason, release reason, …). */
   note?: string;
+  /** Increment status recorded by a `status` event (e.g. `active`, `planned`, `paused`, `completed`). */
+  status?: string;
   /** Evidence for `done`: commit sha, test command + tail, … Required for `done`. */
   evidence?: string;
   /** Card text: one line, at most {@link MAX_CARD_LINE} chars (longer text is truncated). */
@@ -150,8 +152,9 @@ export interface LedgerFold {
 export const LEDGER_FILE = 'ledger.jsonl';
 export const DEFAULT_LEASE_HOURS = 2;
 
-const VALID_EVENTS: ReadonlySet<string> = new Set(['claim', 'done', 'release', 'block', 'skip', 'note', 'session', 'handoff', 'pickup', 'wait', 'accept-skip']);
-const INCREMENT_EVENTS: ReadonlySet<string> = new Set(['note', 'session', 'handoff', 'pickup', 'wait']);
+const VALID_EVENTS: ReadonlySet<string> = new Set(['claim', 'done', 'release', 'block', 'skip', 'note', 'session', 'handoff', 'pickup', 'wait', 'status', 'accept-skip']);
+const INCREMENT_EVENTS: ReadonlySet<string> = new Set(['note', 'session', 'handoff', 'pickup', 'wait', 'status']);
+const TASK_WORK_EVENTS: ReadonlySet<string> = new Set(['claim', 'done', 'release', 'block', 'skip', 'accept-skip']);
 
 /** Resolve the ledger path for an increment directory. */
 export function ledgerPath(incrementDir: string): string {
@@ -220,6 +223,7 @@ export function detectModel(env: NodeJS.ProcessEnv = process.env): string | unde
 export function formatLedgerLine(event: LedgerEvent): string {
   // Fixed key order keeps lines diff-friendly and grep-able.
   const ordered: Record<string, string> = { t: event.t, e: event.e, by: event.by, at: event.at };
+  if (event.status?.trim()) ordered.status = event.status.trim();
   if (event.note) ordered.note = event.note;
   if (event.evidence) ordered.evidence = event.evidence;
   if (event.line) {
@@ -279,6 +283,7 @@ export function parseLedger(content: string): { events: LedgerEvent[]; malformed
           e: obj.e as LedgerEventType,
           by: obj.by,
           at: obj.at,
+          ...(typeof obj.status === 'string' && obj.status.trim() ? { status: obj.status.trim() } : {}),
           ...(typeof obj.note === 'string' ? { note: obj.note } : {}),
           ...(typeof obj.evidence === 'string' ? { evidence: obj.evidence } : {}),
           ...(typeof obj.line === 'string' && obj.line.trim() ? { line: clampCardLine(obj.line).line } : {}),
@@ -470,6 +475,39 @@ export function recordSessionOnce(ledgerFile: string, by: string, env: NodeJS.Pr
   const note = `session ${id}`;
   if (readIncrementEvents(ledgerFile, ['session']).some((e) => e.note === note)) return false;
   appendEvent(ledgerFile, { t: INCREMENT_EVENT_TASK, e: 'session', by, at: new Date().toISOString(), note });
+  return true;
+}
+
+/** True when `ledger.jsonl` contains any task work event (claim/done/release/block/skip/accept-skip). */
+export function hasTaskWorkEvents(incrementDir: string): boolean {
+  const { events } = readLedger(ledgerPath(incrementDir));
+  return events.some((ev) => TASK_WORK_EVENTS.has(ev.e));
+}
+
+/**
+ * Append a monotonic `status` event (`{"t":"*","e":"status",...}`) to
+ * `ledger.jsonl` when an increment exists on disk (`spec.md` or `ledger.jsonl`
+ * present). Keeps `ledger.jsonl` as a monotonic log of lifecycle transitions
+ * alongside task events.
+ */
+export function appendStatusEvent(
+  incrementDir: string,
+  status: string,
+  note?: string,
+  at: string = new Date().toISOString()
+): boolean {
+  const lf = ledgerPath(incrementDir);
+  if (!fs.existsSync(lf) && !fs.existsSync(path.join(incrementDir, 'spec.md'))) {
+    return false;
+  }
+  appendEvent(lf, {
+    t: INCREMENT_EVENT_TASK,
+    e: 'status',
+    by: getAgentId(),
+    at,
+    status,
+    ...(note?.trim() ? { note: note.trim() } : {}),
+  });
   return true;
 }
 

@@ -109,11 +109,14 @@ export interface CreateTemplateOptions {
    */
   withPlan?: boolean;
   /**
-   * Create the increment in the `planned` state instead of `active`
-   * (`create-increment --planned`) — for backlog / not-started-yet work.
-   * `specweave start <id>` (or the first `task claim`) moves it to `active`.
+   * Create the increment in the `planned` state (default since 3.2).
+   * Pass `active: true` (or `planned: false`) to create directly as `active`.
+   * The first `task claim` / `task done` / `specweave start <id>` automatically
+   * promotes `planned` → `active`.
    */
   planned?: boolean;
+  /** Create directly as `active` instead of the default `planned` state. */
+  active?: boolean;
 }
 
 /**
@@ -174,8 +177,10 @@ export async function createIncrementTemplates(
     autoId,
     name,
     withPlan = false,
-    planned = false,
+    planned,
+    active = false,
   } = options;
+  const isPlanned = active ? false : (planned ?? true);
 
   const incrementsDir = path.join(projectRoot, '.specweave', 'increments');
   let incrementId = rawIncrementId;
@@ -197,12 +202,11 @@ export async function createIncrementTemplates(
     const metadata: Record<string, unknown> = {
       id: incrementId,
       uuid: reservation.uuid,
-      // 2.0: step 1 of the loop MUST produce an increment the rest of the loop
-      // can work on. `task next|list|claim`, `verify` and `handoff` all resolve
-      // the single ACTIVE increment, so creating in any other state stranded
-      // every bare-form command behind a hand-edit of metadata.json (which the
-      // skills explicitly forbid). `--planned` opts into backlog-style creation.
-      status: planned ? IncrementStatus.PLANNED : IncrementStatus.ACTIVE,
+      // Default to `planned` so unworked specs never pile up as `active`.
+      // `resolve-increment` falls back to the single planned increment, and
+      // the first task claim/work event (or `specweave start`) promotes it to
+      // `active`. Pass `--active` to create directly as `active`.
+      status: isPlanned ? IncrementStatus.PLANNED : IncrementStatus.ACTIVE,
       type,
       priority,
       created: new Date().toISOString(),
@@ -339,8 +343,8 @@ export async function createIncrementTemplates(
       : [
           `Decide: ask the user only their critical decisions, one at a time with a recommended answer; record them under ## Decisions (sw-increment; sw-grill-me for a full interview)`,
           `Fill in spec.md — Problem, Scope, ACs (- [ ] AC-01 …), Approach and Tasks (### T-01 … + "- AC: … | Files: … | Test: …")`,
-          ...(planned ? [`Start it: specweave start ${incrementId}`] : []),
-          `Work it: specweave task next, do the task, commit as "${incrementId.match(/^\d{3,}[A-Za-z]?(?=-)/)?.[0] ?? incrementId}: what changed", then specweave task done T-01 --run "<its Test>" (it claims the task)`,
+          ...(planned ? [`Start it: specweave start ${incrementId} (or claim its first task directly)`] : []),
+          `Work it: specweave task next ${incrementId}, do the task, commit as "${incrementId.match(/^\d{3,}[A-Za-z]?(?=-)/)?.[0] ?? incrementId}: what changed", then specweave task done ${incrementId} T-01 --run "<its Test>" (it claims and auto-starts the increment)`,
           `Close it: specweave verify ${incrementId} → specweave complete ${incrementId}`,
         ];
 

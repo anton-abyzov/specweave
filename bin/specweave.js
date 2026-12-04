@@ -99,6 +99,15 @@ program
   });
 
 program
+  .command('plan <increment-id>')
+  .description('Move a zero-work increment (active/paused/backlog) back to planned')
+  .option('-r, --reason <text>', 'Optional reason recorded in ledger.jsonl')
+  .action(async (incrementId, options) => {
+    const { planCommand } = await import('../dist/src/cli/commands/plan.js');
+    await planCommand(incrementId, options);
+  });
+
+program
   .command('resume <increment-id>')
   .description('Resume a paused, abandoned or not-yet-started increment')
   .action(async (incrementId) => {
@@ -215,6 +224,8 @@ program
   .option('--json', 'Print the verify report as JSON')
   .option('--reason <text>', 'Pass with no test commands configured; the reason is recorded in verify.json')
   .option('--timeout <minutes>', 'Stop each command after this many minutes (default: testing.commandTimeoutMinutes, else 20)')
+  .option('--no-ci-proof', 'Force running heavy ownerCommands locally instead of accepting green GitHub CI or checks-run receipts')
+  .option('--checks-receipt <path>', 'Path to a specweave-studio checks run JSON receipt proving clean-HEAD checks passed')
   .action(async (incrementId, options) => {
     const { verifyCommand } = await import('../dist/src/cli/commands/verify.js');
     process.exitCode = await verifyCommand(incrementId, options);
@@ -275,7 +286,8 @@ program
   .option('--project-root <path>', 'Override project root directory')
   .addOption(new Option('--parallel', 'Deprecated no-op (parallel planning was removed)').hideHelp())
   .option('--with-plan', 'Also scaffold plan.md (optional overflow; spec.md carries the Approach)')
-  .option('--planned', 'Create as "planned" instead of "active" (backlog work; start it with specweave start <id>)')
+  .option('--planned', 'Create as "planned" (default; promotes to "active" on first task claim or specweave start)')
+  .option('--active', 'Create directly as "active" instead of "planned"')
   .option('--supersedes <increment-id>', 'Increment this one replaces (the old one is abandoned with a closeReason)')
   .option('--parent <increment-id>', 'Parent increment (recorded as metadata.parent)')
   .option('--no-commit', 'Skip the git.autoCommitIncrement commit of the new increment files')
