@@ -13,7 +13,7 @@ SpecWithCode is an interface. It runs no agent loop of its own. It drives the co
 | Layer | What it does | Examples |
 | --- | --- | --- |
 | **Interface** | What you touch: send the goal, watch the work, approve, review. | SpecWithCode, a terminal, an IDE panel |
-| **Harness** | Runs the agent loop, calls tools, keeps the native session, skills and plugins. | Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor, OpenCode |
+| **Harness** | Runs the agent loop, calls tools, keeps the native session, skills and plugins. | Claude Code, Codex, GitHub Copilot, Gemini CLI, Grok Build, OpenCode |
 | **Model** | Writes the responses. | Claude, GPT, Gemini, Grok, open-weight models |
 
 The account or API key behind the harness decides which models you get and who bills you. The model name alone does not: Claude through Copilot uses your Copilot plan, not a Claude subscription.
@@ -37,8 +37,8 @@ Each harness keeps what it owns: its sign-in, its tools, its skills and plugins,
 | Codex | Codex app-server |
 | GitHub Copilot | ACP Registry |
 | Gemini CLI | ACP Registry |
-| Grok Build | ACP |
-| Cursor | Cursor SDK |
+| Grok Build (the `grok` CLI) | ACP |
+| Grok Build (a Cursor account) | Cursor SDK |
 | OpenCode | OpenCode HTTP API |
 | Pi | Pi RPC |
 | Antigravity | ACP |

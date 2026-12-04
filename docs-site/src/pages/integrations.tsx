@@ -28,7 +28,7 @@ function useTrackers(): Tracker[] {
 }
 
 /* Illustration: every agent reads the same files in the repository. */
-const RING = ['Claude Code', 'Codex', 'Cursor', 'OpenCode', 'Grok', 'GitHub Copilot'];
+const RING = ['Claude Code', 'Codex', 'Grok Build', 'OpenCode', 'Gemini CLI', 'GitHub Copilot'];
 
 function RepoDiagram() {
   return <figure className={x.diagram} aria-labelledby="repo-diagram-caption">

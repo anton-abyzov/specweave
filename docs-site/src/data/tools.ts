@@ -20,10 +20,11 @@ export type Provider = {
 export const SPECWITHCODE_PROVIDERS: readonly Provider[] = [
   {name: 'Claude Code', via: 'built-in'},
   {name: 'Codex', via: 'built-in'},
-  {name: 'Cursor', via: 'built-in'},
+  // Cursor became Grok Build on November 30, 2026: one provider, connected through
+  // the grok CLI or a Cursor account.
+  {name: 'Grok Build', via: 'built-in'},
   {name: 'Gemini CLI', via: 'acp-registry'},
   {name: 'GitHub Copilot CLI', via: 'acp-registry'},
-  {name: 'Grok', via: 'built-in'},
   {name: 'OpenCode', via: 'built-in'},
   {name: 'Muse Code', via: 'built-in'},
   {name: 'Antigravity', via: 'built-in'},
@@ -35,7 +36,7 @@ export const PROVIDERS_CHECKED = {version: '1.0.44', date: '18 October 2026'} as
 /** Every provider name in display order. */
 export const providerNames: string[] = SPECWITHCODE_PROVIDERS.map(p => p.name);
 
-/** "Claude Code, Codex, Cursor and 7 more": the short form for heroes and meta descriptions. */
+/** "Claude Code, Codex, Grok Build and 6 more": the short form for heroes and meta descriptions. */
 export function providerSummary(lead = 3): string {
   const rest = providerNames.length - lead;
   const head = providerNames.slice(0, lead).join(', ');
