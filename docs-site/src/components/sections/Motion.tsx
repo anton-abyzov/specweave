@@ -148,6 +148,7 @@ const PROVIDERS: Array<{name: string; src: string; dark?: boolean}> = [
   {name: 'Claude Code', src: '/img/studio/providers/claude.svg'},
   {name: 'Codex', src: '/img/studio/providers/openai.svg', dark: true},
   {name: 'Cursor', src: '/img/studio/providers/cursor.svg', dark: true},
+  {name: 'Grok Build', src: '/img/studio/providers/grok.svg', dark: true},
   {name: 'OpenCode', src: '/img/studio/providers/opencode.svg', dark: true},
 ];
 

@@ -225,7 +225,7 @@ export default function Pricing() {
             <a className={styles.textLink} href="#plans"><Translate id="pricing.hero.cta.plans" description="Hero link that jumps to the plans">See plans</Translate></a>
           </div>
           <p className={p.runsOn} style={{['--i' as string]: 4}}>
-            <span className={p.marks}>{['Claude Code', 'Codex', 'Cursor', 'OpenCode'].map(n => <ProviderMark key={n} name={n} size={28} />)}</span>
+            <span className={p.marks}>{['Claude Code', 'Codex', 'Grok Build', 'OpenCode'].map(n => <ProviderMark key={n} name={n} size={28} />)}</span>
             <span><Translate id="pricing.hero.runsOn" description="Text next to the agent logos">Runs the agents you already pay for</Translate></span>
           </p>
         </div>

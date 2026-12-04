@@ -24,11 +24,12 @@ export type Agent = 'claude' | 'codex' | 'cursor' | 'gemini' | 'copilot' | 'open
 export const AGENTS: Record<Agent, { name: string; file: string; plate?: 'dark' | 'light' }> = {
   claude: { name: 'Claude Code', file: 'claude' },
   codex: { name: 'Codex', file: 'openai', plate: 'dark' },
-  cursor: { name: 'Cursor', file: 'cursor', plate: 'dark' },
+  // Cursor became Grok Build on November 30, 2026; the vendor draws it with the Grok mark.
+  cursor: { name: 'Grok Build', file: 'grok', plate: 'dark' },
   gemini: { name: 'Gemini CLI', file: 'gemini' },
   copilot: { name: 'GitHub Copilot CLI', file: 'copilot', plate: 'dark' },
   opencode: { name: 'OpenCode', file: 'opencode', plate: 'light' },
-  grok: { name: 'Grok', file: 'grok', plate: 'dark' },
+  grok: { name: 'Grok Build', file: 'grok', plate: 'dark' },
   antigravity: { name: 'Antigravity', file: 'antigravity' },
 };
 
@@ -143,7 +144,7 @@ export function LedgerStage() {
 
 /* ---------- 3. The handoff: Claude Code stops, Codex continues from git ---------- */
 
-const OTHERS: Agent[] = ['cursor', 'gemini', 'copilot', 'opencode', 'grok', 'antigravity'];
+const OTHERS: Agent[] = ['grok', 'gemini', 'copilot', 'opencode', 'antigravity'];
 // The pickup lines that fit a card: the handoff, the next task and its criteria.
 const PICKUP_SHOWN = [PICKUP[0], PICKUP[3], PICKUP[4], PICKUP[5]];
 
