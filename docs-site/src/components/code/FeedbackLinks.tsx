@@ -18,7 +18,7 @@ const FORMS = [
 const SOCIAL = [
   {key: 'x', href: 'https://x.com/aabyzov', label: 'X'},
   {key: 'youtube', href: 'https://www.youtube.com/@antonabyzov', label: 'YouTube'},
-  {key: 'discord', href: 'https://discord.gg/UYg4BGJ65V', label: 'Discord'},
+  {key: 'discord', href: 'https://discord.gg/eFTvhqMbY8', label: 'Discord'},
 ];
 
 export default function FeedbackLinks({className}: {className?: string}) {
