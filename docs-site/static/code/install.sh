@@ -21,7 +21,8 @@ dmg_name="SpecWithCode-arm64.dmg"
 app_name="SpecWithCode.app"
 team_id="NMCB2JZ7QG"
 download_page="https://specwithcode.com/download"
-base_url="${SPECWITHCODE_RELEASE_BASE_URL:-https://github.com/${repo}/releases/latest/download}"
+releases_url="https://github.com/${repo}/releases"
+base_url="${SPECWITHCODE_RELEASE_BASE_URL:-}"
 
 say() { printf '%s\n' "$*" >&2; }
 
@@ -152,7 +153,7 @@ install_mac() {
   # file stays in the temporary folder, which macOS clears.
   trap - EXIT
   say ""
-  say "SpecWithCode is open. Choose Install in its window to move it into Applications."
+  say "SpecWithCode is opening. When it asks, click Install to move it into Applications."
   say "Then sign in to a coding agent (for example Claude Code or Codex) to start."
 }
 
@@ -180,11 +181,20 @@ main() {
     esac
   done
 
+  command -v curl >/dev/null 2>&1 || fail "curl is required"
+  if [ -z "$base_url" ]; then
+    # Name the newest release once, so the disk image and its SHA256SUMS come from the same one
+    # even when a new release is published in between.
+    tag="$(curl -fsSLI -o /dev/null -w '%{url_effective}' "${releases_url}/latest" 2>/dev/null | sed 's|.*/||')"
+    case "$tag" in
+      v[0-9]*) base_url="${releases_url}/download/${tag}" ;;
+      *) base_url="${releases_url}/latest/download" ;;
+    esac
+  fi
   case "$base_url" in
     https://* | file://*) ;;
     *) fail "SPECWITHCODE_RELEASE_BASE_URL must start with https://" ;;
   esac
-  command -v curl >/dev/null 2>&1 || fail "curl is required"
 
   # The two overrides exist for tests.
   os="${SPECWITHCODE_INSTALL_OS:-$(uname -s)}"
