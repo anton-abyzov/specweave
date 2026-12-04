@@ -66,10 +66,9 @@ We ran both apps side by side on December 4, 2026: SpecWithCode 1.1.28 and T3 Co
 |---|---|---|
 | Open a project with 500 threads in the web client (10 runs) | 1,049 ms | 1,759 ms |
 | Switch between threads in that project (20 switches) | 131 ms | 262 ms |
-| Create a worktree of a 34,467-file repository (10 runs; plain `git worktree add` took 5,489 ms) | 5,506 ms | 6,310 ms |
 | App size on disk | 439 MiB | 571 MiB |
 
-These are the tests where SpecWithCode was ahead. T3 Code was ahead in others in the same run; the full table is at the link above. With a 100-file repository, worktree creation was about equal.
+These are the tests where SpecWithCode was ahead in both of two runs that day. T3 Code was ahead in others, including server start, loading an empty project and the first text of a Claude turn; the full table is at the link above. Worktree creation was about equal: SpecWithCode was ahead on a large repository in the first run and level in the second, so we count it as a tie.
 
 ## Also in SpecWithCode
 
