@@ -58,6 +58,19 @@ T3 Code and SpecWithCode are both free, MIT-licensed desktop apps that drive the
 
 Gaps to weigh on our side: Cursor and Antigravity have no recorded project run yet, Muse Code is a preview, the Android app lags the iPhone app, and Linux builds carry GPG signatures only.
 
+## Measured
+
+We ran both apps side by side on December 4, 2026: SpecWithCode 1.1.28 and T3 Code 0.1.13, as isolated copies of the released builds on an Apple M5 Max, alternating which went first. The interface tests use headless Chromium, so they measure main-thread work and click-to-paint time, not frames on a real display. Times are medians. The [harness, raw samples and every result](https://github.com/anton-abyzov/specwithcode/tree/main/docs/benchmarks/2026-12-04-t3-code), including the tests T3 Code won, are public so you can repeat them.
+
+| Test | SpecWithCode 1.1.28 | T3 Code 0.1.13 |
+|---|---|---|
+| Open a project with 500 threads in the web client (10 runs) | 1,049 ms | 1,759 ms |
+| Switch between threads in that project (20 switches) | 131 ms | 262 ms |
+| Create a worktree of a 34,467-file repository (10 runs; plain `git worktree add` took 5,489 ms) | 5,506 ms | 6,310 ms |
+| App size on disk | 439 MiB | 571 MiB |
+
+These are the tests where SpecWithCode was ahead. T3 Code was ahead in others in the same run; the full table is at the link above. With a 100-file repository, worktree creation was about equal.
+
 ## Also in SpecWithCode
 
 Editable sheets, whiteboards, forms, docs and designs are built in and kept on an Artifacts shelf. T3 Code has artifact features of its own; this page does not compare them.
@@ -95,6 +108,7 @@ T3 Code (tag `v0.1.13`, commit `bc0f04da94f6`, released November 26, 2026):
 - https://github.com/pingdotgg/t3code/blob/v0.1.13/docs/user/guest-links.md
 - https://github.com/pingdotgg/t3code/pull/44774 and https://github.com/pingdotgg/t3code/pull/44775 (merged November 30, 2026)
 - https://github.com/pingdotgg/t3code (star and fork counts)
+- https://github.com/anton-abyzov/specwithcode/tree/main/docs/benchmarks/2026-12-04-t3-code (measurements, December 4, 2026)
 
 SpecWithCode (tag `v1.1.28`, released December 4, 2026):
 
