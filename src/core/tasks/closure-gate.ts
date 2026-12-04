@@ -11,6 +11,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { readVerifyReport, describeUncheckedAcs, specDeclaresAcs, deriveAcStatus, readSpecAcs, detectVerifyCommands } from './verify-runner.js';
+import { MAX_RECOMMENDED_ACS } from './spec-ac-lint.js';
 import { readStrictClose, resolveOwnerChecks } from './strict-close.js';
 import { deriveAcAcceptance, acCloses } from './accepted-skip.js';
 import { loadTaskBoard } from './task-board.js';
@@ -57,6 +58,9 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
     if (failed) parts.push(failed);
     const unchecked = describeUncheckedAcs(verify.acs);
     if (unchecked) parts.push(unchecked);
+    if (verify.acs.total > MAX_RECOMMENDED_ACS) {
+      parts.push(`${verify.acs.total} ACs exceed the cap of ${MAX_RECOMMENDED_ACS}`);
+    }
     const why = parts.join('; ') || 'failed';
     if (!reason) {
       errors.push(`verify.json is not ok (${why}) — fix and re-run \`specweave verify ${incrementId}\`${strict ? '' : ', or pass --reason'}`);
@@ -83,6 +87,20 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
         (strict ? '' : ', or pass --reason "<why closing without them>"'));
     } else {
       notices.push(`spec.md declares no acceptance criteria — closing anyway, reason: ${reason}`);
+    }
+  }
+
+  // Enforce the product-only AC cap (<= 8 verifiable product outcomes) against
+  // the current spec.md so a stale verify.json cannot bypass an oversized spec.
+  if (fs.existsSync(path.join(incrementDir, 'spec.md'))) {
+    const currentSpecAcs = readSpecAcs(incrementDir);
+    if (currentSpecAcs.length > MAX_RECOMMENDED_ACS) {
+      const capMsg = `spec.md declares ${currentSpecAcs.length} acceptance criteria (cap: ${MAX_RECOMMENDED_ACS} verifiable product outcomes) — trim or split the increment`;
+      if (!reason) {
+        errors.push(capMsg + (strict ? '' : ', or pass --reason "<why closing with more than 8 ACs>"'));
+      } else {
+        notices.push(`${capMsg} — closing anyway, reason: ${reason}`);
+      }
     }
   }
 

@@ -143,6 +143,7 @@ program
   .option('-s, --silent', 'Silent mode (for auto mode stop hook)')
   .option('-y, --yes', 'Assume yes (silent confirmation)')
   .option('--skip-validation', 'Skip quality gate validation (DANGEROUS)')
+  .option('--skip-sync', 'Keep closure local only (skip external GitHub/JIRA/ADO closure hooks)')
   .option('-r, --reason <text>', 'Close without a passing reports/verify.json (stored as metadata.closeReason)')
   .option('--all', 'Close every active increment whose tasks are all done or skipped (requires --reason)')
   .action(async (incrementId, moreIds, options) => {

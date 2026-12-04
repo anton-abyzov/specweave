@@ -124,6 +124,7 @@ _specweave() {
                         '--silent[Silent mode (for auto mode stop hook)]' \
                         '--yes[Assume yes (silent confirmation)]' \
                         '--skip-validation[Skip quality gate validation (DANGEROUS)]' \
+                        '--skip-sync[Keep closure local only (skip external GitHub/JIRA/ADO closure hooks)]' \
                         '--reason[Close without a passing reports/verify.json (stored as metadata.closeReason)]' \
                         '--all[Close every active increment whose tasks are all done or skipped (requires --reason)]' \
                         '--workspace[Select the planning workspace explicitly]' \

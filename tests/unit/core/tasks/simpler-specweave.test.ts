@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   appendEvent,
@@ -14,15 +15,17 @@ import {
 } from '../../../../src/core/tasks/resolve-increment.js';
 import { planIncrement } from '../../../../src/core/increment/status-commands.js';
 import {
+  createOwnerProofResolver,
   evaluateGithubChecks,
   isWorkingTreeCleanForCiProof,
   parseGithubOwnerRepo,
   readCiRequiredChecks,
   verifyChecksReceipt,
 } from '../../../../src/core/tasks/ci-proof.js';
-import { withIncrementLock } from '../../../../src/core/tasks/increment-lock.js';
+import { withIncrementLock, withIncrementLockAsync } from '../../../../src/core/tasks/increment-lock.js';
 import { lintSpecAcs } from '../../../../src/core/tasks/spec-ac-lint.js';
 import { runVerify } from '../../../../src/core/tasks/verify-runner.js';
+import { checkClosureGate } from '../../../../src/core/tasks/closure-gate.js';
 
 function makeWorkspace(): { root: string; incDir: string; incId: string } {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-simpler-'));
@@ -458,7 +461,23 @@ describe('CI and checks-receipt proof', () => {
       expect(proven.report.ok).toBe(true);
       expect(proven.report.commands).toHaveLength(1);
       expect(proven.report.commands[0].proof?.kind).toBe('ci-proof');
+      // Proof-backed owner check preserves literal `source` so strict closure gate passes.
+      expect(proven.report.commands[0].source).toBe('config testing.ownerCommands');
       expect(proven.report.acWarnings?.some((w) => w.code === 'process-ceremony-ac' && w.acId === 'AC-02')).toBe(true);
+
+      // End-to-end strict closure gate accepts the proof-backed verify.json (with review recorded).
+      fs.writeFileSync(
+        path.join(incDir, 'reports', 'review-codex.md'),
+        [
+          `<!-- specweave review: reviewer=codex model=gpt-6.2-sol family=openai at=${new Date(Date.now() + 1000).toISOString()} -->`,
+          '',
+          'Verdict: ship',
+        ].join('\n'),
+        'utf8',
+      );
+      const gate = checkClosureGate(incDir, incId);
+      expect(gate.errors).toEqual([]);
+      expect(gate.ok).toBe(true);
 
       const forcedLocal = await runVerify(root, incId, incDir, {
         ciProof: false,
@@ -475,9 +494,202 @@ describe('CI and checks-receipt proof', () => {
       fs.rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it('rejects contradictory, outcome-less, wrong-cwd, and argv-mismatched receipts while keeping independent commands isolated', () => {
+    const receiptPath = path.join(tmpDir, 'receipt-r2.json');
+    const headSha = 'abcdef1234567890abcdef1234567890abcdef12';
+
+    // `all: true` contradicted by a failed command in `commands[]` is rejected.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: true,
+        all: true,
+        cwd: tmpDir,
+        commands: [{ command: 'pnpm test', ok: false, exitCode: 1 }],
+      }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm lint')).toBeUndefined();
+
+    // Top-level `cmd` contradicted by a failed entry in `commands[]` is rejected.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: true,
+        cmd: 'pnpm test',
+        cwd: tmpDir,
+        commands: [{ command: 'pnpm test', ok: false, exitCode: 1 }],
+      }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+
+    // Object entry in `commands[]` with NO outcome fields is rejected.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: true,
+        cwd: tmpDir,
+        commands: [{ command: 'pnpm test' }],
+      }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+
+    // Subdirectory `runCwd` mismatch is rejected for repo root.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: true,
+        cwd: tmpDir,
+        commands: [{ command: 'pnpm test', argv: ['pnpm', 'test'], runCwd: 'apps/web', ok: true, exitCode: 0 }],
+      }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test', undefined, 'apps/web')?.kind).toBe(
+      'checks-receipt',
+    );
+
+    // Argv boundary mismatch is rejected; exact quoted token match passes.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: true,
+        cwd: tmpDir,
+        commands: [{ command: 'pnpm test a b', argv: ['pnpm', 'test', 'a b'], runCwd: '.', ok: true, exitCode: 0 }],
+      }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test a b')).toBeUndefined();
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test "a b"')?.kind).toBe('checks-receipt');
+
+    // Independent per-command outcomes: passing cmd-a stays valid even when unrelated cmd-b failed.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: false,
+        exitCode: 1,
+        cwd: tmpDir,
+        commands: [
+          { command: 'pnpm test', argv: ['pnpm', 'test'], runCwd: '.', ok: true, exitCode: 0 },
+          { command: 'pnpm lint', argv: ['pnpm', 'lint'], runCwd: '.', ok: false, exitCode: 1 },
+        ],
+      }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')?.kind).toBe('checks-receipt');
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm lint')).toBeUndefined();
+
+    // Contradictory top-level `ok: false` with NO unrelated failed command is still rejected.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: false,
+        cwd: tmpDir,
+        commands: [{ command: 'pnpm test', argv: ['pnpm', 'test'], runCwd: '.', ok: true, exitCode: 0 }],
+      }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+  });
+
+  it('never steals a live PID lifecycle lock by age and serializes async callers', async () => {
+    const lockPath = path.join(tmpDir, '.lifecycle.lock');
+    // Lock owned by THIS live PID with an old mtime must NOT be stolen.
+    fs.writeFileSync(lockPath, JSON.stringify({ pid: process.pid, token: 'live-owner' }), 'utf8');
+    const oldTime = new Date(Date.now() - 60_000);
+    fs.utimesSync(lockPath, oldTime, oldTime);
+
+    expect(() =>
+      withIncrementLock(tmpDir, () => 'stolen', { timeoutMs: 80, staleMs: 10 }),
+    ).toThrow(/Timed out waiting for increment lifecycle lock/);
+    expect(fs.readFileSync(lockPath, 'utf8')).toContain('live-owner');
+    fs.unlinkSync(lockPath);
+
+    // withIncrementLockAsync serializes concurrent async callers in-process.
+    const events: string[] = [];
+    await Promise.all([
+      withIncrementLockAsync(tmpDir, async () => {
+        events.push('a-start');
+        await new Promise((resolve) => setTimeout(resolve, 40));
+        events.push('a-end');
+      }),
+      withIncrementLockAsync(tmpDir, async () => {
+        events.push('b-start');
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        events.push('b-end');
+      }),
+    ]);
+    expect(events).toEqual(['a-start', 'a-end', 'b-start', 'b-end']);
+    expect(fs.existsSync(lockPath)).toBe(false);
+  });
+
+  it('re-checks live working tree on every proof lookup including untracked files when showUntrackedFiles=no', () => {
+    const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-live-git-'));
+    try {
+      execFileSync('git', ['init', '-b', 'main'], { cwd: repo, stdio: 'ignore' });
+      execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: repo, stdio: 'ignore' });
+      execFileSync('git', ['config', 'user.name', 'Test'], { cwd: repo, stdio: 'ignore' });
+      execFileSync('git', ['config', 'status.showUntrackedFiles', 'no'], { cwd: repo, stdio: 'ignore' });
+      fs.writeFileSync(path.join(repo, 'index.ts'), 'export const x = 1;\n', 'utf8');
+      execFileSync('git', ['add', 'index.ts'], { cwd: repo, stdio: 'ignore' });
+      execFileSync('git', ['commit', '-m', 'init'], { cwd: repo, stdio: 'ignore' });
+      const headSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim();
+
+      const receiptPath = path.join(repo, '.specweave', 'checks-receipt.json');
+      fs.mkdirSync(path.dirname(receiptPath), { recursive: true });
+      fs.writeFileSync(
+        receiptPath,
+        JSON.stringify({
+          sha: headSha,
+          ok: true,
+          cwd: repo,
+          commands: [{ command: 'pnpm test', argv: ['pnpm', 'test'], runCwd: '.', ok: true, exitCode: 0 }],
+        }),
+        'utf8',
+      );
+
+      const resolver = createOwnerProofResolver();
+      // First lookup: clean tree (only .specweave/ untracked) -> receipt accepted.
+      expect(
+        resolver({
+          projectRoot: repo,
+          incrementDir: path.join(repo, '.specweave', 'increments', '0001-test'),
+          repoDir: repo,
+          cmd: 'pnpm test',
+          checksReceiptPath: receiptPath,
+        })?.kind,
+      ).toBe('checks-receipt');
+
+      // Mutate working tree with an untracked product file after first lookup.
+      // Even with `status.showUntrackedFiles=no`, `--untracked-files=all` + live re-check must invalidate proof!
+      fs.writeFileSync(path.join(repo, 'generated.ts'), 'export const dirty = true;\n', 'utf8');
+      expect(
+        resolver({
+          projectRoot: repo,
+          incrementDir: path.join(repo, '.specweave', 'increments', '0001-test'),
+          repoDir: repo,
+          cmd: 'pnpm test',
+          checksReceiptPath: receiptPath,
+        }),
+      ).toBeUndefined();
+    } finally {
+      fs.rmSync(repo, { recursive: true, force: true });
+    }
+  });
 });
 
-describe('product-only AC lint', () => {
+describe('product-only AC lint and closure cap', () => {
   it('stays clean for <= 8 product-outcome ACs', () => {
     const warnings = lintSpecAcs([
       { id: 'AC-01', text: 'Users can filter the board by stalled items' },
@@ -486,7 +698,7 @@ describe('product-only AC lint', () => {
     expect(warnings).toEqual([]);
   });
 
-  it('warns on > 8 ACs and on delivery ceremony ACs', () => {
+  it('warns on > 8 ACs and on delivery ceremony ACs, and blocks verify and closure gate at > 8 ACs', async () => {
     const acs = Array.from({ length: 9 }, (_, i) => ({
       id: `AC-0${i + 1}`,
       text: i === 0
@@ -499,5 +711,26 @@ describe('product-only AC lint', () => {
     expect(warnings.some((w) => w.code === 'too-many-acs')).toBe(true);
     expect(warnings.some((w) => w.code === 'process-ceremony-ac' && w.acId === 'AC-01')).toBe(true);
     expect(warnings.some((w) => w.code === 'process-ceremony-ac' && w.acId === 'AC-02')).toBe(true);
+
+    const { root, incDir, incId } = makeWorkspace();
+    try {
+      const acLines = Array.from({ length: 9 }, (_, i) => `- [x] AC-0${i + 1}: Outcome ${i + 1}`);
+      fs.writeFileSync(
+        path.join(incDir, 'spec.md'),
+        ['# 0042 Too many ACs', '', '## Acceptance Criteria', ...acLines, '', '## Tasks', '', '### T-01 Work', '- AC: AC-01 | Files: a.ts | Test: true', ''].join('\n'),
+        'utf8',
+      );
+      appendEvent(ledgerPath(incDir), { e: 'claim', t: 'T-01', by: 'test@local', at: '2026-10-01T10:01:00Z' });
+      appendEvent(ledgerPath(incDir), { e: 'done', t: 'T-01', by: 'test@local', at: '2026-10-01T10:02:00Z', evidence: 'ok' });
+
+      const verified = await runVerify(root, incId, incDir, { commands: ['true'] });
+      expect(verified.report.ok).toBe(false);
+
+      const gate = checkClosureGate(incDir, incId);
+      expect(gate.ok).toBe(false);
+      expect(gate.errors.some((e) => e.includes('cap: 8'))).toBe(true);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
   });
 });

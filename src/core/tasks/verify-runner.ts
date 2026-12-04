@@ -17,7 +17,7 @@ import { loadTaskBoard, renderBoardTable, type TaskBoard } from './task-board.js
 import { acCloses, deriveAcAcceptance, type AcAcceptance, type AcAcceptanceEntry, type AcWaiver } from './accepted-skip.js';
 import { readStrictClose, resolveOwnerChecks, type ScopedCheck } from './strict-close.js';
 import { createOwnerProofResolver, type ExternalCheckProof, type OwnerProofInput } from './ci-proof.js';
-import { lintSpecAcs, type AcLintWarning } from './spec-ac-lint.js';
+import { lintSpecAcs, MAX_RECOMMENDED_ACS, type AcLintWarning } from './spec-ac-lint.js';
 import type { AcceptedSkip } from './ledger.js';
 
 export interface VerifyCommandResult {
@@ -251,7 +251,7 @@ export async function runVerify(projectRoot: string, incrementId: string, increm
         opts.onCommand?.(`${cmd} [${proof.kind}]`);
         results.push({
           cmd,
-          ...(strict ? { cwd, source: `${source} (${proof.kind})` } : {}),
+          ...(strict ? { cwd, source } : {}),
           exit: 0,
           tail: proof.summary,
           ms: 0,
@@ -284,7 +284,8 @@ export async function runVerify(projectRoot: string, incrementId: string, increm
   if (owners && detected.commands.length === 0 && owners.checks.length === 0) {
     owners.errors.push('Strict verification requires project or owning product checks configured in the project');
   }
-  const acsOk = acs.length === 0 || acs.every(acCloses);
+  const acCapExceeded = acs.length > MAX_RECOMMENDED_ACS;
+  const acsOk = (acs.length === 0 || acs.every(acCloses)) && !acCapExceeded;
 
   const report: VerifyReport = {
     ok: commandsOk && acsOk && !owners?.errors.length,

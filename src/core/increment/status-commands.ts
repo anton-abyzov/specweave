@@ -16,7 +16,7 @@ import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
 import { readStrictClose } from '../tasks/strict-close.js';
 import { resolveIncrementId } from '../../utils/resolve-increment-id.js';
 import { hasTaskWorkEvents } from '../tasks/ledger.js';
-import { withIncrementLock } from '../tasks/increment-lock.js';
+import { withIncrementLock, withIncrementLockAsync } from '../tasks/increment-lock.js';
 
 /**
  * Expand a bare 4-digit id (`0001`) to the folder name (`0001-add-login`).
@@ -322,8 +322,15 @@ export async function abandonIncrement(options: AbandonOptions): Promise<void> {
       // For now, proceeding (assuming force or confirmation)
     }
 
-    // Update status
-    MetadataManager.updateStatus(incrementId, IncrementStatus.ABANDONED, abandonReason);
+    // Update status under the per-increment lifecycle lock
+    const incrementDir = nodePath.join(resolveEffectiveRoot(), '.specweave', 'increments', incrementId);
+    if (fs.existsSync(incrementDir)) {
+      withIncrementLock(incrementDir, () => {
+        MetadataManager.updateStatus(incrementId, IncrementStatus.ABANDONED, abandonReason);
+      });
+    } else {
+      MetadataManager.updateStatus(incrementId, IncrementStatus.ABANDONED, abandonReason);
+    }
 
     // Success message
     console.log(chalk.green(`✅ Increment ${incrementId} abandoned`));
@@ -343,6 +350,8 @@ export interface CompleteOptions {
   skipValidation?: boolean;  // DANGEROUS: Skip quality gates
   /** Close despite a missing/failing reports/verify.json (stored as metadata.closeReason). */
   reason?: string;
+  /** Keep closure strictly local: skip external tracker/living-docs post-completion hooks. */
+  skipSync?: boolean;
 }
 
 /**
@@ -373,9 +382,11 @@ export async function completeIncrement(options: CompleteOptions): Promise<boole
 }
 
 async function runCompleteIncrement(options: CompleteOptions): Promise<boolean> {
-  const { silent = false, skipValidation = false } = options;
+  const { silent = false, skipValidation = false, skipSync = false } = options;
   const incrementId = expandIncrementId(options.incrementId);
   const closeReason = options.reason?.trim() || undefined;
+  const effectiveRoot = resolveEffectiveRoot();
+  const incrementDir = nodePath.join(effectiveRoot, '.specweave', 'increments', incrementId);
 
   const log = (msg: string) => !silent && console.log(msg);
   // The terminal already got the failure from log(); stderr carries it only
@@ -384,135 +395,150 @@ async function runCompleteIncrement(options: CompleteOptions): Promise<boolean> 
 
   log(chalk.blue(`\nCompleting increment ${incrementId}...\n`));
 
+  let transitionedToCompleted = false;
   try {
-    // Check if increment exists
-    const metadata = MetadataManager.read(incrementId);
+    const runLockedTransition = async (): Promise<boolean> => {
+      // Check if increment exists
+      const metadata = MetadataManager.read(incrementId);
 
-    // Validate can complete
-    if (metadata.status === IncrementStatus.COMPLETED) {
-      log(chalk.yellow(`⚠️  Increment ${incrementId} is already completed`));
-      return true;  // Not an error - already complete
-    }
+      // Validate can complete
+      if (metadata.status === IncrementStatus.COMPLETED) {
+        log(chalk.yellow(`⚠️  Increment ${incrementId} is already completed`));
+        return true;  // Not an error - already complete
+      }
 
-    // Compute transition path to COMPLETED (auto-walk intermediate states)
-    const path = computeTransitionPath(metadata.status, IncrementStatus.COMPLETED);
+      // Compute transition path to COMPLETED (auto-walk intermediate states)
+      const path = computeTransitionPath(metadata.status, IncrementStatus.COMPLETED);
 
-    if (path === null || path.length === 0) {
-      log(chalk.red(`❌ Cannot complete increment ${incrementId}`));
-      log(chalk.gray(`   Current status: ${metadata.status}`));
-      log(chalk.gray(`   No valid transition path to completed`));
-      failNote(`Cannot complete ${incrementId}: no valid transition from "${metadata.status}" to "completed"`);
-      return false;
-    }
+      if (path === null || path.length === 0) {
+        log(chalk.red(`❌ Cannot complete increment ${incrementId}`));
+        log(chalk.gray(`   Current status: ${metadata.status}`));
+        log(chalk.gray(`   No valid transition path to completed`));
+        failNote(`Cannot complete ${incrementId}: no valid transition from "${metadata.status}" to "completed"`);
+        return false;
+      }
 
-    // Strict policy applies even if the legacy skip flag is supplied.
-    if (!skipValidation || readStrictClose(resolveEffectiveRoot())) {
-      // Dynamic import to avoid circular dependency
-      const { IncrementCompletionValidator } = await import('./completion-validator.js');
-      const validation = await IncrementCompletionValidator.validateCompletion(incrementId, { reason: closeReason });
+      // Strict policy applies even if the legacy skip flag is supplied.
+      if (!skipValidation || readStrictClose(effectiveRoot)) {
+        // Dynamic import to avoid circular dependency
+        const { IncrementCompletionValidator } = await import('./completion-validator.js');
+        const validation = await IncrementCompletionValidator.validateCompletion(incrementId, { reason: closeReason });
 
-      if (!validation.isValid) {
-        log(chalk.red(`❌ Increment ${incrementId} failed quality gates:\n`));
-        validation.errors.forEach((err) => log(chalk.red(`   • ${err}`)));
+        if (!validation.isValid) {
+          log(chalk.red(`❌ Increment ${incrementId} failed quality gates:\n`));
+          validation.errors.forEach((err) => log(chalk.red(`   • ${err}`)));
+          if (validation.warnings && validation.warnings.length > 0) {
+            log(chalk.yellow(`\n⚠️  Warnings:\n`));
+            validation.warnings.forEach((warn) => log(chalk.yellow(`   • ${warn}`)));
+          }
+          failNote(`${incrementId} failed quality gates: ${validation.errors.join('; ')}`);
+          return false;
+        }
+
+        // A PASSING verify is a RESULT, not a warning. It used to be printed
+        // under the "⚠️  Warnings (non-blocking)" header, so a clean close read
+        // as three problems — the loudest of which was the gate that passed.
+        if (validation.info && validation.info.length > 0) {
+          log(chalk.gray(`\nℹ️  Checks:\n`));
+          validation.info.forEach((line) => log(chalk.gray(`   • ${line}`)));
+        }
+
+        // Show warnings but continue
         if (validation.warnings && validation.warnings.length > 0) {
-          log(chalk.yellow(`\n⚠️  Warnings:\n`));
+          log(chalk.yellow(`\n⚠️  Warnings (non-blocking):\n`));
           validation.warnings.forEach((warn) => log(chalk.yellow(`   • ${warn}`)));
         }
-        failNote(`${incrementId} failed quality gates: ${validation.errors.join('; ')}`);
-        return false;
+      } else {
+        log(chalk.yellow(`⚠️  Validation skipped — reports/verify.json not checked`));
+        log(chalk.gray(`   Run: specweave complete ${incrementId} --yes (without --skip-validation) for enforced closure`));
       }
 
-      // A PASSING verify is a RESULT, not a warning. It used to be printed
-      // under the "⚠️  Warnings (non-blocking)" header, so a clean close read
-      // as three problems — the loudest of which was the gate that passed.
-      if (validation.info && validation.info.length > 0) {
-        log(chalk.gray(`\nℹ️  Checks:\n`));
-        validation.info.forEach((line) => log(chalk.gray(`   • ${line}`)));
+      // Walk intermediate transitions (all states before the final COMPLETED)
+      const intermediateSteps = path.slice(0, -1);
+      for (const intermediateStatus of intermediateSteps) {
+        try {
+          MetadataManager.updateStatus(incrementId, intermediateStatus);
+          Object.assign(metadata, MetadataManager.read(incrementId));
+        } catch (error) {
+          const errMsg = error instanceof Error ? error.message : String(error);
+          log(chalk.red(`❌ Failed during intermediate transition to ${intermediateStatus}`));
+          log(chalk.gray(`   ${errMsg}`));
+          failNote(`Failed transition ${incrementId} to "${intermediateStatus}": ${errMsg}`);
+          return false;
+        }
       }
 
-      // Show warnings but continue
-      if (validation.warnings && validation.warnings.length > 0) {
-        log(chalk.yellow(`\n⚠️  Warnings (non-blocking):\n`));
-        validation.warnings.forEach((warn) => log(chalk.yellow(`   • ${warn}`)));
+      // Post-completion work (explicitly configured tracker closure) runs once,
+      // in LifecycleHookDispatcher.onIncrementDone(), after status is COMPLETED.
+      if (closeReason) {
+        try {
+          const current = MetadataManager.read(incrementId);
+          MetadataManager.write(incrementId, { ...current, closeReason });
+        } catch {
+          // best-effort: never block closure on the audit field
+        }
       }
-    } else {
-      log(chalk.yellow(`⚠️  Validation skipped — reports/verify.json not checked`));
-      log(chalk.gray(`   Run: specweave complete ${incrementId} --yes (without --skip-validation) for enforced closure`));
+
+      MetadataManager.updateStatus(incrementId, IncrementStatus.COMPLETED);
+      transitionedToCompleted = true;
+      return true;
+    };
+
+    const ok = fs.existsSync(incrementDir)
+      ? await withIncrementLockAsync(incrementDir, runLockedTransition, { timeoutMs: 30_000 })
+      : await runLockedTransition();
+    if (!ok || !transitionedToCompleted) {
+      return ok;
     }
 
-    // Walk intermediate transitions (all states before the final COMPLETED)
-    const intermediateSteps = path.slice(0, -1);
-    for (const intermediateStatus of intermediateSteps) {
-      try {
-        MetadataManager.updateStatus(incrementId, intermediateStatus);
-        Object.assign(metadata, MetadataManager.read(incrementId));
-      } catch (error) {
-        const errMsg = error instanceof Error ? error.message : String(error);
-        log(chalk.red(`❌ Failed during intermediate transition to ${intermediateStatus}`));
-        log(chalk.gray(`   ${errMsg}`));
-        failNote(`Failed transition ${incrementId} to "${intermediateStatus}": ${errMsg}`);
-        return false;
-      }
-    }
-
-    // Post-completion work (explicitly configured tracker closure) runs once,
-    // in LifecycleHookDispatcher.onIncrementDone(), after status is COMPLETED.
-    if (closeReason) {
-      try {
-        const current = MetadataManager.read(incrementId);
-        MetadataManager.write(incrementId, { ...current, closeReason });
-      } catch {
-        // best-effort: never block closure on the audit field
-      }
-    }
-
-    MetadataManager.updateStatus(incrementId, IncrementStatus.COMPLETED);
-
-    // Dispatch post-increment-done hooks (awaited, error-isolated)
+    // Dispatch post-increment-done hooks (awaited, error-isolated) unless local-only
     let hookSyncErrors: string[] = [];
     let hookSyncSuccess: string[] = [];
-    try {
-      const { LifecycleHookDispatcher } = await import(
-        '../hooks/LifecycleHookDispatcher.js'
-      );
-      // `specweave complete` is an explicit user-invoked closure — the
-      // closure hook runs inline (living docs → external close → retry drain).
-      const hookResult = await LifecycleHookDispatcher.onIncrementDone(
-        resolveEffectiveRoot(),
-        incrementId,
-      );
-      hookSyncErrors = hookResult.syncErrors;
-      hookSyncSuccess = hookResult.syncSuccess;
-    } catch (hookError) {
-      const msg = hookError instanceof Error ? hookError.message : String(hookError);
-      hookSyncErrors.push(`Hook dispatch failed: ${msg}`);
-      process.stderr.write(`[completeIncrement] Post-closure hook error: ${msg}\n`);
-    }
-
-    // Direct GitHub issue closure from metadata.
-    // Reads issue numbers from metadata.json (populated by the lifecycle hook above)
-    // and closes any that are still open. Does NOT re-trigger sync — just closes.
     let ghClosed = 0;
     let ghMilestoneClosed = false;
     const ghErrors: string[] = [];
-    try {
-      // Only when the project asked for it: status changes never touch a
-      // tracker unless hooks.post_increment_done says to close issues.
-      const done = (JSON.parse(fs.readFileSync(nodePath.join(resolveEffectiveRoot(), '.specweave', 'config.json'), 'utf8')) as
-        { hooks?: { post_increment_done?: { close_github_issue?: boolean; close_external_issue?: boolean } } }).hooks?.post_increment_done;
-      if (done?.close_github_issue !== true && done?.close_external_issue !== true) throw new SkipClosure();
-      const { GitHubReconciler } = await import('../../sync/github-reconciler.js');
-      const closureResult = await GitHubReconciler.closeCompletedIncrementIssues(
-        resolveEffectiveRoot(),
-        incrementId,
-        log,
-      );
-      ghClosed = closureResult.closed;
-      ghMilestoneClosed = closureResult.milestoneClose;
-      ghErrors.push(...closureResult.errors);
-    } catch (fallbackError) {
-      if (!(fallbackError instanceof SkipClosure) && !isMissingFile(fallbackError)) {
-        ghErrors.push(fallbackError instanceof Error ? fallbackError.message : String(fallbackError));
+
+    if (!skipSync) {
+      try {
+        const { LifecycleHookDispatcher } = await import(
+          '../hooks/LifecycleHookDispatcher.js'
+        );
+        // `specweave complete` is an explicit user-invoked closure — the
+        // closure hook runs inline (living docs → external close → retry drain).
+        const hookResult = await LifecycleHookDispatcher.onIncrementDone(
+          effectiveRoot,
+          incrementId,
+        );
+        hookSyncErrors = hookResult.syncErrors;
+        hookSyncSuccess = hookResult.syncSuccess;
+      } catch (hookError) {
+        const msg = hookError instanceof Error ? hookError.message : String(hookError);
+        hookSyncErrors.push(`Hook dispatch failed: ${msg}`);
+        process.stderr.write(`[completeIncrement] Post-closure hook error: ${msg}\n`);
+      }
+
+      // Direct GitHub issue closure from metadata.
+      // Reads issue numbers from metadata.json (populated by the lifecycle hook above)
+      // and closes any that are still open. Does NOT re-trigger sync — just closes.
+      try {
+        // Only when the project asked for it: status changes never touch a
+        // tracker unless hooks.post_increment_done says to close issues.
+        const done = (JSON.parse(fs.readFileSync(nodePath.join(effectiveRoot, '.specweave', 'config.json'), 'utf8')) as
+          { hooks?: { post_increment_done?: { close_github_issue?: boolean; close_external_issue?: boolean } } }).hooks?.post_increment_done;
+        if (done?.close_github_issue !== true && done?.close_external_issue !== true) throw new SkipClosure();
+        const { GitHubReconciler } = await import('../../sync/github-reconciler.js');
+        const closureResult = await GitHubReconciler.closeCompletedIncrementIssues(
+          effectiveRoot,
+          incrementId,
+          log,
+        );
+        ghClosed = closureResult.closed;
+        ghMilestoneClosed = closureResult.milestoneClose;
+        ghErrors.push(...closureResult.errors);
+      } catch (fallbackError) {
+        if (!(fallbackError instanceof SkipClosure) && !isMissingFile(fallbackError)) {
+          ghErrors.push(fallbackError instanceof Error ? fallbackError.message : String(fallbackError));
+        }
       }
     }
 

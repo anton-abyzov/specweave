@@ -52,6 +52,8 @@ export interface OwnerProofInput {
 
 interface GitRepoState {
   headSha: string;
+  repoRoot: string;
+  relativeCwd: string;
   clean: boolean;
   githubRepo?: string;
 }
@@ -78,8 +80,8 @@ export function isWorkingTreeCleanForCiProof(statusPorcelain: string): boolean {
     const filePart = line.slice(3).trim();
     const paths = filePart.includes(' -> ') ? filePart.split(' -> ') : [filePart];
     for (const rawPath of paths) {
-      const normalized = rawPath.trim().replace(/^"|"$/g, '').replace(/\\/g, '/');
-      if (!normalized.startsWith('.specweave/')) {
+      const normalized = rawPath.trim().replace(/^"|"$/g, '').replace(/\\/g, '/').replace(/\/+$/, '');
+      if (normalized !== '.specweave' && !normalized.startsWith('.specweave/')) {
         return false;
       }
     }
@@ -163,6 +165,100 @@ export function readCiRequiredChecks(
   return [];
 }
 
+function canonicalPath(dir: string): string {
+  try {
+    return fs.realpathSync(dir);
+  } catch {
+    return path.resolve(dir);
+  }
+}
+
+function normalizeRelativeCwd(raw: unknown): string | undefined | null {
+  if (raw === undefined) return undefined;
+  if (typeof raw !== 'string') return null;
+  let normalized = raw.trim().replace(/\\/g, '/');
+  while (normalized.startsWith('./')) normalized = normalized.slice(2);
+  normalized = normalized.replace(/\/+$/, '');
+  return normalized === '' ? '.' : normalized;
+}
+
+function computeRelativeCwd(repoRoot: string, repoDir: string): string {
+  const rel = path.relative(canonicalPath(repoRoot), canonicalPath(repoDir)).replace(/\\/g, '/');
+  return rel === '' ? '.' : rel;
+}
+
+/**
+ * Parse a simple shell command string into exact argv tokens.
+ * Returns `undefined` when shell metacharacters (pipes, chains, redirections,
+ * subshells, unclosed quotes) are present so a single exec'd `argv` receipt
+ * entry never matches a shell pipeline.
+ */
+export function tokenizeSimpleCommand(cmd: string): string[] | undefined {
+  const tokens: string[] = [];
+  let current = '';
+  let inToken = false;
+  let quote: "'" | '"' | null = null;
+
+  for (let i = 0; i < cmd.length; i++) {
+    const ch = cmd[i];
+    if (quote === "'") {
+      if (ch === "'") {
+        quote = null;
+      } else {
+        current += ch;
+      }
+      continue;
+    }
+    if (quote === '"') {
+      if (ch === '"') {
+        quote = null;
+      } else if (ch === '\\' && i + 1 < cmd.length) {
+        const next = cmd[i + 1];
+        if (next === '"' || next === '\\' || next === '$' || next === '`') {
+          current += next;
+          i++;
+        } else {
+          current += ch;
+        }
+      } else if (ch === '$' || ch === '`') {
+        return undefined;
+      } else {
+        current += ch;
+      }
+      continue;
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch;
+      inToken = true;
+      continue;
+    }
+    if (/\s/.test(ch)) {
+      if (ch === '\n' || ch === '\r') return undefined;
+      if (inToken) {
+        tokens.push(current);
+        current = '';
+        inToken = false;
+      }
+      continue;
+    }
+    if (ch === '\\' && i + 1 < cmd.length) {
+      current += cmd[i + 1];
+      inToken = true;
+      i++;
+      continue;
+    }
+    if (';|&><$`()'.includes(ch)) {
+      return undefined;
+    }
+    current += ch;
+    inToken = true;
+  }
+
+  if (quote !== null) return undefined;
+  if (inToken) tokens.push(current);
+  return tokens.length > 0 ? tokens : undefined;
+}
+
 function readGitRepoState(repoDir: string): GitRepoState | undefined {
   try {
     const headSha = execFileSync('git', ['rev-parse', 'HEAD'], {
@@ -173,7 +269,15 @@ function readGitRepoState(repoDir: string): GitRepoState | undefined {
     }).trim();
     if (!/^[0-9a-f]{40}$/i.test(headSha)) return undefined;
 
-    const statusOut = execFileSync('git', ['status', '--porcelain'], {
+    const repoRoot = execFileSync('git', ['rev-parse', '--show-toplevel'], {
+      cwd: repoDir,
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 5000,
+    }).trim();
+    if (!repoRoot) return undefined;
+
+    const statusOut = execFileSync('git', ['status', '--porcelain=v1', '--untracked-files=all'], {
       cwd: repoDir,
       encoding: 'utf-8',
       stdio: ['ignore', 'pipe', 'ignore'],
@@ -193,7 +297,13 @@ function readGitRepoState(repoDir: string): GitRepoState | undefined {
       githubRepo = undefined;
     }
 
-    return { headSha, clean: isWorkingTreeCleanForCiProof(statusOut), githubRepo };
+    return {
+      headSha,
+      repoRoot: canonicalPath(repoRoot),
+      relativeCwd: computeRelativeCwd(repoRoot, repoDir),
+      clean: isWorkingTreeCleanForCiProof(statusOut),
+      githubRepo,
+    };
   } catch {
     return undefined;
   }
@@ -209,63 +319,79 @@ interface RawChecksReceipt {
   head?: unknown;
   headSha?: unknown;
   cwd?: unknown;
+  runCwd?: unknown;
   repoDir?: unknown;
   repo?: unknown;
   all?: unknown;
   kind?: unknown;
   cmd?: unknown;
   command?: unknown;
+  argv?: unknown;
   commands?: unknown;
   url?: unknown;
 }
 
 const PASSING_STATUS_VALUES = new Set(['pass', 'passed', 'success', 'ok']);
 
+type OutcomeClass = 'pass' | 'fail' | 'missing';
+
 /**
- * Strictly verify an outcome object. Rejects any failure or contradictory
- * signal (e.g. `{ ok: true, exit: 1 }` or invalid field types) and requires
- * an explicit passing signal unless `allowOmitted` is true and no outcome
- * fields are present.
+ * Classify an outcome object strictly. Rejects any failure, wrong type, or
+ * contradictory combination (e.g. `{ ok: true, exit: 1 }`) as `'fail'`, and
+ * distinguishes `'missing'` (no outcome fields) from `'pass'`.
  */
-function isExplicitSuccessOutcome(
-  obj: Record<string, unknown>,
-  allowOmitted = false
-): boolean {
+function classifyOutcome(obj: Record<string, unknown>): OutcomeClass {
   let sawField = false;
-  let sawPass = false;
 
   if (obj.ok !== undefined) {
     sawField = true;
-    if (typeof obj.ok !== 'boolean' || obj.ok !== true) return false;
-    sawPass = true;
+    if (typeof obj.ok !== 'boolean' || obj.ok !== true) return 'fail';
   }
   if (obj.passed !== undefined) {
     sawField = true;
-    if (typeof obj.passed !== 'boolean' || obj.passed !== true) return false;
-    sawPass = true;
+    if (typeof obj.passed !== 'boolean' || obj.passed !== true) return 'fail';
   }
   if (obj.exit !== undefined) {
     sawField = true;
-    if (typeof obj.exit !== 'number' || !Number.isFinite(obj.exit) || obj.exit !== 0) return false;
-    sawPass = true;
+    if (typeof obj.exit !== 'number' || !Number.isFinite(obj.exit) || obj.exit !== 0) return 'fail';
   }
   if (obj.exitCode !== undefined) {
     sawField = true;
     if (typeof obj.exitCode !== 'number' || !Number.isFinite(obj.exitCode) || obj.exitCode !== 0) {
-      return false;
+      return 'fail';
     }
-    sawPass = true;
   }
   if (obj.status !== undefined) {
     sawField = true;
     if (typeof obj.status !== 'string' || !PASSING_STATUS_VALUES.has(obj.status.trim().toLowerCase())) {
-      return false;
+      return 'fail';
     }
-    sawPass = true;
   }
 
-  if (!sawField) return allowOmitted;
-  return sawPass;
+  return sawField ? 'pass' : 'missing';
+}
+
+function commandMatchesTarget(
+  obj: Record<string, unknown>,
+  targetCmd: string,
+  targetTokens: string[] | undefined
+): boolean {
+  if (obj.argv !== undefined) {
+    if (!Array.isArray(obj.argv) || obj.argv.length === 0) return false;
+    if (!obj.argv.every((a): a is string => typeof a === 'string')) return false;
+    if (!targetTokens) return false;
+    return (
+      obj.argv.length === targetTokens.length &&
+      obj.argv.every((arg, index) => arg === targetTokens[index])
+    );
+  }
+  const entryCmd =
+    typeof obj.cmd === 'string'
+      ? obj.cmd
+      : typeof obj.command === 'string'
+        ? obj.command
+        : '';
+  return entryCmd.trim() === targetCmd;
 }
 
 /** Validate a checks-run JSON receipt against a clean repo HEAD. */
@@ -274,7 +400,9 @@ export function verifyChecksReceipt(
   repoDir: string,
   headSha: string,
   cmd: string,
-  githubRepo?: string
+  githubRepo?: string,
+  expectedRelativeCwd = '.',
+  repoRoot?: string
 ): ExternalCheckProof | undefined {
   if (!fs.existsSync(receiptFile)) return undefined;
   let parsed: unknown;
@@ -293,8 +421,6 @@ export function verifyChecksReceipt(
     '';
   if (!receiptSha || receiptSha.toLowerCase() !== headSha.toLowerCase()) return undefined;
 
-  if (!isExplicitSuccessOutcome(data as Record<string, unknown>, false)) return undefined;
-
   const receiptCwd =
     (typeof data.cwd === 'string' && data.cwd.trim()) ||
     (typeof data.repoDir === 'string' && data.repoDir.trim()) ||
@@ -307,11 +433,10 @@ export function verifyChecksReceipt(
   if (!receiptCwd && !receiptRepo) return undefined;
   let cwdMatches = false;
   if (receiptCwd) {
-    try {
-      cwdMatches = fs.realpathSync(receiptCwd) === fs.realpathSync(repoDir);
-    } catch {
-      cwdMatches = path.resolve(receiptCwd) === path.resolve(repoDir);
-    }
+    const canonReceipt = canonicalPath(receiptCwd);
+    const canonDir = canonicalPath(repoDir);
+    const canonRoot = repoRoot ? canonicalPath(repoRoot) : canonDir;
+    cwdMatches = canonReceipt === canonDir || canonReceipt === canonRoot;
   }
   const repoMatches = Boolean(
     receiptRepo && githubRepo && receiptRepo.toLowerCase() === githubRepo.toLowerCase()
@@ -319,36 +444,92 @@ export function verifyChecksReceipt(
   if (receiptRepo && githubRepo && !repoMatches) return undefined;
   if (!cwdMatches && !repoMatches) return undefined;
 
-  // Require explicit coverage: `all: true`, a matching top-level command, or a
-  // matching passing entry in `commands`.
+  const normalizedExpectedRelCwd = normalizeRelativeCwd(expectedRelativeCwd) ?? '.';
+  const topRunCwd = normalizeRelativeCwd(data.runCwd);
+  if (topRunCwd === null) return undefined;
+  const topRunCwdMatches = topRunCwd === undefined || topRunCwd === normalizedExpectedRelCwd;
+
   const targetCmd = cmd.trim();
-  if (data.all !== true) {
-    const topCmd =
-      (typeof data.cmd === 'string' && data.cmd.trim()) ||
-      (typeof data.command === 'string' && data.command.trim()) ||
-      '';
-    const coveredByTop = Boolean(topCmd && topCmd === targetCmd);
-    const coveredByList =
-      Array.isArray(data.commands) &&
-      data.commands.some((entry) => {
-        if (typeof entry === 'string') return entry.trim() === targetCmd;
-        if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
-          const obj = entry as Record<string, unknown>;
-          const entryCmd =
-            typeof obj.cmd === 'string'
-              ? obj.cmd
-              : typeof obj.command === 'string'
-                ? obj.command
-                : Array.isArray(obj.argv)
-                  ? obj.argv.filter((a): a is string => typeof a === 'string').join(' ')
-                  : '';
-          if (entryCmd.trim() !== targetCmd) return false;
-          return isExplicitSuccessOutcome(obj, true);
+  const targetTokens = tokenizeSimpleCommand(targetCmd);
+  const topOutcome = classifyOutcome(data as Record<string, unknown>);
+
+  let hasFailedAnyEntry = false;
+  let hasUnrelatedFailedEntry = false;
+  let matchingObjectPass = false;
+  let matchingObjectInvalid = false;
+  let matchingStringFound = false;
+
+  if (data.commands !== undefined) {
+    if (!Array.isArray(data.commands)) return undefined;
+    for (const entry of data.commands) {
+      if (typeof entry === 'string') {
+        if (entry.trim() === targetCmd && topRunCwdMatches) {
+          matchingStringFound = true;
         }
-        return false;
-      });
-    if (!coveredByTop && !coveredByList) return undefined;
+        continue;
+      }
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+        hasFailedAnyEntry = true;
+        continue;
+      }
+      const obj = entry as Record<string, unknown>;
+      const outcome = classifyOutcome(obj);
+      const entryRunCwd = normalizeRelativeCwd(obj.runCwd);
+      if (entryRunCwd === null) {
+        hasFailedAnyEntry = true;
+        continue;
+      }
+      const entryCwdMatches =
+        entryRunCwd !== undefined
+          ? entryRunCwd === normalizedExpectedRelCwd
+          : topRunCwdMatches;
+      const matchesTarget = entryCwdMatches && commandMatchesTarget(obj, targetCmd, targetTokens);
+      if (matchesTarget) {
+        if (outcome === 'pass') {
+          matchingObjectPass = true;
+        } else {
+          // Reject both explicit failures and object entries with missing outcome fields.
+          matchingObjectInvalid = true;
+          hasFailedAnyEntry = true;
+        }
+      } else if (outcome === 'fail') {
+        hasFailedAnyEntry = true;
+        hasUnrelatedFailedEntry = true;
+      }
+    }
   }
+
+  // A failing or incomplete matching entry always rejects, even if `all: true`
+  // or a top-level `cmd` claims success.
+  if (matchingObjectInvalid) return undefined;
+
+  const topMatchesTarget =
+    topRunCwdMatches &&
+    (data.argv !== undefined || data.cmd !== undefined || data.command !== undefined) &&
+    commandMatchesTarget(data as Record<string, unknown>, targetCmd, targetTokens);
+  if (topMatchesTarget && topOutcome === 'fail') return undefined;
+
+  let covered = false;
+  if (data.all === true) {
+    if (topOutcome !== 'pass' || hasFailedAnyEntry || !topRunCwdMatches) {
+      return undefined;
+    }
+    covered = true;
+  } else if (matchingObjectPass) {
+    // Allow independent per-command proof when an unrelated command in the same
+    // receipt failed, while rejecting contradictory top-level failures that have
+    // no unrelated failed command to explain them.
+    if (topOutcome === 'fail' && !hasUnrelatedFailedEntry) {
+      return undefined;
+    }
+    covered = true;
+  } else if (topMatchesTarget && topOutcome === 'pass') {
+    covered = true;
+  } else if (matchingStringFound && topOutcome === 'pass') {
+    covered = true;
+  }
+
+  if (!covered) return undefined;
 
   return {
     kind: 'checks-receipt',
@@ -491,19 +672,16 @@ function queryGithubCiProof(
 }
 
 /**
- * Create a per-verify-run proof resolver that caches git/GitHub checks per
- * repo directory so multiple `ownerCommands` in the same repo only query once.
+ * Create a per-verify-run proof resolver that checks live git state on every
+ * lookup (so a prior local command mutating files or HEAD invalidates proof)
+ * while deduplicating GitHub CI queries per unchanged clean `repo@headSha`.
  */
 export function createOwnerProofResolver(): (input: OwnerProofInput) => ExternalCheckProof | undefined {
-  const repoStateCache = new Map<string, GitRepoState | undefined>();
   const ciProofCache = new Map<string, ExternalCheckProof | undefined>();
 
   return (input: OwnerProofInput): ExternalCheckProof | undefined => {
     const resolvedDir = path.resolve(input.repoDir);
-    if (!repoStateCache.has(resolvedDir)) {
-      repoStateCache.set(resolvedDir, readGitRepoState(resolvedDir));
-    }
-    const state = repoStateCache.get(resolvedDir);
+    const state = readGitRepoState(resolvedDir);
     if (!state || !state.clean) return undefined;
 
     // 1. Explicit or conventional checks-run receipt
@@ -520,7 +698,9 @@ export function createOwnerProofResolver(): (input: OwnerProofInput) => External
         resolvedDir,
         state.headSha,
         input.cmd,
-        state.githubRepo
+        state.githubRepo,
+        state.relativeCwd,
+        state.repoRoot
       );
       if (proof) return proof;
     }
