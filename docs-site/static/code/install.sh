@@ -9,7 +9,8 @@
 # script, and a Mac that already has the app only gets it opened.
 #
 # On Linux it downloads the release's own installer (the server and its background service; you
-# use it in a browser), checks it against SHA256SUMS and runs it. Desktop packages for Linux and
+# use it in a browser), checks SHA256SUMS against the release key's GPG signature, checks the
+# installer against SHA256SUMS and runs it. Desktop packages for Linux and
 # Windows are on https://specwithcode.com/download.
 #
 # Add `-s -- --dry-run` after `bash` to see what it would do. Source: this file is
@@ -22,7 +23,14 @@ app_name="SpecWithCode.app"
 team_id="NMCB2JZ7QG"
 download_page="https://specwithcode.com/download"
 releases_url="https://github.com/${repo}/releases"
+# Fingerprint of the key that signs SHA256SUMS in every release (docs/user/install.md in the app
+# repository). It is pinned here, on another site than the release, so a mirror cannot swap it.
+release_key_fpr="B10CBBD0F4893ACD3FF6F256563A3A098EE4C0D7"
 base_url="${SPECWITHCODE_RELEASE_BASE_URL:-}"
+# The test suite sets this to use a local folder as the release and to choose the platform and
+# the Applications folders. Without it those settings are ignored.
+test_mode=false
+[ "${SPECWITHCODE_INSTALL_TEST:-}" != 1 ] || test_mode=true
 
 say() { printf '%s\n' "$*" >&2; }
 
@@ -47,10 +55,11 @@ Environment:
 EOF
 }
 
-# The first existing copy of the app, if any. SPECWITHCODE_APP_DIRS (colon-separated) replaces
-# the two standard folders, for tests.
+# The first existing copy of the app, if any, in the two standard folders. In test mode
+# SPECWITHCODE_APP_DIRS (colon-separated) replaces them.
 installed_app() {
-  dirs="${SPECWITHCODE_APP_DIRS:-/Applications:${HOME}/Applications}"
+  dirs="/Applications:${HOME}/Applications"
+  if "$test_mode" && [ -n "${SPECWITHCODE_APP_DIRS:-}" ]; then dirs="$SPECWITHCODE_APP_DIRS"; fi
   old_ifs="$IFS"
   IFS=:
   for dir in $dirs; do
@@ -65,11 +74,19 @@ installed_app() {
 }
 
 fetch() {
-  # fetch URL FILE [progress]
-  if [ "${3:-}" = progress ] && [ -t 2 ]; then
-    curl -fL --retry 3 --progress-bar -o "$2" "$1"
+  # fetch URL FILE [progress]. An https download stays on https through every redirect.
+  case "$1" in
+    https://*) set -- "$1" "$2" "${3:-}" --proto =https --proto-redir =https ;;
+    *) set -- "$1" "$2" "${3:-}" ;;
+  esac
+  fetch_url="$1"
+  fetch_file="$2"
+  fetch_mode="$3"
+  shift 3
+  if [ "$fetch_mode" = progress ] && [ -t 2 ]; then
+    curl -fL --retry 3 --progress-bar "$@" -o "$fetch_file" "$fetch_url"
   else
-    curl -fsSL --retry 3 -o "$2" "$1"
+    curl -fsSL --retry 3 "$@" -o "$fetch_file" "$fetch_url"
   fi
 }
 
@@ -92,10 +109,35 @@ check_sum() {
     fail "$2 does not match the release's SHA256SUMS (expected $expected, got $actual). Nothing was opened."
 }
 
+# signed_by_us APP: the bundle's code signature is valid and from SpecWithCode's Developer ID team.
+signed_by_us() {
+  codesign --verify --deep --strict "$1" >/dev/null 2>&1 || return 1
+  signed_by="$(codesign -dv "$1" 2>&1 | awk -F= '/^TeamIdentifier=/ { print $2 }')"
+  [ "$signed_by" = "$team_id" ]
+}
+
+# check_sums_signature DIR: DIR/SHA256SUMS carries a valid signature by the pinned release key.
+check_sums_signature() {
+  command -v gpg >/dev/null 2>&1 ||
+    fail "gpg is needed to check the release's signature. Install gnupg and run this again, or get a package from ${download_page}."
+  fetch "${base_url}/SHA256SUMS.asc" "$1/SHA256SUMS.asc" || fail "could not download SHA256SUMS.asc from ${base_url}"
+  fetch "${base_url}/specwithcode-release-key.asc" "$1/release-key.asc" || fail "could not download the release key from ${base_url}"
+  keyring="$1/gnupg"
+  mkdir -m 700 "$keyring"
+  gpg --homedir "$keyring" --batch --quiet --import "$1/release-key.asc" >/dev/null 2>&1 || fail "could not read the release key"
+  key_fprs="$(gpg --homedir "$keyring" --batch --with-colons --fingerprint 2>/dev/null |
+    awk -F: '$1 == "pub" { want = 1; next } $1 == "fpr" && want { print $10; want = 0 }')"
+  [ "$key_fprs" = "$release_key_fpr" ] ||
+    fail "the release key is not SpecWithCode's (expected ${release_key_fpr}). Nothing was run."
+  gpg --homedir "$keyring" --batch --status-fd 1 --verify "$1/SHA256SUMS.asc" "$1/SHA256SUMS" 2>/dev/null |
+    grep -q '^\[GNUPG:\] VALIDSIG ' ||
+    fail "SHA256SUMS is not signed by SpecWithCode's release key. Nothing was run."
+}
+
 install_mac() {
   # Under Rosetta `uname -m` says x86_64 on an Apple silicon Mac.
   if [ "$arch" != arm64 ]; then
-    if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" != 1 ] || [ -n "${SPECWITHCODE_INSTALL_ARCH:-}" ]; then
+    if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" != 1 ] || [ -n "$forced_arch" ]; then
       fail "Apple silicon only: SpecWithCode has no build for Intel Macs."
     fi
   fi
@@ -105,8 +147,10 @@ install_mac() {
       say "SpecWithCode is already installed at ${existing}. Would open it and change nothing."
       return 0
     fi
+    signed_by_us "$existing" ||
+      fail "${existing} is not signed by SpecWithCode's Developer ID team (${team_id}). Nothing was opened. Move it away and run this again."
     say "SpecWithCode is already installed at ${existing}. Opening it; it updates itself."
-    open "$existing"
+    open "$existing" || fail "could not open ${existing}"
     return 0
   fi
 
@@ -123,9 +167,14 @@ install_mac() {
   fi
 
   work="$(mktemp -d "${TMPDIR:-/tmp}/specwithcode-install.XXXXXX")"
+  device=""
   mounted=""
   cleanup() {
-    [ -z "$mounted" ] || hdiutil detach "$mounted" -quiet >/dev/null 2>&1 || true
+    if [ -n "$device" ]; then
+      hdiutil detach "$device" -quiet >/dev/null 2>&1 ||
+        hdiutil detach "$device" -force -quiet >/dev/null 2>&1 ||
+        say "Could not eject the SpecWithCode disk image (${device}). Eject it in Finder."
+    fi
     rm -rf "$work"
   }
   trap cleanup EXIT
@@ -138,20 +187,30 @@ install_mac() {
   say "Checksum matches the release."
 
   # The app's own install step looks for a bundle under /Volumes, so the image is mounted there.
-  mounted="$(hdiutil attach -nobrowse -readonly "${work}/${dmg_name}" 2>/dev/null | awk -F'\t' '/\/Volumes\// { print $NF; exit }')"
-  [ -n "$mounted" ] && [ -d "${mounted}/${app_name}" ] || fail "the disk image did not mount or holds no ${app_name}"
+  attached="$(hdiutil attach -nobrowse -readonly "${work}/${dmg_name}" 2>/dev/null)" || fail "the disk image did not mount"
+  # The first line names the whole device, so cleanup can eject it whatever the volume is called.
+  device="$(printf '%s\n' "$attached" | awk 'NR == 1 { print $1 }')"
+  mounted="$(printf '%s\n' "$attached" | awk -F'\t' '/\/Volumes\// { print $NF; exit }')"
+  [ -n "$mounted" ] && [ -d "${mounted}/${app_name}" ] || fail "the disk image holds no ${app_name}"
   app="${mounted}/${app_name}"
 
-  codesign --verify --deep --strict "$app" >/dev/null 2>&1 || fail "the app's code signature is not valid. Nothing was opened."
-  signed_by="$(codesign -dv "$app" 2>&1 | awk -F= '/^TeamIdentifier=/ { print $2 }')"
-  [ "$signed_by" = "$team_id" ] || fail "the app is signed by team '${signed_by}', not ${team_id}. Nothing was opened."
+  signed_by_us "$app" ||
+    fail "the app's code signature is not valid or not from team ${team_id}. Nothing was opened."
   spctl --assess --type execute "$app" >/dev/null 2>&1 || fail "macOS does not accept the app as notarized. Nothing was opened."
   say "Signature is valid: Apple Developer ID, team ${team_id}, notarized."
 
   open "$app" || fail "could not open ${app}"
-  # The running app holds the image now and ejects it after it has installed itself. The image
-  # file stays in the temporary folder, which macOS clears.
+  # The running app holds the image now and ejects it after it has installed itself. The
+  # download is removed once the image is gone (checked for up to an hour).
   trap - EXIT
+  (
+    waited=0
+    while [ -d "$mounted" ] && [ "$waited" -lt 720 ]; do
+      sleep 5
+      waited=$((waited + 1))
+    done
+    [ -d "$mounted" ] || rm -rf "$work"
+  ) >/dev/null 2>&1 &
   say ""
   say "SpecWithCode is opening. When it asks, click Install to move it into Applications."
   say "Then sign in to a coding agent (for example Claude Code or Codex) to start."
@@ -159,7 +218,7 @@ install_mac() {
 
 install_linux() {
   if "$dry_run"; then
-    say "Would download ${base_url}/install.sh, check it against ${base_url}/SHA256SUMS and run it."
+    say "Would download ${base_url}/install.sh, check ${base_url}/SHA256SUMS against the release key's signature, check the installer against it and run it."
     say "It installs the SpecWithCode server and its background service. Desktop packages: ${download_page}"
     return 0
   fi
@@ -167,6 +226,7 @@ install_linux() {
   trap 'rm -rf "$work"' EXIT
   fetch "${base_url}/SHA256SUMS" "${work}/SHA256SUMS" || fail "could not download SHA256SUMS from ${base_url}"
   fetch "${base_url}/install.sh" "${work}/install.sh" || fail "could not download install.sh from ${base_url}"
+  check_sums_signature "$work"
   check_sum "${work}/install.sh" install.sh "${work}/SHA256SUMS"
   say "Running the release's installer (server and background service). Desktop packages: ${download_page}"
   bash "${work}/install.sh" "$@"
@@ -192,13 +252,19 @@ main() {
     esac
   fi
   case "$base_url" in
-    https://* | file://*) ;;
+    https://*) ;;
+    file://*) "$test_mode" || fail "SPECWITHCODE_RELEASE_BASE_URL must start with https://" ;;
     *) fail "SPECWITHCODE_RELEASE_BASE_URL must start with https://" ;;
   esac
 
-  # The two overrides exist for tests.
-  os="${SPECWITHCODE_INSTALL_OS:-$(uname -s)}"
-  arch="${SPECWITHCODE_INSTALL_ARCH:-$(uname -m)}"
+  os="$(uname -s)"
+  arch="$(uname -m)"
+  forced_arch=""
+  if "$test_mode"; then
+    os="${SPECWITHCODE_INSTALL_OS:-$os}"
+    forced_arch="${SPECWITHCODE_INSTALL_ARCH:-}"
+    arch="${forced_arch:-$arch}"
+  fi
   case "$os" in
     Darwin) install_mac ;;
     Linux)
