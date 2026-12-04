@@ -251,7 +251,8 @@ export async function runVerify(projectRoot: string, incrementId: string, increm
         opts.onCommand?.(`${cmd} [${proof.kind}]`);
         results.push({
           cmd,
-          ...(strict ? { cwd, source } : {}),
+          cwd,
+          ...(strict ? { source } : {}),
           exit: 0,
           tail: proof.summary,
           ms: 0,
@@ -296,7 +297,7 @@ export async function runVerify(projectRoot: string, incrementId: string, increm
     commands: results.map(({ cmd, exit, cwd, source, proof }) => ({
       cmd,
       exit,
-      ...(strict ? { cwd, source } : {}),
+      ...(strict ? { cwd, source } : proof ? { cwd } : {}),
       ...(proof ? { proof } : {}),
     })),
     acs: {

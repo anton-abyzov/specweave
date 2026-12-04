@@ -259,7 +259,7 @@ export function tokenizeSimpleCommand(cmd: string): string[] | undefined {
   return tokens.length > 0 ? tokens : undefined;
 }
 
-function readGitRepoState(repoDir: string): GitRepoState | undefined {
+export function readGitRepoState(repoDir: string): GitRepoState | undefined {
   try {
     const headSha = execFileSync('git', ['rev-parse', 'HEAD'], {
       cwd: repoDir,
@@ -431,12 +431,17 @@ export function verifyChecksReceipt(
   // Bind the receipt to this repository via matching cwd or matching GitHub repo
   // (the latter supports receipts produced inside a clean verification copy).
   if (!receiptCwd && !receiptRepo) return undefined;
+  const canonDir = canonicalPath(repoDir);
+  const canonRoot = repoRoot ? canonicalPath(repoRoot) : canonDir;
   let cwdMatches = false;
+  let exactDirMatches = false;
+  let receiptInsideRepoSubdir = false;
   if (receiptCwd) {
     const canonReceipt = canonicalPath(receiptCwd);
-    const canonDir = canonicalPath(repoDir);
-    const canonRoot = repoRoot ? canonicalPath(repoRoot) : canonDir;
-    cwdMatches = canonReceipt === canonDir || canonReceipt === canonRoot;
+    exactDirMatches = canonReceipt === canonDir;
+    cwdMatches = exactDirMatches || canonReceipt === canonRoot;
+    receiptInsideRepoSubdir =
+      canonReceipt !== canonRoot && canonReceipt.startsWith(canonRoot + path.sep);
   }
   const repoMatches = Boolean(
     receiptRepo && githubRepo && receiptRepo.toLowerCase() === githubRepo.toLowerCase()
@@ -447,7 +452,16 @@ export function verifyChecksReceipt(
   const normalizedExpectedRelCwd = normalizeRelativeCwd(expectedRelativeCwd) ?? '.';
   const topRunCwd = normalizeRelativeCwd(data.runCwd);
   if (topRunCwd === null) return undefined;
-  const topRunCwdMatches = topRunCwd === undefined || topRunCwd === normalizedExpectedRelCwd;
+  // Without an explicit `runCwd`, never treat a legacy receipt as a wildcard
+  // across subdirectories: a subdirectory command requires `receiptCwd` to
+  // literally equal `repoDir`, and a root command rejects receipts recorded
+  // inside a subdirectory of `repoRoot`.
+  const legacyRunCwdMatches =
+    normalizedExpectedRelCwd === '.'
+      ? !receiptInsideRepoSubdir
+      : exactDirMatches;
+  const topRunCwdMatches =
+    topRunCwd !== undefined ? topRunCwd === normalizedExpectedRelCwd : legacyRunCwdMatches;
 
   const targetCmd = cmd.trim();
   const targetTokens = tokenizeSimpleCommand(targetCmd);

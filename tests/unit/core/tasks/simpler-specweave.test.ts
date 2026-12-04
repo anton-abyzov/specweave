@@ -410,7 +410,16 @@ describe('CI and checks-receipt proof', () => {
   it('skips heavy owner commands in runVerify when resolveOwnerProof proves HEAD SHA, unless ciProof is false', async () => {
     const { root, incDir, incId } = makeWorkspace();
     try {
-      fs.mkdirSync(path.join(root, 'repositories', 'demo', '.git'), { recursive: true });
+      const demoDir = path.join(root, 'repositories', 'demo');
+      fs.mkdirSync(demoDir, { recursive: true });
+      execFileSync('git', ['init'], { cwd: demoDir, stdio: 'ignore' });
+      execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: demoDir, stdio: 'ignore' });
+      execFileSync('git', ['config', 'user.name', 'Test'], { cwd: demoDir, stdio: 'ignore' });
+      fs.writeFileSync(path.join(demoDir, 'index.ts'), 'export const v = 1;\n', 'utf8');
+      execFileSync('git', ['add', 'index.ts'], { cwd: demoDir, stdio: 'ignore' });
+      execFileSync('git', ['commit', '-m', 'init'], { cwd: demoDir, stdio: 'ignore' });
+      const demoSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: demoDir, encoding: 'utf8' }).trim();
+
       fs.writeFileSync(
         path.join(root, '.specweave', 'config.json'),
         JSON.stringify({
@@ -450,9 +459,9 @@ describe('CI and checks-receipt proof', () => {
       const proven = await runVerify(root, incId, incDir, {
         resolveOwnerProof: () => ({
           kind: 'ci-proof',
-          sha: 'deadbeef1234deadbeef1234deadbeef1234dead',
+          sha: demoSha,
           url: 'https://github.com/o/r/runs/1',
-          summary: 'GitHub CI green on deadbeef1234 (2 checks)',
+          summary: `GitHub CI green on ${demoSha.slice(0, 12)} (2 checks)`,
           checksPassed: 2,
         }),
       });
@@ -465,7 +474,7 @@ describe('CI and checks-receipt proof', () => {
       expect(proven.report.commands[0].source).toBe('config testing.ownerCommands');
       expect(proven.report.acWarnings?.some((w) => w.code === 'process-ceremony-ac' && w.acId === 'AC-02')).toBe(true);
 
-      // End-to-end strict closure gate accepts the proof-backed verify.json (with review recorded).
+      // End-to-end strict closure gate accepts the proof-backed verify.json on matching clean HEAD.
       fs.writeFileSync(
         path.join(incDir, 'reports', 'review-codex.md'),
         [
@@ -479,13 +488,26 @@ describe('CI and checks-receipt proof', () => {
       expect(gate.errors).toEqual([]);
       expect(gate.ok).toBe(true);
 
+      // Uncommitted change in owning checkout invalidates proof at closure time.
+      fs.writeFileSync(path.join(demoDir, 'index.ts'), 'export const v = 2;\n', 'utf8');
+      const dirtyGate = checkClosureGate(incDir, incId);
+      expect(dirtyGate.ok).toBe(false);
+      expect(dirtyGate.errors.some((e) => e.includes('uncommitted changes'))).toBe(true);
+
+      // Committing a new HEAD after verify also invalidates the earlier proof at closure time.
+      execFileSync('git', ['add', 'index.ts'], { cwd: demoDir, stdio: 'ignore' });
+      execFileSync('git', ['commit', '-m', 'post-verify change'], { cwd: demoDir, stdio: 'ignore' });
+      const staleHeadGate = checkClosureGate(incDir, incId);
+      expect(staleHeadGate.ok).toBe(false);
+      expect(staleHeadGate.errors.some((e) => e.includes('current HEAD is'))).toBe(true);
+
       const forcedLocal = await runVerify(root, incId, incDir, {
         ciProof: false,
         resolveOwnerProof: () => ({
           kind: 'ci-proof',
-          sha: 'deadbeef1234deadbeef1234deadbeef1234dead',
+          sha: demoSha,
           url: 'https://github.com/o/r/runs/1',
-          summary: 'GitHub CI green on deadbeef1234 (2 checks)',
+          summary: `GitHub CI green on ${demoSha.slice(0, 12)} (2 checks)`,
         }),
       });
       expect(forcedLocal.report.ok).toBe(false);
@@ -601,6 +623,58 @@ describe('CI and checks-receipt proof', () => {
       'utf8',
     );
     expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+
+    // Legacy receipts without `runCwd` must NOT act as a wildcard across subdirectories.
+    const webDir = path.join(tmpDir, 'apps', 'web');
+    fs.mkdirSync(webDir, { recursive: true });
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: true,
+        cwd: tmpDir,
+        commands: [{ cmd: 'pnpm test', exit: 0 }],
+      }),
+      'utf8',
+    );
+    // Valid for repo root itself, but refused for subdirectory `apps/web`.
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test', undefined, '.', tmpDir)?.kind).toBe(
+      'checks-receipt',
+    );
+    expect(verifyChecksReceipt(receiptPath, webDir, headSha, 'pnpm test', undefined, 'apps/web', tmpDir)).toBeUndefined();
+
+    // Legacy repo-matched receipt without `runCwd` is also refused for subdirectories.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: true,
+        repo: 'anton-abyzov/specwithcode',
+        cwd: '/tmp/other-clean-copy',
+        commands: [{ cmd: 'pnpm test', exit: 0 }],
+      }),
+      'utf8',
+    );
+    expect(
+      verifyChecksReceipt(receiptPath, webDir, headSha, 'pnpm test', 'anton-abyzov/specwithcode', 'apps/web', tmpDir),
+    ).toBeUndefined();
+
+    // Legacy receipt whose `cwd` literally equals the subdirectory passes for that subdir,
+    // and is refused for the repo root.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: true,
+        cwd: webDir,
+        commands: [{ cmd: 'pnpm test', exit: 0 }],
+      }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, webDir, headSha, 'pnpm test', undefined, 'apps/web', tmpDir)?.kind).toBe(
+      'checks-receipt',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test', undefined, '.', tmpDir)).toBeUndefined();
   });
 
   it('never steals a live PID lifecycle lock by age and serializes async callers', async () => {
