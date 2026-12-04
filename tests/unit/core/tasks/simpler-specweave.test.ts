@@ -20,6 +20,7 @@ import {
   readCiRequiredChecks,
   verifyChecksReceipt,
 } from '../../../../src/core/tasks/ci-proof.js';
+import { withIncrementLock } from '../../../../src/core/tasks/increment-lock.js';
 import { lintSpecAcs } from '../../../../src/core/tasks/spec-ac-lint.js';
 import { runVerify } from '../../../../src/core/tasks/verify-runner.js';
 
@@ -225,6 +226,47 @@ describe('CI and checks-receipt proof', () => {
     expect(
       verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test', 'other/repo'),
     ).toBeUndefined();
+
+    // Contradictory outcomes (`ok: true` with non-zero `exit`/`exitCode`) and
+    // JSON `null` / array / primitive receipts are refused without throwing.
+    fs.writeFileSync(receiptPath, 'null', 'utf8');
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+    fs.writeFileSync(receiptPath, '[]', 'utf8');
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({ sha: headSha, ok: true, exit: 1, all: true, cwd: tmpDir }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({ sha: headSha, ok: true, exitCode: 2, all: true, cwd: tmpDir }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        sha: headSha,
+        ok: true,
+        cwd: tmpDir,
+        commands: [{ command: 'pnpm test', ok: true, exitCode: 1 }],
+      }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')).toBeUndefined();
+
+    // Matching top-level single command with explicit exitCode: 0 passes.
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({ sha: headSha, ok: true, exitCode: 0, cwd: tmpDir, command: 'pnpm test' }),
+      'utf8',
+    );
+    expect(verifyChecksReceipt(receiptPath, tmpDir, headSha, 'pnpm test')?.kind).toBe('checks-receipt');
   });
 
   it('treats .specweave-only edits as clean for CI proof while rejecting dirty product files', () => {
@@ -242,8 +284,38 @@ describe('CI and checks-receipt proof', () => {
     expect(isWorkingTreeCleanForCiProof('?? untracked.ts\n')).toBe(false);
   });
 
-  it('ignores advisory checks and enforces requiredChecks when configured', () => {
+  it('fails closed without requiredChecks, ignores advisory checks, and requires positive check coverage', () => {
     const sha = 'abc1234567890abcdef1234567890abcdef12345';
+
+    // Without declared requiredChecks, even a green check + skipped suite is refused.
+    const noCoverageDeclared = evaluateGithubChecks(
+      'anton-abyzov/specwithcode',
+      sha,
+      [
+        { name: 'No assistant attribution', status: 'completed', conclusion: 'success' },
+        { name: 'PR Gate (server 1/3)', status: 'completed', conclusion: 'skipped' },
+      ],
+      undefined,
+      ['claude-review', 'E2E Live (nightly)'],
+      [],
+    );
+    expect(noCoverageDeclared).toBeUndefined();
+
+    // A skipped required check does NOT satisfy requiredChecks.
+    const skippedRequired = evaluateGithubChecks(
+      'anton-abyzov/specwithcode',
+      sha,
+      [
+        { name: 'No assistant attribution', status: 'completed', conclusion: 'success' },
+        { name: 'Unit Tests', status: 'completed', conclusion: 'skipped' },
+      ],
+      undefined,
+      ['claude-review', 'E2E Live (nightly)'],
+      ['Unit Tests'],
+    );
+    expect(skippedRequired).toBeUndefined();
+
+    // Ignores advisory failures when every required check succeeded.
     const pass = evaluateGithubChecks(
       'anton-abyzov/specwithcode',
       sha,
@@ -254,6 +326,7 @@ describe('CI and checks-receipt proof', () => {
       ],
       undefined,
       ['claude-review', 'E2E Live (nightly)'],
+      ['Unit Tests'],
     );
     expect(pass?.kind).toBe('ci-proof');
     expect(pass?.checksPassed).toBe(1);
@@ -289,28 +362,46 @@ describe('CI and checks-receipt proof', () => {
       [{ name: 'Unit Tests', status: 'completed', conclusion: 'failure' }],
       undefined,
       ['claude-review', 'E2E Live (nightly)'],
+      ['Unit Tests'],
     );
     expect(fail).toBeUndefined();
 
-    // Reads per-repo required checks from .specweave/config.json.
+    // Reads per-repo and per-command required checks from .specweave/config.json.
     fs.mkdirSync(path.join(tmpDir, '.specweave'), { recursive: true });
     fs.writeFileSync(
       path.join(tmpDir, '.specweave', 'config.json'),
       JSON.stringify({
         testing: {
           ciProofChecks: {
-            'anton-abyzov/specwithcode': ['CI / test', 'CI / typecheck'],
+            'anton-abyzov/specwithcode': {
+              'pnpm typecheck': ['PR Gate (typecheck)'],
+              '*': ['PR Gate (typecheck)', 'PR Gate (server 1/3)'],
+            },
             '*': ['test'],
           },
         },
       }),
       'utf8',
     );
-    expect(readCiRequiredChecks(tmpDir, path.join(tmpDir, 'specwithcode'), 'anton-abyzov/specwithcode')).toEqual([
-      'CI / test',
-      'CI / typecheck',
-    ]);
-    expect(readCiRequiredChecks(tmpDir, path.join(tmpDir, 'other'), 'anton-abyzov/other')).toEqual(['test']);
+    expect(
+      readCiRequiredChecks(tmpDir, path.join(tmpDir, 'specwithcode'), 'anton-abyzov/specwithcode', 'pnpm typecheck'),
+    ).toEqual(['PR Gate (typecheck)']);
+    expect(
+      readCiRequiredChecks(tmpDir, path.join(tmpDir, 'specwithcode'), 'anton-abyzov/specwithcode', 'pnpm test'),
+    ).toEqual(['PR Gate (typecheck)', 'PR Gate (server 1/3)']);
+    expect(readCiRequiredChecks(tmpDir, path.join(tmpDir, 'other'), 'anton-abyzov/other', 'npm test')).toEqual(['test']);
+  });
+
+  it('reclaims stale lifecycle locks and releases clean locks on exit', () => {
+    const lockPath = path.join(tmpDir, '.lifecycle.lock');
+    // Write a lock owned by a dead PID (99999999)
+    fs.writeFileSync(lockPath, JSON.stringify({ pid: 99999999, token: 'dead' }), 'utf8');
+    const result = withIncrementLock(tmpDir, () => {
+      expect(fs.existsSync(lockPath)).toBe(true);
+      return 'acquired';
+    });
+    expect(result).toBe('acquired');
+    expect(fs.existsSync(lockPath)).toBe(false);
   });
 
   it('skips heavy owner commands in runVerify when resolveOwnerProof proves HEAD SHA, unless ciProof is false', async () => {

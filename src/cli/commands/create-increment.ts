@@ -250,7 +250,7 @@ export async function createIncrementCommand(options: CreateIncrementOptions): P
       ...(commit.status === 'off' ? {} : { commit: { status: commit.status, sha: commit.sha, subject: commit.subject, pushed: commit.pushed } }),
     }));
   } else {
-    console.log(chalk.green(`\nIncrement created: ${finalId} (${planned ? 'planned' : 'active'})`));
+    console.log(chalk.green(`\nIncrement created: ${finalId} (${resolvedPlanned ? 'planned' : 'active'})`));
     console.log(`  Path: ${result.incrementPath}`);
     console.log(`  Files: ${result.createdFiles.join(', ')}`);
     for (const r of relations) console.log(`  ${r}`);

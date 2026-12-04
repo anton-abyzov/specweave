@@ -16,10 +16,19 @@
  */
 
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import { execFileSync } from 'child_process';
 
 export const DEFAULT_CI_IGNORE_CHECKS = ['claude-review', 'E2E Live (nightly)'];
+export const CHECKS_RECEIPT_DIR_ENV = 'SPECWITHCODE_CHECKS_RECEIPT_DIR';
+
+/** Default directory where `specweave-studio checks run` writes per-SHA receipts. */
+export function defaultChecksReceiptDir(env: NodeJS.ProcessEnv = process.env): string {
+  const override = env[CHECKS_RECEIPT_DIR_ENV]?.trim();
+  if (override) return path.resolve(override);
+  return path.join(os.homedir(), '.specwithcode', 'checks-receipts');
+}
 
 export interface ExternalCheckProof {
   kind: 'checks-receipt' | 'ci-proof';
@@ -96,30 +105,56 @@ export function readCiIgnoreChecks(projectRoot: string): string[] {
 
 /**
  * Read optional `testing.ciProofChecks` from `.specweave/config.json`.
- * Accepts either a string[] (all repos) or Record<string, string[]> keyed by
- * `owner/repo`, repo folder basename, or `*`.
+ *
+ * Accepts:
+ *   - `string[]`: required GitHub check names for all owner commands
+ *   - `Record<repoKey, string[]>`: required check names per repo (`owner/repo`,
+ *     project-relative repo path, repo basename, or `*`)
+ *   - `Record<repoKey, Record<cmd | '*', string[]>>`: required check names per
+ *     owner command inside a repo
  */
 export function readCiRequiredChecks(
   projectRoot: string,
   repoDir: string,
-  githubRepo?: string
+  githubRepo?: string,
+  cmd?: string
 ): string[] {
   const cleanList = (val: unknown): string[] =>
     Array.isArray(val)
       ? val.filter((v): v is string => typeof v === 'string' && v.trim().length > 0).map((v) => v.trim())
       : [];
+
+  const extractForCommand = (entry: unknown): string[] => {
+    if (Array.isArray(entry)) return cleanList(entry);
+    if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+      const cmdMap = entry as Record<string, unknown>;
+      const trimmedCmd = cmd?.trim();
+      if (trimmedCmd && trimmedCmd in cmdMap) {
+        return cleanList(cmdMap[trimmedCmd]);
+      }
+      if ('*' in cmdMap) {
+        return cleanList(cmdMap['*']);
+      }
+    }
+    return [];
+  };
+
   try {
     const raw = JSON.parse(fs.readFileSync(path.join(projectRoot, '.specweave', 'config.json'), 'utf-8')) as {
       testing?: { ciProofChecks?: unknown };
     };
     const configured = raw.testing?.ciProofChecks;
     if (Array.isArray(configured)) return cleanList(configured);
-    if (configured && typeof configured === 'object') {
+    if (configured && typeof configured === 'object' && !Array.isArray(configured)) {
       const map = configured as Record<string, unknown>;
-      const repoBase = path.basename(path.resolve(repoDir));
+      const resolvedRepo = path.resolve(repoDir);
+      const relRepo = path.relative(path.resolve(projectRoot), resolvedRepo).replace(/\\/g, '/');
+      const repoBase = path.basename(resolvedRepo);
       const ghBase = githubRepo ? githubRepo.split('/').pop() : undefined;
-      for (const key of [githubRepo, ghBase, repoBase, '*']) {
-        if (key && key in map) return cleanList(map[key]);
+      for (const key of [githubRepo, relRepo, ghBase, repoBase, '*']) {
+        if (key && key in map) {
+          return extractForCommand(map[key]);
+        }
       }
     }
   } catch {
@@ -166,6 +201,8 @@ function readGitRepoState(repoDir: string): GitRepoState | undefined {
 
 interface RawChecksReceipt {
   ok?: unknown;
+  passed?: unknown;
+  status?: unknown;
   exit?: unknown;
   exitCode?: unknown;
   sha?: unknown;
@@ -176,8 +213,59 @@ interface RawChecksReceipt {
   repo?: unknown;
   all?: unknown;
   kind?: unknown;
+  cmd?: unknown;
+  command?: unknown;
   commands?: unknown;
   url?: unknown;
+}
+
+const PASSING_STATUS_VALUES = new Set(['pass', 'passed', 'success', 'ok']);
+
+/**
+ * Strictly verify an outcome object. Rejects any failure or contradictory
+ * signal (e.g. `{ ok: true, exit: 1 }` or invalid field types) and requires
+ * an explicit passing signal unless `allowOmitted` is true and no outcome
+ * fields are present.
+ */
+function isExplicitSuccessOutcome(
+  obj: Record<string, unknown>,
+  allowOmitted = false
+): boolean {
+  let sawField = false;
+  let sawPass = false;
+
+  if (obj.ok !== undefined) {
+    sawField = true;
+    if (typeof obj.ok !== 'boolean' || obj.ok !== true) return false;
+    sawPass = true;
+  }
+  if (obj.passed !== undefined) {
+    sawField = true;
+    if (typeof obj.passed !== 'boolean' || obj.passed !== true) return false;
+    sawPass = true;
+  }
+  if (obj.exit !== undefined) {
+    sawField = true;
+    if (typeof obj.exit !== 'number' || !Number.isFinite(obj.exit) || obj.exit !== 0) return false;
+    sawPass = true;
+  }
+  if (obj.exitCode !== undefined) {
+    sawField = true;
+    if (typeof obj.exitCode !== 'number' || !Number.isFinite(obj.exitCode) || obj.exitCode !== 0) {
+      return false;
+    }
+    sawPass = true;
+  }
+  if (obj.status !== undefined) {
+    sawField = true;
+    if (typeof obj.status !== 'string' || !PASSING_STATUS_VALUES.has(obj.status.trim().toLowerCase())) {
+      return false;
+    }
+    sawPass = true;
+  }
+
+  if (!sawField) return allowOmitted;
+  return sawPass;
 }
 
 /** Validate a checks-run JSON receipt against a clean repo HEAD. */
@@ -189,12 +277,15 @@ export function verifyChecksReceipt(
   githubRepo?: string
 ): ExternalCheckProof | undefined {
   if (!fs.existsSync(receiptFile)) return undefined;
-  let data: RawChecksReceipt;
+  let parsed: unknown;
   try {
-    data = JSON.parse(fs.readFileSync(receiptFile, 'utf-8')) as RawChecksReceipt;
+    parsed = JSON.parse(fs.readFileSync(receiptFile, 'utf-8'));
   } catch {
     return undefined;
   }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return undefined;
+  const data = parsed as RawChecksReceipt;
+
   const receiptSha =
     (typeof data.sha === 'string' && data.sha.trim()) ||
     (typeof data.headSha === 'string' && data.headSha.trim()) ||
@@ -202,11 +293,7 @@ export function verifyChecksReceipt(
     '';
   if (!receiptSha || receiptSha.toLowerCase() !== headSha.toLowerCase()) return undefined;
 
-  const passed =
-    data.ok === true ||
-    data.exit === 0 ||
-    data.exitCode === 0;
-  if (!passed) return undefined;
+  if (!isExplicitSuccessOutcome(data as Record<string, unknown>, false)) return undefined;
 
   const receiptCwd =
     (typeof data.cwd === 'string' && data.cwd.trim()) ||
@@ -232,20 +319,35 @@ export function verifyChecksReceipt(
   if (receiptRepo && githubRepo && !repoMatches) return undefined;
   if (!cwdMatches && !repoMatches) return undefined;
 
-  // Require explicit coverage: either `all: true` or a matching command entry.
+  // Require explicit coverage: `all: true`, a matching top-level command, or a
+  // matching passing entry in `commands`.
+  const targetCmd = cmd.trim();
   if (data.all !== true) {
-    if (!Array.isArray(data.commands) || data.commands.length === 0) return undefined;
-    const covered = data.commands.some((entry) => {
-      if (typeof entry === 'string') return entry.trim() === cmd.trim();
-      if (entry && typeof entry === 'object') {
-        const obj = entry as { cmd?: unknown; command?: unknown; exit?: unknown; ok?: unknown };
-        const entryCmd = typeof obj.cmd === 'string' ? obj.cmd : typeof obj.command === 'string' ? obj.command : '';
-        const entryOk = obj.exit === 0 || obj.ok === true || (obj.exit === undefined && obj.ok === undefined);
-        return entryCmd.trim() === cmd.trim() && entryOk;
-      }
-      return false;
-    });
-    if (!covered) return undefined;
+    const topCmd =
+      (typeof data.cmd === 'string' && data.cmd.trim()) ||
+      (typeof data.command === 'string' && data.command.trim()) ||
+      '';
+    const coveredByTop = Boolean(topCmd && topCmd === targetCmd);
+    const coveredByList =
+      Array.isArray(data.commands) &&
+      data.commands.some((entry) => {
+        if (typeof entry === 'string') return entry.trim() === targetCmd;
+        if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+          const obj = entry as Record<string, unknown>;
+          const entryCmd =
+            typeof obj.cmd === 'string'
+              ? obj.cmd
+              : typeof obj.command === 'string'
+                ? obj.command
+                : Array.isArray(obj.argv)
+                  ? obj.argv.filter((a): a is string => typeof a === 'string').join(' ')
+                  : '';
+          if (entryCmd.trim() !== targetCmd) return false;
+          return isExplicitSuccessOutcome(obj, true);
+        }
+        return false;
+      });
+    if (!coveredByTop && !coveredByList) return undefined;
   }
 
   return {
@@ -272,6 +374,9 @@ export interface GithubCommitStatus {
 
 /**
  * Evaluate GitHub check-runs and commit statuses for a SHA.
+ * Requires explicit positive coverage (`requiredChecks.length > 0`) so an
+ * unrelated green check (plus skipped test suites) can never falsely satisfy
+ * an owner command. Every required check must complete with `success`.
  * Exported for deterministic unit testing without hitting the network.
  */
 export function evaluateGithubChecks(
@@ -282,6 +387,11 @@ export function evaluateGithubChecks(
   ignoreChecks: string[] = DEFAULT_CI_IGNORE_CHECKS,
   requiredChecks: string[] = []
 ): ExternalCheckProof | undefined {
+  const normalizedRequired = requiredChecks
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+  if (normalizedRequired.length === 0) return undefined;
+
   const ignoreSet = new Set(ignoreChecks.map((s) => s.trim().toLowerCase()));
   const relevantRuns = checkRuns.filter((r) => !ignoreSet.has((r.name ?? '').trim().toLowerCase()));
   const relevantStatuses = (commitStatus?.statuses ?? []).filter(
@@ -321,8 +431,8 @@ export function evaluateGithubChecks(
 
   if (passedCount === 0) return undefined;
 
-  for (const required of requiredChecks) {
-    if (!succeededNames.has(required.trim().toLowerCase())) return undefined;
+  for (const required of normalizedRequired) {
+    if (!succeededNames.has(required.toLowerCase())) return undefined;
   }
 
   const url = firstUrl ?? `https://github.com/${repo}/commit/${sha}/checks`;
@@ -401,6 +511,7 @@ export function createOwnerProofResolver(): (input: OwnerProofInput) => External
       input.checksReceiptPath ? path.resolve(input.checksReceiptPath) : undefined,
       path.join(input.incrementDir, 'reports', 'checks-receipt.json'),
       path.join(resolvedDir, '.specweave', 'checks-receipt.json'),
+      path.join(defaultChecksReceiptDir(), `${state.headSha}.json`),
     ].filter((p): p is string => Boolean(p));
 
     for (const receiptFile of candidateReceipts) {
@@ -414,11 +525,13 @@ export function createOwnerProofResolver(): (input: OwnerProofInput) => External
       if (proof) return proof;
     }
 
-    // 2. Green GitHub CI on the clean HEAD SHA
+    // 2. Green GitHub CI on the clean HEAD SHA (requires explicit check coverage)
     if (!state.githubRepo) return undefined;
     const ignoreChecks = input.ignoreChecks ?? readCiIgnoreChecks(input.projectRoot);
     const requiredChecks =
-      input.requiredChecks ?? readCiRequiredChecks(input.projectRoot, resolvedDir, state.githubRepo);
+      input.requiredChecks ??
+      readCiRequiredChecks(input.projectRoot, resolvedDir, state.githubRepo, input.cmd);
+    if (requiredChecks.length === 0) return undefined;
     const cacheKey = `${state.githubRepo}@${state.headSha}:${requiredChecks.join(',')}`;
     if (!ciProofCache.has(cacheKey)) {
       ciProofCache.set(

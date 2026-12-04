@@ -16,6 +16,7 @@ import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
 import { readStrictClose } from '../tasks/strict-close.js';
 import { resolveIncrementId } from '../../utils/resolve-increment-id.js';
 import { hasTaskWorkEvents } from '../tasks/ledger.js';
+import { withIncrementLock } from '../tasks/increment-lock.js';
 
 /**
  * Expand a bare 4-digit id (`0001`) to the folder name (`0001-add-login`).
@@ -68,151 +69,164 @@ export interface StatusOptions {
  */
 export async function pauseIncrement(options: PauseOptions): Promise<void> {
   const { reason, force } = options;
-  const incrementId = expandIncrementId(options.incrementId);
+  const rootDir = resolveEffectiveRoot();
+  const incrementId = expandIncrementId(options.incrementId, rootDir);
+  const incrementDir = nodePath.join(rootDir, '.specweave', 'increments', incrementId);
 
   console.log(chalk.blue(`\n⏸️  Pausing increment ${incrementId}...\n`));
 
+  let exitCode = 0;
   try {
-    // Check if increment exists
-    const metadata = MetadataManager.read(incrementId);
+    const run = () => {
+      const metadata = MetadataManager.read(incrementId);
 
-    // Validate can pause
-    if (metadata.status === IncrementStatus.PAUSED) {
-      if (!force) {
-        console.log(chalk.yellow(`⚠️  Increment ${incrementId} is already paused`));
-        console.log(chalk.gray(`   Previous reason: ${metadata.pausedReason}`));
-        console.log(chalk.gray(`   Paused at: ${metadata.pausedAt}`));
-        console.log(chalk.gray(`\n   Use --force to update the reason`));
+      if (metadata.status === IncrementStatus.PAUSED) {
+        if (!force) {
+          console.log(chalk.yellow(`⚠️  Increment ${incrementId} is already paused`));
+          console.log(chalk.gray(`   Previous reason: ${metadata.pausedReason}`));
+          console.log(chalk.gray(`   Paused at: ${metadata.pausedAt}`));
+          console.log(chalk.gray(`\n   Use --force to update the reason`));
+          return;
+        }
+      } else if (metadata.status !== IncrementStatus.ACTIVE) {
+        console.log(chalk.red(`❌ Cannot pause increment ${incrementId}`));
+        console.log(chalk.gray(`   Current status: ${metadata.status}`));
+        console.log(chalk.gray(`   Only active increments can be paused`));
+        if (metadata.status === IncrementStatus.ABANDONED) {
+          console.log(chalk.gray(`\n   💡 Resume it first: specweave resume ${incrementId}`));
+        }
+        exitCode = 1;
         return;
       }
-    } else if (metadata.status !== IncrementStatus.ACTIVE) {
-      console.log(chalk.red(`❌ Cannot pause increment ${incrementId}`));
-      console.log(chalk.gray(`   Current status: ${metadata.status}`));
-      console.log(chalk.gray(`   Only active increments can be paused`));
-      if (metadata.status === IncrementStatus.ABANDONED) {
-        console.log(chalk.gray(`\n   💡 Resume it first: specweave resume ${incrementId}`));
-      }
-      process.exit(1);
-    }
 
-    // Prompt for reason if not provided
-    const pauseReason = reason || 'No reason provided';
+      const pauseReason = reason || 'No reason provided';
+      MetadataManager.updateStatus(incrementId, IncrementStatus.PAUSED, pauseReason);
 
-    // Update status
-    MetadataManager.updateStatus(incrementId, IncrementStatus.PAUSED, pauseReason);
-
-    // Success message
-    console.log(chalk.green(`✅ Increment ${incrementId} paused`));
-    console.log(chalk.gray(`📝 Reason: ${pauseReason}`));
-    console.log(chalk.gray(`⏸️  No longer counts toward active limit`));
-    console.log(chalk.gray(`\n💡 Resume with: specweave resume ${incrementId}\n`));
-
+      console.log(chalk.green(`✅ Increment ${incrementId} paused`));
+      console.log(chalk.gray(`📝 Reason: ${pauseReason}`));
+      console.log(chalk.gray(`⏸️  No longer counts toward active limit`));
+      console.log(chalk.gray(`\n💡 Resume with: specweave resume ${incrementId}\n`));
+    };
+    if (fs.existsSync(incrementDir)) withIncrementLock(incrementDir, run);
+    else run();
   } catch (error) {
     console.log(chalk.red(`\n❌ Failed to pause increment: ${error instanceof Error ? error.message : String(error)}\n`));
-    process.exit(1);
+    exitCode = 1;
   }
+  if (exitCode !== 0) process.exit(exitCode);
 }
 
 /**
  * Resume a paused or abandoned increment
  */
 export async function resumeIncrement(options: ResumeOptions): Promise<void> {
-  const incrementId = expandIncrementId(options.incrementId);
+  const rootDir = resolveEffectiveRoot();
+  const incrementId = expandIncrementId(options.incrementId, rootDir);
+  const incrementDir = nodePath.join(rootDir, '.specweave', 'increments', incrementId);
 
   console.log(chalk.blue(`\n▶️  Resuming increment ${incrementId}...\n`));
 
+  let exitCode = 0;
   try {
-    // Check if increment exists
-    const metadata = MetadataManager.read(incrementId);
+    const run = () => {
+      const metadata = MetadataManager.read(incrementId);
 
-    // Validate can resume
-    if (metadata.status === IncrementStatus.ACTIVE) {
-      console.log(chalk.yellow(`⚠️  Increment ${incrementId} is already active`));
-      console.log(chalk.gray(`   Nothing to resume\n`));
-      return;
-    }
+      if (metadata.status === IncrementStatus.ACTIVE) {
+        console.log(chalk.yellow(`⚠️  Increment ${incrementId} is already active`));
+        console.log(chalk.gray(`   Nothing to resume\n`));
+        return;
+      }
 
-    if (metadata.status === IncrementStatus.COMPLETED) {
-      console.log(chalk.red(`❌ Cannot resume increment ${incrementId}`));
-      console.log(chalk.gray(`   Status: completed`));
-      console.log(chalk.gray(`   Completed increments cannot be resumed\n`));
-      process.exit(1);
-    }
+      if (metadata.status === IncrementStatus.COMPLETED) {
+        console.log(chalk.red(`❌ Cannot resume increment ${incrementId}`));
+        console.log(chalk.gray(`   Status: completed`));
+        console.log(chalk.gray(`   Completed increments cannot be resumed\n`));
+        exitCode = 1;
+        return;
+      }
 
-    const RESUMABLE = [
-      IncrementStatus.PAUSED,
-      IncrementStatus.ABANDONED,
-      // A never-started increment resumes too: `resume` is how the docs tell
-      // you to get back to work, and refusing here left `planned` increments
-      // with no CLI path to `active` at all.
-      IncrementStatus.PLANNED,
-      IncrementStatus.BACKLOG,
-    ];
-    if (!RESUMABLE.includes(metadata.status)) {
-      console.log(chalk.red(`❌ Cannot resume increment ${incrementId}`));
-      console.log(chalk.gray(`   Current status: ${metadata.status}`));
-      console.log(chalk.gray(`   Resumable statuses: ${RESUMABLE.join(', ')}\n`));
-      process.exit(1);
-    }
+      const RESUMABLE = [
+        IncrementStatus.PAUSED,
+        IncrementStatus.ABANDONED,
+        IncrementStatus.PLANNED,
+        IncrementStatus.BACKLOG,
+      ];
+      if (!RESUMABLE.includes(metadata.status)) {
+        console.log(chalk.red(`❌ Cannot resume increment ${incrementId}`));
+        console.log(chalk.gray(`   Current status: ${metadata.status}`));
+        console.log(chalk.gray(`   Resumable statuses: ${RESUMABLE.join(', ')}\n`));
+        exitCode = 1;
+        return;
+      }
 
-    // Update status
-    MetadataManager.updateStatus(incrementId, IncrementStatus.ACTIVE);
+      MetadataManager.updateStatus(incrementId, IncrementStatus.ACTIVE);
 
-    // Success message
-    console.log(chalk.green(`✅ Increment ${incrementId} resumed`));
-    console.log(chalk.gray(`▶️  Now counts as active`));
+      console.log(chalk.green(`✅ Increment ${incrementId} resumed`));
+      console.log(chalk.gray(`▶️  Now counts as active`));
 
-    if (metadata.status === IncrementStatus.PAUSED) {
-      console.log(chalk.gray(`📝 Was paused for: ${metadata.pausedReason}`));
-    } else if (metadata.status === IncrementStatus.ABANDONED) {
-      console.log(chalk.gray(`📝 Was abandoned for: ${metadata.abandonedReason}`));
-    }
+      if (metadata.status === IncrementStatus.PAUSED) {
+        console.log(chalk.gray(`📝 Was paused for: ${metadata.pausedReason}`));
+      } else if (metadata.status === IncrementStatus.ABANDONED) {
+        console.log(chalk.gray(`📝 Was abandoned for: ${metadata.abandonedReason}`));
+      }
 
-    console.log(chalk.gray(`\n💡 Continue work with: specweave task next ${incrementId}  (Claude Code: /sw:do)\n`));
-
+      console.log(chalk.gray(`\n💡 Continue work with: specweave task next ${incrementId}  (Claude Code: /sw:do)\n`));
+    };
+    if (fs.existsSync(incrementDir)) withIncrementLock(incrementDir, run);
+    else run();
   } catch (error) {
     console.log(chalk.red(`\n❌ Failed to resume increment: ${error instanceof Error ? error.message : String(error)}\n`));
-    process.exit(1);
+    exitCode = 1;
   }
+  if (exitCode !== 0) process.exit(exitCode);
 }
 
 /**
  * Start an increment: `planned`/`backlog`/`paused` → `active`.
  *
  * The 2.0 loop resolves the single ACTIVE increment for `task`, `verify` and
- * `handoff`. `create-increment` already creates in `active`; this is the
- * explicit CLI transition for `--planned` (backlog) increments, for imported
- * ones, and for 1.x increments still carrying `planning`. Idempotent.
+ * `handoff`. `create-increment` creates in `planned` by default; `start`
+ * explicitly activates it (also done automatically on first `task claim`).
+ * Idempotent.
  */
 export async function startIncrement(options: ResumeOptions): Promise<void> {
-  const incrementId = expandIncrementId(options.incrementId);
+  const rootDir = resolveEffectiveRoot();
+  const incrementId = expandIncrementId(options.incrementId, rootDir);
+  const incrementDir = nodePath.join(rootDir, '.specweave', 'increments', incrementId);
 
+  let exitCode = 0;
   try {
-    const metadata = MetadataManager.read(incrementId);
+    const run = () => {
+      const metadata = MetadataManager.read(incrementId);
 
-    if (metadata.status === IncrementStatus.ACTIVE) {
-      console.log(chalk.gray(`Increment ${incrementId} is already active`));
-      return;
-    }
-
-    const STARTABLE = [IncrementStatus.PLANNED, IncrementStatus.BACKLOG, IncrementStatus.PAUSED];
-    if (!STARTABLE.includes(metadata.status)) {
-      console.log(chalk.red(`❌ Cannot start increment ${incrementId}`));
-      console.log(chalk.gray(`   Current status: ${metadata.status}`));
-      console.log(chalk.gray(`   Startable statuses: ${STARTABLE.join(', ')}`));
-      if (metadata.status === IncrementStatus.ABANDONED) {
-        console.log(chalk.gray(`\n   💡 Bring it back first: specweave resume ${incrementId}`));
+      if (metadata.status === IncrementStatus.ACTIVE) {
+        console.log(chalk.gray(`Increment ${incrementId} is already active`));
+        return;
       }
-      process.exit(1);
-    }
 
-    MetadataManager.updateStatus(incrementId, IncrementStatus.ACTIVE);
-    console.log(chalk.green(`✅ Increment ${incrementId} started (${metadata.status} → active)`));
-    console.log(chalk.gray(`\n💡 Next: specweave task next\n`));
+      const STARTABLE = [IncrementStatus.PLANNED, IncrementStatus.BACKLOG, IncrementStatus.PAUSED];
+      if (!STARTABLE.includes(metadata.status)) {
+        console.log(chalk.red(`❌ Cannot start increment ${incrementId}`));
+        console.log(chalk.gray(`   Current status: ${metadata.status}`));
+        console.log(chalk.gray(`   Startable statuses: ${STARTABLE.join(', ')}`));
+        if (metadata.status === IncrementStatus.ABANDONED) {
+          console.log(chalk.gray(`\n   💡 Bring it back first: specweave resume ${incrementId}`));
+        }
+        exitCode = 1;
+        return;
+      }
+
+      MetadataManager.updateStatus(incrementId, IncrementStatus.ACTIVE);
+      console.log(chalk.green(`✅ Increment ${incrementId} started (${metadata.status} → active)`));
+      console.log(chalk.gray(`\n💡 Next: specweave task next\n`));
+    };
+    if (fs.existsSync(incrementDir)) withIncrementLock(incrementDir, run);
+    else run();
   } catch (error) {
     console.log(chalk.red(`\n❌ Failed to start increment: ${error instanceof Error ? error.message : String(error)}\n`));
-    process.exit(1);
+    exitCode = 1;
   }
+  if (exitCode !== 0) process.exit(exitCode);
 }
 
 /**
@@ -224,37 +238,46 @@ export async function startIncrement(options: ResumeOptions): Promise<void> {
 export async function planIncrement(options: PlanOptions): Promise<void> {
   const rootDir = options.projectRoot ?? resolveEffectiveRoot();
   const incrementId = expandIncrementId(options.incrementId, rootDir);
+  const incrementDir = nodePath.join(rootDir, '.specweave', 'increments', incrementId);
+
+  let exitCode = 0;
   try {
-    const metadata = MetadataManager.read(incrementId, rootDir);
-    if (metadata.status === IncrementStatus.PLANNED) {
-      console.log(chalk.yellow(`ℹ️  Increment ${incrementId} is already planned`));
-      return;
-    }
-    if (
-      metadata.status !== IncrementStatus.ACTIVE &&
-      metadata.status !== IncrementStatus.PAUSED &&
-      metadata.status !== IncrementStatus.BACKLOG
-    ) {
-      console.log(chalk.red(`❌ Cannot move ${incrementId} to planned from status "${metadata.status}"`));
-      if (metadata.status === IncrementStatus.COMPLETED) {
-        console.log(chalk.gray(`   Use \`specweave reopen ${incrementId} --reason "..." --workspace <path>\` for completed increments.`));
+    const run = () => {
+      const metadata = MetadataManager.read(incrementId, rootDir);
+      if (metadata.status === IncrementStatus.PLANNED) {
+        console.log(chalk.yellow(`ℹ️  Increment ${incrementId} is already planned`));
+        return;
       }
-      process.exit(1);
-    }
+      if (
+        metadata.status !== IncrementStatus.ACTIVE &&
+        metadata.status !== IncrementStatus.PAUSED &&
+        metadata.status !== IncrementStatus.BACKLOG
+      ) {
+        console.log(chalk.red(`❌ Cannot move ${incrementId} to planned from status "${metadata.status}"`));
+        if (metadata.status === IncrementStatus.COMPLETED) {
+          console.log(chalk.gray(`   Use \`specweave reopen ${incrementId} --reason "..." --workspace <path>\` for completed increments.`));
+        }
+        exitCode = 1;
+        return;
+      }
 
-    const incrementDir = nodePath.join(rootDir, '.specweave', 'increments', incrementId);
-    if (hasTaskWorkEvents(incrementDir)) {
-      console.log(chalk.red(`❌ Cannot move ${incrementId} back to planned: ledger.jsonl already has task work events`));
-      console.log(chalk.gray(`   Use \`specweave pause ${incrementId} --reason "..."\` to park in-flight work.`));
-      process.exit(1);
-    }
+      if (hasTaskWorkEvents(incrementDir)) {
+        console.log(chalk.red(`❌ Cannot move ${incrementId} back to planned: ledger.jsonl already has task work events`));
+        console.log(chalk.gray(`   Use \`specweave pause ${incrementId} --reason "..."\` to park in-flight work.`));
+        exitCode = 1;
+        return;
+      }
 
-    MetadataManager.updateStatus(incrementId, IncrementStatus.PLANNED, options.reason, rootDir);
-    console.log(chalk.green(`✅ Increment ${incrementId} moved to planned (${metadata.status} → planned)`));
+      MetadataManager.updateStatus(incrementId, IncrementStatus.PLANNED, options.reason, rootDir);
+      console.log(chalk.green(`✅ Increment ${incrementId} moved to planned (${metadata.status} → planned)`));
+    };
+    if (fs.existsSync(incrementDir)) withIncrementLock(incrementDir, run);
+    else run();
   } catch (error) {
     console.log(chalk.red(`\n❌ Failed to move increment to planned: ${error instanceof Error ? error.message : String(error)}\n`));
-    process.exit(1);
+    exitCode = 1;
   }
+  if (exitCode !== 0) process.exit(exitCode);
 }
 
 /**
