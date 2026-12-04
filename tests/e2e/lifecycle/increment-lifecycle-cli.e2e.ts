@@ -123,8 +123,8 @@ describe.skipIf(!distBuilt)('2.0 increment lifecycle through the CLI', () => {
 
     afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
 
-    it('creates the increment in a status the loop can resolve', () => {
-      expect(readStatus(incDir)).toBe('active');
+    it('creates the increment in planned status and resolves it in the loop', () => {
+      expect(readStatus(incDir)).toBe('planned');
     });
 
     it('never writes a status outside the 2.0 vocabulary', () => {
@@ -144,6 +144,7 @@ describe.skipIf(!distBuilt)('2.0 increment lifecycle through the CLI', () => {
     it('runs claim → done → verify → complete without touching metadata.json', async () => {
       const claim = await sw(root, ['task', 'claim', 'T-01']);
       expect(claim.code, claim.out).toBe(0);
+      expect(readStatus(incDir)).toBe('active');
 
       const done = await sw(root, ['task', 'done', 'T-01', '--run', 'node -e "process.exit(0)"']);
       expect(done.code, done.out).toBe(0);
