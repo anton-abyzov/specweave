@@ -39,7 +39,7 @@ Sheets, whiteboards, forms, docs and designs are built in and kept on an Artifac
 
 ## Where the others are ahead
 
-Community size, by a wide margin: SpecWithCode had 29 GitHub stars on December 4, 2026. SpecWithCode also has no Intel Mac build, no hosted web app, no issue list and no thread or worktree commands in its CLI. Each page names what its product does better, with sources.
+Community size: SpecWithCode had 29 GitHub stars on December 4, 2026, and each page gives the other product's count on that date with its source. SpecWithCode also has no Intel Mac build, no hosted web app, no issue list and no thread or worktree commands in its CLI. Each page names what its product does better, with sources.
 
 ## Try it
 

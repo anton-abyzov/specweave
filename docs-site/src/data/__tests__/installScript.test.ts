@@ -8,9 +8,11 @@ import {afterEach, describe, expect, it} from 'vitest';
 
 /*
   static/code/install.sh is the one-line install: specwithcode.com/install.sh.
-  It is run here against a fake release folder and never reaches the network, the real
-  Applications folder or `open`: every case is a dry run or stops before the app is opened.
+  It is run here in its test mode against a fake release folder and never reaches the network or
+  the real Applications folder. `open`, `codesign` and `gpg` are stand-ins on PATH where a case
+  gets that far, so the script's own decisions are tested, not Apple's or GnuPG's.
 */
+const releaseKey = 'B10CBBD0F4893ACD3FF6F256563A3A098EE4C0D7';
 const script = path.resolve(__dirname, '../../../static/code/install.sh');
 const posix = process.platform !== 'win32';
 const temps: string[] = [];
@@ -29,12 +31,39 @@ function run(args: string[], env: Record<string, string>) {
       PATH: process.env.PATH ?? '',
       HOME: empty,
       TMPDIR: empty,
+      SPECWITHCODE_INSTALL_TEST: '1',
       SPECWITHCODE_APP_DIRS: path.join(empty, 'no-apps'),
       SPECWITHCODE_RELEASE_BASE_URL: 'https://example.invalid/download',
       ...env,
     },
   });
   return {status: result.status, text: `${result.stdout}${result.stderr}`, home: empty};
+}
+
+/** A folder of stand-in commands to put first on PATH. */
+function stubs(commands: Record<string, string>): string {
+  const dir = temp();
+  for (const [name, body] of Object.entries(commands)) {
+    fs.writeFileSync(path.join(dir, name), `#!/bin/sh\n${body}\n`, {mode: 0o755});
+  }
+  return `${dir}:${process.env.PATH ?? ''}`;
+}
+
+const fakeGpg = `case " $* " in
+  *" --import "*) exit 0 ;;
+  *" --fingerprint "*) printf 'pub:-:255:22:563A3A098EE4C0D7:0:::-:::scESC:\\nfpr:::::::::%s:\\n' "$FAKE_GPG_FPR" ;;
+  *" --verify "*) [ "$FAKE_GPG_VALID" = 1 ] && echo "[GNUPG:] VALIDSIG $FAKE_GPG_FPR 2026-12-04" ;;
+esac
+exit 0`;
+
+function linuxRelease(inner: string): string {
+  const release = temp();
+  fs.writeFileSync(path.join(release, 'install.sh'), inner);
+  const sum = createHash('sha256').update(inner).digest('hex');
+  fs.writeFileSync(path.join(release, 'SHA256SUMS'), `${sum}  install.sh\n`);
+  fs.writeFileSync(path.join(release, 'SHA256SUMS.asc'), 'signature');
+  fs.writeFileSync(path.join(release, 'specwithcode-release-key.asc'), 'key');
+  return release;
 }
 
 afterEach(() => {
@@ -112,12 +141,16 @@ describe.runIf(posix)('specwithcode.com/install.sh', () => {
   });
 
   it('runs the release installer on Linux only when its checksum matches, passing options on', () => {
-    const release = temp();
     const inner = '#!/bin/bash\necho "inner installer ran with: $*"\n';
-    fs.writeFileSync(path.join(release, 'install.sh'), inner);
-    const sum = createHash('sha256').update(inner).digest('hex');
-    fs.writeFileSync(path.join(release, 'SHA256SUMS'), `${sum}  install.sh\n`);
-    const env = {SPECWITHCODE_INSTALL_OS: 'Linux', SPECWITHCODE_INSTALL_ARCH: 'x86_64', SPECWITHCODE_RELEASE_BASE_URL: pathToFileURL(release).href};
+    const release = linuxRelease(inner);
+    const env = {
+      SPECWITHCODE_INSTALL_OS: 'Linux',
+      SPECWITHCODE_INSTALL_ARCH: 'x86_64',
+      SPECWITHCODE_RELEASE_BASE_URL: pathToFileURL(release).href,
+      PATH: stubs({gpg: fakeGpg}),
+      FAKE_GPG_FPR: releaseKey,
+      FAKE_GPG_VALID: '1',
+    };
     const good = run(['--no-service'], env);
     expect(good.status).toBe(0);
     expect(good.text).toContain('inner installer ran with: --no-service');
@@ -126,6 +159,71 @@ describe.runIf(posix)('specwithcode.com/install.sh', () => {
     const bad = run([], env);
     expect(bad.status).toBe(1);
     expect(bad.text).not.toContain('inner installer ran');
+  });
+
+  it('runs nothing on Linux when SHA256SUMS is not signed by the pinned release key', () => {
+    const release = linuxRelease('#!/bin/bash\necho "inner installer ran"\n');
+    const env = {
+      SPECWITHCODE_INSTALL_OS: 'Linux',
+      SPECWITHCODE_INSTALL_ARCH: 'x86_64',
+      SPECWITHCODE_RELEASE_BASE_URL: pathToFileURL(release).href,
+      PATH: stubs({gpg: fakeGpg}),
+    };
+    const otherKey = run([], {...env, FAKE_GPG_FPR: 'A'.repeat(40), FAKE_GPG_VALID: '1'});
+    expect(otherKey.status).toBe(1);
+    expect(otherKey.text).toContain("the release key is not SpecWithCode's");
+    expect(otherKey.text).not.toContain('inner installer ran');
+
+    const badSignature = run([], {...env, FAKE_GPG_FPR: releaseKey, FAKE_GPG_VALID: '0'});
+    expect(badSignature.status).toBe(1);
+    expect(badSignature.text).toContain("not signed by SpecWithCode's release key");
+    expect(badSignature.text).not.toContain('inner installer ran');
+
+    fs.rmSync(path.join(release, 'SHA256SUMS.asc'));
+    const noSignature = run([], {...env, FAKE_GPG_FPR: releaseKey, FAKE_GPG_VALID: '1'});
+    expect(noSignature.status).toBe(1);
+    expect(noSignature.text).not.toContain('inner installer ran');
+  });
+
+  it('opens an installed copy only when it is signed by the SpecWithCode team', () => {
+    const apps = temp();
+    const app = path.join(apps, 'SpecWithCode.app');
+    fs.mkdirSync(app);
+    const opened = path.join(temp(), 'opened');
+    const codesign = `case "$1" in
+  --verify) exit 0 ;;
+  -dv) echo "TeamIdentifier=$FAKE_TEAM" >&2 ;;
+esac`;
+    const env = {
+      SPECWITHCODE_INSTALL_OS: 'Darwin',
+      SPECWITHCODE_INSTALL_ARCH: 'arm64',
+      SPECWITHCODE_APP_DIRS: apps,
+      PATH: stubs({codesign, open: `echo "$1" > "${opened}"`}),
+    };
+    const other = run([], {...env, FAKE_TEAM: 'SOMEONEELSE'});
+    expect(other.status).toBe(1);
+    expect(other.text).toContain('Nothing was opened');
+    expect(fs.existsSync(opened)).toBe(false);
+
+    const ours = run([], {...env, FAKE_TEAM: 'NMCB2JZ7QG'});
+    expect(ours.status).toBe(0);
+    expect(fs.readFileSync(opened, 'utf8').trim()).toBe(app);
+
+    const failing = run([], {...env, FAKE_TEAM: 'NMCB2JZ7QG', PATH: stubs({codesign, open: 'exit 1'})});
+    expect(failing.status).toBe(1);
+    expect(failing.text).toContain('could not open');
+  });
+
+  it('ignores the test settings outside test mode', () => {
+    const release = linuxRelease('#!/bin/bash\necho "inner installer ran"\n');
+    const {status, text} = run([], {
+      SPECWITHCODE_INSTALL_TEST: '',
+      SPECWITHCODE_INSTALL_OS: 'Linux',
+      SPECWITHCODE_RELEASE_BASE_URL: pathToFileURL(release).href,
+    });
+    expect(status).toBe(1);
+    expect(text).toContain('must start with https://');
+    expect(text).not.toContain('inner installer ran');
   });
 
   it('points Windows and other systems at the download page', () => {

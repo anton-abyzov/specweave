@@ -22,7 +22,7 @@ description: "SpecWithCode compared with OpenAI's Codex app in the ChatGPT deskt
 
 ## In short
 
-The Codex app is OpenAI's own coding agent inside the ChatGPT desktop app, with [worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees) that let several chats run in one project, subagents, `/review` ([code review](https://learn.chatgpt.com/docs/code-review)), cloud tasks, a phone client and automations. OpenAI includes it in the ChatGPT Free, Go, Plus, Pro, Business, Edu and Enterprise plans. It runs OpenAI's agent. SpecWithCode is a free, MIT-licensed desktop app that puts several vendors' agents (Codex, Claude Code, GitHub Copilot, Cursor, OpenCode and more) in one window, with a standing coordinator per project. Pick the Codex app if Codex is the only agent you use; look at SpecWithCode if you pay for more than one vendor's plan and want them in one place.
+The Codex app is OpenAI's own coding agent inside the ChatGPT desktop app, with [worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees) that let several chats run in one project, [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), `/review` ([code review](https://learn.chatgpt.com/docs/code-review)), [cloud tasks](https://learn.chatgpt.com/docs/cloud), a [phone client](https://learn.chatgpt.com/docs/remote-connections) and [automations](https://learn.chatgpt.com/docs/automations). OpenAI includes it in the ChatGPT Free, Go, Plus, Pro, Business, Edu and Enterprise plans ([pricing](https://learn.chatgpt.com/docs/pricing)). It runs OpenAI's agent ([app docs](https://learn.chatgpt.com/docs/app)). SpecWithCode is a free, MIT-licensed desktop app that puts several vendors' agents (Codex, Claude Code, GitHub Copilot, Cursor, OpenCode and more) in one window, with a standing coordinator per project. Pick the Codex app if Codex is the only agent you use; look at SpecWithCode if you pay for more than one vendor's plan and want them in one place.
 
 ## At a glance
 
@@ -49,7 +49,7 @@ The Codex app is OpenAI's own coding agent inside the ChatGPT desktop app, with 
 
 ## Where SpecWithCode is the better pick
 
-- **Several vendors in one window.** Codex, Claude Code, GitHub Copilot, Cursor, OpenCode and other agents sit side by side, each signed in with its own plan. The Codex app runs OpenAI's agent.
+- **Several vendors in one window.** Codex, Claude Code, GitHub Copilot, Cursor, OpenCode and other agents sit side by side, each signed in with its own plan. The Codex app runs OpenAI's agent ([app docs](https://learn.chatgpt.com/docs/app)).
 - **A coordinator that mixes providers.** The project coordinator can start one worker on Codex and another on Claude Code, and send review to a model from another family.
 - **Get more out of the plans you already pay for.** When one plan hits its limit, a thread can continue on another provider you have signed in, if the project's limit rule allows it and that provider has room.
 - **Your own machines.** Code runs on hardware you control, and a thread can be handed to another computer you own.

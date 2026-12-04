@@ -22,7 +22,7 @@ description: "SpecWithCode compared with Claude Code in Anthropic's Claude deskt
 
 ## In short
 
-Claude Code desktop is Anthropic's own app for Claude Code: parallel sessions, a browser pane, plan mode and, in beta, Projects with a Project coordinator that runs threads in Anthropic's cloud or on your computer. Anthropic supports it with Claude models only. SpecWithCode is a free, MIT-licensed desktop app that puts several vendors' agents (Claude Code, Codex, GitHub Copilot, Cursor, OpenCode and more) in one window, with a standing coordinator per project. Pick Claude Code desktop if Claude is the only agent you use; look at SpecWithCode if you pay for more than one vendor's plan and want them in one place.
+Claude Code desktop is Anthropic's own app for Claude Code: parallel sessions, a browser pane and plan mode ([desktop docs](https://code.claude.com/docs/en/desktop)) and, in beta, Projects with a Project coordinator that runs threads in Anthropic's cloud or on your computer ([Projects](https://code.claude.com/docs/en/claude-projects)). Anthropic supports it with Claude models only ([LLM gateways](https://code.claude.com/docs/en/llm-gateway)). SpecWithCode is a free, MIT-licensed desktop app that puts several vendors' agents (Claude Code, Codex, GitHub Copilot, Cursor, OpenCode and more) in one window, with a standing coordinator per project. Pick Claude Code desktop if Claude is the only agent you use; look at SpecWithCode if you pay for more than one vendor's plan and want them in one place.
 
 ## At a glance
 
@@ -49,7 +49,7 @@ Claude Code desktop is Anthropic's own app for Claude Code: parallel sessions, a
 
 ## Where SpecWithCode is the better pick
 
-- **Several vendors in one window.** Claude Code, Codex, GitHub Copilot, Cursor, OpenCode and other agents sit side by side, each signed in with its own plan. Anthropic supports Claude Code with Claude models only.
+- **Several vendors in one window.** Claude Code, Codex, GitHub Copilot, Cursor, OpenCode and other agents sit side by side, each signed in with its own plan. Anthropic supports Claude Code with Claude models only ([LLM gateways](https://code.claude.com/docs/en/llm-gateway)).
 - **A coordinator that mixes providers.** The project coordinator can start one worker on Claude Code and another on Codex, and send review to a model from another family.
 - **Get more out of the plans you already pay for.** When one plan hits its limit, a thread can continue on another provider you have signed in, if the project's limit rule allows it and that provider has room.
 - **Your own machines.** Code runs on hardware you control, and a thread can be handed to another computer you own.
