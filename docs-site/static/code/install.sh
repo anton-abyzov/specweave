@@ -21,6 +21,7 @@ repo="anton-abyzov/specwithcode"
 dmg_name="SpecWithCode-arm64.dmg"
 app_name="SpecWithCode.app"
 team_id="NMCB2JZ7QG"
+bundle_id="com.specweave.studio"
 download_page="https://specwithcode.com/download"
 releases_url="https://github.com/${repo}/releases"
 # Fingerprint of the key that signs SHA256SUMS in every release (docs/user/install.md in the app
@@ -109,11 +110,13 @@ check_sum() {
     fail "$2 does not match the release's SHA256SUMS (expected $expected, got $actual). Nothing was opened."
 }
 
-# signed_by_us APP: the bundle's code signature is valid and from SpecWithCode's Developer ID team.
+# signed_by_us APP: the bundle's code signature is valid, from SpecWithCode's Developer ID team,
+# and for the SpecWithCode app itself, not another app of that team.
 signed_by_us() {
   codesign --verify --deep --strict "$1" >/dev/null 2>&1 || return 1
-  signed_by="$(codesign -dv "$1" 2>&1 | awk -F= '/^TeamIdentifier=/ { print $2 }')"
-  [ "$signed_by" = "$team_id" ]
+  signing="$(codesign -dv "$1" 2>&1)"
+  [ "$(printf '%s\n' "$signing" | awk -F= '/^TeamIdentifier=/ { print $2 }')" = "$team_id" ] || return 1
+  [ "$(printf '%s\n' "$signing" | awk -F= '/^Identifier=/ { print $2 }')" = "$bundle_id" ]
 }
 
 # check_sums_signature DIR: DIR/SHA256SUMS carries a valid signature by the pinned release key.
@@ -213,7 +216,18 @@ install_mac() {
   ) >/dev/null 2>&1 &
   say ""
   say "SpecWithCode is opening. When it asks, click Install to move it into Applications."
+  say "The download is in ${work} and is removed once the app has ejected its disk image."
+  say "If the image is still in Finder later, eject it there and delete that folder."
   say "Then sign in to a coding agent (for example Claude Code or Codex) to start."
+}
+
+# names_a_version ARGS...: the caller chose a version or a channel for the release installer.
+names_a_version() {
+  [ -z "${STUDIO_VERSION:-}" ] || return 0
+  for option in "$@"; do
+    case "$option" in --version | --version=* | --channel | --channel=*) return 0 ;; esac
+  done
+  return 1
 }
 
 install_linux() {
@@ -229,7 +243,13 @@ install_linux() {
   check_sums_signature "$work"
   check_sum "${work}/install.sh" install.sh "${work}/SHA256SUMS"
   say "Running the release's installer (server and background service). Desktop packages: ${download_page}"
-  bash "${work}/install.sh" "$@"
+  # The release named above is the one whose installer was just checked, so it installs that
+  # version and does not look the newest release up a second time.
+  if [ -n "$release_version" ] && ! names_a_version "$@"; then
+    bash "${work}/install.sh" --version "$release_version" "$@"
+  else
+    bash "${work}/install.sh" "$@"
+  fi
 }
 
 main() {
@@ -242,12 +262,16 @@ main() {
   done
 
   command -v curl >/dev/null 2>&1 || fail "curl is required"
+  release_version=""
   if [ -z "$base_url" ]; then
     # Name the newest release once, so the disk image and its SHA256SUMS come from the same one
     # even when a new release is published in between.
     tag="$(curl -fsSLI -o /dev/null -w '%{url_effective}' "${releases_url}/latest" 2>/dev/null | sed 's|.*/||')"
     case "$tag" in
-      v[0-9]*) base_url="${releases_url}/download/${tag}" ;;
+      v[0-9]*)
+        base_url="${releases_url}/download/${tag}"
+        release_version="${tag#v}"
+        ;;
       *) base_url="${releases_url}/latest/download" ;;
     esac
   fi

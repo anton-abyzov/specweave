@@ -192,7 +192,7 @@ describe.runIf(posix)('specwithcode.com/install.sh', () => {
     const opened = path.join(temp(), 'opened');
     const codesign = `case "$1" in
   --verify) exit 0 ;;
-  -dv) echo "TeamIdentifier=$FAKE_TEAM" >&2 ;;
+  -dv) printf 'Identifier=%s\\nTeamIdentifier=%s\\n' "\${FAKE_BUNDLE:-com.specweave.studio}" "$FAKE_TEAM" >&2 ;;
 esac`;
     const env = {
       SPECWITHCODE_INSTALL_OS: 'Darwin',
@@ -203,6 +203,10 @@ esac`;
     const other = run([], {...env, FAKE_TEAM: 'SOMEONEELSE'});
     expect(other.status).toBe(1);
     expect(other.text).toContain('Nothing was opened');
+    expect(fs.existsSync(opened)).toBe(false);
+
+    const otherApp = run([], {...env, FAKE_TEAM: 'NMCB2JZ7QG', FAKE_BUNDLE: 'com.example.other'});
+    expect(otherApp.status).toBe(1);
     expect(fs.existsSync(opened)).toBe(false);
 
     const ours = run([], {...env, FAKE_TEAM: 'NMCB2JZ7QG'});
