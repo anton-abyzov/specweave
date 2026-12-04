@@ -1,3 +1,13 @@
+## [3.2.9] - 2026-12-04
+
+### Changed
+
+- docs-site: installer checks the release signature; compare pages cite each claim (#2346)
+- 1639: provider lists name Grok Build (#2345)
+- docs-site: SpecWithCode pages link the SpecWithCode Discord channels (#2344)
+- Compare pages: SpecWithCode vs T3 Code, Orca, bb, Claude Code desktop and the Codex app (#2343)
+- One-line desktop install at specwithcode.com/install.sh (#2342)
+
 ## [3.2.8] - 2026-12-04
 
 ### Changed
