@@ -19,8 +19,12 @@ Closing is verify, review, complete. The one hard gate is a passing
 2. **Verify.** `specweave verify` runs the project's test, lint and build commands
    (config `testing.commands`, else detected), checks every acceptance criterion
    against the ledger (an AC is met when all its tasks are done) and writes
-   `reports/verify.md` and `reports/verify.json`. Red: fix and re-run. Do not tick
-   AC boxes; they are derived.
+   `reports/verify.md` and `reports/verify.json`. For heavy `testing.ownerCommands`,
+   `verify` accepts green GitHub CI on the owning repo's clean `HEAD` SHA or a
+   `specweave-studio checks run` receipt (`--checks-receipt <path>`); pass
+   `--no-ci-proof` to force local execution. Red: fix and re-run. Do not tick
+   AC boxes; they are derived. PR merge, release, deploy, screenshots and owner
+   sign-off are handled here in the closure gate rather than as product ACs.
 3. **Review.** For anything that ships, run sw-review in a fresh context. When spec.md
    has a `## Review` section with `Required: yes` (or `review.crossModel` /
    `review.policy.required` is on), the named family must review: `specweave review`

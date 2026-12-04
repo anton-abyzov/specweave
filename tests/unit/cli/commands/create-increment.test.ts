@@ -119,6 +119,25 @@ describe('create-increment CLI command', () => {
     const metadata = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
     expect(metadata.type).toBe('hotfix');
     expect(metadata.priority).toBe('P1');
+    expect(metadata.status).toBe('planned');
+  });
+
+  it('should create active increment when active: true is passed', async () => {
+    const { createIncrementCommand } = await import(
+      '../../../../src/cli/commands/create-increment.js'
+    );
+
+    await createIncrementCommand({
+      id: '0002-active-hotfix',
+      title: 'Immediate Hotfix',
+      description: 'Start active right away',
+      project: 'test-project',
+      active: true,
+      projectRoot: tempDir,
+    });
+
+    const metaPath = path.join(incrementsPath, '0002-active-hotfix', 'metadata.json');
+    const metadata = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
     expect(metadata.status).toBe('active');
   });
 

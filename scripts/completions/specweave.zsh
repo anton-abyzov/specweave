@@ -12,6 +12,7 @@ commands=(
     'uninstall:Remove SpecWeave from the current project'
     'pause:Pause an active increment'
     'start:Start a planned/backlog/paused increment (status -> active)'
+    'plan:Move a zero-work increment (active/paused/backlog) back to planned'
     'resume:Resume a paused, abandoned or not-yet-started increment'
     'reopen:Correct a completed increment back to planned (never active); needs --reason and --workspace'
     'abandon:Abandon an increment'
@@ -93,6 +94,12 @@ _specweave() {
                         '--workspace[Select the planning workspace explicitly]' \
                         '--help[Show help]'
                     ;;
+                plan)
+                    _arguments \
+                        '--reason[Optional reason recorded in ledger.jsonl]' \
+                        '--workspace[Select the planning workspace explicitly]' \
+                        '--help[Show help]'
+                    ;;
                 resume)
                     _arguments \
                         '--workspace[Select the planning workspace explicitly]' \
@@ -117,6 +124,7 @@ _specweave() {
                         '--silent[Silent mode (for auto mode stop hook)]' \
                         '--yes[Assume yes (silent confirmation)]' \
                         '--skip-validation[Skip quality gate validation (DANGEROUS)]' \
+                        '--skip-sync[Keep closure local only (skip external GitHub/JIRA/ADO closure hooks)]' \
                         '--reason[Close without a passing reports/verify.json (stored as metadata.closeReason)]' \
                         '--all[Close every active increment whose tasks are all done or skipped (requires --reason)]' \
                         '--workspace[Select the planning workspace explicitly]' \
@@ -178,6 +186,8 @@ _specweave() {
                         '--json[Print the verify report as JSON]' \
                         '--reason[Pass with no test commands configured; the reason is recorded in verify.json]' \
                         '--timeout[Stop each command after this many minutes (default\: testing.commandTimeoutMinutes, else 20)]' \
+                        '--no-ci-proof[Force running heavy ownerCommands locally instead of accepting green GitHub CI or checks-run receipts]' \
+                        '--checks-receipt[Path to a specweave-studio checks run JSON receipt proving clean-HEAD checks passed]' \
                         '--workspace[Select the planning workspace explicitly]' \
                         '--help[Show help]'
                     ;;
@@ -221,7 +231,8 @@ _specweave() {
                         '--priority[Priority (P1, P2, P3)]' \
                         '--project-root[Override project root directory]' \
                         '--with-plan[Also scaffold plan.md (optional overflow; spec.md carries the Approach)]' \
-                        '--planned[Create as "planned" instead of "active" (backlog work; start it with specweave start <id>)]' \
+                        '--planned[Create as "planned" (default; promotes to "active" on first task claim or specweave start)]' \
+                        '--active[Create directly as "active" instead of "planned"]' \
                         '--supersedes[Increment this one replaces (the old one is abandoned with a closeReason)]' \
                         '--parent[Parent increment (recorded as metadata.parent)]' \
                         '--no-commit[Skip the git.autoCommitIncrement commit of the new increment files]' \

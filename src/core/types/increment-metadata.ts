@@ -312,6 +312,7 @@ export const VALID_TRANSITIONS: Record<IncrementStatus, IncrementStatus[]> = {
     IncrementStatus.ABANDONED   // Cancel planning
   ],
   [IncrementStatus.ACTIVE]: [
+    IncrementStatus.PLANNED,
     IncrementStatus.BACKLOG,
     IncrementStatus.PAUSED,
     IncrementStatus.READY_FOR_REVIEW, // All tasks done → awaiting review
@@ -324,6 +325,7 @@ export const VALID_TRANSITIONS: Record<IncrementStatus, IncrementStatus[]> = {
     IncrementStatus.ABANDONED
   ],
   [IncrementStatus.PAUSED]: [
+    IncrementStatus.PLANNED,
     IncrementStatus.ACTIVE,
     IncrementStatus.READY_FOR_REVIEW, // Can mark done while paused
     IncrementStatus.ABANDONED

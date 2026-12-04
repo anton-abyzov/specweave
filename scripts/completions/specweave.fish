@@ -4,7 +4,7 @@
 # Installation: cp specweave.fish ~/.config/fish/completions/specweave.fish
 #
 
-set -l commands init uninstall pause start resume reopen abandon complete task ac card cards verify review skills glossary create-increment handoff pickup report note auto-handoff require-increment small-fix jev archive status update sync doctor generate-rubric dashboard hooks context get
+set -l commands init uninstall pause start plan resume reopen abandon complete task ac card cards verify review skills glossary create-increment handoff pickup report note auto-handoff require-increment small-fix jev archive status update sync doctor generate-rubric dashboard hooks context get
 
 # Disable file completion for specweave
 complete -c specweave -f
@@ -13,6 +13,7 @@ complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a init -d 
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a uninstall -d "Remove SpecWeave from the current project"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a pause -d "Pause an active increment"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a start -d "Start a planned/backlog/paused increment (status -> active)"
+complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a plan -d "Move a zero-work increment (active/paused/backlog) back to planned"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a resume -d "Resume a paused, abandoned or not-yet-started increment"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a reopen -d "Correct a completed increment back to planned (never active); needs --reason and --workspace"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a abandon -d "Abandon an increment"
@@ -74,6 +75,10 @@ complete -c specweave -n "__fish_seen_subcommand_from pause" -l workspace -d "Se
 # start
 complete -c specweave -n "__fish_seen_subcommand_from start" -l workspace -d "Select the planning workspace explicitly"
 
+# plan
+complete -c specweave -n "__fish_seen_subcommand_from plan" -l reason -s r -d "Optional reason recorded in ledger.jsonl"
+complete -c specweave -n "__fish_seen_subcommand_from plan" -l workspace -d "Select the planning workspace explicitly"
+
 # resume
 complete -c specweave -n "__fish_seen_subcommand_from resume" -l workspace -d "Select the planning workspace explicitly"
 
@@ -91,6 +96,7 @@ complete -c specweave -n "__fish_seen_subcommand_from abandon" -l workspace -d "
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l silent -s s -d "Silent mode (for auto mode stop hook)"
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l yes -s y -d "Assume yes (silent confirmation)"
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l skip-validation -d "Skip quality gate validation (DANGEROUS)"
+complete -c specweave -n "__fish_seen_subcommand_from complete" -l skip-sync -d "Keep closure local only (skip external GitHub/JIRA/ADO closure hooks)"
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l reason -s r -d "Close without a passing reports/verify.json (stored as metadata.closeReason)"
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l all -d "Close every active increment whose tasks are all done or skipped (requires --reason)"
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l workspace -d "Select the planning workspace explicitly"
@@ -142,6 +148,8 @@ complete -c specweave -n "__fish_seen_subcommand_from verify" -l cmd -d "Command
 complete -c specweave -n "__fish_seen_subcommand_from verify" -l json -d "Print the verify report as JSON"
 complete -c specweave -n "__fish_seen_subcommand_from verify" -l reason -d "Pass with no test commands configured; the reason is recorded in verify.json"
 complete -c specweave -n "__fish_seen_subcommand_from verify" -l timeout -d "Stop each command after this many minutes (default: testing.commandTimeoutMinutes, else 20)"
+complete -c specweave -n "__fish_seen_subcommand_from verify" -l no-ci-proof -d "Force running heavy ownerCommands locally instead of accepting green GitHub CI or checks-run receipts"
+complete -c specweave -n "__fish_seen_subcommand_from verify" -l checks-receipt -d "Path to a specweave-studio checks run JSON receipt proving clean-HEAD checks passed"
 complete -c specweave -n "__fish_seen_subcommand_from verify" -l workspace -d "Select the planning workspace explicitly"
 
 # review
@@ -177,7 +185,8 @@ complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l type 
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l priority -d "Priority (P1, P2, P3)"
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l project-root -d "Override project root directory"
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l with-plan -d "Also scaffold plan.md (optional overflow; spec.md carries the Approach)"
-complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l planned -d "Create as \"planned\" instead of \"active\" (backlog work; start it with specweave start <id>)"
+complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l planned -d "Create as \"planned\" (default; promotes to \"active\" on first task claim or specweave start)"
+complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l active -d "Create directly as \"active\" instead of \"planned\""
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l supersedes -d "Increment this one replaces (the old one is abandoned with a closeReason)"
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l parent -d "Parent increment (recorded as metadata.parent)"
 complete -c specweave -n "__fish_seen_subcommand_from create-increment" -l no-commit -d "Skip the git.autoCommitIncrement commit of the new increment files"

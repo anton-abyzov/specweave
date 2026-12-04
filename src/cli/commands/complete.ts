@@ -11,6 +11,7 @@ import { listTaskCompleteIncrementIds, readLeaseHours } from '../../core/tasks/r
 interface CompleteCommandOptions {
   silent?: boolean;
   skipValidation?: boolean;
+  skipSync?: boolean;
   yes?: boolean;
   /** Close without a passing reports/verify.json (stored as metadata.closeReason). */
   reason?: string;
@@ -92,6 +93,7 @@ export async function completeCommand(
         incrementId: resolved,
         silent: options.silent || options.yes,
         skipValidation: options.skipValidation,
+        skipSync: options.skipSync,
         reason: options.reason,
       });
     } catch (err) {

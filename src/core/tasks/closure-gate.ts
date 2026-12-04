@@ -11,6 +11,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { readVerifyReport, describeUncheckedAcs, specDeclaresAcs, deriveAcStatus, readSpecAcs, detectVerifyCommands } from './verify-runner.js';
+import { readGitRepoState } from './ci-proof.js';
+import { MAX_RECOMMENDED_ACS } from './spec-ac-lint.js';
 import { readStrictClose, resolveOwnerChecks } from './strict-close.js';
 import { deriveAcAcceptance, acCloses } from './accepted-skip.js';
 import { loadTaskBoard } from './task-board.js';
@@ -30,6 +32,31 @@ export interface ClosureGateResult {
    * closure read like a problem report.
    */
   info: string[];
+}
+
+function validateProofEntry(
+  root: string,
+  check: { cmd: string; cwd?: string; proof?: { sha?: string; kind?: string } },
+  incrementId: string
+): string | null {
+  if (!check.proof) return null;
+  const proofSha = typeof check.proof.sha === 'string' ? check.proof.sha.trim() : '';
+  const relCwd = typeof check.cwd === 'string' && check.cwd.trim() ? check.cwd.trim() : '.';
+  if (!/^[0-9a-f]{40}$/i.test(proofSha)) {
+    return `Verification proof for "${check.cmd}" (${relCwd}) is missing a valid commit SHA — re-run \`specweave verify ${incrementId}\``;
+  }
+  const checkDir = path.resolve(root, relCwd);
+  const gitState = readGitRepoState(checkDir);
+  if (!gitState) {
+    return `Verification proof for "${check.cmd}" (${relCwd}) could not be re-verified against Git HEAD — re-run \`specweave verify ${incrementId}\``;
+  }
+  if (!gitState.clean) {
+    return `Checkout ${relCwd} has uncommitted changes since verification proof for "${check.cmd}" (${proofSha.slice(0, 12)}) — re-run \`specweave verify ${incrementId}\``;
+  }
+  if (gitState.headSha.toLowerCase() !== proofSha.toLowerCase()) {
+    return `Verification proof for "${check.cmd}" (${relCwd}) was recorded for ${proofSha.slice(0, 12)}, but current HEAD is ${gitState.headSha.slice(0, 12)} — re-run \`specweave verify ${incrementId}\``;
+  }
+  return null;
 }
 
 export function checkClosureGate(incrementDir: string, incrementId: string, opts: { reason?: string } = {}): ClosureGateResult {
@@ -57,6 +84,9 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
     if (failed) parts.push(failed);
     const unchecked = describeUncheckedAcs(verify.acs);
     if (unchecked) parts.push(unchecked);
+    if (verify.acs.total > MAX_RECOMMENDED_ACS) {
+      parts.push(`${verify.acs.total} ACs exceed the cap of ${MAX_RECOMMENDED_ACS}`);
+    }
     const why = parts.join('; ') || 'failed';
     if (!reason) {
       errors.push(`verify.json is not ok (${why}) — fix and re-run \`specweave verify ${incrementId}\`${strict ? '' : ', or pass --reason'}`);
@@ -74,6 +104,20 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
     // AC lines at all, or a hand-edited verify.json. Say so out loud.
     const unchecked = describeUncheckedAcs(verify.acs);
     if (unchecked) notices.push(`${unchecked} — verify.json still reports ok; check reports/verify.json`);
+
+    // Re-verify external CI/checks-receipt proofs against the checkout's
+    // current clean Git HEAD so new commits or uncommitted edits after
+    // `specweave verify` cannot slip past closure on a stale proof.
+    for (const check of verify.commands) {
+      if (check.exit !== 0 || !check.proof) continue;
+      const proofError = validateProofEntry(root, check, incrementId);
+      if (!proofError) continue;
+      if (!reason) {
+        errors.push(proofError);
+      } else {
+        notices.push(`${proofError} — closing anyway, reason: ${reason}`);
+      }
+    }
   }
 
   // 0933: an increment with no acceptance criteria has no definition of done.
@@ -83,6 +127,20 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
         (strict ? '' : ', or pass --reason "<why closing without them>"'));
     } else {
       notices.push(`spec.md declares no acceptance criteria — closing anyway, reason: ${reason}`);
+    }
+  }
+
+  // Enforce the product-only AC cap (<= 8 verifiable product outcomes) against
+  // the current spec.md so a stale verify.json cannot bypass an oversized spec.
+  if (fs.existsSync(path.join(incrementDir, 'spec.md'))) {
+    const currentSpecAcs = readSpecAcs(incrementDir);
+    if (currentSpecAcs.length > MAX_RECOMMENDED_ACS) {
+      const capMsg = `spec.md declares ${currentSpecAcs.length} acceptance criteria (cap: ${MAX_RECOMMENDED_ACS} verifiable product outcomes) — trim or split the increment`;
+      if (!reason) {
+        errors.push(capMsg + (strict ? '' : ', or pass --reason "<why closing with more than 8 ACs>"'));
+      } else {
+        notices.push(`${capMsg} — closing anyway, reason: ${reason}`);
+      }
     }
   }
 

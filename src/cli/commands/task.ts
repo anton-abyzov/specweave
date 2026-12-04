@@ -60,6 +60,7 @@ import { acJson, deriveAcAcceptance } from '../../core/tasks/accepted-skip.js';
 import { tasksFileName } from '../../core/tasks/tasks-source.js';
 import { readIncrementRepositories, refreshIncrementRepositories, writeIncrementRepositories } from '../../core/tasks/increment-repositories.js';
 import { checkReason, gluedReasonMessage, longReasonWarning } from '../../core/tasks/reason-text.js';
+import { withIncrementLock } from '../../core/tasks/increment-lock.js';
 import { autoCommitIncrement, describeAutoCommit, isAutoCommitSubject, type AutoCommitRequest, type AutoCommitResult } from '../../core/increment/auto-commit.js';
 
 export interface TaskCommandOptions {
@@ -253,10 +254,14 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
   }
 
   if (action === 'release' && opts.allMine) {
-    const mine = board.tasks.filter((t) => (t.state.status === 'claimed' || t.state.status === 'blocked' || t.state.status === 'stale') && t.state.by === agent);
-    for (const t of mine) append('release', t.id, { note: note ?? 'release --all-mine' });
-    out(mine.length ? `Released ${mine.map((t) => t.id).join(', ')}` : 'Nothing to release');
-    if (mine.length) reportCommit(commitIncrement('release', mine.map((t) => t.id)));
+    const releasedIds = withIncrementLock(inc.dir, () => {
+      board = load();
+      const mine = board.tasks.filter((t) => (t.state.status === 'claimed' || t.state.status === 'blocked' || t.state.status === 'stale') && t.state.by === agent);
+      for (const t of mine) append('release', t.id, { note: note ?? 'release --all-mine' });
+      return mine.map((t) => t.id);
+    });
+    out(releasedIds.length ? `Released ${releasedIds.join(', ')}` : 'Nothing to release');
+    if (releasedIds.length) reportCommit(commitIncrement('release', releasedIds));
     return 0;
   }
 
@@ -269,23 +274,30 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
 
   switch (action) {
     case 'claim': {
-      if (task.state.status === 'done' || task.state.status === 'skipped') { err(`${taskId} is already ${task.state.status}`); return 1; }
-      if (isTemplateTask(task)) { err(templateRefusal(task, inc.id)); return EXIT_TEMPLATE_TASK; }
-      // Claiming a task starts the increment (planned → active). This is the
-      // CLI transition the skills point at; nobody hand-edits metadata.json.
-      const started = ensureIncrementStarted(inc.dir);
-      if (started && !opts.json) out(started);
-      if (heldByOther(task) && !opts.force) { err(refusal(task, taskId, leaseHours)); return EXIT_LOST_RACE; }
-      const conflict = claimConflict(task);
-      if (conflict) return conflict;
-      recordSessionOnce(ledger, agent);
-      append('claim', taskId, { ...(note ? { note } : {}), ...card });
-      // Re-read: the earliest live claim wins; confirm we own it.
-      const after = board.tasks.find((t) => t.id === taskId)!;
-      if (after.state.by !== agent || (after.state.status !== 'claimed')) {
-        err(`Lost the race for ${taskId}: ${describeState(after.state)}`);
-        return EXIT_LOST_RACE;
-      }
+      const claimResult: { ok: true; after: BoardTask } | { ok: false; code: number } = withIncrementLock(inc.dir, () => {
+        board = load();
+        const current = board.tasks.find((candidate) => candidate.id === taskId);
+        if (!current) { err(`Task "${taskId}" not found`); return { ok: false, code: 1 }; }
+        if (current.state.status === 'done' || current.state.status === 'skipped') { err(`${taskId} is already ${current.state.status}`); return { ok: false, code: 1 }; }
+        if (isTemplateTask(current)) { err(templateRefusal(current, inc.id)); return { ok: false, code: EXIT_TEMPLATE_TASK }; }
+        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours)); return { ok: false, code: EXIT_LOST_RACE }; }
+        const conflict = claimConflict(current);
+        if (conflict) return { ok: false, code: conflict };
+        // Claiming a task starts the increment (planned → active) atomically with
+        // the ledger append under the per-increment lifecycle lock.
+        const started = ensureIncrementStarted(inc.dir);
+        if (started && !opts.json) out(started);
+        recordSessionOnce(ledger, agent);
+        append('claim', taskId, { ...(note ? { note } : {}), ...card });
+        const after = board.tasks.find((t) => t.id === taskId)!;
+        if (after.state.by !== agent || (after.state.status !== 'claimed')) {
+          err(`Lost the race for ${taskId}: ${describeState(after.state)}`);
+          return { ok: false, code: EXIT_LOST_RACE };
+        }
+        return { ok: true, after };
+      });
+      if (!claimResult.ok) return claimResult.code;
+      const after = claimResult.after;
       const committed = commitIncrement('claim', [taskId]);
       out(opts.json ? JSON.stringify({ claimed: taskId, by: agent, task: brief(after, acsOf()), ...commitJson(committed) }) : `Claimed ${taskId} as ${agent}\n${describeTask(after, inc.id, acsOf())}`);
       reportCommit(committed);
@@ -330,31 +342,33 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
         err(`warning: HEAD subject "${work.subject}" does not mention ${incNum} — commit as \`${incNum}: <what changed>\` so the work is traceable`);
       }
 
-      // Auto-claim: a single agent needs one command, not claim+done.
-      board = load();
-      const current = board.tasks.find((candidate) => candidate.id === taskId);
-      if (!current) { err(`${taskId} was removed while the Test was running`); return 1; }
-      if (current.state.status === 'done') { out(`${taskId} already done by ${current.state.by}`); return 0; }
-      if (current.state.status === 'skipped') { err(`${taskId} was skipped while the Test was running`); return 1; }
-      if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours)); return EXIT_LOST_RACE; }
-      if (!heldByMe(current)) {
-        const conflict = claimConflict(current);
-        if (conflict) return conflict;
-        // Same rule as `claim`: an auto-claim is still a claim, so it starts
-        // the increment. Without this, `task done` (the one-command path the
-        // docs recommend) recorded work against a still-`planned` increment.
-        const autoStarted = ensureIncrementStarted(inc.dir);
-        if (autoStarted && !opts.json) out(autoStarted);
-        recordSessionOnce(ledger, agent);
-        append('claim', taskId);
-        if (!opts.json) out(`Auto-claimed ${taskId} as ${agent}`);
-      }
-      append('done', taskId, { evidence, ...(note ? { note } : {}), ...card });
-      const doneState = stateOf(taskId);
-      if (doneState.status !== 'done') {
-        err(`${taskId} was NOT recorded as done — ${describeState(doneState)}. The ledger keeps the earliest live claim; ask that agent to release it.`);
-        return EXIT_LOST_RACE;
-      }
+      // Auto-claim + done under the per-increment lifecycle lock so concurrent
+      // `plan` / `pause` transitions cannot race with promotion + ledger write.
+      const doneResult = withIncrementLock(inc.dir, () => {
+        board = load();
+        const current = board.tasks.find((candidate) => candidate.id === taskId);
+        if (!current) { err(`${taskId} was removed while the Test was running`); return 1; }
+        if (current.state.status === 'done') { out(`${taskId} already done by ${current.state.by}`); return 0; }
+        if (current.state.status === 'skipped') { err(`${taskId} was skipped while the Test was running`); return 1; }
+        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours)); return EXIT_LOST_RACE; }
+        if (!heldByMe(current)) {
+          const conflict = claimConflict(current);
+          if (conflict) return conflict;
+          const autoStarted = ensureIncrementStarted(inc.dir);
+          if (autoStarted && !opts.json) out(autoStarted);
+          recordSessionOnce(ledger, agent);
+          append('claim', taskId);
+          if (!opts.json) out(`Auto-claimed ${taskId} as ${agent}`);
+        }
+        append('done', taskId, { evidence, ...(note ? { note } : {}), ...card });
+        const doneState = stateOf(taskId);
+        if (doneState.status !== 'done') {
+          err(`${taskId} was NOT recorded as done — ${describeState(doneState)}. The ledger keeps the earliest live claim; ask that agent to release it.`);
+          return EXIT_LOST_RACE;
+        }
+        return -1;
+      });
+      if (doneResult !== -1) return doneResult;
       const c = board.counts;
       const allDone = c.done + c.skipped === c.total && c.total > 0;
       const committed = commitIncrement('done', [taskId]);
@@ -367,9 +381,16 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
       return 0;
     }
     case 'release': {
-      if (task.state.by !== agent && !opts.force) { err(`${taskId} is not yours (${describeState(task.state)})`); return 1; }
-      if (task.state.status === 'open' || task.state.status === 'done' || task.state.status === 'skipped') { out(`${taskId} is ${task.state.status}; nothing to release`); return 0; }
-      append('release', taskId, note ? { note } : {});
+      const releaseResult = withIncrementLock(inc.dir, () => {
+        board = load();
+        const current = board.tasks.find((candidate) => candidate.id === taskId);
+        if (!current) { err(`Task "${taskId}" not found`); return 1; }
+        if (current.state.by !== agent && !opts.force) { err(`${taskId} is not yours (${describeState(current.state)})`); return 1; }
+        if (current.state.status === 'open' || current.state.status === 'done' || current.state.status === 'skipped') { out(`${taskId} is ${current.state.status}; nothing to release`); return 0; }
+        append('release', taskId, note ? { note } : {});
+        return -1;
+      });
+      if (releaseResult !== -1) return releaseResult;
       out(`Released ${taskId}`);
       reportCommit(commitIncrement('release', [taskId]));
       return 0;
@@ -378,8 +399,17 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
       if (!note) { err('block needs --reason "<why it is blocked>"'); return 2; }
       const reason = readableReason(note);
       if (!reason) return 2;
-      if (heldByOther(task) && !opts.force) { err(refusal(task, taskId, leaseHours)); return EXIT_LOST_RACE; }
-      append('block', taskId, { note: reason, ...card });
+      const blockResult = withIncrementLock(inc.dir, () => {
+        board = load();
+        const current = board.tasks.find((candidate) => candidate.id === taskId);
+        if (!current) { err(`Task "${taskId}" not found`); return 1; }
+        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours)); return EXIT_LOST_RACE; }
+        const started = ensureIncrementStarted(inc.dir);
+        if (started && !opts.json) out(started);
+        append('block', taskId, { note: reason, ...card });
+        return -1;
+      });
+      if (blockResult !== -1) return blockResult;
       out(`Blocked ${taskId}: ${reason}`);
       reportCommit(commitIncrement('block', [taskId]));
       return 0;
@@ -388,18 +418,27 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
       if (!note) { err('skip needs --reason "<why this task is not needed>"'); return 2; }
       const reason = readableReason(note);
       if (!reason) return 2;
-      if (task.state.status === 'done') { err(`${taskId} is already done by ${task.state.by} — skip is for work that will not happen`); return 1; }
-      if (heldByOther(task) && !opts.force) { err(refusal(task, taskId, leaseHours)); return EXIT_LOST_RACE; }
-      const wasSkipped = task.state.status === 'skipped';
-      append('skip', taskId, { note: reason });
-      const skipState = stateOf(taskId);
-      if (skipState.status !== 'skipped') {
-        err(`${taskId} was NOT recorded as skipped — ${describeState(skipState)}.`);
-        return EXIT_LOST_RACE;
-      }
+      const skipOutcome = withIncrementLock(inc.dir, (): { ok: true; wasSkipped: boolean } | { ok: false; code: number } => {
+        board = load();
+        const current = board.tasks.find((candidate) => candidate.id === taskId);
+        if (!current) { err(`Task "${taskId}" not found`); return { ok: false, code: 1 }; }
+        if (current.state.status === 'done') { err(`${taskId} is already done by ${current.state.by} — skip is for work that will not happen`); return { ok: false, code: 1 }; }
+        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours)); return { ok: false, code: EXIT_LOST_RACE }; }
+        const wasSkipped = current.state.status === 'skipped';
+        const started = ensureIncrementStarted(inc.dir);
+        if (started && !opts.json) out(started);
+        append('skip', taskId, { note: reason });
+        const skipState = stateOf(taskId);
+        if (skipState.status !== 'skipped') {
+          err(`${taskId} was NOT recorded as skipped — ${describeState(skipState)}.`);
+          return { ok: false, code: EXIT_LOST_RACE };
+        }
+        return { ok: true, wasSkipped };
+      });
+      if (!skipOutcome.ok) return skipOutcome.code;
       const c = board.counts;
       // Re-skipping a task that was already skipped finishes nothing new.
-      const allDone = !wasSkipped && c.done + c.skipped === c.total && c.total > 0;
+      const allDone = !skipOutcome.wasSkipped && c.done + c.skipped === c.total && c.total > 0;
       const committed = commitIncrement('skip', [taskId]);
       out(opts.json ? JSON.stringify({ skipped: taskId, reason, counts: c, ...(allDone ? { close: closeChain(inc.id) } : {}), ...commitJson(committed) }) : `Skipped ${taskId} (terminal): ${reason}`);
       reportCommit(committed);

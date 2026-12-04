@@ -13,7 +13,7 @@ _specweave_completions() {
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
 
-    local main_commands="init uninstall pause start resume reopen abandon complete task ac card cards verify review skills glossary create-increment handoff pickup report note auto-handoff require-increment small-fix jev archive status update sync doctor generate-rubric dashboard hooks context get"
+    local main_commands="init uninstall pause start plan resume reopen abandon complete task ac card cards verify review skills glossary create-increment handoff pickup report note auto-handoff require-increment small-fix jev archive status update sync doctor generate-rubric dashboard hooks context get"
     local global_options="--workspace"
 
     case "${prev}" in
@@ -37,6 +37,10 @@ _specweave_completions() {
             COMPREPLY=( $(compgen -W "--workspace --help" -- "${cur}") )
             return 0
             ;;
+        plan)
+            COMPREPLY=( $(compgen -W "-r --reason --workspace --help" -- "${cur}") )
+            return 0
+            ;;
         resume)
             COMPREPLY=( $(compgen -W "--workspace --help" -- "${cur}") )
             return 0
@@ -50,7 +54,7 @@ _specweave_completions() {
             return 0
             ;;
         complete)
-            COMPREPLY=( $(compgen -W "-s --silent -y --yes --skip-validation -r --reason --all --workspace --help" -- "${cur}") )
+            COMPREPLY=( $(compgen -W "-s --silent -y --yes --skip-validation --skip-sync -r --reason --all --workspace --help" -- "${cur}") )
             return 0
             ;;
         task)
@@ -70,7 +74,7 @@ _specweave_completions() {
             return 0
             ;;
         verify)
-            COMPREPLY=( $(compgen -W "--cmd --json --reason --timeout --workspace --help" -- "${cur}") )
+            COMPREPLY=( $(compgen -W "--cmd --json --reason --timeout --no-ci-proof --checks-receipt --workspace --help" -- "${cur}") )
             return 0
             ;;
         review)
@@ -86,7 +90,7 @@ _specweave_completions() {
             return 0
             ;;
         create-increment)
-            COMPREPLY=( $(compgen -W "--id --auto-id --name --title --description --project --board --type --priority --project-root --with-plan --planned --supersedes --parent --no-commit --json --workspace --help" -- "${cur}") )
+            COMPREPLY=( $(compgen -W "--id --auto-id --name --title --description --project --board --type --priority --project-root --with-plan --planned --active --supersedes --parent --no-commit --json --workspace --help" -- "${cur}") )
             return 0
             ;;
         handoff)

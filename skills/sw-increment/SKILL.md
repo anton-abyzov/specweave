@@ -51,14 +51,19 @@ spec.md; replace every `[bracket]`. Folder names are short: 3 to 5 words that na
 subject, at most 40 characters. When the title is a sentence, pass the name yourself:
 `specweave create-increment "Card answers record where they came from" --name card-answer-provenance`.
 Without `--name` the CLI drops filler words from the title and stops at 5 words; a longer
-`--name` is cut to the same cap. Add `--supersedes 0031` when this replaces an older
-increment (that one is abandoned for you), `--planned` for backlog work.
+`--name` is cut to the same cap. New increments start as `planned` by default and
+auto-promote to `active` on the first task claim/work event (or `specweave start <id>`).
+Always pass `<id>` explicitly to `specweave task next <id>` / `claim` / `done` so a
+`planned` increment is targeted even when another increment is active.
+Pass `--active` to start active immediately, or `--supersedes 0031` when this replaces an
+older increment (that one is abandoned for you). To demote an unworked `active` increment
+back to `planned`, run `specweave plan <id>` (refused once task work events exist).
 
 Manual path (no CLI): next id = highest folder number + 1, zero-padded to 4. Create
 `NNNN-kebab-slug/` (3 to 5 words, at most 40 characters) with `spec.md`, an empty `ledger.jsonl` and this `metadata.json`:
 
 ```json
-{"id":"0042-ledger-fold","status":"active","type":"feature","created":"2026-09-02T10:00:00Z","lastActivity":"2026-09-02T10:00:00Z"}
+{"id":"0042-ledger-fold","status":"planned","type":"feature","created":"2026-09-02T10:00:00Z","lastActivity":"2026-09-02T10:00:00Z"}
 ```
 
 Write UTF-8 without a BOM; in PowerShell use
@@ -99,7 +104,10 @@ Files that change and in what order, decisions, rejected alternatives, risks.
 - AC: AC-02 | Files: src/core/tasks/ledger-parse.ts, tests/e2e/malformed-ledger.e2e.ts | Test: npm run test:e2e -- malformed-ledger
 ```
 
-- ACs are observable: "p95 of /search under 300 ms with 10k rows", not "faster".
+- ACs are product-only and observable (aim for at most 8 verifiable product outcomes):
+  "p95 of /search under 300 ms with 10k rows", not "faster". Keep PR merge, release,
+  deploy, screenshots and owner sign-off out of `## Acceptance Criteria` — those live
+  in the standard closure gate.
 - Every AC is covered by at least one task; every task names its `Files` and a `Test`
   command a machine can run.
 - A `Test` checks the AC from the outside: the CLI, HTTP route, UI or public API a user
