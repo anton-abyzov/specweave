@@ -3,10 +3,10 @@
 // Used by docusaurus.config.ts (sitemap) and src/theme/Layout (canonical).
 export const ENGLISH_ONLY_SECTIONS = ['docs', 'blog', 'search', 'privacy', 'support', 'delete-account', 'jev', 'specwithcode'];
 
-/** True for an unprefixed path such as "/docs/x/" or "/tutorials/join-a-mac/" (the tutorials index is translated). */
+/** True for an unprefixed path such as "/docs/x/", "/tutorials/join-a-mac/" (the tutorials index is translated) or "/code/compare/orca/". */
 export function isEnglishOnlyPath(path: string): boolean {
   const [first, second] = path.split('/').filter(Boolean);
-  return ENGLISH_ONLY_SECTIONS.includes(first) || (first === 'tutorials' && Boolean(second));
+  return ENGLISH_ONLY_SECTIONS.includes(first) || (first === 'tutorials' && Boolean(second)) || (first === 'code' && second === 'compare');
 }
 
 /** Sitemap ignore globs for one translated locale. */
@@ -15,5 +15,6 @@ export function englishOnlySitemapPatterns(locale: string): string[] {
     ...ENGLISH_ONLY_SECTIONS.flatMap((s) => [`/${locale}/${s}`, `/${locale}/${s}/**`]),
     `/${locale}/tutorials/*`,
     `/${locale}/tutorials/*/**`,
+    `/${locale}/code/compare/**`,
   ];
 }
