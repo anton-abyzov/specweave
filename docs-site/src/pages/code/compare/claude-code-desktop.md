@@ -3,6 +3,17 @@ title: "SpecWithCode vs Claude Code desktop"
 description: "SpecWithCode compared with Claude Code in Anthropic's Claude desktop app: agents, providers, coordinator, usage limits, machines, phone and price."
 ---
 
+<head>
+  <title>SpecWithCode vs Claude Code desktop</title>
+  <meta property="og:title" content="SpecWithCode vs Claude Code desktop" />
+  <meta name="twitter:title" content="SpecWithCode vs Claude Code desktop" />
+  <meta property="og:site_name" content="SpecWithCode" />
+  <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+</head>
+
 # SpecWithCode vs Claude Code desktop
 
 **Last verified: December 4, 2026.** We compared SpecWithCode 1.1.28 with the Code tab of Anthropic's Claude desktop app, which runs Claude Code (Claude Code CLI 2.1.336 on npm; the desktop download page shows no version number). Every claim about Claude below links to Anthropic's own docs or pages, read on that date. They change often, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.

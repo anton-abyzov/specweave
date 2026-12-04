@@ -3,6 +3,17 @@ title: "SpecWithCode vs the Codex app"
 description: "SpecWithCode compared with OpenAI's Codex app in the ChatGPT desktop app: agents, providers, coordination, usage limits, machines, phone and price."
 ---
 
+<head>
+  <title>SpecWithCode vs the Codex app</title>
+  <meta property="og:title" content="SpecWithCode vs the Codex app" />
+  <meta name="twitter:title" content="SpecWithCode vs the Codex app" />
+  <meta property="og:site_name" content="SpecWithCode" />
+  <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+</head>
+
 # SpecWithCode vs the Codex app
 
 **Last verified: December 4, 2026.** We compared SpecWithCode 1.1.28 with Codex app 26.1120 (November 23, 2026) and Codex CLI 0.174.0 (December 4, 2026), per OpenAI's [changelog](https://learn.chatgpt.com/docs/changelog). OpenAI's Codex docs now live at learn.chatgpt.com and describe Codex as a mode of the ChatGPT desktop app: on first launch you "Choose ChatGPT or Codex" ([app docs](https://learn.chatgpt.com/docs/app)). Every claim about Codex below links to OpenAI's own docs, read on that date. They change often, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.

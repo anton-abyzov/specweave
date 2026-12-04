@@ -3,6 +3,17 @@ title: "SpecWithCode vs T3 Code"
 description: "SpecWithCode 1.1.28 and T3 Code 0.1.13 compared: agents, delegation, usage limits, other machines, phone, platforms and license."
 ---
 
+<head>
+  <title>SpecWithCode vs T3 Code</title>
+  <meta property="og:title" content="SpecWithCode vs T3 Code" />
+  <meta name="twitter:title" content="SpecWithCode vs T3 Code" />
+  <meta property="og:site_name" content="SpecWithCode" />
+  <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+</head>
+
 # SpecWithCode vs T3 Code
 
 **Last verified: December 4, 2026.** This page compares SpecWithCode 1.1.28 with T3 Code 0.1.13, its latest stable release (T3 Code also ships nightly builds, noted where they differ). Every statement about T3 Code links to its own README, docs or source at the `v0.1.13` tag, re-read on that date. Both products change quickly, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.

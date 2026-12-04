@@ -3,6 +3,17 @@ title: "SpecWithCode vs Orca"
 description: "SpecWithCode 1.1.28 and Orca 1.4.290 compared: agents, orchestration, usage limits, other machines, phone, platforms and license."
 ---
 
+<head>
+  <title>SpecWithCode vs Orca</title>
+  <meta property="og:title" content="SpecWithCode vs Orca" />
+  <meta name="twitter:title" content="SpecWithCode vs Orca" />
+  <meta property="og:site_name" content="SpecWithCode" />
+  <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+</head>
+
 # SpecWithCode vs Orca
 
 **Last verified: December 4, 2026.** This page compares SpecWithCode 1.1.28 with Orca 1.4.290, released the same day. Every statement about Orca links to its own README, docs or source at the `v1.4.290` tag, or to orca.dev, re-read on that date. Both products change quickly, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.

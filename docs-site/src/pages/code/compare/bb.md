@@ -3,6 +3,17 @@ title: "SpecWithCode vs bb"
 description: "SpecWithCode 1.1.28 and bb desktop 0.51.0 compared: agents, orchestration, usage limits, other machines, phone, platforms and license."
 ---
 
+<head>
+  <title>SpecWithCode vs bb</title>
+  <meta property="og:title" content="SpecWithCode vs bb" />
+  <meta name="twitter:title" content="SpecWithCode vs bb" />
+  <meta property="og:site_name" content="SpecWithCode" />
+  <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+</head>
+
 # SpecWithCode vs bb
 
 **Last verified: December 4, 2026.** This page compares SpecWithCode 1.1.28 with bb desktop 0.51.0, released December 2, 2026. Every statement about bb links to its own README, docs or plugin files at the `desktop-v0.51.0` tag, or to getbb.app, re-read on December 4, 2026. Both products change quickly, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.
