@@ -1,3 +1,9 @@
+## [3.2.8] - 2026-12-04
+
+### Changed
+
+- Simplify SpecWeave increment lifecycle, CI proof, and AC lint (#2340)
+
 ## [3.2.7] - 2026-12-02
 
 ### Changed
