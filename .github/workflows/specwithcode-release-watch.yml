@@ -12,8 +12,10 @@ name: SpecWithCode release watch
 
 on:
   schedule:
-    # Every five minutes, GitHub's shortest interval: one small job that reads a page and the releases.
-    - cron: '2-59/5 * * * *'
+    # Every 30 minutes: live pages already read the newest release client-side from GitHub,
+    # and Windows/Linux installers attach ~20 minutes after tag publish, so 30m keeps baked
+    # HTML current while cutting scheduled runner churn by 6x.
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:

@@ -12,9 +12,10 @@ on:
       - 'README.md'
       - '.github/workflows/deploy-docs.yml'
 
-  # Scheduled deployment twice daily (9 AM and 9 PM UTC)
+  # Scheduled deployment once daily (9 AM UTC); specwithcode-release-watch.yml
+  # triggers deploy-docs.yml whenever a new SpecWithCode release is published.
   schedule:
-    - cron: '0 9,21 * * *'
+    - cron: '0 9 * * *'
 
   # Allow manual deployment from Actions tab
   workflow_dispatch:
@@ -71,6 +72,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node docs-site/scripts/sync-specwithcode-release.mjs
+
+      - name: Restore Docusaurus build cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            docs-site/.docusaurus
+            docs-site/node_modules/.cache
+          key: docs-build-${{ runner.os }}-${{ hashFiles('docs-site/package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            docs-build-${{ runner.os }}-${{ hashFiles('docs-site/package-lock.json') }}-
+            docs-build-${{ runner.os }}-
 
       - name: Build documentation
         run: |

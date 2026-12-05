@@ -165,7 +165,7 @@ const config: Config = {
   // (src/theme/Layout) so search engines index one copy.
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', ...TRANSLATED_LOCALES],
+    locales: process.env.DOCS_ENGLISH_ONLY === '1' ? ['en'] : ['en', ...TRANSLATED_LOCALES],
     localeConfigs: {
       en: {label: 'English', htmlLang: 'en'},
       de: {label: 'Deutsch', htmlLang: 'de'},

@@ -14,6 +14,10 @@ on:
       - 'README.md'
       - '.github/workflows/docs-build.yml'
 
+concurrency:
+  group: docs-build-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build Documentation
@@ -24,6 +28,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Decide docs locales
+        id: locales
+        run: |
+          if changed=$(git diff --no-renames --name-only HEAD^1 HEAD 2>/dev/null) \
+            && [ -n "$changed" ] \
+            && ! grep -qE '^(docs-site/i18n/|docs-site/docusaurus\.config\.|docs-site/src/theme/|docs-site/src/data/englishOnlyPaths\.|\.github/workflows/docs-build\.yml$)' <<< "$changed"; then
+            echo "english_only=true" >> "$GITHUB_OUTPUT"
+            echo "Building English locale only (i18n/config/theme unchanged; deploy-docs.yml builds all 9 locales on merge)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "english_only=false" >> "$GITHUB_OUTPUT"
+            echo "Building all 9 locales." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -46,9 +65,21 @@ jobs:
           sed -i '1i---\nsidebar_position: 0\ntitle: README\ndescription: SpecWeave project overview from GitHub README\n---\n' docs-site/docs/overview/readme.md
           echo "Synced README.md to docs-site"
 
+      - name: Restore Docusaurus build cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            docs-site/.docusaurus
+            docs-site/node_modules/.cache
+          key: docs-build-${{ steps.locales.outputs.english_only == 'true' && 'en' || 'all' }}-${{ runner.os }}-${{ hashFiles('docs-site/package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            docs-build-${{ steps.locales.outputs.english_only == 'true' && 'en' || 'all' }}-${{ runner.os }}-${{ hashFiles('docs-site/package-lock.json') }}-
+            docs-build-${{ steps.locales.outputs.english_only == 'true' && 'en' || 'all' }}-${{ runner.os }}-
+
       - name: Build documentation
         env:
           DOCS_SOURCE_REF: ${{ github.event.pull_request.head.sha }}
+          DOCS_ENGLISH_ONLY: ${{ steps.locales.outputs.english_only == 'true' && '1' || '0' }}
         run: |
           cd docs-site
           npm run build
