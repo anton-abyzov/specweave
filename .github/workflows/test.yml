@@ -36,11 +36,25 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs-site/static/
+            !/video/
+      - name: Change gate
+        id: gate
+        shell: bash
+        run: node scripts/ci/release-bump-only.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup-and-build
+        if: steps.gate.outputs.skip != 'true'
         with:
           skip-build: 'true'
-      - run: npx vitest run tests/unit/cli/complete-commit-hint.test.ts
+      - if: steps.gate.outputs.skip != 'true'
+        run: npx vitest run tests/unit/cli/complete-commit-hint.test.ts
       - name: Install the published SpecWeave package
+        if: steps.gate.outputs.skip != 'true'
         shell: pwsh
         run: |
           $install = Join-Path $env:RUNNER_TEMP 'specweave-published'
@@ -48,6 +62,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           (Join-Path $install 'node_modules/.bin') >> $env:GITHUB_PATH
       - name: Smoke test the published complete command in Windows shells
+        if: steps.gate.outputs.skip != 'true'
         run: node scripts/ci/windows-published-complete.mjs 3.1.20
 
   smoke:
@@ -93,9 +108,23 @@ jobs:
       - name: Setup and build
         if: steps.gate.outputs.skip != 'true'
         uses: ./.github/actions/setup-and-build
+      - name: Cache Playwright Chromium
+        if: steps.gate.outputs.skip != 'true'
+        id: pw_cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
       - name: Install headless Chromium for navigation safety tests
         if: steps.gate.outputs.skip != 'true'
-        run: npx playwright install --with-deps chromium
+        env:
+          PW_CACHE_HIT: ${{ steps.pw_cache.outputs.cache-hit }}
+        run: |
+          if [ "$PW_CACHE_HIT" = true ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Run unit tests
         if: steps.gate.outputs.skip != 'true'
         run: npm run test:unit

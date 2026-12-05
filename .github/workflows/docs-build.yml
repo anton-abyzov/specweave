@@ -14,6 +14,10 @@ on:
       - 'README.md'
       - '.github/workflows/docs-build.yml'
 
+concurrency:
+  group: docs-build-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build Documentation
@@ -45,6 +49,17 @@ jobs:
           # Add frontmatter for Docusaurus
           sed -i '1i---\nsidebar_position: 0\ntitle: README\ndescription: SpecWeave project overview from GitHub README\n---\n' docs-site/docs/overview/readme.md
           echo "Synced README.md to docs-site"
+
+      - name: Restore Docusaurus build cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            docs-site/.docusaurus
+            docs-site/node_modules/.cache
+          key: docs-build-${{ runner.os }}-${{ hashFiles('docs-site/package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            docs-build-${{ runner.os }}-${{ hashFiles('docs-site/package-lock.json') }}-
+            docs-build-${{ runner.os }}-
 
       - name: Build documentation
         env:
