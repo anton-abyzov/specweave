@@ -46,7 +46,12 @@
   // is never stranded; the app ignores a link when no sign-in is waiting.
   var target = "studio://app/" + query;
   var status = params.get("__clerk_status");
-  if (status === "failed") {
+  // A Google or Apple identity with no account yet comes back "failed" with
+  // this code: it is the normal way to a new account, which the app finishes.
+  if (status === "failed" && params.get("__clerk_error_code") === "external_account_not_found") {
+    title.textContent = "Almost done. Return to SpecWithCode";
+    lead.textContent = "SpecWithCode opens now to finish creating your account. If it does not, press Open SpecWithCode. You can close this tab.";
+  } else if (status === "failed") {
     title.textContent = "Sign-in did not finish";
     lead.textContent = "Return to SpecWithCode to see why and try again. You can close this tab.";
   } else if (status !== null || params.has("rotating_token_nonce")) {
