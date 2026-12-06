@@ -5,7 +5,7 @@ description: How SpecWeave, SpecWithCode and spec-weave.com handle your informat
 
 # Privacy Policy
 
-Effective 10 November 2026.
+Effective 6 December 2026.
 
 This policy covers the SpecWeave command-line tool, the SpecWithCode desktop app and service, the SpecWithCode iPhone and Android apps, and this website, spec-weave.com. They are made by Anton Abyzov ("we"). Questions go to [anton.abyzov@gmail.com](mailto:anton.abyzov@gmail.com).
 
@@ -19,13 +19,19 @@ SpecWithCode sends no product usage data to us. Usage events are off by default 
 
 ## Google account data
 
-SpecWithCode can connect a Google account so that agents in your projects can read your Gmail, Google Calendar and Google Drive. Connecting is optional.
+SpecWithCode can connect a Google account so that agents in your projects can work with your Google Calendar, Google Drive and Gmail. Connecting is optional.
 
-**What SpecWithCode asks for.** Read-only access to whichever of Gmail (`gmail.readonly`), Google Calendar (`calendar.readonly`) and Google Drive (`drive.readonly`) you choose, plus your email address (`openid`, `email`). SpecWithCode cannot send email, change events, or edit, upload or delete files.
+**What SpecWithCode asks for.** With SpecWithCode's built-in Google sign-in, SpecWithCode asks for your email address (`openid`, `email`) and only the services you choose:
 
-**How SpecWithCode uses it.** The SpecWithCode service on your machine reads your Gmail, Calendar or Drive only when an agent in a project where you turned that service on asks for it, as part of a task you gave that agent. The result goes to the coding agent and AI provider you configured for that project, only to carry out that task. Your email address is shown in SpecWithCode's settings and is available to agents in your projects, so they can tell which account is connected.
+- Google Calendar, read-only (`calendar.readonly`). SpecWithCode cannot create, change or delete events.
+- Google Drive files you choose (`drive.file`). SpecWithCode can open only the files you pick in Google's file picker, and cannot see the rest of your Drive.
+- Sending email you approve (`gmail.send`). An agent can write a message, which SpecWithCode keeps on your machine. Gmail sends it only after you click **Send** on that exact message in SpecWithCode. SpecWithCode cannot read your mailbox with the built-in sign-in, and never sends a message you did not approve.
 
-**Where it is stored.** Google's sign-in (refresh) token is saved in a file in SpecWithCode's data folder on the machine running the SpecWithCode service, readable only by your user account. Short-lived access tokens are kept in memory only. Messages, events and files are fetched when an agent needs them; SpecWithCode keeps no separate copy and sends nothing to a server we run.
+**Your own Google client.** If you want agents to read your Gmail or search all of your Drive, you can create your own OAuth client in your Google Cloud account and add it in SpecWithCode under Settings > Google account > Use your own OAuth client. With your own client, SpecWithCode can also ask for read-only Gmail (`gmail.readonly`), read-only Drive (`drive.readonly`) and saving drafts in Gmail (`gmail.compose`). That client belongs to you and runs under your Google Cloud account; the rest of this section applies to it the same way.
+
+**How SpecWithCode uses it.** The SpecWithCode service on your machine uses your Calendar, Drive or Gmail only when an agent in a project where you turned that service on asks for it, as part of a task you gave that agent. The result goes to the coding agent and AI provider you configured for that project, only to carry out that task. Your email address is shown in SpecWithCode's settings and is available to agents in your projects, so they can tell which account is connected.
+
+**Where it is stored.** Google's sign-in (refresh) token is saved in a file in SpecWithCode's data folder on the machine running the SpecWithCode service, readable only by your user account. Short-lived access tokens are kept in memory only. Messages, events and files are fetched when an agent needs them; SpecWithCode keeps no separate copy and sends nothing to a server we run. A message an agent writes for you to send is kept in SpecWithCode's data folder on that machine for up to two days, or until it is sent.
 
 **How long it is kept.** Google data an agent reads becomes part of that conversation. It stays in SpecWithCode's thread history on your machine until you delete the thread, and with your AI provider under its terms. Disconnecting deletes the stored token and email; deleting a thread removes data already read from your machine.
 
@@ -34,6 +40,10 @@ SpecWithCode can connect a Google account so that agents in your projects can re
 **Removing access.** Disconnect in SpecWithCode under Settings > Google account. SpecWithCode asks Google to revoke its access and deletes the stored token and email from your machine, even if Google can't be reached. Remove also deletes a saved OAuth client and the project settings. If you disconnected while offline, also remove SpecWithCode at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
 SpecWithCode's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+
+## Terms
+
+Use of SpecWeave, SpecWithCode and this website is covered by the [Terms of Service](/terms/).
 
 ## SpecWithCode Browser extension
 

@@ -76,6 +76,7 @@ function getColumns(product: FamilyProduct): FooterColumn[] {
         {label: 'npm', href: 'https://www.npmjs.com/package/specweave'},
         {label: translate({id: 'footer.link.project.blog', message: 'Blog', description: 'Footer link label'}), to: '/blog'},
         {label: translate({id: 'footer.link.project.privacy', message: 'Privacy', description: 'Footer link label'}), to: '/privacy'},
+        {label: translate({id: 'footer.link.project.terms', message: 'Terms', description: 'Footer link label'}), to: '/terms'},
         {label: translate({id: 'footer.link.project.support', message: 'Support', description: 'Footer link label'}), to: '/support'},
       ],
     },

@@ -3251,6 +3251,10 @@
     "message": "隐私",
     "description": "Footer link label"
   },
+  "footer.link.project.terms": {
+    "message": "服务条款",
+    "description": "Footer link label"
+  },
   "footer.link.project.support": {
     "message": "支持",
     "description": "Footer link label"
