@@ -131,7 +131,7 @@ const getMore = (): {id: string; icon: typeof Layers; title: string; body: React
     id="code.more.builtWithItself.body"
     description="Card text in the 'more' section; {link} is a link labelled 'source code'. Keep product names in English"
     values={{link: <a className="wv-link" href={SPECWITHCODE_REPO_URL}><Translate id="code.more.builtWithItself.sourceLink" description="Inline link to the source repository on GitHub">source code</Translate></a>}}>
-    {'From 9 October to 7 November 2026, SpecWithCode was planned in 302 specs and got 1,393 merged pull requests, at least 418 of them from its own worker threads. Read the {link}.'}
+    {'From 9 October to 6 December 2026, SpecWithCode was planned in 632 specs and got 2,635 merged pull requests, at least 1,033 of them from its own worker threads. Read the {link}.'}
   </Translate>, to: SPECS_URL, link: translate({id: 'code.more.builtWithItself.link', message: 'See the specs', description: 'Card link to the public folder of SpecWeave increments (specs) on GitHub'})},
 ];
 

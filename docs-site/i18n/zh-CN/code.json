@@ -132,7 +132,7 @@
     "description": "Card title in the \"more\" section"
   },
   "code.more.builtWithItself.body": {
-    "message": "2026 年 10 月 9 日至 11 月 7 日，SpecWithCode 用 302 份规格做规划，合并了 1,393 个拉取请求，其中至少 418 个来自它自己的工作线程。欢迎查看{link}。",
+    "message": "2026 年 10 月 9 日至 12 月 6 日，SpecWithCode 用 632 份规格做规划，合并了 2,635 个拉取请求，其中至少 1,033 个来自它自己的工作线程。欢迎查看{link}。",
     "description": "Card text in the 'more' section; {link} is a link labelled 'source code'. Keep product names in English"
   },
   "code.more.builtWithItself.sourceLink": {
@@ -412,7 +412,7 @@
     "description": "List item under \"Your machines, not a cloud container\""
   },
   "home.builtWith.specwithcode": {
-    "message": "应用本身，用 302 个 SpecWeave 增量规划，2026 年 10 月 9 日至 11 月 7 日合并了 1,393 个拉取请求。",
+    "message": "应用本身，用 632 个 SpecWeave 增量规划，2026 年 10 月 9 日至 12 月 6 日合并了 2,635 个拉取请求。",
     "description": "Description of SpecWithCode in the Built with SpecWeave list. Keep product names in English"
   },
   "home.builtWith.easychamp": {
@@ -2320,16 +2320,16 @@
     "description": "Status line after the install command was copied to the clipboard"
   },
   "builtWithItself.stat.specs": {
-    "message": "个 SpecWithCode 增量，每个都有 spec.md、编号的验收标准和任务账本；已完成 215 个",
-    "description": "Label under the number 302. Keep product names and spec.md in English"
+    "message": "个 SpecWithCode 增量，每个都有 spec.md、编号的验收标准和任务账本；已完成 473 个",
+    "description": "Label under the number 632. Keep product names and spec.md in English"
   },
   "builtWithItself.stat.prs": {
-    "message": "个拉取请求合并进应用，其中 169 个是发布 PR",
-    "description": "Label under the number 1,393"
+    "message": "个拉取请求合并进应用，其中 489 个是发布 PR",
+    "description": "Label under the number 2,635"
   },
   "builtWithItself.stat.threadLinked": {
-    "message": "个按应用自己的记录关联到主 Mac 上的 204 个工作线程：Claude Code 278 个，Codex 127 个，GitHub Copilot 13 个",
-    "description": "Label under the number 418+ (at least 418). Keep product names in English"
+    "message": "个按应用自己的记录关联到我们几台 Mac 上的工作线程：Claude Code 647 个，Codex 327 个，GitHub Copilot 53 个，Devin 6 个",
+    "description": "Label under the number 1,033+ (at least 1,033). Keep product names in English"
   },
   "builtWithItself.pr.961": {
     "message": "目标源里程碑完成后，用户目标仍保持打开",
@@ -2368,7 +2368,7 @@
     "description": "Section lead paragraph. Keep product names in English"
   },
   "builtWithItself.statsSource": {
-    "message": "统计区间为 2026 年 10 月 9 日至 11 月 7 日。418 只是下限：Linux 工作节点的线程、已删除的线程和发布自动化产生的拉取请求不在其中，也有部分工作是在应用之外完成的。",
+    "message": "统计区间为 2026 年 10 月 9 日至 12 月 6 日。1,033 只是下限：Linux 工作节点的线程、已删除的线程和发布自动化产生的拉取请求不在其中，也有部分工作是在应用之外完成的。",
     "description": "Source note under the numbers"
   },
   "builtWithItself.specsLink": {

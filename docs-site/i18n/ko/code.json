@@ -84,7 +84,7 @@
     "description": "Card title in the \"more\" section"
   },
   "code.more.builtWithItself.body": {
-    "message": "2026년 10월 9일부터 11월 7일까지 SpecWithCode는 스펙 302개로 계획됐고 풀 리퀘스트 1,393건이 병합됐어요. 그중 최소 418건은 자체 워커 스레드에서 나왔어요. {link}도 살펴보세요.",
+    "message": "2026년 10월 9일부터 12월 6일까지 SpecWithCode는 스펙 632개로 계획됐고 풀 리퀘스트 2,635건이 병합됐어요. 그중 최소 1,033건은 자체 워커 스레드에서 나왔어요. {link}도 살펴보세요.",
     "description": "Card text in the 'more' section; {link} is a link labelled 'source code'. Keep product names in English"
   },
   "code.more.builtWithItself.sourceLink": {
@@ -364,7 +364,7 @@
     "description": "List item under \"Your machines, not a cloud container\""
   },
   "home.builtWith.specwithcode": {
-    "message": "SpecWeave 인크리먼트 302개로 계획한 앱 자체: 2026년 10월 9일부터 11월 7일까지 풀 리퀘스트 1,393건 병합.",
+    "message": "SpecWeave 인크리먼트 632개로 계획한 앱 자체: 2026년 10월 9일부터 12월 6일까지 풀 리퀘스트 2,635건 병합.",
     "description": "Description of SpecWithCode in the Built with SpecWeave list. Keep product names in English"
   },
   "home.builtWith.easychamp": {
@@ -1968,16 +1968,16 @@
     "description": "Short provider list: {names} is a comma-separated list of coding agent product names (keep in English), {count} is how many more providers there are"
   },
   "builtWithItself.stat.specs": {
-    "message": "개의 SpecWithCode 인크리먼트. 각각 spec.md, 번호를 붙인 수용 기준, 태스크 원장이 있고 215개 완료",
-    "description": "Label under the number 302. Keep product names and spec.md in English"
+    "message": "개의 SpecWithCode 인크리먼트. 각각 spec.md, 번호를 붙인 수용 기준, 태스크 원장이 있고 473개 완료",
+    "description": "Label under the number 632. Keep product names and spec.md in English"
   },
   "builtWithItself.stat.prs": {
-    "message": "건의 풀 리퀘스트가 앱에 병합됨, 릴리스 PR 169건 포함",
-    "description": "Label under the number 1,393"
+    "message": "건의 풀 리퀘스트가 앱에 병합됨, 릴리스 PR 489건 포함",
+    "description": "Label under the number 2,635"
   },
   "builtWithItself.stat.threadLinked": {
-    "message": "건이 앱 자체 기록에서 메인 Mac의 워커 스레드 204개와 연결됨: Claude Code 278건, Codex 127건, GitHub Copilot 13건",
-    "description": "Label under the number 418+ (at least 418). Keep product names in English"
+    "message": "건이 앱 자체 기록에서 우리 Mac들의 워커 스레드와 연결됨: Claude Code 647건, Codex 327건, GitHub Copilot 53건, Devin 6건",
+    "description": "Label under the number 1,033+ (at least 1,033). Keep product names in English"
   },
   "builtWithItself.pr.961": {
     "message": "사용자 목표를 완료된 소스 마일스톤 이후에도 열어 두기",
@@ -2016,7 +2016,7 @@
     "description": "Section lead paragraph. Keep product names in English"
   },
   "builtWithItself.statsSource": {
-    "message": "2026년 10월 9일부터 11월 7일까지 집계했어요. 418건은 최소치예요. Linux 워커 스레드, 삭제된 스레드, 릴리스 자동화에서 나온 풀 리퀘스트는 빠져 있고, 일부 작업은 앱 밖에서 했어요.",
+    "message": "2026년 10월 9일부터 12월 6일까지 집계했어요. 1,033건은 최소치예요. Linux 워커 스레드, 삭제된 스레드, 릴리스 자동화에서 나온 풀 리퀘스트는 빠져 있고, 일부 작업은 앱 밖에서 했어요.",
     "description": "Source note under the numbers"
   },
   "builtWithItself.specsLink": {

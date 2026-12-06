@@ -132,7 +132,7 @@
     "description": "Card title in the \"more\" section"
   },
   "code.more.builtWithItself.body": {
-    "message": "De 9 de outubro a 7 de novembro de 2026, o SpecWithCode foi planejado em 302 specs e recebeu 1.393 pull requests mesclados, pelo menos 418 deles vindos das suas próprias threads de worker. Dê uma olhada no {link}.",
+    "message": "De 9 de outubro a 6 de dezembro de 2026, o SpecWithCode foi planejado em 632 specs e recebeu 2.635 pull requests mesclados, pelo menos 1.033 deles vindos das suas próprias threads de worker. Dê uma olhada no {link}.",
     "description": "Card text in the 'more' section; {link} is a link labelled 'source code'. Keep product names in English"
   },
   "code.more.builtWithItself.sourceLink": {
@@ -412,7 +412,7 @@
     "description": "List item under \"Your machines, not a cloud container\""
   },
   "home.builtWith.specwithcode": {
-    "message": "O próprio app, planejado em 302 incrementos do SpecWeave, com 1.393 pull requests mesclados de 9 de outubro a 7 de novembro de 2026.",
+    "message": "O próprio app, planejado em 632 incrementos do SpecWeave, com 2.635 pull requests mesclados de 9 de outubro a 6 de dezembro de 2026.",
     "description": "Description of SpecWithCode in the Built with SpecWeave list. Keep product names in English"
   },
   "home.builtWith.easychamp": {
@@ -1968,16 +1968,16 @@
     "description": "Standard card body; keep spec-weave.com in English"
   },
   "builtWithItself.stat.specs": {
-    "message": "incrementos do SpecWithCode, cada um com spec.md, critérios de aceitação numerados e um registro de tarefas; 215 concluídos",
-    "description": "Label under the number 302. Keep product names and spec.md in English"
+    "message": "incrementos do SpecWithCode, cada um com spec.md, critérios de aceitação numerados e um registro de tarefas; 473 concluídos",
+    "description": "Label under the number 632. Keep product names and spec.md in English"
   },
   "builtWithItself.stat.prs": {
-    "message": "pull requests mesclados no app, incluindo 169 PRs de release",
-    "description": "Label under the number 1,393"
+    "message": "pull requests mesclados no app, incluindo 489 PRs de release",
+    "description": "Label under the number 2,635"
   },
   "builtWithItself.stat.threadLinked": {
-    "message": "deles ligados, nos próprios registros do app, a 204 threads de worker no Mac principal: 278 do Claude Code, 127 do Codex, 13 do GitHub Copilot",
-    "description": "Label under the number 418+ (at least 418). Keep product names in English"
+    "message": "deles ligados, nos próprios registros do app, a threads de worker nos nossos Macs: 647 do Claude Code, 327 do Codex, 53 do GitHub Copilot, 6 do Devin",
+    "description": "Label under the number 1,033+ (at least 1,033). Keep product names in English"
   },
   "builtWithItself.pr.961": {
     "message": "Manter abertos os objetivos do usuário além dos marcos de código concluídos",
@@ -2016,7 +2016,7 @@
     "description": "Section lead paragraph. Keep product names in English"
   },
   "builtWithItself.statsSource": {
-    "message": "De 9 de outubro a 7 de novembro de 2026. Os 418 são um piso: pull requests das threads do worker Linux, de threads apagadas e da automação de release ficam de fora, e parte do trabalho foi feita fora do app.",
+    "message": "De 9 de outubro a 6 de dezembro de 2026. Os 1.033 são um piso: pull requests das threads do worker Linux, de threads apagadas e da automação de release ficam de fora, e parte do trabalho foi feita fora do app.",
     "description": "Source note under the numbers"
   },
   "builtWithItself.specsLink": {

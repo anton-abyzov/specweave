@@ -8,12 +8,15 @@ import styles from './BuiltWithItself.module.css';
 
 /*
   "SpecWithCode is built with SpecWithCode", shared by /code and the home page.
-  Numbers cover 9 October to 7 November 2026 and match the "Built with itself" section of the
-  anton-abyzov/specwithcode README (PR #32): increments from .specweave/increments in the public
-  planning repo, merged pull requests from the app's development repository, and thread-linked pull
-  requests from the thread records on the maintainer's main Mac. The 418 is a floor: pull requests
-  from the Linux worker's threads, deleted threads, release automation and work outside the app are
-  not in it. Never claim every change was made in SpecWithCode.
+  Numbers cover 9 October to 6 December 2026. Up to 7 November they are the "Built with itself"
+  figures of the anton-abyzov/specwithcode README (PR #32), from the old development repository;
+  from 8 November they are recounted in the public repository. Specs are increments in the public
+  planning repo; thread-linked pull requests come from the thread records on the maintainer's Macs.
+  The 1,033 is a floor: pull requests from the Linux worker's threads, deleted threads, release
+  automation and work outside the app are not in it. Never claim every change was made in SpecWithCode.
+  Refresh: `python3 -I scripts/built-with-itself-counts.py 2026-10-09 <today> <machine>.jsonl ...`
+  in the specweave-umb repository prints every number below; its header says how to export each
+  machine's thread records.
   The screenshot is a crop of the 1144 handoff E2E capture (30-worker-thread-on-ministorm.png),
   with the sidebar (account and personal chats) cut away.
 */
@@ -22,9 +25,9 @@ export const SPECS_URL = 'https://github.com/anton-abyzov/specweave-umb/tree/mai
 
 function stats(locale: string): {value: string; label: string}[] {
   return [
-    {value: '302', label: translate({id: 'builtWithItself.stat.specs', message: 'SpecWithCode increments, each a spec.md with numbered acceptance criteria and a task ledger; 215 completed', description: 'Label under the number 302. Keep product names and spec.md in English'})},
-    {value: new Intl.NumberFormat(locale).format(1393), label: translate({id: 'builtWithItself.stat.prs', message: 'pull requests merged into the app, including 169 release PRs', description: 'Label under the number 1,393'})},
-    {value: '418+', label: translate({id: 'builtWithItself.stat.threadLinked', message: 'of those linked in the app’s own records to 204 worker threads on the main Mac: 278 from Claude Code, 127 from Codex, 13 from GitHub Copilot', description: 'Label under the number 418+ (at least 418). Keep product names in English'})},
+    {value: new Intl.NumberFormat(locale).format(632), label: translate({id: 'builtWithItself.stat.specs', message: 'SpecWithCode increments, each a spec.md with numbered acceptance criteria and a task ledger; 473 completed', description: 'Label under the number 632. Keep product names and spec.md in English'})},
+    {value: new Intl.NumberFormat(locale).format(2635), label: translate({id: 'builtWithItself.stat.prs', message: 'pull requests merged into the app, including 489 release PRs', description: 'Label under the number 2,635'})},
+    {value: `${new Intl.NumberFormat(locale).format(1033)}+`, label: translate({id: 'builtWithItself.stat.threadLinked', message: 'of those linked in the app’s own records to worker threads on our Macs: 647 from Claude Code, 327 from Codex, 53 from GitHub Copilot, 6 from Devin', description: 'Label under the number 1,033+ (at least 1,033). Keep product names in English'})},
   ];
 }
 
@@ -55,7 +58,7 @@ export default function BuiltWithItself({id = 'built-with-itself', more = true}:
         <dl className={styles.stats}>
           {STATS.map(s => <div key={s.value}><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
         </dl>
-        <p className={styles.source}><Translate id="builtWithItself.statsSource" description="Source note under the numbers">From 9 October to 7 November 2026. The 418 is a floor: pull requests from the Linux worker’s threads, deleted threads and release automation are not counted, and some work happened outside the app.</Translate>{' '}<a className={clsx('wv-link', styles.link)} href={SPECS_URL}><Translate id="builtWithItself.specsLink" description="Link to the public folder of SpecWeave increments (specs) on GitHub">See the specs</Translate></a></p>
+        <p className={styles.source}><Translate id="builtWithItself.statsSource" description="Source note under the numbers">From 9 October to 6 December 2026. The 1,033 is a floor: pull requests from the Linux worker’s threads, deleted threads and release automation are not counted, and some work happened outside the app.</Translate>{' '}<a className={clsx('wv-link', styles.link)} href={SPECS_URL}><Translate id="builtWithItself.specsLink" description="Link to the public folder of SpecWeave increments (specs) on GitHub">See the specs</Translate></a></p>
       </div>
       <figure className={clsx('wv-window', styles.shot)}>
         <div className="wv-window__bar"><span>SpecWithCode</span><span><Translate id="builtWithItself.window.title" description="Window title bar label of the screenshot">Mac coordinator, Linux worker</Translate></span></div>
