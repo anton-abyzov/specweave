@@ -2527,6 +2527,10 @@
     "message": "プライバシー",
     "description": "Footer link label"
   },
+  "footer.link.project.terms": {
+    "message": "利用規約",
+    "description": "Footer link label"
+  },
   "footer.link.project.support": {
     "message": "サポート",
     "description": "Footer link label"

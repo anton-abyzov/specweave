@@ -52,6 +52,7 @@ describe('Footer', () => {
     expect(screen.getByText('Tutorials')).toHaveAttribute('href', '/tutorials');
     expect(screen.getByText('Handoff and pickup')).toHaveAttribute('href', '/docs/guides/cross-tool-handoff');
     expect(screen.getByText('Privacy')).toHaveAttribute('href', '/privacy');
+    expect(screen.getByText('Terms')).toHaveAttribute('href', '/terms');
     expect(screen.getByText('SpecWeave vs OpenSpec')).toHaveAttribute('href', '/docs/compare/specweave-vs-openspec/');
     expect(screen.getByText('All spec-driven tools')).toHaveAttribute('href', '/docs/compare/spec-driven-development-tools/');
     expect(screen.getByText('What goes in handoff.md')).toHaveAttribute('href', '/docs/guides/handoff-md/');
