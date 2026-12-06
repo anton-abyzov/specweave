@@ -132,7 +132,7 @@
     "description": "Card title in the \"more\" section"
   },
   "code.more.builtWithItself.body": {
-    "message": "2026年10月9日〜11月7日、SpecWithCodeは302件のスペックで計画され、1,393件のプルリクエストがマージされました。少なくとも418件は自身のワーカースレッドからです。{link}もどうぞ。",
+    "message": "2026年10月9日〜12月6日、SpecWithCodeは632件のスペックで計画され、2,635件のプルリクエストがマージされました。少なくとも1,033件は自身のワーカースレッドからです。{link}もどうぞ。",
     "description": "Card text in the 'more' section; {link} is a link labelled 'source code'. Keep product names in English"
   },
   "code.more.builtWithItself.sourceLink": {
@@ -412,7 +412,7 @@
     "description": "List item under \"Your machines, not a cloud container\""
   },
   "home.builtWith.specwithcode": {
-    "message": "アプリ自体。302件のSpecWeaveインクリメントで計画し、2026年10月9日〜11月7日に1,393件のプルリクエストをマージしました。",
+    "message": "アプリ自体。632件のSpecWeaveインクリメントで計画し、2026年10月9日〜12月6日に2,635件のプルリクエストをマージしました。",
     "description": "Description of SpecWithCode in the Built with SpecWeave list. Keep product names in English"
   },
   "home.builtWith.easychamp": {
@@ -2560,16 +2560,16 @@
     "description": "Short description shown after the product name Verified Skill in the family bar"
   },
   "builtWithItself.stat.specs": {
-    "message": "件のSpecWithCodeインクリメント。それぞれにspec.md、番号付きの受け入れ基準、タスク台帳があり、215件が完了",
-    "description": "Label under the number 302. Keep product names and spec.md in English"
+    "message": "件のSpecWithCodeインクリメント。それぞれにspec.md、番号付きの受け入れ基準、タスク台帳があり、473件が完了",
+    "description": "Label under the number 632. Keep product names and spec.md in English"
   },
   "builtWithItself.stat.prs": {
-    "message": "件のプルリクエストをアプリにマージ(うちリリースPRが169件)",
-    "description": "Label under the number 1,393"
+    "message": "件のプルリクエストをアプリにマージ(うちリリースPRが489件)",
+    "description": "Label under the number 2,635"
   },
   "builtWithItself.stat.threadLinked": {
-    "message": "件が、アプリ自身の記録でメインMacの204のワーカースレッドに紐づいています:Claude Codeが278件、Codexが127件、GitHub Copilotが13件",
-    "description": "Label under the number 418+ (at least 418). Keep product names in English"
+    "message": "件が、アプリ自身の記録で私たちのMacのワーカースレッドに紐づいています:Claude Codeが647件、Codexが327件、GitHub Copilotが53件、Devinが6件",
+    "description": "Label under the number 1,033+ (at least 1,033). Keep product names in English"
   },
   "builtWithItself.pr.961": {
     "message": "ユーザーの目標を、完了したソースのマイルストーンを越えて開いたままにする",
@@ -2608,7 +2608,7 @@
     "description": "Section lead paragraph. Keep product names in English"
   },
   "builtWithItself.statsSource": {
-    "message": "2026年10月9日〜11月7日の集計。418件は下限です。Linuxワーカーのスレッド、削除済みのスレッド、リリース自動化からのプルリクエストは含まず、アプリの外で進めた作業もあります。",
+    "message": "2026年10月9日〜12月6日の集計。1,033件は下限です。Linuxワーカーのスレッド、削除済みのスレッド、リリース自動化からのプルリクエストは含まず、アプリの外で進めた作業もあります。",
     "description": "Source note under the numbers"
   },
   "builtWithItself.specsLink": {

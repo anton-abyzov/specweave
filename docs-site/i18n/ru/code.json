@@ -132,7 +132,7 @@
     "description": "Card title in the \"more\" section"
   },
   "code.more.builtWithItself.body": {
-    "message": "С 9 октября по 7 ноября 2026 года SpecWithCode спланирован в 302 спеках, и в него влито 1 393 пул-реквеста, не меньше 418 из них из его собственных воркер-тредов. Загляните в {link}.",
+    "message": "С 9 октября по 6 декабря 2026 года SpecWithCode спланирован в 632 спеках, и в него влито 2 635 пул-реквестов, не меньше 1 033 из них из его собственных воркер-тредов. Загляните в {link}.",
     "description": "Card text in the 'more' section; {link} is a link labelled 'source code'. Keep product names in English"
   },
   "code.more.builtWithItself.sourceLink": {
@@ -412,7 +412,7 @@
     "description": "List item under \"Your machines, not a cloud container\""
   },
   "home.builtWith.specwithcode": {
-    "message": "Само приложение, спланированное в 302 инкрементах SpecWeave: с 9 октября по 7 ноября 2026 года влито 1 393 пул-реквеста.",
+    "message": "Само приложение, спланированное в 632 инкрементах SpecWeave: с 9 октября по 6 декабря 2026 года влито 2 635 пул-реквестов.",
     "description": "Description of SpecWithCode in the Built with SpecWeave list. Keep product names in English"
   },
   "home.builtWith.easychamp": {
@@ -2248,16 +2248,16 @@
     "description": "Link to the guide with the full measurement"
   },
   "builtWithItself.stat.specs": {
-    "message": "инкремента SpecWithCode, у каждого spec.md, пронумерованные критерии приёмки и журнал задач; 215 завершены",
-    "description": "Label under the number 302. Keep product names and spec.md in English"
+    "message": "инкремента SpecWithCode, у каждого spec.md, пронумерованные критерии приёмки и журнал задач; 473 завершены",
+    "description": "Label under the number 632. Keep product names and spec.md in English"
   },
   "builtWithItself.stat.prs": {
-    "message": "пул-реквеста влито в приложение, из них 169 релизных",
-    "description": "Label under the number 1,393"
+    "message": "пул-реквестов влито в приложение, из них 489 релизных",
+    "description": "Label under the number 2,635"
   },
   "builtWithItself.stat.threadLinked": {
-    "message": "из них, по собственным записям приложения, связаны с 204 воркер-тредами на основном Mac: 278 от Claude Code, 127 от Codex, 13 от GitHub Copilot",
-    "description": "Label under the number 418+ (at least 418). Keep product names in English"
+    "message": "из них, по собственным записям приложения, связаны с воркер-тредами на наших Mac: 647 от Claude Code, 327 от Codex, 53 от GitHub Copilot, 6 от Devin",
+    "description": "Label under the number 1,033+ (at least 1,033). Keep product names in English"
   },
   "builtWithItself.pr.961": {
     "message": "Не закрывать цели пользователя после выполненных этапов по исходникам",
@@ -2296,7 +2296,7 @@
     "description": "Section lead paragraph. Keep product names in English"
   },
   "builtWithItself.statsSource": {
-    "message": "С 9 октября по 7 ноября 2026 года. Число 418 считайте нижней границей: пул-реквесты из тредов Linux-воркера, удалённых тредов и релизной автоматизации сюда не вошли, а часть работы шла вне приложения.",
+    "message": "С 9 октября по 6 декабря 2026 года. Число 1 033 считайте нижней границей: пул-реквесты из тредов Linux-воркера, удалённых тредов и релизной автоматизации сюда не вошли, а часть работы шла вне приложения.",
     "description": "Source note under the numbers"
   },
   "builtWithItself.specsLink": {
