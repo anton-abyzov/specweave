@@ -1,6 +1,6 @@
 // Verify the generated artifact, including the metadata emitted by theme wrappers.
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSDOM} from 'jsdom';
 
@@ -81,6 +81,27 @@ for (const path of ['/search/', '/blog/tags/seo/', '/evidence/handoff-demo.html'
   assert(/noindex/i.test(pageFor(path).querySelector('meta[name="robots"]')?.content ?? ''), `Missing intentional noindex: ${path}`);
 }
 assert(!wildcardDisallows.some(rule => rule.test('/search/')), 'Search must be crawlable so Google can read noindex');
+// The Persi changelog is unlisted until its public launch (changelog/README.md): every page
+// noindex, none in the sitemap, the search index or the navigation; the feed matches the index.
+{
+  const index = pageFor('/code/changelog/');
+  const entryLinks = [...index.querySelectorAll('main article h3 a')].map(a => a.getAttribute('href'));
+  const xml = new JSDOM(readFileSync(fileFor('/code/changelog/rss.xml'), 'utf8'), {contentType: 'text/xml'}).window.document;
+  const feedLinks = [...xml.querySelectorAll('item > link')].map(node => new URL(node.textContent).pathname);
+  assert.deepEqual(feedLinks, entryLinks, 'Changelog feed and index list different entries');
+  for (const path of ['/code/changelog/', ...entryLinks]) {
+    assert(/noindex/i.test(pageFor(path).querySelector('meta[name="robots"]')?.content ?? ''), `Changelog page must be noindex until launch: ${path}`);
+    assert(!indexablePaths.has(path), `Changelog page in sitemap before launch: ${path}`);
+  }
+  for (const name of readdirSync(build).filter(n => /^search-index.*\.json$/.test(n))) {
+    assert(!readFileSync(`${build}${name}`, 'utf8').includes('/code/changelog/'), `Changelog page in the search index before launch: ${name}`);
+  }
+  for (const path of ['/', '/code/', '/code/download/', '/docs/overview/introduction/']) {
+    assert(!pageFor(path).querySelector('a[href^="/code/changelog"]'), `Changelog linked from ${path} before launch`);
+  }
+  console.log(`Changelog verified: ${entryLinks.length} approved entries, feed matches, unlisted.`);
+}
+
 assert(!indexablePaths.has('/docs/overview/'), 'The copied README must not compete with the introduction');
 assert.equal(new URL(pageFor('/docs/overview/').querySelector('link[rel="canonical"]').href, origin).href, `${origin}/docs/overview/introduction/`);
 console.log(`SEO artifact verified: ${urls.length} indexable URLs; unique titles, descriptions, headings, matching canonicals; ${internalLinks} internal links; intentional exclusions preserved.`);

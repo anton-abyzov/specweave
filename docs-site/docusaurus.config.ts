@@ -203,6 +203,8 @@ const config: Config = {
         highlightSearchTermsOnTargetPage: true,
         docsDir: 'docs',
         blogDir: 'blog',
+        // The Persi changelog stays out of search until its public launch (changelog/README.md).
+        ignoreFiles: [/^code\/changelog(\/|$)/],
       },
     ],
   ],
@@ -246,6 +248,8 @@ const config: Config = {
             '/search', '/search/**', '/docs/tags/**', '/blog/tags/**', '/blog/archive/**', '/blog/authors/**',
             // The page that sends a phone to its app store is noindex, in every language.
             '/code/get/', '/*/code/get/',
+            // The Persi changelog is unlisted (noindex) until its public launch: changelog/README.md.
+            '/code/changelog/', '/code/changelog/**',
             // Untranslated sections (docs, blog, legal, tutorial guides) canonicalize to English.
             ...TRANSLATED_LOCALES.flatMap(englishOnlySitemapPatterns),
           ],
@@ -273,6 +277,8 @@ const config: Config = {
     },
     // One guide page per published tutorial at /tutorials/<slug>/, from src/data/tutorials.json.
     require.resolve('./plugins/tutorial-pages'),
+    // The Persi changelog at /code/changelog/ and its RSS feed, from changelog/entries/*.md.
+    require.resolve('./plugins/changelog-pages'),
     [
       '@docusaurus/plugin-client-redirects',
       {
