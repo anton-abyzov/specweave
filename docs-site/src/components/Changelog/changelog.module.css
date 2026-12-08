@@ -1,0 +1,51 @@
+/* Persi changelog, in the Weave tokens from src/css/weave.css. */
+.page { max-width: var(--wv-page-max, 1120px); margin: 0 auto; padding: 56px var(--wv-shell-gutter, 24px) 80px; color: var(--wv-ink); }
+.article { max-width: 760px; }
+.hero { margin-bottom: 28px; }
+.eyebrow { font: 500 13px/1.4 var(--wv-font-mono); color: var(--wv-muted); margin: 0 0 12px; text-transform: uppercase; letter-spacing: .04em; }
+.title { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 14px; }
+.lead { font-size: 19px; line-height: 1.55; color: var(--wv-muted); max-width: 58ch; margin: 0 0 20px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--wv-line); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 14px/1 var(--wv-font-sans); border: 1px solid var(--wv-line); background: var(--wv-panel); color: var(--wv-muted); border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 32px; }
+.chip[aria-pressed='true'] { background: var(--wv-iris-tint); border-color: transparent; color: var(--wv-iris-strong); font-weight: 600; }
+.chip:focus-visible { outline: 2px solid var(--wv-iris); outline-offset: 2px; }
+.feed { margin-left: auto; font-size: 14px; color: var(--wv-muted); }
+.empty { color: var(--wv-muted); padding: 40px 0; }
+.week { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding: 36px 0; border-bottom: 1px solid var(--wv-line); }
+.rail { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.weekTitle { font-size: 16px; margin: 0; }
+.version { font: 12px/1.6 var(--wv-font-mono); background: var(--wv-sunken); color: var(--wv-muted); border-radius: var(--wv-radius-xs, 4px); padding: 1px 7px; }
+.entry { padding-bottom: 26px; }
+.entry + .entry { border-top: 1px dashed var(--wv-line); padding-top: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--wv-muted); margin: 0 0 6px; }
+.entryTitle { font-size: 22px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 6px; }
+.entryTitle a { color: var(--wv-ink); text-decoration: none; }
+.entryTitle a:hover { text-decoration: underline; text-decoration-color: var(--wv-iris); }
+.summary { color: var(--wv-muted); max-width: 64ch; margin: 0 0 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tags li, .kind_new, .kind_improved, .kind_fix, .kind_rollup { font-size: 12.5px; border-radius: var(--wv-radius-sm, 6px); padding: 2px 8px; background: var(--wv-sunken); color: var(--wv-muted); }
+.tags li.kind_new, .meta .kind_new { background: var(--wv-pass-tint); color: var(--wv-pass); }
+.tags li.kind_fix, .meta .kind_fix { background: var(--wv-warn-tint); color: var(--wv-warn); }
+.tags li.kind_improved, .meta .kind_improved { background: var(--wv-iris-tint); color: var(--wv-iris-strong); }
+.image { display: block; width: 100%; margin-top: 18px; border-radius: var(--wv-radius-lg, 14px); border: 1px solid var(--wv-line); }
+.crumb { font-size: 14px; color: var(--wv-muted); margin-bottom: 24px; }
+.entryHeading { font-size: clamp(30px, 5vw, 40px); line-height: 1.12; letter-spacing: -.015em; margin: 6px 0 12px; }
+.body { font-size: 17px; line-height: 1.65; }
+.body h2 { font-size: 20px; margin: 32px 0 8px; }
+.body p, .body li { max-width: var(--wv-measure, 68ch); }
+.related { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0; }
+.related a { border: 1px solid var(--wv-line); border-radius: var(--wv-radius-md, 10px); padding: 10px 14px; background: var(--wv-panel); font-size: 14px; }
+.xcard { margin: 28px 0; border: 1px solid var(--wv-line); border-radius: var(--wv-radius-lg, 14px); padding: 16px 18px; background: var(--wv-panel); }
+.xcard blockquote { margin: 0 0 8px; border: 0; padding: 0; font-size: 16px; }
+.xcard figcaption { font-size: 13px; color: var(--wv-muted); }
+.share { font-size: 14px; color: var(--wv-muted); border-top: 1px solid var(--wv-line); padding-top: 18px; }
+.earlier h2 { font-size: 16px; margin: 32px 0 8px; }
+.earlier ul { padding-left: 18px; }
+.earlier time { color: var(--wv-muted); font-size: 13px; margin-left: 6px; }
+@media (max-width: 760px) {
+  .page { padding-top: 32px; }
+  .week { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+  .rail { flex-direction: row; align-items: center; }
+  .feed { margin-left: 0; }
+}
