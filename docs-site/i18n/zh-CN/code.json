@@ -224,28 +224,32 @@
     "description": "Hero lead paragraph. Keep product names in English"
   },
   "code.stats.title.main": {
-    "message": "数百万人在用的 Codex。",
-    "description": "First part of the stats section heading. Keep product names in English"
+    "message": "你的智能体，你的套餐。",
+    "description": "First part of the figures section heading"
   },
   "code.stats.title.emphasis": {
-    "message": "用你的账号免费用。",
-    "description": "Second, emphasized part of the stats section heading"
+    "message": "SpecWithCode 不另收费。",
+    "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
-  "code.stats.weeklyUsers.label": {
-    "message": "人每周使用 Codex",
-    "description": "Stat label after 5M+. Keep product names in English"
+  "code.stats.agents.label": {
+    "message": "个编程智能体内置支持，各自独立登录",
+    "description": "Stat label after the number 9 (supported coding-agent harnesses)"
   },
-  "code.stats.weeklyUsers.source": {
-    "message": "OpenAI，2026 年 6 月",
-    "description": "Source link for the weekly users stat. Keep product names in English"
+  "code.stats.agents.source": {
+    "message": "Claude Code、Codex、Copilot、Gemini CLI 等",
+    "description": "Link under the agents stat to the list of supported harnesses. Keep product names in English"
   },
-  "code.stats.free.label": {
-    "message": "免费 ChatGPT 账号即可用 Codex",
+  "code.stats.price.label": {
+    "message": "SpecWithCode 免费且开源",
     "description": "Stat label after $0. Keep product names in English"
   },
-  "code.stats.free.source": {
-    "message": "OpenAI，限时",
-    "description": "Source link for the free Codex stat. Keep product names in English"
+  "code.stats.price.note": {
+    "message": "套餐和 API 密钥的费用由各提供方直接向你收取。SpecWithCode 不转售 token。",
+    "description": "Small note under the $0 stat. Keep product names in English"
+  },
+  "code.stats.price.source": {
+    "message": "GitHub 上的 MIT 许可证",
+    "description": "Link under the $0 stat to the license file"
   },
   "code.stats.threshold.label": {
     "message": "SpecWithCode 默认的交接点，在额度耗尽前就切换",

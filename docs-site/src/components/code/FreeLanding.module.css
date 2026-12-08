@@ -157,6 +157,9 @@
 .figures li > span { margin-top: var(--wv-space-2); font-weight: 600; }
 .figures a, .figures small { color: var(--wv-muted); font-size: 13px; line-height: 20px; }
 .figures a { text-decoration: underline; text-underline-offset: 2px; }
+.figures small + a { margin-top: 2px; }
+.figureMarks { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--wv-space-2) 0 2px; }
+.figureMarks img { padding: 3px; border-radius: 6px; box-sizing: content-box; }
 @media (max-width: 700px) {
   .figures { grid-template-columns: minmax(0, 1fr); }
   .figures li + li { margin-top: var(--wv-space-6); padding-left: 0; border-left: 0; border-top: 1px solid var(--wv-line); }

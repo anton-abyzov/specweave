@@ -176,28 +176,32 @@
     "description": "Hero lead paragraph. Keep product names in English"
   },
   "code.stats.title.main": {
-    "message": "수백만 명이 쓰는 Codex.",
-    "description": "First part of the stats section heading. Keep product names in English"
+    "message": "당신의 에이전트, 당신의 요금제.",
+    "description": "First part of the figures section heading"
   },
   "code.stats.title.emphasis": {
-    "message": "내 계정으로 무료.",
-    "description": "Second, emphasized part of the stats section heading"
+    "message": "SpecWithCode는 비용을 더하지 않습니다.",
+    "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
-  "code.stats.weeklyUsers.label": {
-    "message": "명이 매주 Codex를 사용해요",
-    "description": "Stat label after 5M+. Keep product names in English"
+  "code.stats.agents.label": {
+    "message": "개의 코딩 에이전트 내장, 각자 자체 로그인",
+    "description": "Stat label after the number 9 (supported coding-agent harnesses)"
   },
-  "code.stats.weeklyUsers.source": {
-    "message": "OpenAI, 2026년 6월",
-    "description": "Source link for the weekly users stat. Keep product names in English"
+  "code.stats.agents.source": {
+    "message": "Claude Code, Codex, Copilot, Gemini CLI 등",
+    "description": "Link under the agents stat to the list of supported harnesses. Keep product names in English"
   },
-  "code.stats.free.label": {
-    "message": "무료 ChatGPT 계정에서 쓰는 Codex",
+  "code.stats.price.label": {
+    "message": "SpecWithCode는 무료 오픈 소스",
     "description": "Stat label after $0. Keep product names in English"
   },
-  "code.stats.free.source": {
-    "message": "OpenAI, 한시적 제공",
-    "description": "Source link for the free Codex stat. Keep product names in English"
+  "code.stats.price.note": {
+    "message": "요금제와 API 키 사용료는 각 제공업체가 직접 청구합니다. SpecWithCode는 토큰을 재판매하지 않습니다.",
+    "description": "Small note under the $0 stat. Keep product names in English"
+  },
+  "code.stats.price.source": {
+    "message": "GitHub의 MIT 라이선스",
+    "description": "Link under the $0 stat to the license file"
   },
   "code.stats.threshold.label": {
     "message": "한도에 막히기 전에 SpecWithCode가 기본으로 핸드오프하는 지점",
