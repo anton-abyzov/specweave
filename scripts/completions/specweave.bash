@@ -13,7 +13,7 @@ _specweave_completions() {
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
 
-    local main_commands="init uninstall pause start plan resume reopen abandon complete task ac card cards verify review skills glossary create-increment handoff pickup report note auto-handoff require-increment small-fix jev archive status update sync doctor generate-rubric dashboard hooks context get"
+    local main_commands="init uninstall pause start plan resume reopen abandon complete task ac card cards verify review skills glossary create-increment handoff pickup report note auto-handoff require-increment small-fix jev duplicates archive status update sync doctor generate-rubric dashboard hooks context get"
     local global_options="--workspace"
 
     case "${prev}" in
@@ -123,6 +123,10 @@ _specweave_completions() {
             ;;
         jev)
             COMPREPLY=( $(compgen -W "--json --provider --model --guard-bash --no-guard-bash --disable --state --questions --choice --option --noul --increment --goal --url --allow-domain --input --max-steps --screenshot-dir --allow-sensitive --workspace --help" -- "${cur}") )
+            return 0
+            ;;
+        duplicates)
+            COMPREPLY=( $(compgen -W "--staged --json --quiet --probe --workspace --help" -- "${cur}") )
             return 0
             ;;
         archive)
