@@ -176,7 +176,7 @@
     "description": "Hero lead paragraph. Keep product names in English"
   },
   "code.stats.title.main": {
-    "message": "당신의 에이전트, 당신의 요금제.",
+    "message": "내 에이전트, 내 요금제.",
     "description": "First part of the figures section heading"
   },
   "code.stats.title.emphasis": {
