@@ -130,7 +130,7 @@ _specweave_completions() {
             return 0
             ;;
         ids)
-            COMPREPLY=( $(compgen -W "--pre-push --json --probe --workspace --help" -- "${cur}") )
+            COMPREPLY=( $(compgen -W "--pre-push -f --force --json --probe --workspace --help" -- "${cur}") )
             return 0
             ;;
         archive)

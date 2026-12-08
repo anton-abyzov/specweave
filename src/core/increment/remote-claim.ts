@@ -89,19 +89,31 @@ export function classifyPushError(text: string, timedOut = false): PushOutcome {
   return 'offline';
 }
 
-/** Claimed numbers on the remote: number -> claim commit sha. */
-export function listRemoteClaims(root: string, config: NumberingConfig, rootKey: string): { ok: true; claims: Map<number, string> } | { ok: false; outcome: PushOutcome; message: string } {
+/**
+ * Claims on the remote, keyed by collision key (`0042`, `0657E`), plus the
+ * highest number claimed. Suffixed siblings have their own claims.
+ */
+export function listRemoteClaims(root: string, config: NumberingConfig, rootKey: string): { ok: true; claims: Map<string, string>; max: number } | { ok: false; outcome: PushOutcome; message: string } {
   const prefix = `${config.refPrefix}/${rootKey}/`;
   const run = remoteGit(root, ['ls-remote', '--refs', config.remote, `${prefix}*`], config.timeoutMs);
   if (run.status !== 0 || run.timedOut) return { ok: false, outcome: classifyPushError(run.stderr, run.timedOut), message: (run.stderr || 'timed out').trim() };
-  const claims = new Map<number, string>();
+  const claims = new Map<string, string>();
+  let max = 0;
   for (const line of run.stdout.split('\n')) {
     const [sha, ref] = line.trim().split(/\s+/);
     if (!ref?.startsWith(prefix)) continue;
-    const number = Number(ref.slice(prefix.length));
-    if (Number.isSafeInteger(number) && number > 0) claims.set(number, sha);
+    const match = ref.slice(prefix.length).match(/^(\d+)([A-Za-z]?)$/);
+    const number = match ? Number(match[1]) : 0;
+    if (!match || !Number.isSafeInteger(number) || number < 1) continue;
+    claims.set(claimKeyOf(number, match[2]), sha);
+    max = Math.max(max, number);
   }
-  return { ok: true, claims };
+  return { ok: true, claims, max };
+}
+
+/** The claim key of a number and optional letter suffix: `0042`, `0657E`. */
+export function claimKeyOf(number: number, suffix = ''): string {
+  return `${String(number).padStart(4, '0')}${suffix.toUpperCase()}`;
 }
 
 /** A byte-identical claim commit for identical input: pinned author and dates. */
@@ -124,13 +136,25 @@ export function pushClaim(root: string, config: NumberingConfig, ref: string, sh
   return { outcome: classifyPushError(text, run.timedOut), message: text.trim() || 'timed out' };
 }
 
-/** Read a claim by ref name (not by sha) and parse its message. */
-export function readClaim(root: string, config: NumberingConfig, ref: string): ClaimMessage | null {
-  const local = `refs/specweave/fetched/${ref.split('/').slice(-2).join('/')}`;
+/**
+ * Read a claim by ref name (not by sha). `fetched: false` means the remote
+ * could not be read, which is never evidence that someone else holds it.
+ */
+export function readClaim(root: string, config: NumberingConfig, ref: string): { fetched: boolean; claim: ClaimMessage | null } {
+  // A private local ref per call: concurrent processes never share one.
+  const local = `refs/specweave/fetched/${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const fetched = remoteGit(root, ['fetch', '-q', '--no-tags', '--no-write-fetch-head', config.remote, `+${ref}:${local}`], config.timeoutMs);
-  if (fetched.status !== 0) return null;
-  const body = remoteGit(root, ['log', '-1', '--format=%B', local], 10000);
-  try { return JSON.parse(body.stdout.trim()) as ClaimMessage; } catch { return null; }
+  if (fetched.status !== 0) {
+    // A missing ref is an answer; a transport failure is not.
+    const missing = /couldn't find remote ref|no such ref|not our ref/i.test(fetched.stderr);
+    return { fetched: missing, claim: null };
+  }
+  try {
+    const body = remoteGit(root, ['log', '-1', '--format=%B', local], 10000);
+    try { return { fetched: true, claim: JSON.parse(body.stdout.trim()) as ClaimMessage }; } catch { return { fetched: true, claim: null }; }
+  } finally {
+    remoteGit(root, ['update-ref', '-d', local], 10000);
+  }
 }
 
 export function machineName(): string {

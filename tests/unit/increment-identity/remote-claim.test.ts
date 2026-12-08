@@ -8,6 +8,8 @@ import { buildSync } from 'esbuild';
 import { classifyPushError } from '../../../src/core/increment/remote-claim.js';
 import { readTickets, reservationScope, reserveIncrement } from '../../../src/core/increment/number-reservation.js';
 import { idsPrePush, idsSync } from '../../../src/cli/commands/ids.js';
+import { renumberIncrement } from '../../../src/core/increment/renumber.js';
+import { resolveHookRoot } from '../../../src/utils/find-project-root.js';
 
 const roots: string[] = [];
 let workerDir = '', worker = '';
@@ -140,6 +142,21 @@ describe('offline and refusals (AC-05)', () => {
     expect(claims(remote).find((c) => c.number === 2)?.body.uuid).toBe(meta.uuid);
   }, 60000);
 
+  it('ids sync commits the rename of a committed increment, and pre-push then accepts it', async () => {
+    const { remote, clones: [a, b] } = clones(2);
+    git(a, 'remote', 'set-url', 'origin', path.join(path.dirname(remote), 'missing.git'));
+    await create(a, 'committed-a');
+    git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'offline');
+    await create(b, 'online-b');
+    git(a, 'remote', 'set-url', 'origin', `file://${remote}`);
+    expect(idsSync(a, () => {})).toBe(0);
+    expect(git(a, 'status', '--porcelain', '--', '.specweave/increments')).toBe('');
+    expect(git(a, 'ls-tree', '--name-only', 'HEAD', '.specweave/increments/')).toBe('.specweave/increments/0002-committed-a');
+    const stdin = `refs/heads/main ${git(a, 'rev-parse', 'HEAD')} refs/heads/main ${git(a, 'rev-parse', 'origin/main')}\n`;
+    const errs: string[] = [];
+    expect(idsPrePush(a, 'origin', stdin, (l) => errs.push(l)), errs.join('\n')).toBe(0);
+  }, 60000);
+
   it('pre-push claims an unclaimed increment (older CLI) and refuses one whose number another uuid holds', async () => {
     const { remote, clones: [a, b] } = clones(2);
     const legacy = path.join(a, '.specweave/increments/0007-legacy');
@@ -155,7 +172,7 @@ describe('offline and refusals (AC-05)', () => {
     git(b, 'add', '-A'); git(b, 'commit', '-q', '--no-verify', '-m', 'other');
     const errors: string[] = [];
     expect(idsPrePush(b, 'origin', `refs/heads/main ${git(b, 'rev-parse', 'HEAD')} refs/heads/main ${git(b, 'rev-parse', 'origin/main')}\n`, (l) => errors.push(l))).toBe(1);
-    expect(errors.join('\n')).toMatch(/0007-other lost number 7/);
+    expect(errors.join('\n')).toMatch(/0007-other lost number 0007 .*specweave renumber 0007-other --auto/);
   }, 60000);
 
   it('a new branch is compared with the default branch even without origin/HEAD (develop default)', async () => {
@@ -188,6 +205,49 @@ describe('offline and refusals (AC-05)', () => {
     expect(readTickets(reservationScope(a))[0].remote?.state).toBe('pending');
     expect(fs.readFileSync(log, 'utf8').trim().split('\n')).toHaveLength(1);
   }, 60000);
+
+  it('a renamed increment counts as added: pre-push claims its new number', () => {
+    const { remote, clones: [a] } = clones(1);
+    const dir = path.join(a, '.specweave/increments/0007-moved');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'metadata.json'), JSON.stringify({ id: '0007-moved', uuid: 'moved-uuid' }) + '\n');
+    git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'seven'); git(a, 'push', '-q', '--no-verify', 'origin', 'HEAD:main');
+    git(a, 'mv', '.specweave/increments/0007-moved', '.specweave/increments/0008-moved');
+    git(a, 'commit', '-q', '--no-verify', '-m', 'move');
+    const stdin = `refs/heads/main ${git(a, 'rev-parse', 'HEAD')} refs/heads/main ${git(a, 'rev-parse', 'origin/main')}\n`;
+    expect(idsPrePush(a, 'origin', stdin, () => {})).toBe(0);
+    expect(claims(remote).find((c) => c.number === 8)?.body.uuid).toBe('moved-uuid');
+  }, 60000);
+
+  it('0657 and 0657E claim separately at pre-push, and renumber keeps the suffix', () => {
+    const { remote, clones: [a, b] } = clones(2);
+    const add = (root: string, name: string) => {
+      const dir = path.join(root, '.specweave/increments', name);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'metadata.json'), JSON.stringify({ id: name, uuid: `u-${name}` }) + '\n');
+      git(root, 'add', '-A'); git(root, 'commit', '-q', '--no-verify', '-m', name);
+      return `refs/heads/main ${git(root, 'rev-parse', 'HEAD')} refs/heads/main ${git(root, 'rev-parse', 'origin/main')}\n`;
+    };
+    expect(idsPrePush(a, 'origin', add(a, '0657-base'), () => {})).toBe(0);
+    const errors: string[] = [];
+    expect(idsPrePush(b, 'origin', add(b, '0657E-extension'), (l) => errors.push(l))).toBe(0);
+    expect(errors).toEqual([]);
+    const refs = git(remote, 'for-each-ref', '--format=%(refname:lstrip=-1)', 'refs/specweave/ids');
+    expect(refs.split('\n').sort()).toEqual(['0657', '0657E']);
+    const dir = path.join(a, '.specweave/increments/0003E-tail');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'metadata.json'), JSON.stringify({ id: '0003E-tail', uuid: 'tail-uuid' }) + '\n');
+    expect(renumberIncrement(a, '0003E-tail', { force: true }).to).toMatch(/^\d{4}E-tail$/);
+  }, 60000);
+
+  it('a hook in a nested repository without .specweave judges nothing', () => {
+    const umbrella = scratch();
+    git(umbrella, 'init', '-q'); fs.mkdirSync(path.join(umbrella, '.specweave'));
+    const nested = path.join(umbrella, 'repositories/x');
+    fs.mkdirSync(nested, { recursive: true }); git(nested, 'init', '-q');
+    expect(resolveHookRoot(nested)).toBeNull();
+    expect(resolveHookRoot(umbrella)).toBe(umbrella);
+  });
 
   it('required mode fails closed when the remote is unreachable', () => {
     const { remote, clones: [a] } = clones(1, { remoteClaim: 'required', timeoutMs: 2000 });

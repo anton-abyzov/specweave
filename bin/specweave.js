@@ -511,6 +511,7 @@ program
   .command('ids [action] [args...]')
   .description('Remote claims for increment numbers: status | sync | check --pre-push <remote>')
   .option('--pre-push', 'check: refuse a push that adds an increment without its claim (reads pre-push stdin)')
+  .option('-f, --force', 'sync: renumber even when a live session holds the increment')
   .option('--json', 'Machine-readable JSON output')
   .option('--probe', 'Print the protocol tag hooks look for')
   .action(async (action, args, options) => {

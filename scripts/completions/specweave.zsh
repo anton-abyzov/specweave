@@ -338,6 +338,7 @@ _specweave() {
                 ids)
                     _arguments \
                         '--pre-push[check\: refuse a push that adds an increment without its claim (reads pre-push stdin)]' \
+                        '--force[sync\: renumber even when a live session holds the increment]' \
                         '--json[Machine-readable JSON output]' \
                         '--probe[Print the protocol tag hooks look for]' \
                         '--workspace[Select the planning workspace explicitly]' \

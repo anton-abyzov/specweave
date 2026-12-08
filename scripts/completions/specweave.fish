@@ -272,6 +272,7 @@ complete -c specweave -n "__fish_seen_subcommand_from duplicates" -l workspace -
 
 # ids
 complete -c specweave -n "__fish_seen_subcommand_from ids" -l pre-push -d "check: refuse a push that adds an increment without its claim (reads pre-push stdin)"
+complete -c specweave -n "__fish_seen_subcommand_from ids" -l force -s f -d "sync: renumber even when a live session holds the increment"
 complete -c specweave -n "__fish_seen_subcommand_from ids" -l json -d "Machine-readable JSON output"
 complete -c specweave -n "__fish_seen_subcommand_from ids" -l probe -d "Print the protocol tag hooks look for"
 complete -c specweave -n "__fish_seen_subcommand_from ids" -l workspace -d "Select the planning workspace explicitly"

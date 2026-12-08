@@ -11,7 +11,7 @@
  *
  * @module cli/commands/renumber
  */
-import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
+import { resolveEffectiveRoot, resolveHookRoot } from '../../utils/find-project-root.js';
 import { resolveIncrementId } from '../../utils/resolve-increment-id.js';
 import { backfillAliases, EXIT_DEFERRED, fixDuplicates, RENUMBER_PROBE, renumberIncrement, type RenumberResult } from '../../core/increment/renumber.js';
 
@@ -29,7 +29,11 @@ function print(result: RenumberResult, quiet?: boolean): void {
 
 export function renumberCommand(id: string | undefined, options: RenumberCommandOptions = {}): number {
   if (options.probe) { process.stdout.write(`${RENUMBER_PROBE}\n`); return 0; }
-  const root = resolveEffectiveRoot(options.cwd ?? process.cwd());
+  const cwd = options.cwd ?? process.cwd();
+  // --fix-duplicates runs from post-merge and post-rewrite hooks: heal that repository only.
+  const hookRoot = options.fixDuplicates ? resolveHookRoot(cwd) : undefined;
+  if (hookRoot === null) return 0;
+  const root = hookRoot ?? resolveEffectiveRoot(cwd);
   try {
     if (options.backfillAliases) {
       const added = backfillAliases(root, { dryRun: options.dryRun });

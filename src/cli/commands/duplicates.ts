@@ -11,7 +11,7 @@
  * @module cli/commands/duplicates
  */
 import { checkStagedCollisions, workingTreeCollisions } from '../../core/increment/duplicate-detector.js';
-import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
+import { resolveEffectiveRoot, resolveHookRoot } from '../../utils/find-project-root.js';
 
 export const DUPLICATES_PROBE = 'duplicates-v1';
 
@@ -19,7 +19,11 @@ export interface DuplicatesOptions { staged?: boolean; json?: boolean; probe?: b
 
 export function duplicatesCommand(options: DuplicatesOptions = {}): number {
   if (options.probe) { process.stdout.write(`${DUPLICATES_PROBE}\n`); return 0; }
-  const root = resolveEffectiveRoot(options.cwd ?? process.cwd());
+  const cwd = options.cwd ?? process.cwd();
+  // The staged check runs from a repository's own hook: judge that repository only.
+  const hookRoot = options.staged ? resolveHookRoot(cwd) : undefined;
+  if (hookRoot === null) return 0;
+  const root = hookRoot ?? resolveEffectiveRoot(cwd);
   if (!options.staged) {
     const found = [...workingTreeCollisions(root)].map(([key, folders]) => ({ key, folders }));
     if (options.json) process.stdout.write(JSON.stringify({ duplicates: found }, null, 2) + '\n');

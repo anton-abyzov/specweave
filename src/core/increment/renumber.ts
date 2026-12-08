@@ -282,7 +282,7 @@ function renumberUnlocked(root: string, id: string, options: RenumberOptions): R
   const keepUuid = (() => { const u = readMetadata(dir)?.uuid; return typeof u === 'string' && u ? u : undefined; })();
   const reservation = options.to
     ? reserveIncrement(root, { id: `${formatIncrementNumber(Number(options.to))}${parsed.suffix}-${parsed.name}`, uuid: keepUuid })
-    : reserveIncrement(root, { name: parsed.name, uuid: keepUuid });
+    : reserveIncrement(root, { name: parsed.name, suffix: parsed.suffix, uuid: keepUuid });
   const to = reservation.id;
   const target = path.join(path.dirname(dir), to);
   if (fs.existsSync(target)) throw new Error(`Target ${target} already exists`);
