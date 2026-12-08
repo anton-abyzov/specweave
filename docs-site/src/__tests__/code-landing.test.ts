@@ -177,6 +177,22 @@ describe('SpecWithCode landing page', () => {
     expect(page).toContain('<Benefits />');
   });
 
+  it('shows figures about SpecWithCode, each traceable to its source', () => {
+    expect(copy).not.toMatch(/Codex every week|millions use|constellationr/);
+    // The agents figure equals the named rows of the Supported harnesses table (Grok Build once, "Other ACP agents" not counted).
+    const table = read('../docs/studio/harnesses.md').split('## Supported harnesses')[1].split('\n## ')[0];
+    const rows = [...table.matchAll(/^\| ([^|]+?) \|/gm)].map(m => m[1]).filter(n => !/^(Harness|---|Other ACP agents)/.test(n));
+    const harnesses = new Set(rows.map(n => n.replace(/ \(.*\)$/, '')));
+    expect(copy).toContain(`<CountUp value={${harnesses.size}} />`);
+    expect(copy).toMatch(/SPECWITHCODE_REPO_URL\}\/blob\/main\/LICENSE/);
+    expect(copy).toMatch(/resells no tokens/);
+    for (const loc of ['de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN']) {
+      const json = read(`../i18n/${loc}/code.json`);
+      for (const id of ['code.stats.agents.label', 'code.stats.agents.source', 'code.stats.price.label', 'code.stats.price.note', 'code.stats.price.source']) expect(json, `${loc} ${id}`).toContain(`"${id}"`);
+      expect(json, loc).not.toMatch(/code\.stats\.(weeklyUsers|free)\./);
+    }
+  });
+
   it('carries every benefit string in every locale', () => {
     const src = ['Benefits.tsx', 'visuals.tsx'].map(f => read(`components/code/benefits/${f}`)).join('\n');
     const ids = [...new Set([...src.matchAll(/id[:=] ?['"](code\.b\.[\w.]+)['"]/g)].map(m => m[1]))];
