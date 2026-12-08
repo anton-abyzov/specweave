@@ -25,8 +25,10 @@ describe('docusaurus.config.ts (AC-US7-03)', () => {
   });
 
   it('never promises unlimited Connect machines', () => {
-    for (const file of ['src/pages/index.tsx', 'src/pages/pricing.tsx', 'src/components/ecosystem/StudioSections.tsx']) {
-      expect(readFileSync(join(process.cwd(), file), 'utf-8')).not.toMatch(/unlimited (on Pro|Connect)/i);
+    for (const file of ['src/pages/index.tsx', 'src/pages/pricing.tsx', 'src/components/ecosystem/StudioSections.tsx', 'docs/studio/connect.md', 'docs/enterprise/index.md']) {
+      const text = readFileSync(join(process.cwd(), file), 'utf-8');
+      expect(text).not.toMatch(/unlimited (on Pro|Connect|machines)|Pro[^\n]{0,40}unlimited/i);
+      expect(text).not.toMatch(/Connect[^\n]*\|\s*Unlimited\s*\||Pro \(waitlist\) \| Unlimited/);
     }
   });
 

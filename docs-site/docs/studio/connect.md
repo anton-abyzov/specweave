@@ -69,9 +69,9 @@ When both devices are also on the same local network, SpecWithCode learns the ma
 |---|---|
 | Free | 3 |
 | Founders (the first 300 accounts to link a machine) | 10 |
-| Pro (waitlist) | Unlimited |
+| Pro (waitlist) | 10 |
 
-A founder seat is granted automatically on your first successful link, with no form or card, and stays with your account. [Pricing](/pricing) shows how many seats are left. A linked machine counts while it is linked; deregistering one frees its place.
+Phones and local network or SSH routes do not count. Need more than 10? Ask and we raise it. A founder seat is granted automatically on your first successful link, with no form or card, and stays with your account. [Pricing](/pricing) shows how many seats are left. A linked machine counts while it is linked; deregistering one frees its place.
 
 ## Remove a machine
 
