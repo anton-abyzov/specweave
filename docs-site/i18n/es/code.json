@@ -4348,5 +4348,13 @@
   "code.lockin.title.main": {
     "message": "Sin dependencia de un proveedor.",
     "description": "First part of the no-lock-in section heading"
+  },
+  "tutorials.card.chapters": {
+    "message": "{count} capítulos",
+    "description": "Guide card meta; {count} is the number of video chapters, always 2 or more"
+  },
+  "tutorials.hero.featuredAria": {
+    "message": "Guías destacadas",
+    "description": "Accessible label of the three guide cards in the hero"
   }
 }

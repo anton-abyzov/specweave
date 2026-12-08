@@ -62,6 +62,7 @@ describe('tutorial catalogue v2', () => {
       const jpg = readFileSync(join(staticDir, t.thumbnail.slice(1)));
       // JPEG SOF0/SOF2 header: height then width, big-endian.
       const sof = jpg.findIndex((b, i) => b === 0xff && (jpg[i + 1] === 0xc0 || jpg[i + 1] === 0xc2));
+      expect(sof).toBeGreaterThan(0);
       expect([jpg.readUInt16BE(sof + 7), jpg.readUInt16BE(sof + 5)]).toEqual([1280, 720]);
       const crop = crops[t.slug];
       expect(crop.at).toBeLessThan(t.durationSeconds);

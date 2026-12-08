@@ -36,18 +36,18 @@ export default function GuideCard({tutorial: t, size = 'regular', step, eyebrow,
   }, {count: t.chapters.length});
   return (
     <div className={clsx(styles.card, styles[size], className)}>
-      <span className={styles.thumb}>
+      <div className={styles.thumb}>
         <img src={t.thumbnail} alt="" width={1280} height={720} loading={eager ? 'eager' : 'lazy'} decoding="async" />
         <span className={styles.topLeft}>
           {step !== undefined && <span className={styles.step} aria-hidden="true">{step}</span>}
           <span className={styles.chip}>{productLabel(t.product)}</span>
         </span>
-        <span className={clsx(styles.chip, styles.length)}>
+        <span className={clsx(styles.chip, styles.length)} aria-hidden="true">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor" /></svg>
           {length}
         </span>
-      </span>
-      <span className={styles.body}>
+      </div>
+      <div className={styles.body}>
         {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
         <Title className={styles.title}>
           <Link className={styles.link} to={guidePath(t.slug)} rel={rel}>
@@ -58,7 +58,7 @@ export default function GuideCard({tutorial: t, size = 'regular', step, eyebrow,
         {outcome && <span className={styles.outcome}>{t.outcome}</span>}
         <span className={styles.meta}>{chapters} · {length}</span>
         {children}
-      </span>
+      </div>
     </div>
   );
 }
