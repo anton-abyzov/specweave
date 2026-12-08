@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {Info} from 'lucide-react';
 import TutorialVideo from './index';
+import GuideCard from './GuideCard';
 import {useSpecWithCodeRelease} from '@site/src/data/specwithcodeLiveRelease';
 import {
   agentLabel,
@@ -60,19 +61,9 @@ function LearningPaths({tutorial}: {tutorial: Tutorial}) {
               {planned.length > 0 && <span className={styles.muted}>, {planned.length === 1 ? 'one more guide' : `${planned.length} more guides`} planned</span>}.
             </p>
             {(previous || next) && (
-              <ul className={styles.related}>
-                {previous && (
-                  <li>
-                    <span className={styles.muted}>Previous</span>
-                    <Link className="wv-link" to={guidePath(previous.slug)} rel="prev">{previous.title}</Link>
-                  </li>
-                )}
-                {next && (
-                  <li>
-                    <span className={styles.muted}>Next</span>
-                    <Link className="wv-link" to={guidePath(next.slug)} rel="next">{next.title}</Link>
-                  </li>
-                )}
+              <ul className={styles.cards}>
+                {previous && <li><GuideCard tutorial={previous} size="compact" step={index} eyebrow="Previous" rel="prev" /></li>}
+                {next && <li><GuideCard tutorial={next} size="compact" step={index + 2} eyebrow="Next" rel="next" /></li>}
               </ul>
             )}
           </div>
@@ -165,13 +156,8 @@ function Related({tutorial}: {tutorial: Tutorial}) {
   return (
     <section className={styles.section} aria-labelledby="related-title">
       <h2 id="related-title">Related guides</h2>
-      <ul className={styles.related}>
-        {related.map(t => (
-          <li key={t.slug}>
-            <Link className="wv-link" to={guidePath(t.slug)}>{t.title}</Link>
-            <span className={styles.muted}>{formatDuration(t.durationSeconds)}, {productLabel(t.product)}</span>
-          </li>
-        ))}
+      <ul className={styles.cards}>
+        {related.map(t => <li key={t.slug}><GuideCard tutorial={t} size="compact" /></li>)}
       </ul>
     </section>
   );
@@ -223,7 +209,7 @@ export function GuideBody({tutorial: t, transcript = [], captures = [], startAt}
           id="video"
           title={t.title}
           src={t.src}
-          poster={t.poster}
+          poster={t.thumbnail}
           captionsVtt={t.captionsVtt}
           captionsOn={t.captionsOn}
           captionsBurnedIn={t.captionsBurnedIn}

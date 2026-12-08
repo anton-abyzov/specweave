@@ -27,7 +27,7 @@ export const PRODUCTS = ['cli', 'specwithcode'];
 export const PLANNED_PRODUCTS = [...PRODUCTS, 'verified-skill'];
 const SLUG = /^[a-z][a-z0-9-]+$/;
 const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
-const MEDIA_KEYS = ['video', 'src', 'poster', 'captionsVtt', 'durationSeconds', 'chapters', 'publishedAt', 'uploadDate'];
+const MEDIA_KEYS = ['video', 'src', 'poster', 'thumbnail', 'captionsVtt', 'durationSeconds', 'chapters', 'publishedAt', 'uploadDate'];
 /** Brand copy rules: no exclamation marks, no emoji, no arrows. */
 const BANNED = [/!/, /\p{Extended_Pictographic}/u, /[←-⇿⟰-⟿]/];
 /** Captured terminal output may hold "!" (it is real output), but no emoji or arrows. */
@@ -107,6 +107,8 @@ function verifyTutorial(siteRoot, t, slugs, {probe}) {
   assert(v && typeof v === 'object', `${label}: video is required`);
   const video = firstParty(siteRoot, v.src, '.mp4', `${label}.video.src`);
   firstParty(siteRoot, v.poster, '.jpg', `${label}.video.poster`);
+  assert(typeof v.thumbnail === 'string' && v.thumbnail.startsWith('/video/tutorials/thumbs/'), `${label}: video.thumbnail must be a recording frame under /video/tutorials/thumbs/ (scripts/tutorial-thumbnails.mjs)`);
+  firstParty(siteRoot, v.thumbnail, '.jpg', `${label}.video.thumbnail`);
   const captions = firstParty(siteRoot, v.captionsVtt, '.vtt', `${label}.video.captionsVtt`);
   assert(readFileSync(captions, 'utf8').startsWith('WEBVTT'), `${label}: captions must be WebVTT`);
   assert(['silent', 'narrated'].includes(v.audio), `${label}: audio must be silent or narrated`);

@@ -54,6 +54,21 @@ describe('tutorial catalogue v2', () => {
     }
   });
 
+  it('gives every guide a 1280x720 thumbnail cut from its own recording', () => {
+    const crops = JSON.parse(readFileSync(join(staticDir, '..', 'scripts', 'tutorial-thumbnails.crops.json'), 'utf8')).crops;
+    for (const t of TUTORIALS) {
+      expect(t.thumbnail).toBe(`/video/tutorials/thumbs/${t.slug}.jpg`);
+      expect(t.thumbnail).not.toBe(t.poster);
+      const jpg = readFileSync(join(staticDir, t.thumbnail.slice(1)));
+      // JPEG SOF0/SOF2 header: height then width, big-endian.
+      const sof = jpg.findIndex((b, i) => b === 0xff && (jpg[i + 1] === 0xc0 || jpg[i + 1] === 0xc2));
+      expect([jpg.readUInt16BE(sof + 7), jpg.readUInt16BE(sof + 5)]).toEqual([1280, 720]);
+      const crop = crops[t.slug];
+      expect(crop.at).toBeLessThan(t.durationSeconds);
+      expect(Math.abs(crop.w / crop.h - 16 / 9)).toBeLessThan(0.01);
+    }
+  });
+
   it('gives every guide an outcome, steps and real related links', () => {
     for (const t of TUTORIALS) {
       expect(t.outcome.length).toBeGreaterThan(10);

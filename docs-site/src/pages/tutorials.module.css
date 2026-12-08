@@ -1,6 +1,6 @@
 /* /tutorials hub. Weave tokens and components only (src/css/weave.css), so light and dark
    come from the tokens. Motion kit: components/sections/Motion.
-   Learning paths are horizontal rails of real guide posters; all guides are compact poster cards.
+   Every guide is a GuideCard (components/TutorialVideo/GuideCard): a frame from its own recording.
    Scroll-driven motion only adds to a complete resting state. */
 .page {
   padding: var(--wv-space-12) var(--wv-space-8) var(--wv-space-16);
@@ -50,71 +50,29 @@
   color: var(--wv-iris-strong);
 }
 
-/* Three real posters stacked as depth planes. */
-.stack {
-  position: relative;
+/* Three guide cards in a mosaic: one large, two below. Nothing overlaps, so no title is covered. */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wv-space-4);
   min-width: 0;
-  aspect-ratio: 5 / 4;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.stackGlow {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--wv-iris) 22%, transparent), transparent);
-}
-
-.stackCard {
-  position: absolute;
+.mosaic > li {
   display: flex;
-  flex-direction: column-reverse;
-  width: 72%;
-  overflow: clip;
-  border: 1px solid var(--wv-line);
-  border-radius: var(--wv-radius-lg);
-  background: var(--wv-panel);
-  box-shadow: var(--wv-shadow-window);
+  min-width: 0;
+  margin: 0;
 }
 
-.stackCard img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+.mosaic > li > * {
+  flex: 1;
 }
 
-.stackCard span {
-  display: block;
-  padding: var(--wv-space-2) var(--wv-space-3);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--wv-line);
-  font: 500 13px/18px var(--wv-font-sans);
-  color: var(--wv-ink);
-}
-
-/* A diagonal cascade: titles sit on top like window bars, so the poster in front never covers one. */
-.stack0 {
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  width: 66%;
-}
-
-.stack1 {
-  left: 17%;
-  top: 15%;
-  z-index: 2;
-  width: 58%;
-}
-
-.stack2 {
-  left: 0;
-  top: 0;
-  z-index: 1;
-  width: 52%;
+.mosaicFeature {
+  grid-column: 1 / -1;
 }
 
 .hero h1 {
@@ -212,11 +170,11 @@
 .rail {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 220px;
+  grid-auto-columns: min(260px, 78%);
   gap: var(--wv-space-3);
   min-width: 0;
   margin: 0;
-  padding: 0 0 var(--wv-space-3);
+  padding: 4px 4px var(--wv-space-3);
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -227,85 +185,13 @@
 }
 
 .railItem {
+  display: flex;
   margin: 0;
   scroll-snap-align: start;
 }
 
-.railLink {
-  display: grid;
-  gap: var(--wv-space-2);
-  color: var(--wv-ink);
-  text-decoration: none;
-}
-
-.railLink:hover {
-  text-decoration: none;
-}
-
-.railLink:focus-visible {
-  outline: 2px solid var(--wv-iris);
-  outline-offset: 2px;
-  border-radius: var(--wv-radius-md);
-}
-
-.poster,
-.rowPoster {
-  position: relative;
-  display: block;
-  overflow: clip;
-  border: 1px solid var(--wv-line);
-  border-radius: var(--wv-radius-md);
-  background: var(--wv-sunken);
-  aspect-ratio: 16 / 9;
-}
-
-.poster img,
-.rowPoster img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 300ms ease;
-}
-
-.railLink:hover .poster img,
-.row:hover .rowPoster img {
-  transform: scale(1.04);
-}
-
-.railLink:hover .railTitle {
-  color: var(--wv-iris-strong);
-}
-
-.stepBadge {
-  position: absolute;
-  left: var(--wv-space-2);
-  top: var(--wv-space-2);
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--wv-iris);
-  color: var(--wv-on-iris);
-  font: 600 12px/1 var(--wv-font-mono);
-}
-
-.lengthBadge {
-  position: absolute;
-  right: var(--wv-space-2);
-  bottom: var(--wv-space-2);
-  padding: 1px var(--wv-space-2);
-  border-radius: var(--wv-radius-xs);
-  background: color-mix(in srgb, var(--wv-panel) 92%, transparent);
-  color: var(--wv-ink);
-  font: 500 12px/18px var(--wv-font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.railTitle {
-  font: 600 14px/20px var(--wv-font-sans);
-  transition: color 120ms ease;
+.railItem > * {
+  flex: 1;
 }
 
 /* All guides */
@@ -407,70 +293,27 @@
 
 .rows {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--wv-space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--wv-space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .row {
-  display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  gap: var(--wv-space-4);
-  align-items: start;
-  margin: 0;
-  padding: var(--wv-space-3) !important;
-}
-
-/* The whole card is the link target; the title link carries the name. */
-.rowLink {
-  color: var(--wv-ink);
-  text-decoration: none;
-}
-
-.rowLink::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.rowLink:hover {
-  color: var(--wv-iris-strong);
-  text-decoration: none;
-}
-
-.rowLink:focus-visible {
-  outline: none;
-}
-
-.row:focus-within {
-  outline: 2px solid var(--wv-iris);
-  outline-offset: 2px;
-}
-
-.rowText {
-  display: grid;
-  gap: var(--wv-space-1);
+  display: flex;
   min-width: 0;
+  margin: 0;
 }
 
-.rowTitle {
-  font: 600 16px/22px var(--wv-font-sans);
-  color: var(--wv-ink);
-}
-
-.rowOutcome {
-  font: 400 14px/20px var(--wv-font-sans);
-  color: var(--wv-muted);
+.row > * {
+  flex: 1;
 }
 
 .rowMeta {
   display: flex;
   flex-wrap: wrap;
   gap: var(--wv-space-1);
-  margin-top: var(--wv-space-1) !important;
   font: 400 12px/16px var(--wv-font-sans);
   color: var(--wv-muted);
 }
@@ -543,11 +386,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .stack {
-    max-width: 520px;
+  .mosaic {
+    max-width: 640px;
   }
 
-  .rows,
+  .rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .standards {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -577,27 +423,12 @@
     line-height: 32px;
   }
 
-  .row {
-    grid-template-columns: 112px minmax(0, 1fr);
+  .rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mosaic {
     gap: var(--wv-space-3);
-  }
-
-  .path {
-    padding: var(--wv-space-4);
-  }
-
-  .rail {
-    grid-auto-columns: 72%;
-  }
-
-  .rowTitle {
-    font-size: 15px;
-    line-height: 21px;
-  }
-
-  .rowOutcome {
-    font-size: 13px;
-    line-height: 19px;
   }
 
   .search {

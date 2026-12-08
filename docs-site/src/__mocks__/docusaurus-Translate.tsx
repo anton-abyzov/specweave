@@ -13,7 +13,7 @@ function fill(message: string, values?: Values): ReactNode {
 }
 
 export function translate({message}: {message: string; id?: string; description?: string}, values?: Record<string, string | number>): string {
-  return String(fill(message, values as Values));
+  return message.replace(/\{(\w+)\}/g, (whole, key: string) => (values && key in values ? String(values[key]) : whole));
 }
 
 export default function Translate({children, values}: {children: string; id?: string; description?: string; values?: Values}): ReactNode {
