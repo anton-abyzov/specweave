@@ -467,6 +467,45 @@ program
     process.exitCode = await jevCommand(action, args, options);
   });
 
+// Duplicates command - pre-commit collision check (increment 1716)
+program
+  .command('duplicates')
+  .description('Report increment number collisions; --staged checks only folders this commit adds')
+  .option('--staged', 'Check only staged increment folders against the index, HEAD and fetched remote refs')
+  .option('--json', 'Machine-readable JSON output')
+  .option('--quiet', 'Print only problems')
+  .option('--probe', 'Print the protocol tag hooks look for')
+  .action(async (options) => {
+    const { duplicatesCommand } = await import('../dist/src/cli/commands/duplicates.js');
+    process.exitCode = duplicatesCommand(options);
+  });
+
+// Renumber command - move an increment to an allocator-picked number, or heal duplicates
+const renumberAction = (forceFix) => async (id, options) => {
+  const { renumberCommand } = await import('../dist/src/cli/commands/renumber.js');
+  process.exitCode = renumberCommand(id, forceFix ? { ...options, fixDuplicates: true } : options);
+};
+for (const [name, forceFix] of [['renumber [id]', false], ['fix-duplicates', true]]) {
+  program
+    .command(name)
+    .description(forceFix
+      ? 'Heal duplicate increment numbers (same as renumber --fix-duplicates)'
+      : 'Renumber an increment through the allocator, or heal duplicates with --fix-duplicates. Exit 2: deferred, 3: upstream loser')
+    .option('--to <number>', 'Explicit target number (fails if taken)')
+    .option('--auto', 'Let the allocator pick the next free number (default)')
+    .option('--dry-run', 'Show what would change')
+    .option('--commit', 'Commit the rename')
+    .option('--force', 'Rename even while a live session or fresh claim holds it')
+    .option('--fix-duplicates', 'Renumber the losers of every duplicate number')
+    .option('--local-losers', 'Only rename losers that exist on no remote ref (default)')
+    .option('--upstream', 'Also rename losers that are already on a remote ref')
+    .option('--backfill-aliases', 'Record past renames from Git history in metadata.previousIds')
+    .option('--quiet', 'Print only changes and problems')
+    .option('--json', 'Machine-readable JSON output')
+    .option('--probe', 'Print the protocol tag hooks look for')
+    .action(forceFix ? (options) => renumberAction(true)(undefined, options) : renumberAction(false));
+}
+
 // Next ID command - Return the next available increment number
 program
   .command('next-id', { hidden: true })

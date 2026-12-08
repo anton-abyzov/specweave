@@ -34,6 +34,7 @@ commands=(
     'require-increment:Show or set the increment nudge for code changes\: off | remind (recommend) | enforce (opt-in block)'
     'small-fix:Declare this session'\''s change too small for an increment (logged; satisfies require-increment)'
     'jev:Jev (System One)\: doctor | setup | ask | route | task | guard | screen | failure | browse | usage'
+    'duplicates:Report increment number collisions; --staged checks only folders this commit adds'
     'archive:Archive completed increments and sync living docs (project-specific folders)'
     'status:Show increment status overview (alias\: progress)'
     'update:Update SpecWeave\: CLI, instructions, config, AND plugins (default)'
@@ -321,6 +322,15 @@ _specweave() {
                         '--max-steps[browse\: step limit]' \
                         '--screenshot-dir[browse\: where to write screenshots]' \
                         '--allow-sensitive[browse\: allow clicking sensitive controls]' \
+                        '--workspace[Select the planning workspace explicitly]' \
+                        '--help[Show help]'
+                    ;;
+                duplicates)
+                    _arguments \
+                        '--staged[Check only staged increment folders against the index, HEAD and fetched remote refs]' \
+                        '--json[Machine-readable JSON output]' \
+                        '--quiet[Print only problems]' \
+                        '--probe[Print the protocol tag hooks look for]' \
                         '--workspace[Select the planning workspace explicitly]' \
                         '--help[Show help]'
                     ;;

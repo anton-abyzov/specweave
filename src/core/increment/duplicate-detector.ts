@@ -10,6 +10,9 @@ import { parseIncrementId, parseIncrementAlias, formatIncrementNumber } from '..
 
 import * as fs from '../../utils/fs-native.js';
 import * as path from 'path';
+import * as nodePath from 'node:path';
+import * as nodeFs from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { glob } from 'glob';
 import { IncrementStatus } from '../types/increment-metadata.js';
 
@@ -371,4 +374,242 @@ function explainWinner(
   }
 
   return reasons.length > 0 ? reasons.join(', ') : 'Default selection';
+}
+
+// ============================================================================
+// Collision keys and Git-aware collision checks (increment 1716)
+// ============================================================================
+
+
+const LIFECYCLE_DIRS = ['_archive', '_abandoned', '_paused', '_backlog'];
+const INCREMENTS_REL = '.specweave/increments';
+
+/**
+ * The one identity key for duplicate checks: canonical number plus the
+ * uppercased letter suffix. "0657-x" and "657-y" collide; "0657E-x" does not.
+ */
+export function collisionKey(id: string): string | null {
+  return extractIncrementNumber(id);
+}
+
+/** Git with checkout variables removed so hooks cannot redirect it. */
+function gitEnv(): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
+  for (const key of ['GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_PREFIX']) delete env[key];
+  return env;
+}
+
+function gitOut(root: string, args: string[], input?: string): string {
+  return execFileSync('git', ['-C', root, ...args], {
+    env: gitEnv(), encoding: 'utf8', input, stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'],
+    timeout: 15000, maxBuffer: 256 * 1024 * 1024,
+  });
+}
+
+/** One increment folder seen in a Git tree. */
+export interface TreeIncrement { name: string; lifecycle: string; tree: string; source: string }
+
+function parseTree(buffer: Buffer, start: number, end: number): Array<{ mode: string; name: string; sha: string }> {
+  const entries: Array<{ mode: string; name: string; sha: string }> = [];
+  let i = start;
+  while (i < end) {
+    const space = buffer.indexOf(0x20, i);
+    const nul = buffer.indexOf(0, space);
+    const mode = buffer.toString('utf8', i, space);
+    const name = buffer.toString('utf8', space + 1, nul);
+    const sha = buffer.toString('hex', nul + 1, nul + 21);
+    entries.push({ mode, name, sha });
+    i = nul + 21;
+  }
+  return entries;
+}
+
+/** Read many tree objects with one `cat-file --batch` call. Missing objects are skipped. */
+function readTrees(root: string, objects: string[]): Map<string, Array<{ mode: string; name: string; sha: string }>> {
+  const result = new Map<string, Array<{ mode: string; name: string; sha: string }>>();
+  if (objects.length === 0) return result;
+  const run = spawnSync('git', ['-C', root, 'cat-file', '--batch'], {
+    env: gitEnv(), input: objects.join('\n') + '\n', timeout: 15000, maxBuffer: 512 * 1024 * 1024,
+  });
+  if (run.error) throw run.error;
+  if (run.status !== 0) throw new Error(`git cat-file failed: ${run.stderr?.toString().trim()}`);
+  const out = run.stdout as Buffer;
+  let pos = 0;
+  for (const object of objects) {
+    const eol = out.indexOf(0x0a, pos);
+    if (eol < 0) break;
+    const header = out.toString('utf8', pos, eol).split(' ');
+    pos = eol + 1;
+    if (header[1] === 'missing' || header[1] === 'ambiguous' || header.length < 3) continue;
+    const size = Number(header[2]);
+    if (header[1] === 'tree') result.set(object, parseTree(out, pos, pos + size));
+    pos += size + 1;
+  }
+  return result;
+}
+
+function repoPrefix(root: string): string {
+  return gitOut(root, ['rev-parse', '--show-prefix']).trim();
+}
+
+/**
+ * Increment folders in HEAD and in every last-fetched `refs/remotes/*` head,
+ * read from Git objects only (no network). Trees shared by several refs are
+ * read once. A ref without `.specweave/increments` contributes nothing; a
+ * real Git failure throws.
+ */
+export function upstreamIncrements(root: string, options: { head?: boolean; remotes?: boolean; extraRefs?: string[] } = {}): TreeIncrement[] {
+  const prefix = repoPrefix(root);
+  const refs: string[] = [];
+  if (options.head !== false) refs.push('HEAD');
+  refs.push(...(options.extraRefs ?? []));
+  if (options.remotes !== false) {
+    for (const line of gitOut(root, ['for-each-ref', '--format=%(refname) %(objecttype)', 'refs/remotes']).split('\n')) {
+      const [ref, type] = line.trim().split(' ');
+      if (ref && type === 'commit' && !ref.endsWith('/HEAD')) refs.push(ref);
+    }
+  }
+  if (refs.length === 0) return [];
+  // Resolve each ref's increments tree to a sha, then read each distinct tree once.
+  const check = spawnSync('git', ['-C', root, 'cat-file', '--batch-check'], {
+    env: gitEnv(), input: refs.map((ref) => `${ref}:${prefix}${INCREMENTS_REL}`).join('\n') + '\n', timeout: 15000, maxBuffer: 64 * 1024 * 1024,
+  });
+  if (check.error) throw check.error;
+  if (check.status !== 0) throw new Error(`git cat-file failed: ${check.stderr?.toString().trim()}`);
+  const shaToRef = new Map<string, string>();
+  check.stdout.toString('utf8').split('\n').forEach((line, index) => {
+    const [sha, type] = line.split(' ');
+    if (type === 'tree' && index < refs.length && !shaToRef.has(sha)) shaToRef.set(sha, refs[index]);
+  });
+  const tops = readTrees(root, [...shaToRef.keys()]);
+  const lifecycleTrees = new Map<string, { ref: string; lifecycle: string }>();
+  const found = new Map<string, TreeIncrement>();
+  const add = (name: string, lifecycle: string, tree: string, source: string) => {
+    if (!parseIncrementId(name, { allowLegacy: true })) return;
+    const key = `${lifecycle}/${name}/${tree}`;
+    if (!found.has(key)) found.set(key, { name, lifecycle, tree, source });
+  };
+  for (const [sha, entries] of tops) {
+    const ref = shaToRef.get(sha)!;
+    for (const entry of entries) {
+      if (entry.mode !== '40000') continue;
+      if (LIFECYCLE_DIRS.includes(entry.name)) {
+        if (!lifecycleTrees.has(entry.sha)) lifecycleTrees.set(entry.sha, { ref, lifecycle: entry.name });
+      } else add(entry.name, '', entry.sha, ref);
+    }
+  }
+  for (const [sha, entries] of readTrees(root, [...lifecycleTrees.keys()])) {
+    const { ref, lifecycle } = lifecycleTrees.get(sha)!;
+    for (const entry of entries) if (entry.mode === '40000') add(entry.name, lifecycle, entry.sha, ref);
+  }
+  return [...found.values()];
+}
+
+/** The increment folder (and lifecycle) a repo-relative path belongs to. */
+function folderOf(relPath: string): { name: string; lifecycle: string } | null {
+  const marker = `${INCREMENTS_REL}/`;
+  if (!relPath.startsWith(marker)) return null;
+  const parts = relPath.slice(marker.length).split('/');
+  let lifecycle = '';
+  if (LIFECYCLE_DIRS.includes(parts[0])) lifecycle = parts.shift()!;
+  if (parts.length < 2 || !parseIncrementId(parts[0], { allowLegacy: true })) return null;
+  return { name: parts[0], lifecycle };
+}
+
+function readUuidFromObject(root: string, object: string): string | null {
+  try { return JSON.parse(gitOut(root, ['cat-file', 'blob', object])).uuid?.toLowerCase() ?? null; }
+  catch { return null; }
+}
+
+/** Increment folders on disk across lifecycle dirs, for warnings. */
+export function workingTreeCollisions(root: string): Map<string, string[]> {
+  const byKey = new Map<string, string[]>();
+  const base = nodePath.join(root, INCREMENTS_REL);
+  for (const lifecycle of ['', ...LIFECYCLE_DIRS]) {
+    let names: string[];
+    try { names = nodeFs.readdirSync(nodePath.join(base, lifecycle)); } catch { continue; }
+    for (const name of names) {
+      const key = collisionKey(name);
+      if (!key) continue;
+      try { if (!nodeFs.statSync(nodePath.join(base, lifecycle, name)).isDirectory()) continue; } catch { continue; }
+      const rel = lifecycle ? `${lifecycle}/${name}` : name;
+      byKey.set(key, [...(byKey.get(key) ?? []), rel]);
+    }
+  }
+  for (const [key, list] of byKey) {
+    // The same folder name in two lifecycle dirs is one increment moved, still
+    // a problem but not a number collision; keep only keys with distinct names.
+    if (new Set(list.map((rel) => rel.split('/').pop())).size < 2) byKey.delete(key);
+  }
+  return byKey;
+}
+
+export interface StagedCollision {
+  staged: string;
+  key: string;
+  others: Array<{ name: string; where: string }>;
+}
+
+export interface StagedCheckResult {
+  collisions: StagedCollision[];
+  /** Working-tree duplicates that are not part of this commit: warn only. */
+  warnings: Array<{ key: string; folders: string[] }>;
+}
+
+/**
+ * Check only the increment folders this commit adds. A staged folder that is
+ * new to HEAD collides when another folder with the same collision key, but a
+ * different name and uuid, exists in the index, in HEAD or in any last-fetched
+ * remote-tracking ref. Folders this commit removes or renames away are ignored.
+ */
+export function checkStagedCollisions(root: string): StagedCheckResult {
+  const prefix = repoPrefix(root);
+  const strip = (file: string) => (prefix && file.startsWith(prefix) ? file.slice(prefix.length) : file);
+  const status = gitOut(root, ['diff', '--cached', '--name-status', '-z', '-M', '--diff-filter=ADR', '--', INCREMENTS_REL]).split('\0');
+  const stagedFolders = new Map<string, string>(); // name -> repo-relative folder path
+  for (let i = 0; i < status.length; i++) {
+    const code = status[i];
+    if (!code) continue;
+    const target = code.startsWith('R') ? (i++, status[++i]) : status[++i];
+    if (code === 'D') continue;
+    const folder = folderOf(strip(target));
+    if (folder) stagedFolders.set(folder.name, folderPath(prefix, folder));
+  }
+  const index = new Map<string, string>(); // name -> repo-relative folder path in the index
+  for (const file of gitOut(root, ['ls-files', '-z', '--full-name', '--', INCREMENTS_REL]).split('\0')) {
+    const folder = file ? folderOf(strip(file)) : null;
+    if (folder && !index.has(folder.name)) index.set(folder.name, folderPath(prefix, folder));
+  }
+  const headNames = new Set(upstreamIncrements(root, { remotes: false }).map((entry) => entry.name));
+  const remote = upstreamIncrements(root, { head: false });
+  // Names this commit removes (in HEAD, gone from the index) do not count.
+  const removed = new Set([...headNames].filter((name) => !index.has(name)));
+  const result: StagedCheckResult = { collisions: [], warnings: [] };
+  for (const [name, folder] of stagedFolders) {
+    if (headNames.has(name)) continue; // existing increment: new files or a lifecycle move
+    const key = collisionKey(name)!;
+    const ours = readUuidFromObject(root, `:${folder}/metadata.json`);
+    const same = (theirs: string | null) => !!ours && ours === theirs;
+    const others = new Map<string, string>();
+    for (const [other, otherPath] of index) {
+      if (other === name || collisionKey(other) !== key) continue;
+      if (same(readUuidFromObject(root, `:${otherPath}/metadata.json`))) continue;
+      others.set(other, headNames.has(other) ? 'HEAD' : 'index');
+    }
+    for (const entry of remote) {
+      if (entry.name === name || removed.has(entry.name) || others.has(entry.name)) continue;
+      if (collisionKey(entry.name) !== key) continue;
+      if (same(readUuidFromObject(root, `${entry.tree}:metadata.json`))) continue;
+      others.set(entry.name, entry.source.replace(/^refs\/remotes\//, ''));
+    }
+    if (others.size > 0) result.collisions.push({ staged: name, key, others: [...others].map(([n, where]) => ({ name: n, where })) });
+  }
+  for (const [key, folders] of workingTreeCollisions(root)) {
+    if (!result.collisions.some((collision) => collision.key === key)) result.warnings.push({ key, folders });
+  }
+  return result;
+}
+
+function folderPath(prefix: string, folder: { name: string; lifecycle: string }): string {
+  return `${prefix}${INCREMENTS_REL}/${folder.lifecycle ? folder.lifecycle + '/' : ''}${folder.name}`;
 }

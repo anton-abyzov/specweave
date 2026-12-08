@@ -113,6 +113,23 @@ describe('durable numeric reservations with real processes',()=>{
     vi.spyOn(fs,'openSync').mockImplementation(()=>{throw Object.assign(new Error('denied'),{code:'EACCES'});});
     expect(()=>reserveIncrement(root,{name:'blocked'})).toThrow(/denied/);
   });
+  it('AC-03: a clone sees numbers it fetched from another clone, with no network call',async()=>{
+    const base=scratch(),remote=path.join(base,'remote.git'),a=path.join(base,'a'),b=path.join(base,'b');
+    const env={...process.env,GIT_AUTHOR_NAME:'T',GIT_AUTHOR_EMAIL:'t@example.invalid',GIT_COMMITTER_NAME:'T',GIT_COMMITTER_EMAIL:'t@example.invalid'};
+    const g=(root: string,...args: string[])=>execFileSync('git',['-C',root,...args],{encoding:'utf8',env,stdio:['ignore','pipe','pipe']});
+    execFileSync('git',['init','-q','--bare','-b','main',remote]);
+    for(const clone of [a,b]){ execFileSync('git',['clone','-q',remote,clone],{stdio:'ignore'}); g(clone,'checkout','-q','-b','main'); }
+    inc(a,'1715-base'); fs.writeFileSync(path.join(a,'.specweave/increments/1715-base/metadata.json'),'{}\n');
+    g(a,'add','-A'); g(a,'commit','-q','--no-verify','-m','base'); g(a,'push','-q','-u','origin','main');
+    g(b,'pull','-q','origin','main');
+    inc(a,'1716-from-a'); fs.writeFileSync(path.join(a,'.specweave/increments/1716-from-a/metadata.json'),'{}\n');
+    g(a,'add','-A'); g(a,'commit','-q','--no-verify','-m','a adds 1716'); g(a,'push','-q','origin','main');
+    g(b,'fetch','-q','origin');
+    fs.rmSync(remote,{recursive:true,force:true}); // no network from here on
+    expect(fs.existsSync(path.join(b,'.specweave/increments/1716-from-a'))).toBe(false);
+    const result=await run(b,'from-b');
+    expect(path.basename(result.incrementPath)).toBe('1717-from-b');
+  },30000);
   it('does not claim global allocation across independent clones',()=>{
     const a=scratch(),b=scratch();
     const x=reserveIncrement(a,{name:'offline-a'}),y=reserveIncrement(b,{name:'offline-b'});
