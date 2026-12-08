@@ -7,8 +7,9 @@ tags:
   - integrations
   - mobile
 platforms:
-  - ios
-  - android
+  - mac
+  - windows
+  - linux
 summary: >-
   iOS and Android each show Ready or one clear step with a single action, in
   place of raw tool output.

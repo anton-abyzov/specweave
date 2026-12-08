@@ -82,22 +82,37 @@ for (const path of ['/search/', '/blog/tags/seo/', '/evidence/handoff-demo.html'
 }
 assert(!wildcardDisallows.some(rule => rule.test('/search/')), 'Search must be crawlable so Google can read noindex');
 // The Persi changelog is unlisted until its public launch (changelog/README.md): every page
-// noindex, none in the sitemap, the search index or the navigation; the feed matches the index.
+// noindex, none in the sitemap, the search index or any link; only approved entries are built,
+// and the feed lists exactly the entries the index shows.
 {
+  const matter = (await import('gray-matter')).default;
+  const entriesDir = fileURLToPath(new URL('../changelog/entries/', import.meta.url));
+  const approved = new Set(readdirSync(entriesDir).filter(n => n.endsWith('.md') && !n.startsWith('_'))
+    .filter(n => matter(readFileSync(`${entriesDir}${n}`, 'utf8')).data.status === 'approved')
+    .map(n => `/code/changelog/${n.replace(/\.md$/, '')}/`));
   const index = pageFor('/code/changelog/');
   const entryLinks = [...index.querySelectorAll('main article h3 a')].map(a => a.getAttribute('href'));
+  assert.deepEqual([...entryLinks].sort(), [...approved].sort(), 'Changelog must build exactly the approved entries (no drafts)');
+  const builtPages = readdirSync(fileFor('/code/changelog/').replace(/index\.html$/, ''), {withFileTypes: true}).filter(d => d.isDirectory()).map(d => `/code/changelog/${d.name}/`);
+  assert.deepEqual(builtPages.sort(), [...approved].sort(), 'Changelog entry pages differ from the approved entries');
   const xml = new JSDOM(readFileSync(fileFor('/code/changelog/rss.xml'), 'utf8'), {contentType: 'text/xml'}).window.document;
   const feedLinks = [...xml.querySelectorAll('item > link')].map(node => new URL(node.textContent).pathname);
   assert.deepEqual(feedLinks, entryLinks, 'Changelog feed and index list different entries');
   for (const path of ['/code/changelog/', ...entryLinks]) {
     assert(/noindex/i.test(pageFor(path).querySelector('meta[name="robots"]')?.content ?? ''), `Changelog page must be noindex until launch: ${path}`);
-    assert(!indexablePaths.has(path), `Changelog page in sitemap before launch: ${path}`);
   }
-  for (const name of readdirSync(build).filter(n => /^search-index.*\.json$/.test(n))) {
-    assert(!readFileSync(`${build}${name}`, 'utf8').includes('/code/changelog/'), `Changelog page in the search index before launch: ${name}`);
+  assert(!readFileSync(`${build}sitemap.xml`, 'utf8').includes('/code/changelog'), 'Changelog in the sitemap before launch');
+  const searchIndexes = readdirSync(build).filter(n => /^search-index.*\.json$/.test(n));
+  assert(searchIndexes.length > 0, 'No search index was built, so the changelog exclusion cannot be checked');
+  for (const name of searchIndexes) {
+    assert(!readFileSync(`${build}${name}`, 'utf8').includes('/code/changelog'), `Changelog page in the search index before launch: ${name}`);
   }
-  for (const path of ['/', '/code/', '/code/download/', '/docs/overview/introduction/']) {
-    assert(!pageFor(path).querySelector('a[href^="/code/changelog"]'), `Changelog linked from ${path} before launch`);
+  // No public page links to it, relative or absolute.
+  for (const url of urls) {
+    for (const link of pageFor(new URL(url).pathname).querySelectorAll('a[href]')) {
+      const target = new URL(link.getAttribute('href'), url);
+      assert(!(target.origin === origin && target.pathname.startsWith('/code/changelog')), `Changelog linked from ${url} before launch`);
+    }
   }
   console.log(`Changelog verified: ${entryLinks.length} approved entries, feed matches, unlisted.`);
 }

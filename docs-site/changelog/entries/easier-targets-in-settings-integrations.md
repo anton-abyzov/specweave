@@ -7,7 +7,9 @@ tags:
   - integrations
   - accessibility
 platforms:
-  - android
+  - mac
+  - windows
+  - linux
 summary: >-
   Buttons and links are at least 32 px tall at every width, long labels wrap,
   and unavailable rows dim only their controls.

@@ -46,16 +46,22 @@ for (const line of git('blame', '--line-porcelain', ref, '--', 'CHANGELOG.md').s
   else if (line.startsWith('\t') && cursor) lineCommit.set(cursor.line, cursor.commit);
 }
 
-const releases = JSON.parse(execFileSync('gh', ['release', 'list', '-R', APP_REPO, '--limit', '400', '--json', 'tagName,isPrerelease,isDraft,publishedAt'], {encoding: 'utf8'}));
+// Every release, paginated: a fixed limit silently drops the oldest and misdates their bullets.
+const releases = execFileSync('gh', ['api', '--paginate', `repos/${APP_REPO}/releases?per_page=100`, '--jq', '.[] | [.tag_name, .prerelease, .draft, (.published_at // "")] | @tsv'], {encoding: 'utf8', maxBuffer: 64 * 1024 * 1024})
+  .split('\n').filter(Boolean)
+  .map(line => { const [tagName, pre, draft, publishedAt] = line.split('\t'); return {tagName, isPrerelease: pre === 'true', isDraft: draft === 'true', publishedAt}; });
 const promoted = releases.filter(r => !r.isPrerelease && !r.isDraft && r.publishedAt).sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
 
 const captured = new Set();
 const taken = new Set();
+let newestCaptured = '';
 if (existsSync(entriesDir)) {
   for (const name of readdirSync(entriesDir).filter(n => n.endsWith('.md'))) {
     taken.add(name.replace(/\.md$/, ''));
     const {data} = matter(readFileSync(join(entriesDir, name), 'utf8'));
     if (data.source?.hash) captured.add(data.source.hash);
+    const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date ?? '');
+    if (date > newestCaptured) newestCaptured = date;
   }
 }
 
@@ -70,16 +76,21 @@ const subjectOf = commit => {
   return subjects.get(commit);
 };
 
+// Without --since, only releases from the newest captured entry's day on count, so the daily
+// --check wakes for new releases, not for old bullets nobody drafted. Pass --since to backfill.
+const from = since ?? newestCaptured;
 const drafts = [];
 let pending = 0;
 for (const bullet of bullets) {
   if (drafts.length >= limit) break;
-  if (captured.has(bulletHash(bullet.text))) continue;
+  const hash = bulletHash(bullet.text);
+  if (captured.has(hash)) continue;
   const commit = lineCommit.get(bullet.line);
   if (!commit) continue;
   const release = firstPromoted(tagsContaining(commit), promoted);
   if (!release) { pending++; continue; }
-  if (since && release.publishedAt.slice(0, 10) < since) continue;
+  if (from && release.publishedAt.slice(0, 10) < from) continue;
+  captured.add(hash);
   drafts.push(buildDraft({bullet, commit, pr: prFromSubject(subjectOf(commit)), release, taken}));
 }
 

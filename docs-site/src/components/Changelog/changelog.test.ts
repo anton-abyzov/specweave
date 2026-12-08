@@ -81,6 +81,12 @@ describe('renderBody', () => {
     expect(html).toContain('&lt;script&gt;');
   });
 
+  it('refuses protocol-relative links, keeps bold out of hrefs and escapes once', () => {
+    expect(renderBody('[x](//evil.example/a)')).toBe('<p>x</p>');
+    expect(renderBody('[a **b**](https://x.example/a**b**c)')).toBe('<p><a href="https://x.example/a**b**c" rel="noopener">a <strong>b</strong></a></p>');
+    expect(renderBody("[it's](/docs/it/)")).toBe('<p><a href="/docs/it/">it&#39;s</a></p>');
+  });
+
   it('gives plain text for descriptions', () => {
     expect(plainText('**Bold** and `code` with [a link](https://x.y)')).toBe('Bold and code with a link');
   });

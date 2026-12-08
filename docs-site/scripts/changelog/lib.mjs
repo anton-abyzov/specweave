@@ -108,10 +108,15 @@ export function guessKind(text) {
 
 export function guessPlatforms(text) {
   const out = [];
+  // A desktop setting or a Mac-only switch names the desktop; a phone feature names the phone.
+  const macOnly = /\b(macOS|on a Mac|Mac apps|Full Disk Access|iPhone Mirroring|System Settings)\b/.test(text);
+  const desktop = /\b(Settings|desktop app|sidebar|Mac|Windows|Linux)\b/.test(text);
+  if (macOnly) out.push('mac');
+  else if (desktop) out.push('mac', 'windows', 'linux');
   if (/\b(iPhone|iOS|CarPlay)\b/.test(text)) out.push('ios');
-  if (/\bAndroid\b/.test(text)) out.push('android');
-  if (/\bApple Watch\b|\bWatch\b/.test(text)) out.push('watch');
-  return out.length ? out : ['mac', 'windows', 'linux'];
+  if (/\bAndroid app\b|\bon Android\b/.test(text)) out.push('android');
+  if (/\bApple Watch\b/.test(text)) out.push('watch');
+  return out.length ? [...new Set(out)] : ['mac', 'windows', 'linux'];
 }
 
 export function slugify(title, taken) {

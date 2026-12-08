@@ -7,20 +7,27 @@ const escapeHtml = text => String(text)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-const SAFE_HREF = /^(https:\/\/[^\s"'<>]+|\/[^\s"'<>]*|#[A-Za-z0-9-]+)$/;
+// https links, site-relative paths (never protocol-relative "//host") and in-page anchors.
+const SAFE_HREF = /^(https:\/\/[^\s"'<>]+|\/(?!\/)[^\s"'<>]*|#[A-Za-z0-9-]+)$/;
+const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const bold = html => html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 
 function inline(text) {
   // Split out code spans first so their contents are never formatted.
   return String(text).split(/(`[^`]+`)/g).map(part => {
     if (/^`[^`]+`$/.test(part)) return `<code>${escapeHtml(part.slice(1, -1))}</code>`;
-    let html = escapeHtml(part);
-    html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, href) => {
-      const raw = href.replace(/&amp;/g, '&');
-      if (!SAFE_HREF.test(raw)) return label;
-      const external = raw.startsWith('https://');
-      return `<a href="${escapeHtml(raw)}"${external ? ' rel="noopener"' : ''}>${label}</a>`;
-    });
-    return html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    // Links next, on the raw text, so bold never runs inside an href.
+    let html = '';
+    let last = 0;
+    for (const match of part.matchAll(LINK)) {
+      const [whole, label, href] = match;
+      html += bold(escapeHtml(part.slice(last, match.index)));
+      last = match.index + whole.length;
+      if (!SAFE_HREF.test(href)) { html += bold(escapeHtml(label)); continue; }
+      const external = href.startsWith('https://');
+      html += `<a href="${escapeHtml(href)}"${external ? ' rel="noopener"' : ''}>${bold(escapeHtml(label))}</a>`;
+    }
+    return html + bold(escapeHtml(part.slice(last)));
   }).join('');
 }
 

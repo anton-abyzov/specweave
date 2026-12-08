@@ -7,6 +7,7 @@ tags:
   - mobile
   - computer-use
 platforms:
+  - mac
   - ios
 summary: >-
   Through Apple's iPhone Mirroring, agents use the same computer tools they use

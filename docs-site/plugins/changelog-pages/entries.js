@@ -19,7 +19,7 @@ const IMAGE = /^\/img\/changelog\/[a-z0-9][a-z0-9-]*\.(png|jpe?g|webp)$/;
 
 const words = text => String(text).trim().split(/\s+/).filter(Boolean).length;
 const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
-const isHref = value => typeof value === 'string' && (/^https:\/\/[^\s"'<>]+$/.test(value) || /^\/[^\s"'<>]*$/.test(value));
+const isHref = value => typeof value === 'string' && (/^https:\/\/[^\s"'<>]+$/.test(value) || /^\/(?!\/)[^\s"'<>]*$/.test(value));
 
 /** Front matter dates parse as Date objects in YAML; keep them as YYYY-MM-DD strings. */
 function normalizeDate(value) {

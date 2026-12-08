@@ -8,8 +8,6 @@ tags:
   - machines
 platforms:
   - mac
-  - windows
-  - linux
 summary: >-
   Turn it on to let agents read browser profiles, Mail, Notes and Photos. Persi
   says plainly that every agent on that Mac gets it.

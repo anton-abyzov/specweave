@@ -46,8 +46,11 @@ describe('drafting', () => {
   it('guesses kind and platforms conservatively', () => {
     expect(guessKind('Restart no longer stops running work.')).toBe('fix');
     expect(guessKind('Settings now lists connectors.')).toBe('new');
-    expect(guessPlatforms('On iPhone and Android')).toEqual(['ios', 'android']);
+    expect(guessPlatforms('Choosing a model on iPhone is one tap')).toEqual(['ios']);
     expect(guessPlatforms('In Settings')).toEqual(['mac', 'windows', 'linux']);
+    expect(guessPlatforms('Settings > Integrations: Open Android Studio')).toEqual(['mac', 'windows', 'linux']);
+    expect(guessPlatforms('Agents on a Mac can now be given Full Disk Access')).toEqual(['mac']);
+    expect(guessPlatforms('through iPhone Mirroring on your iPhone')).toEqual(['mac', 'ios']);
   });
 
   it('finds the PR and the first promoted release', () => {

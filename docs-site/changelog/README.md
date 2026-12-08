@@ -47,7 +47,7 @@ The build fails with the file name and the reason for any bad field. The body re
    node scripts/changelog/draft-entries.mjs --repo <specwithcode checkout> --fetch
    ```
 
-   This writes one draft per `CHANGELOG.md` Unreleased bullet whose commit is in a promoted (Latest) release, and skips bullets already captured, including dropped ones. `--check` writes nothing and exits 0 only when drafts are waiting. `--gaps` lists merges in the newest Latest release that added no bullet.
+   This writes one draft per `CHANGELOG.md` Unreleased bullet whose commit is in a promoted (Latest) release, and skips bullets already captured, including dropped ones. Without `--since`, only releases from the newest captured entry's date onward count. Pass `--since YYYY-MM-DD` to backfill older bullets. Releases are read in full with `gh api --paginate`. `--check` writes nothing and exits 0 only when drafts are waiting. `--gaps` lists merges in the newest Latest release that added no bullet.
 
 2. **Polish.** The routine's agent rewrites each draft's title (70 characters max) and summary (35 words max), fixes `kind`, `tags` and `platforms`, and may rename the file to match the title. It may trim the body, but only from the bullet's own facts. Claims must match the code.
 
@@ -64,6 +64,8 @@ The build fails with the file name and the reason for any bad field. The body re
 4. **Publish.** The pull request merges into `develop` when CI is green, and the Pages workflow deploys it.
 
 ## Screenshots
+
+`CHANGELOG_INCLUDE_DRAFTS=1` previews drafts locally. A build with `CI` set refuses it, and `verify-seo.mjs` fails if any built entry is not approved.
 
 Screenshots go under `static/img/changelog/`. Capture them headless from the released app at 1440 px, as tight product crops on a tinted panel. Add none that show the old name or logo; until the renamed app ships, entries carry no image.
 

@@ -100,7 +100,9 @@ module.exports = function changelogPages(context) {
   const staticDir = path.join(context.siteDir, 'static');
   const isDefaultLocale = context.i18n.currentLocale === context.i18n.defaultLocale;
   // Local previews can show drafts; production builds never do.
-  const statuses = process.env.CHANGELOG_INCLUDE_DRAFTS === '1' ? ['approved', 'draft'] : ['approved'];
+  const includeDrafts = process.env.CHANGELOG_INCLUDE_DRAFTS === '1';
+  if (includeDrafts && process.env.CI) throw new Error('CHANGELOG_INCLUDE_DRAFTS is for local previews only; CI and deploy builds publish approved entries only');
+  const statuses = includeDrafts ? ['approved', 'draft'] : ['approved'];
 
   return {
     name: 'changelog-pages',
