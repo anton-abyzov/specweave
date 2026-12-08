@@ -137,6 +137,7 @@ describe('renumber: winner rule and scope (AC-07)', () => {
 
   it('renames a tracked folder with git mv and can commit the rename', () => {
     const root = scratch(); git(root, 'init', '-q', '-b', 'main');
+    git(root, 'config', 'user.name', 'T'); git(root, 'config', 'user.email', 't@example.invalid');
     inc(root, '2000-x'); commitAll(root, 'x');
     const result = renumberIncrement(root, '2000-x', { commit: true, home: scratch() });
     expect(result.to).toBe('2001-x');
