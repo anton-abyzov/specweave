@@ -279,6 +279,8 @@ const config: Config = {
         // Pages removed or merged over time, pointed at the page that replaced them.
         redirects: [
           {from: ['/studio'], to: '/code'},
+          // specwithcode.com/<path> forwards to /code/<path>; pricing lives at the site root.
+          {from: ['/code/pricing'], to: '/pricing'},
           // Per-agent first-task videos taken down for re-recording, 28 October 2026.
           {from: ['/tutorials/specwithcode-claude-code', '/tutorials/specwithcode-codex', '/tutorials/specwithcode-opencode', '/tutorials/specwithcode-grok', '/tutorials/specwithcode-antigravity'], to: '/tutorials'},
           {from: ['/download', '/code/downloads', '/specwithcode/download', '/studio/download'], to: '/code/download'},

@@ -115,7 +115,7 @@ export function StudioFaq() {
     </article>
     <article>
       <h3>Can I use it today?</h3>
-      <p>Yes. SpecWithCode is free for every developer and team, with no markup on your subscriptions, no token resale and no seat fee to run agents on your own machines. You pay only for Pro (unlimited Connect machines, private skills) or a team contract with setup and support (<a href="/pricing">pricing</a>). It is in early access: <a href="/code/download/">Download for macOS, Windows or Linux</a>, or see <a href={release.releasesUrl}>all releases on GitHub</a>. The SpecWeave CLI it builds on is open source and available with <code>npm install -g specweave</code>.</p>
+      <p>Yes. SpecWithCode is free for every developer and team, with no markup on your subscriptions, no token resale and no seat fee to run agents on your own machines. Free accounts reach 3 Connect machines; founders and Pro get 10, and if you need more, ask and we raise it. Phones and local network routes do not count. You pay only for Pro (10 Connect machines, private skills) or a team contract with setup and support (<a href="/pricing">pricing</a>). It is in early access: <a href="/code/download/">Download for macOS, Windows or Linux</a>, or see <a href={release.releasesUrl}>all releases on GitHub</a>. The SpecWeave CLI it builds on is open source and available with <code>npm install -g specweave</code>.</p>
     </article>
   </div>;
 }
