@@ -93,6 +93,8 @@ export function idsSync(root: string, out: (line: string) => void, options: { fo
 function addedIncrements(root: string, remoteName: string, base: string | null, localSha: string): Map<string, string | null> {
   const prefix = git(root, ['rev-parse', '--show-prefix']);
   const scope = `${prefix}.specweave/increments`;
+  // Nothing new for the remote (a fast-forward to a remote branch, a tag on one): nothing to claim.
+  if (!git(root, ['rev-list', '-n', '1', localSha, '--not', `--remotes=${remoteName}`])) return new Map();
   const exclude = [`--remotes=${remoteName}`, ...(base ? [base] : [])];
   // With a base, compare trees: that also sees folders a merge commit brings.
   // Without one, `-m` makes `git log` show what each merge adds.

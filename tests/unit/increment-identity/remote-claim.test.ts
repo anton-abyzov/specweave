@@ -283,6 +283,21 @@ describe('offline and refusals (AC-05)', () => {
     expect(git(remote, 'for-each-ref', 'refs/specweave/ids')).toBe('');
   }, 60000);
 
+  it('a push of commits the remote already has (fast-forward, tag) claims nothing', () => {
+    const { remote, clones: [a] } = clones(1);
+    git(a, 'checkout', '-q', '-b', 'feature');
+    const dir = path.join(a, '.specweave/increments/0001-legacy');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'metadata.json'), JSON.stringify({ id: '0001-legacy' }) + '\n');
+    git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'legacy'); git(a, 'push', '-q', '--no-verify', 'origin', 'feature');
+    git(a, 'checkout', '-q', 'main'); git(a, 'merge', '-q', '--ff-only', 'origin/feature');
+    const errors: string[] = [];
+    expect(idsPrePush(a, 'origin', `refs/heads/main ${git(a, 'rev-parse', 'HEAD')} refs/heads/main ${git(a, 'rev-parse', 'origin/main')}\n`, (l) => errors.push(l)), errors.join('\n')).toBe(0);
+    git(a, 'tag', '-a', 'v1', 'origin/feature', '-m', 'v1');
+    expect(idsPrePush(a, 'origin', `refs/tags/v1 ${git(a, 'rev-parse', 'v1')} refs/tags/v1 ${'0'.repeat(40)}\n`, () => {})).toBe(0);
+    expect(git(remote, 'for-each-ref', 'refs/specweave/ids')).toBe('');
+  }, 60000);
+
   it('renumbering a staged folder leaves the index matching the disk', () => {
     const { clones: [a] } = clones(1, { remoteClaim: 'off' });
     const dir = path.join(a, '.specweave/increments/0001-new');
