@@ -18,7 +18,7 @@ export default function TutorialEmbed({slug}: {slug: string}): ReactNode {
       id={`video-${tutorial.slug}`}
       title={tutorial.title}
       src={tutorial.src}
-      poster={tutorial.poster}
+      poster={tutorial.thumbnail}
       captionsVtt={tutorial.captionsVtt}
       captionsOn={tutorial.captionsOn}
       captionsBurnedIn={tutorial.captionsBurnedIn}

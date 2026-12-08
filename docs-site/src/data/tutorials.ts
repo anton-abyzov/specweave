@@ -29,7 +29,10 @@ export interface TutorialChapter {
 export interface TutorialMedia {
   /** First-party path under static/. */
   src: string;
+  /** Social cards and structured data. */
   poster: string;
+  /** Card and player image: a 1280x720 frame from this recording (scripts/tutorial-thumbnails.mjs). */
+  thumbnail?: string;
   captionsVtt: string;
   /** True when the captions are not burned into the video, so the track starts on. */
   captionsOn?: boolean;
@@ -123,8 +126,10 @@ export interface TutorialEntry {
  * A catalogue entry plus the flat media fields older callers read (`src`, `poster`,
  * `chapters`, ...). Both views describe the same file.
  */
-export interface Tutorial extends TutorialEntry, TutorialExtras, Omit<TutorialMedia, 'publishedAt'> {
+export interface Tutorial extends TutorialEntry, TutorialExtras, Omit<TutorialMedia, 'publishedAt' | 'thumbnail'> {
   status: TutorialStatus;
+  /** The recording frame for cards and the player; the poster when a guide has none yet. */
+  thumbnail: string;
   publishedAt: string | null;
 }
 
@@ -184,7 +189,7 @@ export const PRODUCTS: ReadonlyArray<{id: CatalogueProduct; label: string}> = [
 ];
 
 export function toTutorial(entry: TutorialEntry): Tutorial {
-  return {...entry, ...extras.guides[entry.slug], ...entry.video, status: 'published'};
+  return {...entry, ...extras.guides[entry.slug], ...entry.video, thumbnail: entry.video.thumbnail ?? entry.video.poster, status: 'published'};
 }
 
 export const TUTORIALS: readonly Tutorial[] = catalogue.tutorials.map(toTutorial);

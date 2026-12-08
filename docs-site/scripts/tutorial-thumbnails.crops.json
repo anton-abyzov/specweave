@@ -1,0 +1,163 @@
+{
+  "note": "One frame per guide, cut from its own recording at the key moment and cropped to the app UI (no title cards, no burned-in captions). Rectangles are in 1920x1080 source pixels. Regenerate with: node scripts/tutorial-thumbnails.mjs",
+  "size": [
+    1280,
+    720
+  ],
+  "crops": {
+    "connect-devices": {
+      "at": 47.8,
+      "x": 700,
+      "y": 150,
+      "w": 1100,
+      "h": 619
+    },
+    "machine-permissions": {
+      "at": 36.0,
+      "x": 700,
+      "y": 140,
+      "w": 1120,
+      "h": 630
+    },
+    "connect-troubleshooting": {
+      "at": 20.0,
+      "x": 700,
+      "y": 140,
+      "w": 1120,
+      "h": 630
+    },
+    "specweave-workflow": {
+      "at": 30.52,
+      "x": 40,
+      "y": 150,
+      "w": 1360,
+      "h": 765
+    },
+    "install-and-plan": {
+      "at": 61.08,
+      "x": 120,
+      "y": 100,
+      "w": 1280,
+      "h": 720
+    },
+    "claim-prove-verify-complete": {
+      "at": 82.04,
+      "x": 120,
+      "y": 90,
+      "w": 1280,
+      "h": 720
+    },
+    "handoff-claude-to-codex": {
+      "at": 25.32,
+      "x": 120,
+      "y": 90,
+      "w": 1280,
+      "h": 720
+    },
+    "review-with-another-model": {
+      "at": 77.26,
+      "x": 120,
+      "y": 90,
+      "w": 1280,
+      "h": 720
+    },
+    "how-specwithcode-works": {
+      "at": 98.88,
+      "x": 760,
+      "y": 0,
+      "w": 1160,
+      "h": 652
+    },
+    "start-specwithcode": {
+      "at": 95.58,
+      "x": 340,
+      "y": 90,
+      "w": 1240,
+      "h": 698
+    },
+    "provider-runs-out": {
+      "at": 86.72,
+      "x": 300,
+      "y": 100,
+      "w": 1320,
+      "h": 742
+    },
+    "add-a-machine": {
+      "at": 23.96,
+      "x": 340,
+      "y": 110,
+      "w": 1300,
+      "h": 731
+    },
+    "join-a-mac": {
+      "at": 38.13,
+      "x": 690,
+      "y": 140,
+      "w": 1140,
+      "h": 641
+    },
+    "finish-a-thread": {
+      "at": 69.46,
+      "x": 400,
+      "y": 150,
+      "w": 1120,
+      "h": 630
+    },
+    "agents-use-a-browser": {
+      "at": 36.15,
+      "x": 280,
+      "y": 90,
+      "w": 1360,
+      "h": 765
+    },
+    "specwithcode-browser": {
+      "at": 48.95,
+      "x": 300,
+      "y": 100,
+      "w": 1320,
+      "h": 742
+    },
+    "projects-and-threads": {
+      "at": 38.18,
+      "x": 1000,
+      "y": 80,
+      "w": 860,
+      "h": 484
+    },
+    "plans-and-routines": {
+      "at": 89.26,
+      "x": 240,
+      "y": 80,
+      "w": 1440,
+      "h": 810
+    },
+    "memory-and-usage": {
+      "at": 38.22,
+      "x": 400,
+      "y": 170,
+      "w": 960,
+      "h": 540
+    },
+    "specwithcode-tour": {
+      "at": 21.0,
+      "x": 720,
+      "y": 140,
+      "w": 1120,
+      "h": 630
+    },
+    "personal-and-connections": {
+      "at": 38.26,
+      "x": 400,
+      "y": 170,
+      "w": 960,
+      "h": 540
+    },
+    "agent-result-walkthrough": {
+      "at": 31.1,
+      "x": 60,
+      "y": 90,
+      "w": 1160,
+      "h": 652
+    }
+  }
+}

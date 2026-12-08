@@ -1,0 +1,197 @@
+/* The one guide card (GuideCard.tsx). Weave tokens only, so light and dark come from
+   src/css/weave.css. The overlays sit on a photo of the app, so they keep one dark scrim
+   in both themes. The title link stretches over the whole card. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--wv-line);
+  border-radius: var(--wv-radius-lg);
+  background: var(--wv-panel);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--wv-ink) 6%, transparent);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--wv-iris) 55%, var(--wv-line));
+  box-shadow: var(--wv-shadow-overlay);
+  transform: translateY(-2px);
+}
+
+.card:has(:focus-visible) {
+  outline: 2px solid var(--wv-iris);
+  outline-offset: 2px;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-bottom: 1px solid var(--wv-line);
+  background: var(--wv-sunken);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.card:hover .thumb img {
+  transform: scale(1.03);
+}
+
+.topLeft {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(22, 17, 30, 0.74);
+  color: #fff;
+  font: 500 11px/16px var(--wv-font-sans);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.length {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding-left: 5px;
+  font-family: var(--wv-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.length svg {
+  width: 12px;
+  height: 12px;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--wv-iris);
+  color: var(--wv-on-iris);
+  font: 600 12px/1 var(--wv-font-mono);
+  box-shadow: 0 0 0 2px rgba(22, 17, 30, 0.25);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+}
+
+.eyebrow {
+  font: 500 12px/16px var(--wv-font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wv-muted);
+}
+
+.title {
+  margin: 0;
+  font: 600 16px/22px var(--wv-font-sans);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+  color: var(--wv-ink);
+}
+
+.link,
+.link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.card:hover .title {
+  color: var(--wv-iris-strong);
+}
+
+.outcome {
+  font: 400 14px/20px var(--wv-font-sans);
+  color: var(--wv-muted);
+}
+
+.meta {
+  margin-top: auto;
+  padding-top: 2px;
+  font: 500 12px/16px var(--wv-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--wv-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Sizes */
+.feature .title {
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.feature .chip {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.compact .body {
+  gap: 4px;
+  padding: 10px 12px 12px;
+}
+
+.compact .title {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .thumb img {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:hover .thumb img {
+    transform: none;
+  }
+}

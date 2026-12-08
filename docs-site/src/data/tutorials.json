@@ -26,6 +26,7 @@
       "video": {
         "src": "/video/tutorials/connect-devices-v4.mp4",
         "poster": "/video/tutorials/connect-devices.jpg",
+        "thumbnail": "/video/tutorials/thumbs/connect-devices.jpg",
         "captionsVtt": "/video/tutorials/connect-devices.en.vtt",
         "audio": "narrated",
         "captionsOn": true,
@@ -90,6 +91,7 @@
       "video": {
         "src": "/video/tutorials/machine-permissions-v3.mp4",
         "poster": "/video/tutorials/machine-permissions.jpg",
+        "thumbnail": "/video/tutorials/thumbs/machine-permissions.jpg",
         "captionsVtt": "/video/tutorials/machine-permissions.en.vtt",
         "audio": "narrated",
         "captionsOn": true,
@@ -149,6 +151,7 @@
       "video": {
         "src": "/video/tutorials/connect-troubleshooting-v3.mp4",
         "poster": "/video/tutorials/connect-troubleshooting.jpg",
+        "thumbnail": "/video/tutorials/thumbs/connect-troubleshooting.jpg",
         "captionsVtt": "/video/tutorials/connect-troubleshooting.en.vtt",
         "audio": "narrated",
         "captionsOn": true,
@@ -209,6 +212,7 @@
       "video": {
         "src": "/video/workflow-tutorial.mp4",
         "poster": "/img/studio/workflow-tutorial-cover.jpg",
+        "thumbnail": "/video/tutorials/thumbs/specweave-workflow.jpg",
         "captionsVtt": "/img/studio/workflow-tutorial.vtt",
         "audio": "narrated",
         "durationSeconds": 60.1,
@@ -283,6 +287,7 @@
       "video": {
         "src": "/video/tutorials/install-and-plan.mp4",
         "poster": "/video/tutorials/install-and-plan.jpg",
+        "thumbnail": "/video/tutorials/thumbs/install-and-plan.jpg",
         "captionsVtt": "/video/tutorials/install-and-plan.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -368,6 +373,7 @@
       "video": {
         "src": "/video/tutorials/claim-prove-verify-complete.mp4",
         "poster": "/video/tutorials/claim-prove-verify-complete.jpg",
+        "thumbnail": "/video/tutorials/thumbs/claim-prove-verify-complete.jpg",
         "captionsVtt": "/video/tutorials/claim-prove-verify-complete.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -456,6 +462,7 @@
       "video": {
         "src": "/video/tutorials/handoff-claude-to-codex.mp4",
         "poster": "/video/tutorials/handoff-claude-to-codex.jpg",
+        "thumbnail": "/video/tutorials/thumbs/handoff-claude-to-codex.jpg",
         "captionsVtt": "/video/tutorials/handoff-claude-to-codex.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -541,6 +548,7 @@
       "video": {
         "src": "/video/tutorials/review-with-another-model.mp4",
         "poster": "/video/tutorials/review-with-another-model.jpg",
+        "thumbnail": "/video/tutorials/thumbs/review-with-another-model.jpg",
         "captionsVtt": "/video/tutorials/review-with-another-model.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -622,6 +630,7 @@
       "video": {
         "src": "/video/explainers/how-specwithcode-works.mp4",
         "poster": "/img/studio/poster-explainer-20261015.jpg",
+        "thumbnail": "/video/tutorials/thumbs/how-specwithcode-works.jpg",
         "captionsVtt": "/video/explainers/how-specwithcode-works.en.vtt",
         "audio": "narrated",
         "durationSeconds": 173.5,
@@ -718,6 +727,7 @@
       "video": {
         "src": "/video/tutorials/start-specwithcode.mp4",
         "poster": "/video/tutorials/start-specwithcode.jpg",
+        "thumbnail": "/video/tutorials/thumbs/start-specwithcode.jpg",
         "captionsVtt": "/video/tutorials/start-specwithcode.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -801,6 +811,7 @@
       "video": {
         "src": "/video/tutorials/provider-runs-out.mp4",
         "poster": "/video/tutorials/provider-runs-out.jpg",
+        "thumbnail": "/video/tutorials/thumbs/provider-runs-out.jpg",
         "captionsVtt": "/video/tutorials/provider-runs-out.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -881,6 +892,7 @@
       "video": {
         "src": "/video/tutorials/add-a-machine.mp4",
         "poster": "/video/tutorials/add-a-machine.jpg",
+        "thumbnail": "/video/tutorials/thumbs/add-a-machine.jpg",
         "captionsVtt": "/video/tutorials/add-a-machine.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -948,6 +960,7 @@
       "video": {
         "src": "/video/tutorials/join-a-mac.mp4",
         "poster": "/video/tutorials/join-a-mac.jpg",
+        "thumbnail": "/video/tutorials/thumbs/join-a-mac.jpg",
         "captionsVtt": "/video/tutorials/join-a-mac.en.vtt",
         "captionsBurnedIn": false,
         "audio": "narrated",
@@ -1030,6 +1043,7 @@
       "video": {
         "src": "/video/tutorials/finish-a-thread.mp4",
         "poster": "/video/tutorials/finish-a-thread.jpg",
+        "thumbnail": "/video/tutorials/thumbs/finish-a-thread.jpg",
         "captionsVtt": "/video/tutorials/finish-a-thread.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -1108,6 +1122,7 @@
       "video": {
         "src": "/video/tutorials/agents-use-a-browser.mp4",
         "poster": "/video/tutorials/agents-use-a-browser.jpg",
+        "thumbnail": "/video/tutorials/thumbs/agents-use-a-browser.jpg",
         "captionsVtt": "/video/tutorials/agents-use-a-browser.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -1184,6 +1199,7 @@
       "video": {
         "src": "/video/tutorials/specwithcode-browser.mp4",
         "poster": "/video/tutorials/specwithcode-browser.jpg",
+        "thumbnail": "/video/tutorials/thumbs/specwithcode-browser.jpg",
         "captionsVtt": "/video/tutorials/specwithcode-browser.en.vtt",
         "captionsBurnedIn": true,
         "audio": "narrated",
@@ -1261,6 +1277,7 @@
       "video": {
         "src": "/video/studio-projects/projects-and-threads.mp4",
         "poster": "/video/studio-projects/projects-and-threads.jpg",
+        "thumbnail": "/video/tutorials/thumbs/projects-and-threads.jpg",
         "captionsVtt": "/video/studio-projects/projects-and-threads.vtt",
         "audio": "narrated",
         "durationSeconds": 89.9,
@@ -1334,6 +1351,7 @@
       "video": {
         "src": "/video/studio-projects/plans-and-routines.mp4",
         "poster": "/video/studio-projects/plans-and-routines.jpg",
+        "thumbnail": "/video/tutorials/thumbs/plans-and-routines.jpg",
         "captionsVtt": "/video/studio-projects/plans-and-routines.vtt",
         "audio": "narrated",
         "durationSeconds": 95.1,
@@ -1408,6 +1426,7 @@
       "video": {
         "src": "/video/studio-projects/memory-and-usage.mp4",
         "poster": "/video/studio-projects/memory-and-usage.jpg",
+        "thumbnail": "/video/tutorials/thumbs/memory-and-usage.jpg",
         "captionsVtt": "/video/studio-projects/memory-and-usage.vtt",
         "audio": "narrated",
         "durationSeconds": 66.9,
@@ -1473,6 +1492,7 @@
       "video": {
         "src": "/video/studio-tutorial.mp4",
         "poster": "/img/studio/poster-tour-20261015.jpg",
+        "thumbnail": "/video/tutorials/thumbs/specwithcode-tour.jpg",
         "captionsVtt": "/video/studio-tutorial.vtt",
         "audio": "narrated",
         "durationSeconds": 61,
@@ -1545,6 +1565,7 @@
       "video": {
         "src": "/video/studio-projects/personal-and-connections.mp4",
         "poster": "/video/studio-projects/personal-and-connections.jpg",
+        "thumbnail": "/video/tutorials/thumbs/personal-and-connections.jpg",
         "captionsVtt": "/video/studio-projects/personal-and-connections.vtt",
         "audio": "narrated",
         "durationSeconds": 81.6,
@@ -1610,6 +1631,7 @@
       "video": {
         "src": "/video/studio/agent-driven-demo.mp4",
         "poster": "/img/studio/agent-driven-demo-cover.jpg",
+        "thumbnail": "/video/tutorials/thumbs/agent-result-walkthrough.jpg",
         "captionsVtt": "/img/studio/agent-driven-demo.vtt",
         "audio": "narrated",
         "durationSeconds": 50,

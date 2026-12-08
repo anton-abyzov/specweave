@@ -2,7 +2,6 @@ import React, {useEffect, useId, useMemo, useState} from 'react';
 import clsx from 'clsx';
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
-import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -15,7 +14,6 @@ import {
   byRecency,
   formatDate,
   formatDuration,
-  guidePath,
   isCurrentRecording,
   legacyRedirect,
   matchesProduct,
@@ -27,7 +25,8 @@ import {
   type Tutorial,
 } from '@site/src/data/tutorials';
 import styles from './tutorials.module.css';
-import {CountUp, motion as m, useGlow} from '@site/src/components/sections/Motion';
+import GuideCard from '@site/src/components/TutorialVideo/GuideCard';
+import {CountUp, motion as m} from '@site/src/components/sections/Motion';
 
 const FILTER_IDS: ReadonlyArray<ProductFilter> = ['all', 'cli', 'specwithcode'];
 
@@ -79,14 +78,7 @@ function PathColumn({path}: {path: LearningPath}) {
         <ol className={styles.rail} aria-label={translate({id: 'tutorials.path.railAria', message: '{title}, in order', description: 'Accessible label of the ordered list of guides in a learning path; {title} is the path title'}, {title: path.title})}>
           {published.map((step, i) => (
             <li key={step.slug} className={styles.railItem}>
-              <Link className={styles.railLink} to={guidePath(step.slug)}>
-                <span className={styles.poster}>
-                  <img src={step.poster} alt="" width={640} height={360} loading="lazy" decoding="async" />
-                  <span className={styles.stepBadge} aria-hidden="true">{i + 1}</span>
-                  <span className={styles.lengthBadge}>{formatDuration(step.durationSeconds)}</span>
-                </span>
-                <span className={styles.railTitle}><span className={m.srOnly}>{translate({id: 'tutorials.path.step', message: 'Step {number}: ', description: 'Screen-reader prefix before a guide title in a path; keep the trailing space'}, {number: i + 1})}</span>{step.title}</span>
-              </Link>
+              <GuideCard tutorial={step} size="compact" step={i + 1} />
             </li>
           ))}
         </ol>
@@ -98,18 +90,9 @@ function PathColumn({path}: {path: LearningPath}) {
 function GuideRow({tutorial}: {tutorial: Tutorial}) {
   const current = isCurrentRecording(tutorial);
   return (
-    <li className={clsx(styles.row, m.card)} data-glow>
-      <span className={styles.rowPoster}>
-        <img src={tutorial.poster} alt="" width={640} height={360} loading="lazy" decoding="async" />
-        <span className={styles.lengthBadge}>{formatDuration(tutorial.durationSeconds)}</span>
-      </span>
-      <div className={styles.rowText}>
-        <h3 className={styles.rowTitle}>
-          <Link className={styles.rowLink} to={guidePath(tutorial.slug)}>{tutorial.title}</Link>
-        </h3>
-        <p className={styles.rowOutcome}>{tutorial.outcome}</p>
-        <p className={styles.rowMeta}>
-          <span>{productLabel(tutorial.product)}</span>
+    <li className={styles.row}>
+      <GuideCard tutorial={tutorial} outcome titleAs="h3">
+        <span className={styles.rowMeta}>
           <span>{agentLabel(tutorial)}</span>
           <span>{tutorial.audio === 'silent'
             ? translate({id: 'tutorials.row.audio.silent', message: 'Captions, no sound', description: 'Guide meta: the video has captions and no audio'})
@@ -117,8 +100,8 @@ function GuideRow({tutorial}: {tutorial: Tutorial}) {
           <span className={current ? styles.metaCurrent : undefined}>{current
             ? translate({id: 'tutorials.row.recordedOn', message: 'Recorded on {testedOn}, added {date}', description: 'Guide meta; {testedOn} is a product and version, {date} the date it was added'}, {testedOn: tutorial.testedOn, date: formatDate(tutorial.uploadDate)})
             : translate({id: 'tutorials.row.olderInterface', message: 'Older interface, added {date}', description: 'Guide meta for older recordings; {date} is the date it was added'}, {date: formatDate(tutorial.uploadDate)})}</span>
-        </p>
-      </div>
+        </span>
+      </GuideCard>
     </li>
   );
 }
@@ -129,8 +112,12 @@ const STANDARD_ICONS = [
   <svg key="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7l-8-4Z" /></svg>,
 ];
 
-/** The three newest posters, stacked as the hero's depth planes. */
-const HERO_POSTERS = ORDERED.slice(0, 3);
+/** Hero mosaic: one guide from each product area, the app overview first. Missing slugs fall back to the newest guides. */
+const HERO_SLUGS = ['how-specwithcode-works', 'connect-devices', 'handoff-claude-to-codex'];
+const HERO_GUIDES = [
+  ...HERO_SLUGS.map(slug => ORDERED.find(t => t.slug === slug)).filter((t): t is Tutorial => Boolean(t)),
+  ...ORDERED.filter(t => !HERO_SLUGS.includes(t.slug)),
+].slice(0, 3);
 
 export default function Tutorials() {
   const {selectMessage} = usePluralForm();
@@ -162,7 +149,6 @@ export default function Tutorials() {
     () => Object.fromEntries(FILTER_IDS.map(id => [id, TUTORIALS.filter(t => matchesProduct(t, id)).length])),
     [],
   );
-  const glow = useGlow<HTMLUListElement>();
   const jsonLd = useMemo(() => JSON.stringify(buildHubJsonLd(TUTORIALS, siteConfig.url, siteConfig.baseUrl)), [siteConfig.url, siteConfig.baseUrl]);
 
   return (
@@ -186,15 +172,13 @@ export default function Tutorials() {
               <a className="wv-link" href="#all-title"><Translate id="tutorials.hero.browseAll" description="Link that jumps to the list of all guides">Browse all guides</Translate></a>
             </p>
           </div>
-          <div className={styles.stack} aria-hidden="true">
-            <div className={clsx(styles.stackGlow, m.planeBack)} />
-            {HERO_POSTERS.map((t, i) => (
-              <div key={t.slug} className={clsx(styles.stackCard, styles[`stack${i}`], i === 0 ? m.planeFront : i === 1 ? m.planeMid : m.planeBack)}>
-                <img src={t.poster} alt="" width={640} height={360} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-                <span>{t.title}</span>
-              </div>
+          <ul className={clsx(styles.mosaic, m.enter)} aria-label={translate({id: 'tutorials.hero.featuredAria', message: 'Featured guides', description: 'Accessible label of the three guide cards in the hero'})}>
+            {HERO_GUIDES.map((t, i) => (
+              <li key={t.slug} className={i === 0 ? styles.mosaicFeature : undefined} style={{['--i' as string]: i + 1}}>
+                <GuideCard tutorial={t} size={i === 0 ? 'feature' : 'compact'} eager />
+              </li>
             ))}
-          </div>
+          </ul>
         </header>
 
         <section className={styles.section} aria-labelledby="paths-title">
@@ -246,7 +230,7 @@ export default function Tutorials() {
               : translate({id: 'tutorials.results.some', message: '{count} of {total} guides', description: 'Result count when a filter or search is active'}, {count: visible.length, total: TUTORIALS.length})}
           </p>
           {visible.length > 0 ? (
-            <ul className={styles.rows} ref={glow}>
+            <ul className={styles.rows}>
               {visible.map(t => <GuideRow key={t.slug} tutorial={t} />)}
             </ul>
           ) : (

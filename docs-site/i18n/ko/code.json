@@ -4348,5 +4348,13 @@
   "code.lockin.title.main": {
     "message": "벤더 종속 없음.",
     "description": "First part of the no-lock-in section heading"
+  },
+  "tutorials.card.chapters": {
+    "message": "챕터 {count}개",
+    "description": "Guide card meta; {count} is the number of video chapters, always 2 or more"
+  },
+  "tutorials.hero.featuredAria": {
+    "message": "추천 가이드",
+    "description": "Accessible label of the three guide cards in the hero"
   }
 }

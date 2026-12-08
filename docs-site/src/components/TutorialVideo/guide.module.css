@@ -242,23 +242,26 @@
   color: var(--wv-muted);
 }
 
-.related {
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--wv-space-4);
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--wv-line);
 }
 
-.related li {
+.cards > li {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--wv-space-1) var(--wv-space-4);
+  min-width: 0;
   margin: 0;
-  padding: var(--wv-space-3) 0;
-  border-bottom: 1px solid var(--wv-line);
-  font: 500 17px/26px var(--wv-font-sans);
 }
+
+.cards > li > * {
+  flex: 1;
+}
+
+
 
 .back {
   font: 400 15px/22px var(--wv-font-sans);
