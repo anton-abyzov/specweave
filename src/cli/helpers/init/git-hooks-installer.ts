@@ -20,7 +20,7 @@ import { incrementRootFilesShellPattern } from '../../../core/increment/incremen
  * changes behaviour so already-installed hooks in user repos get refreshed
  * instead of being left on a stale (1.x) body forever.
  */
-export const PRE_COMMIT_HOOK_VERSION = '2.0.1';
+export const PRE_COMMIT_HOOK_VERSION = '2.1.0';
 
 const HOOK_MARKER = 'SpecWeave Pre-Commit Hook';
 const HOOK_VERSION_RE = /^#\s*Version:\s*([0-9]+\.[0-9]+\.[0-9]+)\s*$/m;
@@ -62,6 +62,33 @@ export function needsHookRefresh(existingContent: string): boolean {
   const installed = readInstalledHookVersion(existingContent);
   if (installed === null) return false;
   return isOlder(installed, PRE_COMMIT_HOOK_VERSION);
+}
+
+const HEAL_HOOKS = ['post-merge', 'post-rewrite'] as const;
+const HEAL_MARKER = 'SpecWeave Heal Hook';
+
+/**
+ * Install the post-merge and post-rewrite heal hooks, which renumber folders
+ * that exist only on this machine after Git brings in a colliding one. A hook
+ * that is not SpecWeave's is never replaced. Returns the hooks written.
+ */
+export function installHealHooks(hooksDir: string, templatesDir: string): string[] {
+  const written: string[] = [];
+  for (const name of HEAL_HOOKS) {
+    const templatePath = path.join(templatesDir, 'git-hooks', `${name}.template`);
+    const target = path.join(hooksDir, name);
+    if (!fs.existsSync(templatePath)) continue;
+    const body = fs.readFileSync(templatePath, 'utf-8');
+    if (fs.existsSync(target)) {
+      const existing = fs.readFileSync(target, 'utf-8');
+      if (!existing.includes(HEAL_MARKER) || existing === body) continue;
+    }
+    fs.mkdirSync(hooksDir, { recursive: true });
+    fs.writeFileSync(target, body, 'utf-8');
+    chmodSync(target, 0o755);
+    written.push(name);
+  }
+  return written;
 }
 
 /** Outcome of {@link refreshManagedGitHook}. */
@@ -139,6 +166,9 @@ export function refreshManagedGitHook(
   }
 
   if (!needsHookRefresh(existing)) {
+    if (!options.dryRun) {
+      try { installHealHooks(path.join(gitDir, 'hooks'), templatesDir); } catch { /* best effort */ }
+    }
     return base('current', installedVersion, `pre-commit hook already v${installedVersion}`);
   }
 
@@ -151,6 +181,7 @@ export function refreshManagedGitHook(
     const rendered = renderPreCommitHook(fs.readFileSync(templatePath, 'utf-8'));
     fs.writeFileSync(hookPath, rendered, 'utf-8');
     chmodSync(hookPath, 0o755);
+    installHealHooks(path.join(gitDir, 'hooks'), templatesDir);
     return base('refreshed', installedVersion, `pre-commit hook refreshed (v${installedVersion} → v${shippedVersion})`);
   } catch (error) {
     return base('failed', installedVersion, `could not refresh pre-commit hook: ${error instanceof Error ? error.message : String(error)}`);
@@ -202,6 +233,7 @@ export function installGitHooks(projectPath: string, templatesDir: string): bool
         return false;
       }
       if (!needsHookRefresh(existingContent)) {
+        installHealHooks(hooksDir, templatesDir);
         console.log(chalk.blue('   ℹ SpecWeave hooks already installed'));
         return true;
       }
@@ -219,6 +251,7 @@ export function installGitHooks(projectPath: string, templatesDir: string): bool
 
     // Make executable
     chmodSync(targetPath, 0o755);
+    installHealHooks(hooksDir, templatesDir);
 
     if (refreshed) {
       console.log(chalk.green('   ✓ Git hooks refreshed'));
