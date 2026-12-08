@@ -286,7 +286,8 @@ function renumberUnlocked(root: string, id: string, options: RenumberOptions): R
   const to = reservation.id;
   const target = path.join(path.dirname(dir), to);
   if (fs.existsSync(target)) throw new Error(`Target ${target} already exists`);
-  if (isTracked(root, dir)) git(root, ['mv', path.relative(root, dir), path.relative(root, target)]);
+  const tracked = isTracked(root, dir);
+  if (tracked) git(root, ['mv', path.relative(root, dir), path.relative(root, target)]);
   if (fs.existsSync(dir)) fs.renameSync(dir, target);
   const metaFile = path.join(target, 'metadata.json');
   const meta = readMetadata(target) ?? {};
@@ -298,6 +299,9 @@ function renumberUnlocked(root: string, id: string, options: RenumberOptions): R
   fs.appendFileSync(path.join(target, 'ledger.jsonl'), JSON.stringify({ t: '*', e: 'note', by: process.env.SPECWEAVE_AGENT?.trim() || `cli@${os.hostname()}`, at: new Date().toISOString(), note }) + '\n');
   updateSessionMarkers(root, id, to, options.home);
   recordPending(root, null, id);
+  // A tracked folder was moved in the index: stage the rewritten files too, so the
+  // index never holds the old id under the new name.
+  if (tracked && !options.commit) git(root, ['add', '-A', '--', path.relative(root, target)]);
   if (options.commit && isGitRepo(root)) {
     const rel = path.relative(root, target);
     git(root, ['add', '-A', '--', rel]);

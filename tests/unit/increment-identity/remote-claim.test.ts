@@ -249,6 +249,52 @@ describe('offline and refusals (AC-05)', () => {
     expect(resolveHookRoot(umbrella)).toBe(umbrella);
   });
 
+  it('a folder a merge commit brings is checked at pre-push', () => {
+    const { clones: [a, b] } = clones(2);
+    expect(reserveIncrement(b, { id: '0005-theirs' }).claim).toBe('claimed');
+    git(a, 'checkout', '-q', '-b', 'side');
+    fs.writeFileSync(path.join(a, 'side.txt'), 'x\n'); git(a, 'add', '-A'); git(a, 'commit', '-q', '-m', 'side');
+    git(a, 'checkout', '-q', 'main');
+    fs.writeFileSync(path.join(a, 'main.txt'), 'y\n'); git(a, 'add', '-A'); git(a, 'commit', '-q', '-m', 'main');
+    git(a, 'merge', '-q', '--no-commit', '--no-ff', 'side');
+    const dir = path.join(a, '.specweave/increments/0005-merge');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'metadata.json'), JSON.stringify({ id: '0005-merge', uuid: 'merge-uuid' }) + '\n');
+    git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'merge');
+    const errors: string[] = [];
+    expect(idsPrePush(a, 'origin', `refs/heads/main ${git(a, 'rev-parse', 'HEAD')} refs/heads/main ${git(a, 'rev-parse', 'origin/main')}\n`, (l) => errors.push(l))).toBe(1);
+    expect(errors.join('\n')).toMatch(/0005-merge lost number 0005/);
+    // A new branch (no base) sees it too.
+    expect(idsPrePush(a, 'origin', `refs/heads/x ${git(a, 'rev-parse', 'HEAD')} refs/heads/x ${'0'.repeat(40)}\n`, () => {})).toBe(1);
+  }, 60000);
+
+  it('a new branch off a non-standard default branch does not flag increments the remote has', () => {
+    const { remote, clones: [a] } = clones(1);
+    git(a, 'checkout', '-q', '-b', 'trunk');
+    const dir = path.join(a, '.specweave/increments/0001-legacy');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'metadata.json'), JSON.stringify({ id: '0001-legacy' }) + '\n');
+    git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'legacy'); git(a, 'push', '-q', '--no-verify', 'origin', 'trunk');
+    git(a, 'remote', 'set-head', 'origin', '-d');
+    git(a, 'checkout', '-q', '-b', 'feat');
+    fs.writeFileSync(path.join(dir, 'notes.md'), 'n\n'); git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'notes');
+    const errors: string[] = [];
+    expect(idsPrePush(a, 'origin', `refs/heads/feat ${git(a, 'rev-parse', 'HEAD')} refs/heads/feat ${'0'.repeat(40)}\n`, (l) => errors.push(l)), errors.join('\n')).toBe(0);
+    expect(git(remote, 'for-each-ref', 'refs/specweave/ids')).toBe('');
+  }, 60000);
+
+  it('renumbering a staged folder leaves the index matching the disk', () => {
+    const { clones: [a] } = clones(1, { remoteClaim: 'off' });
+    const dir = path.join(a, '.specweave/increments/0001-new');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'metadata.json'), JSON.stringify({ id: '0001-new', uuid: 'new-uuid' }) + '\n');
+    fs.writeFileSync(path.join(dir, 'spec.md'), '# 0001-new\n');
+    git(a, 'add', '-A');
+    const to = renumberIncrement(a, '0001-new', { force: true }).to;
+    expect(git(a, 'status', '--porcelain', '--', '.specweave/increments')).not.toMatch(/^.[MD?]/m);
+    expect(JSON.parse(git(a, 'show', `:.specweave/increments/${to}/metadata.json`)).id).toBe(to);
+  }, 60000);
+
   it('required mode fails closed when the remote is unreachable', () => {
     const { remote, clones: [a] } = clones(1, { remoteClaim: 'required', timeoutMs: 2000 });
     git(a, 'remote', 'set-url', 'origin', path.join(path.dirname(remote), 'missing.git'));

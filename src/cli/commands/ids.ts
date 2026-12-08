@@ -94,10 +94,17 @@ function addedIncrements(root: string, remoteName: string, base: string | null, 
   const prefix = git(root, ['rev-parse', '--show-prefix']);
   const scope = `${prefix}.specweave/increments`;
   const exclude = [`--remotes=${remoteName}`, ...(base ? [base] : [])];
-  const files = git(root, ['log', '--no-renames', '--diff-filter=A', '--name-only', '--format=', localSha, '--not', ...exclude, '--', scope]).split('\n').filter(Boolean);
+  // With a base, compare trees: that also sees folders a merge commit brings.
+  // Without one, `-m` makes `git log` show what each merge adds.
+  const files = (base
+    ? git(root, ['diff', '--no-renames', '--diff-filter=A', '--name-only', base, localSha, '--', scope])
+    : git(root, ['log', '-m', '--no-renames', '--diff-filter=A', '--name-only', '--format=', localSha, '--not', ...exclude, '--', scope])
+  ).split('\n').filter(Boolean);
+  // Names the remote already has: the base and every remote commit this push builds on.
   const before = new Set<string>();
-  if (base) {
-    for (const line of git(root, ['ls-tree', '-r', '-d', '--name-only', base, '--', scope]).split('\n')) {
+  const boundary = git(root, ['rev-list', '--boundary', localSha, '--not', ...exclude]).split('\n').filter((line) => line.startsWith('-')).map((line) => line.slice(1));
+  for (const commit of new Set([...(base ? [base] : []), ...boundary.slice(0, 50)])) {
+    for (const line of git(root, ['ls-tree', '-r', '-d', '--name-only', commit, '--', scope]).split('\n')) {
       const name = line.split('/').pop();
       if (name) before.add(name);
     }
@@ -161,13 +168,15 @@ export function idsPrePush(root: string, remoteName: string, stdin: string, err:
     }
     if (!sha) {
       // Unclaimed and never ticketed here (an older CLI made it): claim it now with its own uuid.
-      if (!uuid) { err(`specweave: ${name} has no uuid and no claim on ${config.remote}; run \`specweave ids sync\``); failed++; continue; }
+      if (!uuid) { err(`specweave: ${name} has no uuid and no claim on ${config.remote}; add a "uuid" to its metadata.json, commit, then push again`); failed++; continue; }
       const message = { v: 1 as const, number: parsed.number, id: name, uuid, machine: machineName(), created: ticket?.created ?? new Date(0).toISOString() };
       const pushed = pushClaim(root, config, ref, buildClaimCommit(root, message));
-      if (pushed.outcome === 'claimed' || (pushed.outcome === 'lost' && readClaim(root, config, ref).claim?.uuid === uuid)) {
+      const holder = pushed.outcome === 'lost' ? readClaim(root, config, ref) : null;
+      if (pushed.outcome === 'claimed' || holder?.claim?.uuid === uuid) {
         if (ticket && ticket.uuid === uuid) markTicket(ticket, { state: 'claimed', ref, remote: config.remote });
         continue;
       }
+      if (holder && !holder.fetched) { err(`specweave: cannot read the claim for ${name} on ${config.remote}; push again when it answers`); failed++; continue; }
       err(pushed.outcome === 'lost'
         ? `specweave: ${name} lost number ${key} to another claim; run ${fix} to renumber it`
         : `specweave: ${name} has no claim on ${config.remote} (${pushed.outcome}); run \`specweave ids sync\` first`);
