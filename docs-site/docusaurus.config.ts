@@ -204,7 +204,7 @@ const config: Config = {
         docsDir: 'docs',
         blogDir: 'blog',
         // The Persi changelog stays out of search until its public launch (changelog/README.md).
-        ignoreFiles: [/^code\/changelog(\/|$)/],
+        ignoreFiles: [/(^|\/)code\/changelog(\/|$)/],
       },
     ],
   ],

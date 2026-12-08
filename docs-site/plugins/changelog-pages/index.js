@@ -118,8 +118,9 @@ module.exports = function changelogPages(context) {
     },
 
     async contentLoaded({content, actions}) {
-      // English only: the entries are written in English and the pages are unlisted.
-      if (!isDefaultLocale) return;
+      // Every locale gets the pages, in English, like /code/compare/: the language switcher
+      // never leads to a 404, and src/theme/Layout canonicalizes them to the English URL
+      // (englishOnlyPaths.ts). The feed is written once, for the default locale.
       const base = context.siteConfig.baseUrl.replace(/\/$/, '');
       const tags = [...content.flatMap(view => view.tags).reduce((counts, tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1), new Map())]
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
