@@ -186,10 +186,12 @@ describe('SpecWithCode landing page', () => {
     expect(copy).toContain(`<CountUp value={${harnesses.size}} />`);
     expect(copy).toMatch(/SPECWITHCODE_REPO_URL\}\/blob\/main\/LICENSE/);
     expect(copy).toMatch(/resells no tokens/);
+    const ids = [...new Set([...copy.matchAll(/id="(code\.stats\.[\w.]+)"/g)].map(m => m[1]))];
+    expect(ids).toHaveLength(9);
     for (const loc of ['de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN']) {
-      const json = read(`../i18n/${loc}/code.json`);
-      for (const id of ['code.stats.agents.label', 'code.stats.agents.source', 'code.stats.price.label', 'code.stats.price.note', 'code.stats.price.source']) expect(json, `${loc} ${id}`).toContain(`"${id}"`);
-      expect(json, loc).not.toMatch(/code\.stats\.(weeklyUsers|free)\./);
+      const json: Record<string, {message: string}> = JSON.parse(read(`../i18n/${loc}/code.json`));
+      for (const id of ids) expect(json[id]?.message?.trim(), `${loc} ${id}`).toBeTruthy();
+      expect(Object.keys(json).filter(k => /^code\.stats\.(weeklyUsers|free)\./.test(k)), loc).toEqual([]);
     }
   });
 

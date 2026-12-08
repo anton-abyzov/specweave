@@ -224,7 +224,7 @@
     "description": "Hero lead paragraph. Keep product names in English"
   },
   "code.stats.title.main": {
-    "message": "Ihre Agenten, Ihre Pläne.",
+    "message": "Deine Agenten, deine Pläne.",
     "description": "First part of the figures section heading"
   },
   "code.stats.title.emphasis": {
@@ -244,7 +244,7 @@
     "description": "Stat label after $0. Keep product names in English"
   },
   "code.stats.price.note": {
-    "message": "Ihre Abos und API-Schlüssel rechnen direkt mit Ihnen ab. SpecWithCode verkauft keine Tokens weiter.",
+    "message": "Deine Abos und API-Schlüssel rechnen direkt mit dir ab. SpecWithCode verkauft keine Tokens weiter.",
     "description": "Small note under the $0 stat. Keep product names in English"
   },
   "code.stats.price.source": {

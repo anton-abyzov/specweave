@@ -180,7 +180,7 @@
     "description": "First part of the figures section heading"
   },
   "code.stats.title.emphasis": {
-    "message": "SpecWithCode는 비용을 더하지 않습니다.",
+    "message": "SpecWithCode는 비용을 더하지 않아요.",
     "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
   "code.stats.agents.label": {
@@ -196,7 +196,7 @@
     "description": "Stat label after $0. Keep product names in English"
   },
   "code.stats.price.note": {
-    "message": "요금제와 API 키 사용료는 각 제공업체가 직접 청구합니다. SpecWithCode는 토큰을 재판매하지 않습니다.",
+    "message": "요금제와 API 키 사용료는 각 제공업체가 직접 청구해요. SpecWithCode는 토큰을 재판매하지 않아요.",
     "description": "Small note under the $0 stat. Keep product names in English"
   },
   "code.stats.price.source": {
