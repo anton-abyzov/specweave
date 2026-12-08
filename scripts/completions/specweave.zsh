@@ -35,6 +35,7 @@ commands=(
     'small-fix:Declare this session'\''s change too small for an increment (logged; satisfies require-increment)'
     'jev:Jev (System One)\: doctor | setup | ask | route | task | guard | screen | failure | browse | usage'
     'duplicates:Report increment number collisions; --staged checks only folders this commit adds'
+    'ids:Remote claims for increment numbers\: status | sync | check --pre-push <remote>'
     'archive:Archive completed increments and sync living docs (project-specific folders)'
     'status:Show increment status overview (alias\: progress)'
     'update:Update SpecWeave\: CLI, instructions, config, AND plugins (default)'
@@ -330,6 +331,14 @@ _specweave() {
                         '--staged[Check only staged increment folders against the index, HEAD and fetched remote refs]' \
                         '--json[Machine-readable JSON output]' \
                         '--quiet[Print only problems]' \
+                        '--probe[Print the protocol tag hooks look for]' \
+                        '--workspace[Select the planning workspace explicitly]' \
+                        '--help[Show help]'
+                    ;;
+                ids)
+                    _arguments \
+                        '--pre-push[check\: refuse a push that adds an increment without its claim (reads pre-push stdin)]' \
+                        '--json[Machine-readable JSON output]' \
                         '--probe[Print the protocol tag hooks look for]' \
                         '--workspace[Select the planning workspace explicitly]' \
                         '--help[Show help]'

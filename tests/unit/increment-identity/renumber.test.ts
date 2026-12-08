@@ -160,7 +160,8 @@ describe('renumber: alias backfill and heal hooks', () => {
   it('installs post-merge and post-rewrite heal hooks without replacing foreign ones', () => {
     const hooks = scratch();
     fs.writeFileSync(path.join(hooks, 'post-rewrite'), '#!/bin/sh\necho mine\n');
-    expect(installHealHooks(hooks, path.resolve('src/templates'))).toEqual(['post-merge']);
+    expect(installHealHooks(hooks, path.resolve('src/templates'))).toEqual(['post-merge', 'pre-push']);
+    expect(fs.readFileSync(path.join(hooks, 'pre-push'), 'utf8')).toMatch(/ids check --pre-push/);
     expect(fs.readFileSync(path.join(hooks, 'post-merge'), 'utf8')).toMatch(/renumber --fix-duplicates --local-losers/);
     expect(fs.readFileSync(path.join(hooks, 'post-rewrite'), 'utf8')).toBe('#!/bin/sh\necho mine\n');
   });
