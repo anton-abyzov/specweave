@@ -101,20 +101,26 @@ describe('offline and refusals (AC-05)', () => {
     try {
       const { remote, clones: [a] } = clones(1, { remoteClaim: 'auto', timeoutMs: 1500 });
       git(a, 'remote', 'set-url', 'origin', `git://127.0.0.1:${port}/x.git`);
+      const started = Date.now();
+      const direct = reserveIncrement(a, { name: 'timing' });
+      expect(Date.now() - started).toBeLessThan(1500 + 1000);
+      expect(direct.claim).toBe('pending');
       const result = await create(a, 'offline');
-      expect(result.ms).toBeLessThan(1500 + 1000 + 1500); // + process start and bundle load
       expect(result.stderr).toMatch(/provisional/);
-      const [ticket] = readTickets(reservationScope(a));
-      expect(ticket.remote?.state).toBe('pending');
-      // the pre-push gate refuses the new increment while it cannot be claimed
-      git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'offline increment');
-      const errors: string[] = [];
+      expect(readTickets(reservationScope(a)).map((t) => t.remote?.state)).toEqual(['pending', 'pending']);
+      git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'offline increments');
       const stdin = `refs/heads/main ${git(a, 'rev-parse', 'HEAD')} refs/heads/main ${git(a, 'rev-parse', 'origin/main')}\n`;
-      expect(idsPrePush(a, 'origin', stdin, (l) => errors.push(l))).toBe(1);
-      expect(errors.join('\n')).toMatch(/cannot list increment claims/);
+      // offline: the gate cannot read claims and refuses
+      const offlineErrors: string[] = [];
+      expect(idsPrePush(a, 'origin', stdin, (l) => offlineErrors.push(l))).toBe(1);
+      expect(offlineErrors.join('\n')).toMatch(/cannot list increment claims/);
+      // back online: still refused while the tickets are pending
       git(a, 'remote', 'set-url', 'origin', `file://${remote}`);
+      const errors: string[] = [];
+      expect(idsPrePush(a, 'origin', stdin, (l) => errors.push(l))).toBe(1);
+      expect(errors.join('\n')).toMatch(/is pending .*ids sync/);
       expect(idsSync(a, () => {})).toBe(0);
-      expect(readTickets(reservationScope(a))[0].remote?.state).toBe('claimed');
+      expect(readTickets(reservationScope(a)).map((t) => t.remote?.state)).toEqual(['claimed', 'claimed']);
       expect(idsPrePush(a, 'origin', stdin, () => {})).toBe(0);
     } finally { server.close(); }
   }, 60000);
@@ -150,6 +156,27 @@ describe('offline and refusals (AC-05)', () => {
     const errors: string[] = [];
     expect(idsPrePush(b, 'origin', `refs/heads/main ${git(b, 'rev-parse', 'HEAD')} refs/heads/main ${git(b, 'rev-parse', 'origin/main')}\n`, (l) => errors.push(l))).toBe(1);
     expect(errors.join('\n')).toMatch(/0007-other lost number 7/);
+  }, 60000);
+
+  it('a new branch is compared with the default branch even without origin/HEAD (develop default)', async () => {
+    const { remote, clones: [a] } = clones(1);
+    git(a, 'push', '-q', 'origin', 'HEAD:develop');
+    git(remote, 'symbolic-ref', 'HEAD', 'refs/heads/develop');
+    git(a, 'push', '-q', 'origin', '--delete', 'main');
+    git(a, 'fetch', '-q', '--prune', 'origin');
+    git(a, 'remote', 'set-head', 'origin', '-d');
+    git(a, 'checkout', '-q', '-b', 'feature', 'origin/develop');
+    for (const name of ['0003-old-one', '0004-old-two']) {
+      fs.mkdirSync(path.join(a, '.specweave/increments', name), { recursive: true });
+      fs.writeFileSync(path.join(a, '.specweave/increments', name, 'metadata.json'), JSON.stringify({ id: name, uuid: `u-${name}` }) + '\n');
+    }
+    git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'old'); git(a, 'push', '-q', 'origin', 'HEAD:develop'); git(a, 'fetch', '-q', 'origin');
+    fs.mkdirSync(path.join(a, '.specweave/increments/0005-new'), { recursive: true });
+    fs.writeFileSync(path.join(a, '.specweave/increments/0005-new/metadata.json'), JSON.stringify({ id: '0005-new', uuid: 'u-new' }) + '\n');
+    git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'new');
+    const zero = '0'.repeat(40);
+    expect(idsPrePush(a, 'origin', `refs/heads/feature ${git(a, 'rev-parse', 'HEAD')} refs/heads/feature ${zero}\n`, () => {})).toBe(0);
+    expect(claims(remote).map((c) => c.number)).toEqual([5]);
   }, 60000);
 
   it('a protected-ref rejection stays pending, never bumps and pushes once', async () => {

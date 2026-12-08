@@ -6,10 +6,10 @@
  *                          number another machine claimed first
  *   ids check --pre-push <remote> [<url>]
  *                          the pre-push gate: reads `<local ref> <local sha>
- *                          <remote ref> <remote sha>` lines on stdin. An added
- *                          increment without a claim is claimed now with its
- *                          uuid; the push is refused when that cannot happen
- *                          (remote unreachable) or another uuid holds it
+ *                          <remote ref> <remote sha>` lines on stdin. It refuses
+ *                          an added increment that is pending here (until
+ *                          `ids sync`) or whose number another uuid holds. One
+ *                          made by an older CLI (no ticket) is claimed now.
  *
  * All of it is a no-op while `increment.numbering.remoteClaim` is `off`.
  *
@@ -105,8 +105,10 @@ export function idsPrePush(root: string, remoteName: string, stdin: string, err:
     let base: string | null = remoteSha && !ZERO.test(remoteSha) ? remoteSha : null;
     try { if (base) git(root, ['cat-file', '-e', `${base}^{commit}`]); } catch { base = null; }
     if (!base) {
-      try { base = git(root, ['merge-base', localSha, `refs/remotes/${config.remote}/HEAD`]); }
-      catch { try { base = git(root, ['merge-base', localSha, `refs/remotes/${config.remote}/main`]); } catch { base = null; } }
+      // A new branch: compare with the remote's default branch as last fetched.
+      for (const ref of [`refs/remotes/${config.remote}/HEAD`, ...['main', 'develop', 'master'].map((b) => `refs/remotes/${config.remote}/${b}`)]) {
+        try { base = git(root, ['merge-base', localSha, ref]); break; } catch { /* try the next */ }
+      }
     }
     for (const [name, uuid] of addedIncrements(root, base, localSha)) added.set(name, uuid);
   }
@@ -119,8 +121,13 @@ export function idsPrePush(root: string, remoteName: string, stdin: string, err:
     const parsed = parseIncrementId(name, { allowLegacy: true })!;
     const sha = listing.claims.get(parsed.number);
     const ticket = tickets.get(parsed.number);
+    if (!sha && ticket?.remote && ticket.uuid === uuid && (ticket.remote.state === 'pending' || ticket.remote.state === 'conflict')) {
+      err(`specweave: ${name} is ${ticket.remote.state} (no claim on ${config.remote} yet); run \`specweave ids sync\`, then push again`);
+      failed++;
+      continue;
+    }
     if (!sha) {
-      // Unclaimed (made offline, or by an older CLI): claim it now with its own uuid.
+      // Unclaimed and never ticketed here (an older CLI made it): claim it now with its own uuid.
       if (!uuid) { err(`specweave: ${name} has no uuid and no claim on ${config.remote}; run \`specweave ids sync\``); failed++; continue; }
       const ref = claimRef(config, scope.key!, formatIncrementNumber(parsed.number));
       const message = { v: 1 as const, number: parsed.number, id: name, uuid, machine: machineName(), created: ticket?.created ?? new Date(0).toISOString() };
