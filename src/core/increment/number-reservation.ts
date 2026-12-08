@@ -1,6 +1,8 @@
 /**
  * Durable, number-only reservations. Exclusive files coordinate processes and
- * linked Git worktrees; separate clones/machines intentionally remain independent.
+ * linked Git worktrees. Separate clones and machines also see each other's
+ * numbers once fetched: allocation reads the folders in HEAD and in every
+ * last-fetched `refs/remotes/*` head, with no network call.
  * A crash may leave a gap, never a stale lock or a number available for reuse.
  */
 import fs from 'node:fs';
@@ -8,9 +10,10 @@ import * as path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { formatIncrementNumber, parseIncrementId } from '../../utils/increment-id-validator.js';
+import { upstreamIncrements } from './duplicate-detector.js';
 
 const LIFECYCLES = ['', '_archive', '_abandoned', '_paused', '_backlog'];
-export interface ReservationScope { directory: string; roots: string[] }
+export interface ReservationScope { directory: string; roots: string[]; git?: boolean }
 export interface IncrementReservation { id: string; uuid: string; path: string }
 
 function git(root: string, args: string[]): string {
@@ -42,7 +45,7 @@ export function reservationScope(projectRoot: string): ReservationScope {
   const worktrees = git(root, ['worktree', 'list', '--porcelain', '-z']).split('\0')
     .filter((line) => line.startsWith('worktree ')).map((line) => line.slice(9));
   const roots = [...new Set([root, ...worktrees.map((worktree) => path.resolve(worktree, relativeRoot))])];
-  return { directory: path.join(common, 'specweave/increment-reservations', key), roots };
+  return { directory: path.join(common, 'specweave/increment-reservations', key), roots, git: true };
 }
 
 function existingNumbers(scope: ReservationScope): Set<number> {
@@ -60,11 +63,31 @@ function existingNumbers(scope: ReservationScope): Set<number> {
       }
     }
   }
+  for (const number of upstreamNumbers(scope)) numbers.add(number);
   // Empty/partial files still reserve their number after interruption.
   for (const entry of fs.readdirSync(scope.directory)) {
     if (!/^\d+\.json$/.test(entry)) continue;
     const number = Number(entry.slice(0, -5));
     if (Number.isSafeInteger(number) && number > 0) numbers.add(number);
+  }
+  return numbers;
+}
+
+/**
+ * Numbers committed in HEAD of each checkout in scope and in every last-fetched
+ * remote-tracking ref. Offline: reads local objects only. A missing ref or a
+ * repository without commits adds nothing; a real Git error throws (fail closed).
+ */
+export function upstreamNumbers(scope: ReservationScope): Set<number> {
+  const numbers = new Set<number>();
+  if (!scope.git) return numbers;
+  const root = scope.roots[0];
+  // Every linked worktree's HEAD commit, read in the same batch as the remotes.
+  const heads = git(root, ['worktree', 'list', '--porcelain', '-z']).split('\0')
+    .filter((line) => line.startsWith('HEAD ')).map((line) => line.slice(5));
+  for (const entry of upstreamIncrements(root, { extraRefs: heads })) {
+    const parsed = parseIncrementId(entry.name, { allowLegacy: true });
+    if (parsed) numbers.add(parsed.number);
   }
   return numbers;
 }

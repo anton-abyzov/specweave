@@ -458,10 +458,11 @@ function repoPrefix(root: string): string {
  * read once. A ref without `.specweave/increments` contributes nothing; a
  * real Git failure throws.
  */
-export function upstreamIncrements(root: string, options: { head?: boolean; remotes?: boolean } = {}): TreeIncrement[] {
+export function upstreamIncrements(root: string, options: { head?: boolean; remotes?: boolean; extraRefs?: string[] } = {}): TreeIncrement[] {
   const prefix = repoPrefix(root);
   const refs: string[] = [];
   if (options.head !== false) refs.push('HEAD');
+  refs.push(...(options.extraRefs ?? []));
   if (options.remotes !== false) {
     for (const line of gitOut(root, ['for-each-ref', '--format=%(refname) %(objecttype)', 'refs/remotes']).split('\n')) {
       const [ref, type] = line.trim().split(' ');
