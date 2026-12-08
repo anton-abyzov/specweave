@@ -184,7 +184,7 @@
     "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
   "code.stats.agents.label": {
-    "message": "개의 코딩 에이전트 내장, 각자 자체 로그인",
+    "message": "개의 코딩 에이전트 지원, 각자 자체 로그인",
     "description": "Stat label after the number 9 (supported coding-agent harnesses)"
   },
   "code.stats.agents.source": {

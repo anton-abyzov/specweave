@@ -232,7 +232,7 @@
     "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
   "code.stats.agents.label": {
-    "message": "agents de code intégrés, chacun avec sa propre connexion",
+    "message": "agents de code pris en charge, chacun avec sa propre connexion",
     "description": "Stat label after the number 9 (supported coding-agent harnesses)"
   },
   "code.stats.agents.source": {

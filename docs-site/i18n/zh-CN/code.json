@@ -232,7 +232,7 @@
     "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
   "code.stats.agents.label": {
-    "message": "个编程智能体内置支持，各自独立登录",
+    "message": "个编程智能体受支持，各自独立登录",
     "description": "Stat label after the number 9 (supported coding-agent harnesses)"
   },
   "code.stats.agents.source": {

@@ -184,7 +184,7 @@
     "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
   "code.stats.agents.label": {
-    "message": "agentes de programación integrados, cada uno con su propio inicio de sesión",
+    "message": "agentes de programación compatibles, cada uno con su propio inicio de sesión",
     "description": "Stat label after the number 9 (supported coding-agent harnesses)"
   },
   "code.stats.agents.source": {
