@@ -278,13 +278,16 @@ function renumberUnlocked(root: string, id: string, options: RenumberOptions): R
     }
   }
   if (options.dryRun) return { from: id, to: '(next free number)', status: 'would-rename', winner: options.winner };
+  // Claim the new number with the increment's own uuid, so a remote claim matches its metadata.
+  const keepUuid = (() => { const u = readMetadata(dir)?.uuid; return typeof u === 'string' && u ? u : undefined; })();
   const reservation = options.to
-    ? reserveIncrement(root, { id: `${formatIncrementNumber(Number(options.to))}${parsed.suffix}-${parsed.name}` })
-    : reserveIncrement(root, { name: parsed.name });
+    ? reserveIncrement(root, { id: `${formatIncrementNumber(Number(options.to))}${parsed.suffix}-${parsed.name}`, uuid: keepUuid })
+    : reserveIncrement(root, { name: parsed.name, suffix: parsed.suffix, uuid: keepUuid });
   const to = reservation.id;
   const target = path.join(path.dirname(dir), to);
   if (fs.existsSync(target)) throw new Error(`Target ${target} already exists`);
-  if (isTracked(root, dir)) git(root, ['mv', path.relative(root, dir), path.relative(root, target)]);
+  const tracked = isTracked(root, dir);
+  if (tracked) git(root, ['mv', path.relative(root, dir), path.relative(root, target)]);
   if (fs.existsSync(dir)) fs.renameSync(dir, target);
   const metaFile = path.join(target, 'metadata.json');
   const meta = readMetadata(target) ?? {};
@@ -296,6 +299,9 @@ function renumberUnlocked(root: string, id: string, options: RenumberOptions): R
   fs.appendFileSync(path.join(target, 'ledger.jsonl'), JSON.stringify({ t: '*', e: 'note', by: process.env.SPECWEAVE_AGENT?.trim() || `cli@${os.hostname()}`, at: new Date().toISOString(), note }) + '\n');
   updateSessionMarkers(root, id, to, options.home);
   recordPending(root, null, id);
+  // A tracked folder was moved in the index: stage the rewritten files too, so the
+  // index never holds the old id under the new name.
+  if (tracked && !options.commit) git(root, ['add', '-A', '--', path.relative(root, target)]);
   if (options.commit && isGitRepo(root)) {
     const rel = path.relative(root, target);
     git(root, ['add', '-A', '--', rel]);

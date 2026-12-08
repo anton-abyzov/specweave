@@ -64,13 +64,14 @@ export function needsHookRefresh(existingContent: string): boolean {
   return isOlder(installed, PRE_COMMIT_HOOK_VERSION);
 }
 
-const HEAL_HOOKS = ['post-merge', 'post-rewrite'] as const;
+const HEAL_HOOKS = ['post-merge', 'post-rewrite', 'pre-push'] as const;
 const HEAL_MARKER = 'SpecWeave Heal Hook';
 
 /**
  * Install the post-merge and post-rewrite heal hooks, which renumber folders
- * that exist only on this machine after Git brings in a colliding one. A hook
- * that is not SpecWeave's is never replaced. Returns the hooks written.
+ * that exist only on this machine after Git brings in a colliding one, and the
+ * pre-push claim gate (a no-op while remote claims are off). A hook that is
+ * not SpecWeave's is never replaced. Returns the hooks written.
  */
 export function installHealHooks(hooksDir: string, templatesDir: string): string[] {
   const written: string[] = [];

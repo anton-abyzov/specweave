@@ -4,7 +4,7 @@
 # Installation: cp specweave.fish ~/.config/fish/completions/specweave.fish
 #
 
-set -l commands init uninstall pause start plan resume reopen abandon complete task ac card cards verify review skills glossary create-increment handoff pickup report note auto-handoff require-increment small-fix jev duplicates archive status update sync doctor generate-rubric dashboard hooks context get
+set -l commands init uninstall pause start plan resume reopen abandon complete task ac card cards verify review skills glossary create-increment handoff pickup report note auto-handoff require-increment small-fix jev duplicates ids archive status update sync doctor generate-rubric dashboard hooks context get
 
 # Disable file completion for specweave
 complete -c specweave -f
@@ -36,6 +36,7 @@ complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a require-
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a small-fix -d "Declare this session's change too small for an increment (logged; satisfies require-increment)"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a jev -d "Jev (System One): doctor | setup | ask | route | task | guard | screen | failure | browse | usage"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a duplicates -d "Report increment number collisions; --staged checks only folders this commit adds"
+complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a ids -d "Remote claims for increment numbers: status | sync | check --pre-push <remote>"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a archive -d "Archive completed increments and sync living docs (project-specific folders)"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a status -d "Show increment status overview (alias: progress)"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a update -d "Update SpecWeave: CLI, instructions, config, AND plugins (default)"
@@ -268,6 +269,13 @@ complete -c specweave -n "__fish_seen_subcommand_from duplicates" -l json -d "Ma
 complete -c specweave -n "__fish_seen_subcommand_from duplicates" -l quiet -d "Print only problems"
 complete -c specweave -n "__fish_seen_subcommand_from duplicates" -l probe -d "Print the protocol tag hooks look for"
 complete -c specweave -n "__fish_seen_subcommand_from duplicates" -l workspace -d "Select the planning workspace explicitly"
+
+# ids
+complete -c specweave -n "__fish_seen_subcommand_from ids" -l pre-push -d "check: refuse a push that adds an increment without its claim (reads pre-push stdin)"
+complete -c specweave -n "__fish_seen_subcommand_from ids" -l force -s f -d "sync: renumber even when a live session holds the increment"
+complete -c specweave -n "__fish_seen_subcommand_from ids" -l json -d "Machine-readable JSON output"
+complete -c specweave -n "__fish_seen_subcommand_from ids" -l probe -d "Print the protocol tag hooks look for"
+complete -c specweave -n "__fish_seen_subcommand_from ids" -l workspace -d "Select the planning workspace explicitly"
 
 # archive
 complete -c specweave -n "__fish_seen_subcommand_from archive" -l keep-last -d "Keep last N increments, archive the rest"

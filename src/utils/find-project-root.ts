@@ -15,6 +15,7 @@
 
 import * as fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { explicitWorkspaceRoot, isWorkspaceRoot, hasLegacyWorkspaceLayout, registeredRepositories, canonicalPath, isWithin } from '../core/workspace/context.js';
 import { mainCheckoutOf } from './main-checkout.js';
 
@@ -246,4 +247,22 @@ export function resolveFromProjectRoot(
   if (!projectRoot) return null;
 
   return path.resolve(projectRoot, relativePath);
+}
+
+/**
+ * The project a Git hook runs for: the repository's own top level, and only
+ * when it has `.specweave/`. A nested repository inside an umbrella has its
+ * own hooks, which must never judge the umbrella. `null` means this repository
+ * is not a SpecWeave project, so the hook has nothing to check. Outside Git,
+ * falls back to resolveEffectiveRoot().
+ */
+export function resolveHookRoot(startDir: string = process.cwd()): string | null {
+  const env: NodeJS.ProcessEnv = { ...process.env };
+  for (const key of ['GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_PREFIX']) delete env[key];
+  let top = '';
+  try {
+    top = execFileSync('git', ['-C', startDir, 'rev-parse', '--show-toplevel'], { encoding: 'utf8', env, stdio: ['ignore', 'pipe', 'ignore'], timeout: 10000 }).trim();
+  } catch { return resolveEffectiveRoot(startDir); }
+  if (!top) return resolveEffectiveRoot(startDir);
+  return fs.existsSync(path.join(top, '.specweave')) ? top : null;
 }

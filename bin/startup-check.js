@@ -2,7 +2,7 @@ import chalk from 'chalk';
 // Startup duplicate check (runs before any command). It writes to stderr so
 // stdout stays machine-readable (--json, hook probes), and it skips the
 // commands that check and heal duplicates themselves.
-const SKIP = new Set(['init', 'usage-guard', 'statusline', 'duplicates', 'renumber', 'fix-duplicates']);
+const SKIP = new Set(['init', 'usage-guard', 'statusline', 'duplicates', 'renumber', 'fix-duplicates', 'ids']);
 export async function checkForDuplicates() {
   try {
     // Skip check for init command (no .specweave yet)

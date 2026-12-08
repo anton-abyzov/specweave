@@ -506,6 +506,19 @@ for (const [name, forceFix] of [['renumber [id]', false], ['fix-duplicates', tru
     .action(forceFix ? (options) => renumberAction(true)(undefined, options) : renumberAction(false));
 }
 
+// Ids command - remote claims for increment numbers (increment 1716)
+program
+  .command('ids [action] [args...]')
+  .description('Remote claims for increment numbers: status | sync | check --pre-push <remote>')
+  .option('--pre-push', 'check: refuse a push that adds an increment without its claim (reads pre-push stdin)')
+  .option('-f, --force', 'sync: renumber even when a live session holds the increment')
+  .option('--json', 'Machine-readable JSON output')
+  .option('--probe', 'Print the protocol tag hooks look for')
+  .action(async (action, args, options) => {
+    const { idsCommand } = await import('../dist/src/cli/commands/ids.js');
+    process.exitCode = idsCommand(action, args, options);
+  });
+
 // Next ID command - Return the next available increment number
 program
   .command('next-id', { hidden: true })
