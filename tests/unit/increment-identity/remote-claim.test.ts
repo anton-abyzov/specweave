@@ -31,6 +31,8 @@ function clones(count: number, numbering: Record<string, unknown> = { remoteClai
   const list = Array.from({ length: count }, (_, i) => {
     const dir = path.join(base, `c${i}`);
     execFileSync('git', ['clone', '-q', `file://${remote}`, dir], { stdio: 'ignore', env: ENV });
+    // In-process commits (renumber --commit) use process.env, which CI gives no identity.
+    git(dir, 'config', 'user.name', 'T'); git(dir, 'config', 'user.email', 't@example.invalid');
     return dir;
   });
   return { base, remote, clones: list };
