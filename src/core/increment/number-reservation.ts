@@ -11,10 +11,11 @@ import { createHash, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { formatIncrementNumber, parseIncrementId } from '../../utils/increment-id-validator.js';
 import { upstreamIncrements } from './duplicate-detector.js';
+import { buildClaimCommit, claimRef, listRemoteClaims, loadNumberingConfig, machineName, pushClaim, readClaim, sleepMs, type ClaimMessage, type NumberingConfig } from './remote-claim.js';
 
 const LIFECYCLES = ['', '_archive', '_abandoned', '_paused', '_backlog'];
-export interface ReservationScope { directory: string; roots: string[]; git?: boolean }
-export interface IncrementReservation { id: string; uuid: string; path: string }
+export interface ReservationScope { directory: string; roots: string[]; git?: boolean; key?: string }
+export interface IncrementReservation { id: string; uuid: string; path: string; claim?: 'claimed' | 'pending' }
 
 function git(root: string, args: string[]): string {
   // Hooks may inherit Git's checkout variables; the requested planning root is
@@ -45,7 +46,7 @@ export function reservationScope(projectRoot: string): ReservationScope {
   const worktrees = git(root, ['worktree', 'list', '--porcelain', '-z']).split('\0')
     .filter((line) => line.startsWith('worktree ')).map((line) => line.slice(9));
   const roots = [...new Set([root, ...worktrees.map((worktree) => path.resolve(worktree, relativeRoot))])];
-  return { directory: path.join(common, 'specweave/increment-reservations', key), roots, git: true };
+  return { directory: path.join(common, 'specweave/increment-reservations', key), roots, git: true, key };
 }
 
 function existingNumbers(scope: ReservationScope): Set<number> {
@@ -92,23 +93,14 @@ export function upstreamNumbers(scope: ReservationScope): Set<number> {
   return numbers;
 }
 
-/** Reserve before creating any increment files. Tickets are intentionally permanent. */
-export function reserveIncrement(projectRoot: string, options: { name?: string; id?: string }): IncrementReservation {
-  if ((options.id === undefined) === (options.name === undefined)) throw new Error('Pass either increment id or name');
-  const explicit = options.id === undefined ? null : parseIncrementId(options.id, { allowLegacy: true });
-  if (options.id !== undefined && !explicit) throw new Error(`Invalid increment ID format: ${options.id}`);
-  if (options.name !== undefined && !parseIncrementId(`0001-${options.name}`)) throw new Error(`Invalid increment name: ${options.name}`);
-  const scope = reservationScope(projectRoot);
-  fs.mkdirSync(scope.directory, { recursive: true, mode: 0o700 });
-  const existing = existingNumbers(scope);
-  let maximum = 0;
-  for (const number of existing) maximum = Math.max(maximum, number);
-  let candidate = explicit?.number ?? maximum + 1;
-  if (explicit && existing.has(candidate)) throw new Error(`DUPLICATE INCREMENT ID: number ${candidate} already exists or is reserved in this workspace`);
+interface Ticket { id: string; uuid: string; number: number; path: string; created: string }
+
+/** Take the first free local `wx` ticket at or above `candidate` (exactly `candidate` when explicit). */
+function takeTicket(scope: ReservationScope, candidate: number, explicit: boolean, options: { name?: string; id?: string; uuid?: string }): Ticket {
   for (;;) {
     const number = formatIncrementNumber(candidate);
     const id = options.id ?? `${number}-${options.name}`;
-    const uuid = randomUUID();
+    const uuid = options.uuid ?? randomUUID();
     const ticket = path.join(scope.directory, `${number}.json`);
     let fd: number;
     try { fd = fs.openSync(ticket, 'wx', 0o600); }
@@ -118,10 +110,134 @@ export function reserveIncrement(projectRoot: string, options: { name?: string; 
       candidate++;
       continue;
     }
+    const created = new Date().toISOString();
     try {
-      fs.writeFileSync(fd, JSON.stringify({ version: 1, id, uuid, number: candidate, created: new Date().toISOString() }) + '\n');
+      fs.writeFileSync(fd, JSON.stringify({ version: 1, id, uuid, number: candidate, created }) + '\n');
       fs.fsyncSync(fd);
     } finally { fs.closeSync(fd); }
-    return { id, uuid, path: ticket };
+    return { id, uuid, number: candidate, path: ticket, created };
+  }
+}
+
+/** Ticket v2: the local reservation plus what the remote said about it. */
+export interface TicketRemote { state: ClaimState; ref?: string; sha?: string; remote?: string; message?: string }
+export type ClaimState = 'claimed' | 'pending' | 'lost' | 'conflict' | 'renumbered';
+
+function writeTicket(ticket: Ticket, remote: TicketRemote): void {
+  const temporary = `${ticket.path}.${process.pid}.tmp`;
+  fs.writeFileSync(temporary, JSON.stringify({ version: 2, id: ticket.id, uuid: ticket.uuid, number: ticket.number, created: ticket.created, remote }) + '\n', { mode: 0o600 });
+  fs.renameSync(temporary, ticket.path);
+}
+
+export interface StoredTicket extends Ticket { remote?: TicketRemote }
+
+export function readTickets(scope: ReservationScope): StoredTicket[] {
+  const tickets: StoredTicket[] = [];
+  let entries: string[] = [];
+  try { entries = fs.readdirSync(scope.directory); } catch { return tickets; }
+  for (const entry of entries) {
+    if (!/^\d+\.json$/.test(entry)) continue;
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(scope.directory, entry), 'utf8'));
+      tickets.push({ id: data.id, uuid: data.uuid, number: data.number, created: data.created, path: path.join(scope.directory, entry), remote: data.remote });
+    } catch { /* empty or partial ticket: still reserves its number */ }
+  }
+  return tickets.sort((x, y) => x.number - y.number);
+}
+
+function claimFor(ticket: Ticket): ClaimMessage {
+  return { v: 1, number: ticket.number, id: ticket.id, uuid: ticket.uuid, machine: machineName(), created: ticket.created };
+}
+
+/** Push one claim; a lost push response for our own uuid counts as claimed. */
+function claimTicket(root: string, scope: ReservationScope, config: NumberingConfig, ticket: Ticket): TicketRemote {
+  const ref = claimRef(config, scope.key!, formatIncrementNumber(ticket.number));
+  const sha = buildClaimCommit(root, claimFor(ticket));
+  const pushed = pushClaim(root, config, ref, sha);
+  if (pushed.outcome === 'lost') {
+    const holder = readClaim(root, config, ref);
+    if (holder?.uuid === ticket.uuid) return { state: 'claimed', ref, sha, remote: config.remote };
+    return { state: 'lost', ref, remote: config.remote, message: holder ? `claimed by ${holder.machine} (${holder.id})` : pushed.message };
+  }
+  if (pushed.outcome === 'claimed') return { state: 'claimed', ref, sha, remote: config.remote };
+  return { state: 'pending', ref, remote: config.remote, message: `${pushed.outcome}: ${pushed.message.split('\n').pop()}` };
+}
+
+/**
+ * Push claims for pending tickets. Claimed stays claimed; a number someone
+ * else claimed first becomes `conflict` (the increment must be renumbered:
+ * `specweave ids sync`). Stops at the first offline answer.
+ */
+export function promotePending(projectRoot: string): StoredTicket[] {
+  const scope = reservationScope(projectRoot);
+  const config = loadNumberingConfig(projectRoot);
+  const changed: StoredTicket[] = [];
+  if (!scope.git || config.remoteClaim === 'off') return changed;
+  for (const ticket of readTickets(scope)) {
+    if (ticket.remote?.state !== 'pending' || !ticket.uuid) continue;
+    const remote = claimTicket(projectRoot, scope, config, ticket);
+    if (remote.state === 'pending') break;
+    const next = { ...remote, state: remote.state === 'lost' ? 'conflict' as const : remote.state };
+    writeTicket(ticket, next);
+    changed.push({ ...ticket, remote: next });
+  }
+  return changed;
+}
+
+/** Mark a ticket after its increment moved to another number. */
+export function markTicket(ticket: StoredTicket, remote: TicketRemote): void { writeTicket(ticket, remote); }
+
+/**
+ * Reserve before creating any increment files. Tickets are intentionally permanent.
+ * `uuid` keeps an existing increment's identity (renumber); otherwise a new one is made.
+ */
+export function reserveIncrement(projectRoot: string, options: { name?: string; id?: string; uuid?: string }): IncrementReservation {
+  if ((options.id === undefined) === (options.name === undefined)) throw new Error('Pass either increment id or name');
+  const explicit = options.id === undefined ? null : parseIncrementId(options.id, { allowLegacy: true });
+  if (options.id !== undefined && !explicit) throw new Error(`Invalid increment ID format: ${options.id}`);
+  if (options.name !== undefined && !parseIncrementId(`0001-${options.name}`)) throw new Error(`Invalid increment name: ${options.name}`);
+  const scope = reservationScope(projectRoot);
+  fs.mkdirSync(scope.directory, { recursive: true, mode: 0o700 });
+  const config = scope.git ? loadNumberingConfig(projectRoot) : null;
+  const claiming = !!config && config.remoteClaim !== 'off';
+  let listing = claiming ? listRemoteClaims(projectRoot, config!, scope.key!) : null;
+  if (listing && !listing.ok && config!.remoteClaim === 'required') {
+    throw new Error(`Cannot claim an increment number on ${config!.remote}: ${listing.message}`);
+  }
+  if (listing?.ok) { try { promotePending(projectRoot); } catch { /* best effort */ } }
+  const pick = () => {
+    const existing = existingNumbers(scope);
+    if (listing?.ok) for (const number of listing.claims.keys()) existing.add(number);
+    let maximum = 0;
+    for (const number of existing) maximum = Math.max(maximum, number);
+    return { existing, next: maximum + 1 };
+  };
+  let { existing, next } = pick();
+  if (explicit && existing.has(explicit.number)) throw new Error(`DUPLICATE INCREMENT ID: number ${explicit.number} already exists or is reserved in this workspace`);
+  let candidate = explicit?.number ?? next;
+  for (let attempt = 1; ; attempt++) {
+    const ticket = takeTicket(scope, candidate, !!explicit, options);
+    if (!claiming) return { id: ticket.id, uuid: ticket.uuid, path: ticket.path };
+    if (!listing?.ok) {
+      const message = listing && !listing.ok ? listing.message : 'remote not reached';
+      writeTicket(ticket, { state: 'pending', remote: config!.remote, message });
+      process.stderr.write(`warning: increment number ${ticket.number} is provisional (${config!.remote} not reached); run \`specweave ids sync\` before pushing\n`);
+      return { id: ticket.id, uuid: ticket.uuid, path: ticket.path, claim: 'pending' };
+    }
+    const remote = claimTicket(projectRoot, scope, config!, ticket);
+    writeTicket(ticket, remote);
+    if (remote.state === 'claimed') return { id: ticket.id, uuid: ticket.uuid, path: ticket.path, claim: 'claimed' };
+    if (remote.state === 'pending') {
+      if (config!.remoteClaim === 'required') throw new Error(`Cannot claim increment number ${ticket.number} on ${config!.remote}: ${remote.message}`);
+      process.stderr.write(`warning: increment number ${ticket.number} is provisional (${remote.message}); run \`specweave ids sync\` before pushing\n`);
+      return { id: ticket.id, uuid: ticket.uuid, path: ticket.path, claim: 'pending' };
+    }
+    // Lost the race: the number is burnt here, pick past the new maximum.
+    if (explicit) throw new Error(`DUPLICATE INCREMENT ID: number ${ticket.number} is ${remote.message ?? 'claimed'} on ${config!.remote}`);
+    if (attempt >= config!.maxAttempts) throw new Error(`Could not claim an increment number after ${attempt} attempts`);
+    sleepMs(50 + Math.floor(Math.random() * 350));
+    listing = listRemoteClaims(projectRoot, config!, scope.key!);
+    ({ next } = pick());
+    candidate = Math.max(next, ticket.number + 1);
   }
 }

@@ -278,9 +278,11 @@ function renumberUnlocked(root: string, id: string, options: RenumberOptions): R
     }
   }
   if (options.dryRun) return { from: id, to: '(next free number)', status: 'would-rename', winner: options.winner };
+  // Claim the new number with the increment's own uuid, so a remote claim matches its metadata.
+  const keepUuid = (() => { const u = readMetadata(dir)?.uuid; return typeof u === 'string' && u ? u : undefined; })();
   const reservation = options.to
-    ? reserveIncrement(root, { id: `${formatIncrementNumber(Number(options.to))}${parsed.suffix}-${parsed.name}` })
-    : reserveIncrement(root, { name: parsed.name });
+    ? reserveIncrement(root, { id: `${formatIncrementNumber(Number(options.to))}${parsed.suffix}-${parsed.name}`, uuid: keepUuid })
+    : reserveIncrement(root, { name: parsed.name, uuid: keepUuid });
   const to = reservation.id;
   const target = path.join(path.dirname(dir), to);
   if (fs.existsSync(target)) throw new Error(`Target ${target} already exists`);
