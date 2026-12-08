@@ -106,13 +106,13 @@ describe('offline and refusals (AC-05)', () => {
       expect(result.stderr).toMatch(/provisional/);
       const [ticket] = readTickets(reservationScope(a));
       expect(ticket.remote?.state).toBe('pending');
-      git(a, 'remote', 'set-url', 'origin', `file://${remote}`);
-      // the pre-push gate refuses the new increment while it is pending
+      // the pre-push gate refuses the new increment while it cannot be claimed
       git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'offline increment');
       const errors: string[] = [];
       const stdin = `refs/heads/main ${git(a, 'rev-parse', 'HEAD')} refs/heads/main ${git(a, 'rev-parse', 'origin/main')}\n`;
       expect(idsPrePush(a, 'origin', stdin, (l) => errors.push(l))).toBe(1);
-      expect(errors.join('\n')).toMatch(/no claim/);
+      expect(errors.join('\n')).toMatch(/cannot list increment claims/);
+      git(a, 'remote', 'set-url', 'origin', `file://${remote}`);
       expect(idsSync(a, () => {})).toBe(0);
       expect(readTickets(reservationScope(a))[0].remote?.state).toBe('claimed');
       expect(idsPrePush(a, 'origin', stdin, () => {})).toBe(0);
@@ -132,6 +132,24 @@ describe('offline and refusals (AC-05)', () => {
     const meta = JSON.parse(fs.readFileSync(path.join(a, '.specweave/increments/0002-offline-a/metadata.json'), 'utf8'));
     expect(meta.previousIds).toEqual(['0001-offline-a']);
     expect(claims(remote).find((c) => c.number === 2)?.body.uuid).toBe(meta.uuid);
+  }, 60000);
+
+  it('pre-push claims an unclaimed increment (older CLI) and refuses one whose number another uuid holds', async () => {
+    const { remote, clones: [a, b] } = clones(2);
+    const legacy = path.join(a, '.specweave/increments/0007-legacy');
+    fs.mkdirSync(legacy, { recursive: true });
+    fs.writeFileSync(path.join(legacy, 'metadata.json'), JSON.stringify({ id: '0007-legacy', uuid: 'legacy-uuid' }) + '\n');
+    git(a, 'add', '-A'); git(a, 'commit', '-q', '--no-verify', '-m', 'legacy');
+    const stdinA = `refs/heads/main ${git(a, 'rev-parse', 'HEAD')} refs/heads/main ${git(a, 'rev-parse', 'origin/main')}\n`;
+    expect(idsPrePush(a, 'origin', stdinA, () => {})).toBe(0);
+    expect(claims(remote).find((c) => c.number === 7)?.body.uuid).toBe('legacy-uuid');
+    const other = path.join(b, '.specweave/increments/0007-other');
+    fs.mkdirSync(other, { recursive: true });
+    fs.writeFileSync(path.join(other, 'metadata.json'), JSON.stringify({ id: '0007-other', uuid: 'other-uuid' }) + '\n');
+    git(b, 'add', '-A'); git(b, 'commit', '-q', '--no-verify', '-m', 'other');
+    const errors: string[] = [];
+    expect(idsPrePush(b, 'origin', `refs/heads/main ${git(b, 'rev-parse', 'HEAD')} refs/heads/main ${git(b, 'rev-parse', 'origin/main')}\n`, (l) => errors.push(l))).toBe(1);
+    expect(errors.join('\n')).toMatch(/0007-other lost number 7/);
   }, 60000);
 
   it('a protected-ref rejection stays pending, never bumps and pushes once', async () => {

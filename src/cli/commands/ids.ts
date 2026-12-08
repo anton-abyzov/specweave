@@ -6,9 +6,10 @@
  *                          number another machine claimed first
  *   ids check --pre-push <remote> [<url>]
  *                          the pre-push gate: reads `<local ref> <local sha>
- *                          <remote ref> <remote sha>` lines on stdin and
- *                          refuses a push that adds an increment without a
- *                          claim ref holding its uuid
+ *                          <remote ref> <remote sha>` lines on stdin. An added
+ *                          increment without a claim is claimed now with its
+ *                          uuid; the push is refused when that cannot happen
+ *                          (remote unreachable) or another uuid holds it
  *
  * All of it is a no-op while `increment.numbering.remoteClaim` is `off`.
  *
@@ -20,7 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
 import { formatIncrementNumber, parseIncrementId } from '../../utils/increment-id-validator.js';
 import { markTicket, promotePending, readTickets, reservationScope } from '../../core/increment/number-reservation.js';
-import { claimRef, listRemoteClaims, loadNumberingConfig, readClaim } from '../../core/increment/remote-claim.js';
+import { buildClaimCommit, claimRef, listRemoteClaims, loadNumberingConfig, machineName, pushClaim, readClaim } from '../../core/increment/remote-claim.js';
 import { renumberIncrement } from '../../core/increment/renumber.js';
 
 export const IDS_PROBE = 'ids-v1';
@@ -117,8 +118,23 @@ export function idsPrePush(root: string, remoteName: string, stdin: string, err:
   for (const [name, uuid] of added) {
     const parsed = parseIncrementId(name, { allowLegacy: true })!;
     const sha = listing.claims.get(parsed.number);
-    if (!sha) { err(`specweave: ${name} has no claim on ${config.remote}; run \`specweave ids sync\` first`); failed++; continue; }
     const ticket = tickets.get(parsed.number);
+    if (!sha) {
+      // Unclaimed (made offline, or by an older CLI): claim it now with its own uuid.
+      if (!uuid) { err(`specweave: ${name} has no uuid and no claim on ${config.remote}; run \`specweave ids sync\``); failed++; continue; }
+      const ref = claimRef(config, scope.key!, formatIncrementNumber(parsed.number));
+      const message = { v: 1 as const, number: parsed.number, id: name, uuid, machine: machineName(), created: ticket?.created ?? new Date(0).toISOString() };
+      const pushed = pushClaim(root, config, ref, buildClaimCommit(root, message));
+      if (pushed.outcome === 'claimed' || (pushed.outcome === 'lost' && readClaim(root, config, ref)?.uuid === uuid)) {
+        if (ticket && ticket.uuid === uuid) markTicket(ticket, { state: 'claimed', ref, remote: config.remote });
+        continue;
+      }
+      err(pushed.outcome === 'lost'
+        ? `specweave: ${name} lost number ${parsed.number} to another claim; run \`specweave ids sync\` to renumber it`
+        : `specweave: ${name} has no claim on ${config.remote} (${pushed.outcome}); run \`specweave ids sync\` first`);
+      failed++;
+      continue;
+    }
     if (ticket?.remote?.sha === sha && ticket.uuid === uuid) continue;
     const claim = readClaim(root, config, claimRef(config, scope.key!, formatIncrementNumber(parsed.number)));
     if (!uuid || claim?.uuid !== uuid) {
