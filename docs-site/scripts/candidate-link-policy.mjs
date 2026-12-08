@@ -14,6 +14,8 @@ export const authenticatedReleaseEvidence = {
 // 401 to the anonymous crawl. List exact URLs only; never exempt a whole host.
 export const signInOnlyLinks = [
   'https://myaccount.google.com/permissions',
+  // LinkedIn answers anonymous crawlers with 429 even after retries (PR #2358).
+  'https://www.linkedin.com/in/antonabyzov/',
 ];
 
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

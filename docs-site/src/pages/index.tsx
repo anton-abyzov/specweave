@@ -270,14 +270,14 @@ export default function Home() {
         <div>
           <HomeIcon name="tag" className={h.headIcon} />
           <h2 id="pricing-title"><Translate id="home.pricing.title" description="Heading of the pricing summary">Free for every developer and team</Translate></h2>
-          <p><Translate id="home.pricing.lead" description="Lead of the pricing summary. Pro and Connect are product names; keep them in English">You pay only for Pro (unlimited Connect machines, private skills) or a team contract with setup and support.</Translate></p>
+          <p><Translate id="home.pricing.lead2" description="Lead of the pricing summary. Pro and Connect are product names; keep them in English">You pay only for Pro (10 Connect machines, private skills) or a team contract with setup and support.</Translate></p>
           <Link className={base.secondary} to="/pricing"><Translate id="home.pricing.link" description="Button linking to the pricing page">See pricing</Translate></Link>
         </div>
         <dl className={h.facts}>
           <div><dt><Translate id="home.pricing.fact.app" description="Pricing fact term. Keep SpecWithCode in English">SpecWithCode app</Translate></dt><dd><Translate id="home.pricing.fact.app.value" description="Price of the SpecWithCode app">Free</Translate></dd></div>
           <div><dt><Translate id="home.pricing.fact.cli" description="Pricing fact term. Keep SpecWeave CLI in English">SpecWeave CLI</Translate></dt><dd><Translate id="home.pricing.fact.cli.value" description="Price and license of the CLI; keep MIT">Free, MIT licensed</Translate></dd></div>
           <div><dt><Translate id="home.pricing.fact.seat" description="Pricing fact term: per-seat fee">Seat fee</Translate></dt><dd><Translate id="home.pricing.fact.seat.value" description="Value for Seat fee: there is none">None</Translate></dd></div>
-          <div><dt><Translate id="home.pricing.fact.connect" description="Pricing fact term. Connect is a product name; keep it in English">Connect machines</Translate></dt><dd><Translate id="home.pricing.fact.connect.value" description="How many Connect machines each plan includes. Pro is a plan name; keep it in English">3 free, 10 for the first 300 founders, unlimited on Pro</Translate></dd></div>
+          <div><dt><Translate id="home.pricing.fact.connect" description="Pricing fact term. Connect is a product name; keep it in English">Connect machines</Translate></dt><dd><Translate id="home.pricing.fact.connect.value2" description="How many Connect machines each plan includes. Pro is a plan name; keep it in English">3 free, 10 for the first 300 founders and on Pro. Phones and local network routes do not count; need more, ask and we raise it</Translate></dd></div>
           <div><dt><Translate id="home.pricing.fact.markup" description="Pricing fact term">Markup on your AI subscriptions</Translate></dt><dd><Translate id="home.pricing.fact.markup.value" description="Value for Markup on your AI subscriptions: there is none">None</Translate></dd></div>
         </dl>
       </section>

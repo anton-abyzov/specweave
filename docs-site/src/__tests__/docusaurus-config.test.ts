@@ -18,6 +18,20 @@ describe('docusaurus.config.ts (AC-US7-03)', () => {
     expect(structuredData.map(tag => JSON.parse(tag.innerHTML ?? '{}')['@type'])).toContain('Organization');
   });
 
+  it('sends specwithcode.com/pricing (forwarded to /code/pricing) to the pricing page', () => {
+    const entry = config.plugins?.find(plugin => Array.isArray(plugin) && plugin[0] === '@docusaurus/plugin-client-redirects') as [string, {redirects: {from: string | string[]; to: string}[]}] | undefined;
+    const redirect = entry?.[1].redirects.find(r => ([] as string[]).concat(r.from).includes('/code/pricing'));
+    expect(redirect?.to).toBe('/pricing');
+  });
+
+  it('never promises unlimited Connect machines', () => {
+    for (const file of ['src/pages/index.tsx', 'src/pages/pricing.tsx', 'src/components/ecosystem/StudioSections.tsx', 'docs/studio/connect.md', 'docs/enterprise/index.md']) {
+      const text = readFileSync(join(process.cwd(), file), 'utf-8');
+      expect(text).not.toMatch(/unlimited (on Pro|Connect|machines)|Pro[^\n]{0,40}unlimited/i);
+      expect(text).not.toMatch(/Connect[^\n]*\|\s*Unlimited\s*\||Pro \(waitlist\) \| Unlimited/);
+    }
+  });
+
   it('protects rendered documentation examples from Cloudflare email rewriting', () => {
     const factory = config.plugins?.find(plugin => typeof plugin === 'function' && plugin.name === 'preserveDocumentationExamples');
     expect(typeof factory).toBe('function');
