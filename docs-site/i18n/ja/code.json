@@ -224,28 +224,32 @@
     "description": "Hero lead paragraph. Keep product names in English"
   },
   "code.stats.title.main": {
-    "message": "数百万人が使うCodex。",
-    "description": "First part of the stats section heading. Keep product names in English"
+    "message": "あなたのエージェント、あなたのプラン。",
+    "description": "First part of the figures section heading"
   },
   "code.stats.title.emphasis": {
-    "message": "ご自身のアカウントで無料。",
-    "description": "Second, emphasized part of the stats section heading"
+    "message": "SpecWithCode の追加料金はありません。",
+    "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
-  "code.stats.weeklyUsers.label": {
-    "message": "人が毎週Codexを利用",
-    "description": "Stat label after 5M+. Keep product names in English"
+  "code.stats.agents.label": {
+    "message": "種類のコーディングエージェントに対応、それぞれ独自のサインイン",
+    "description": "Stat label after the number 9 (supported coding-agent harnesses)"
   },
-  "code.stats.weeklyUsers.source": {
-    "message": "OpenAI、2026年6月",
-    "description": "Source link for the weekly users stat. Keep product names in English"
+  "code.stats.agents.source": {
+    "message": "Claude Code、Codex、Copilot、Gemini CLI など",
+    "description": "Link under the agents stat to the list of supported harnesses. Keep product names in English"
   },
-  "code.stats.free.label": {
-    "message": "無料のChatGPTアカウントでCodexを利用可",
+  "code.stats.price.label": {
+    "message": "SpecWithCode は無料のオープンソース",
     "description": "Stat label after $0. Keep product names in English"
   },
-  "code.stats.free.source": {
-    "message": "OpenAI、期間限定",
-    "description": "Source link for the free Codex stat. Keep product names in English"
+  "code.stats.price.note": {
+    "message": "プランと API キーの料金は各提供元から直接請求されます。SpecWithCode はトークンを再販しません。",
+    "description": "Small note under the $0 stat. Keep product names in English"
+  },
+  "code.stats.price.source": {
+    "message": "GitHub の MIT ライセンス",
+    "description": "Link under the $0 stat to the license file"
   },
   "code.stats.threshold.label": {
     "message": "上限で止まる前に、SpecWithCodeがデフォルトでハンドオフする地点",

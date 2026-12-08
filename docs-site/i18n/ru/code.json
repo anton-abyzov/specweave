@@ -224,28 +224,32 @@
     "description": "Hero lead paragraph. Keep product names in English"
   },
   "code.stats.title.main": {
-    "message": "Codex, которым пользуются миллионы.",
-    "description": "First part of the stats section heading. Keep product names in English"
+    "message": "Ваши агенты, ваши подписки.",
+    "description": "First part of the figures section heading"
   },
   "code.stats.title.emphasis": {
-    "message": "Бесплатно на вашем аккаунте.",
-    "description": "Second, emphasized part of the stats section heading"
+    "message": "SpecWithCode ничего не добавляет к счёту.",
+    "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
-  "code.stats.weeklyUsers.label": {
-    "message": "человек пользуются Codex каждую неделю",
-    "description": "Stat label after 5M+. Keep product names in English"
+  "code.stats.agents.label": {
+    "message": "агентов для кода поддерживается, у каждого свой вход",
+    "description": "Stat label after the number 9 (supported coding-agent harnesses)"
   },
-  "code.stats.weeklyUsers.source": {
-    "message": "OpenAI, июнь 2026",
-    "description": "Source link for the weekly users stat. Keep product names in English"
+  "code.stats.agents.source": {
+    "message": "Claude Code, Codex, Copilot, Gemini CLI и другие",
+    "description": "Link under the agents stat to the list of supported harnesses. Keep product names in English"
   },
-  "code.stats.free.label": {
-    "message": "Codex на бесплатном аккаунте ChatGPT",
+  "code.stats.price.label": {
+    "message": "за SpecWithCode: бесплатно и с открытым кодом",
     "description": "Stat label after $0. Keep product names in English"
   },
-  "code.stats.free.source": {
-    "message": "OpenAI, на ограниченное время",
-    "description": "Source link for the free Codex stat. Keep product names in English"
+  "code.stats.price.note": {
+    "message": "Подписки и API-ключи выставляют счёт вам напрямую. SpecWithCode не перепродаёт токены.",
+    "description": "Small note under the $0 stat. Keep product names in English"
+  },
+  "code.stats.price.source": {
+    "message": "Лицензия MIT на GitHub",
+    "description": "Link under the $0 stat to the license file"
   },
   "code.stats.threshold.label": {
     "message": "порог передачи в SpecWithCode по умолчанию, до того как лимит вас остановит",
