@@ -16,6 +16,11 @@
   --wv-iris-strong: #4a3678;
   --wv-iris-tint: #ece6f8;
   --wv-on-iris: #ffffff;
+  --wv-accent: #7a5800;
+  --wv-accent-strong: #574000;
+  --wv-accent-tint: #fbf2cc;
+  --wv-accent-fill: #ffd15c;
+  --wv-on-accent: #241a00;
   --wv-pass: #1d7348;
   --wv-pass-tint: #e3f2e9;
   --wv-warn: #8f5400;
@@ -60,6 +65,11 @@
     --wv-iris-strong: #cbbcff;
     --wv-iris-tint: #2b2340;
     --wv-on-iris: #1b1328;
+    --wv-accent: #ffd15c;
+    --wv-accent-strong: #ffe08f;
+    --wv-accent-tint: #332e12;
+    --wv-accent-fill: #ffd15c;
+    --wv-on-accent: #241a00;
     --wv-pass: #5cc68d;
     --wv-pass-tint: #15301f;
     --wv-warn: #e8ab3e;
@@ -85,6 +95,11 @@
   --wv-iris-strong: #cbbcff;
   --wv-iris-tint: #2b2340;
   --wv-on-iris: #1b1328;
+  --wv-accent: #ffd15c;
+  --wv-accent-strong: #ffe08f;
+  --wv-accent-tint: #332e12;
+  --wv-accent-fill: #ffd15c;
+  --wv-on-accent: #241a00;
   --wv-pass: #5cc68d;
   --wv-pass-tint: #15301f;
   --wv-warn: #e8ab3e;
@@ -254,6 +269,9 @@
 .wv-chip--fail { background: var(--wv-fail-tint); color: var(--wv-fail); }
 .wv-chip--fail::before { border-radius: 1px; transform: rotate(45deg); }
 .wv-chip--iris { background: var(--wv-iris-tint); color: var(--wv-iris-strong); }
+/* Gold badge: a bright fill with dark text and no status dot, so it never reads as a status chip. */
+.wv-chip--accent { background: var(--wv-accent-fill); color: var(--wv-on-accent); font-weight: 600; }
+.wv-chip--accent::before { content: none; }
 
 /* Evidence list: what a skill has been through. */
 .wv-evidence { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--wv-line); }
