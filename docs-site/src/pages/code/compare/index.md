@@ -1,6 +1,6 @@
 ---
 title: "SpecWithCode compared: the app that finishes the job"
-description: "SpecWithCode beside T3 Code, Orca, bb, Claude Code desktop and the Codex app. Dated, sourced, with where each one is the better pick."
+description: "SpecWithCode beside T3 Code, Orca, bb, Claude Code desktop, the Codex app and Conductor. Dated, sourced, with where each one is the better pick."
 ---
 
 <head>
@@ -16,7 +16,7 @@ description: "SpecWithCode beside T3 Code, Orca, bb, Claude Code desktop and the
 
 # SpecWithCode: the app that finishes the job
 
-**Last verified: December 4, 2026.** Several good apps put your coding agents in one window. SpecWithCode is built for the part after that: getting the work finished when you are not watching. Each page below compares SpecWithCode 1.1.28 with one other product, links every statement about that product to its own docs or source, and says where it is the better pick. SpecWithCode is our product, so read these pages with that in mind.
+**Last verified: December 4, 2026, and December 9, 2026 for Conductor.** Several good apps put your coding agents in one window. SpecWithCode is built for the part after that: getting the work finished when you are not watching. Each page below compares SpecWithCode with one other product (1.1.28 on the first five pages, 1.1.63 on the Conductor page), links every statement about that product to its own docs or source, and says where it is the better pick. SpecWithCode is our product, so read these pages with that in mind.
 
 ## Compare
 
@@ -25,6 +25,7 @@ description: "SpecWithCode beside T3 Code, Orca, bb, Claude Code desktop and the
 - [SpecWithCode vs bb](/code/compare/bb/)
 - [SpecWithCode vs Claude Code desktop](/code/compare/claude-code-desktop/)
 - [SpecWithCode vs the Codex app](/code/compare/codex-app/)
+- [SpecWithCode vs Conductor](/code/compare/conductor/)
 
 ## What "finishes the job" means
 
@@ -39,7 +40,7 @@ Sheets, whiteboards, forms, docs and designs are built in and kept on an Artifac
 
 ## Where the others are ahead
 
-Community size: SpecWithCode had 29 GitHub stars on December 4, 2026, and each page gives the other product's count on that date with its source. SpecWithCode also has no Intel Mac build, no hosted web app, no issue list and no thread or worktree commands in its CLI. Each page names what its product does better, with sources.
+Community size: SpecWithCode had 29 GitHub stars on December 4, 2026, and each page gives the other product's count on that date with its source. Conductor has no public repository we could find, so its page gives no count. SpecWithCode also has no Intel Mac build, no hosted web app, no issue list and no thread or worktree commands in its CLI. Each page names what its product does better, with sources.
 
 ## Try it
 
