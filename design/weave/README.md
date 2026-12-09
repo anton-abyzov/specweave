@@ -1,15 +1,15 @@
 # Weave design system
 
-Shared by spec-weave.com (including /code) and verified-skill.com. `tokens.json` is the source of truth; `weave.css` follows it (tokens for light and dark plus the component and shell classes) and is copied unchanged into each site: `docs-site/src/css/weave.css` here and `src/app/weave.css` in vskill-platform. Change a token here, regenerate, copy to both.
+Shared by spec-weave.com (including /code) and verified-skill.com. `tokens.json` is the source of truth; `weave.css` follows it (tokens for light and dark plus the component and shell classes) and is copied unchanged into each site: `docs-site/src/css/weave.css` here and `src/app/weave.css` in vskill-platform. Change a token here, regenerate, copy to both. Bump `version` in `tokens.json` when a token is added, renamed or removed (version 2 added the gold accent).
 
 Weave is the one design system for the three products: **SpecWeave** (the open-source CLI and spec-weave.com), **SpecWithCode** (the desktop workspace, spec-weave.com/code) and **Verified Skill** (the skill registry, verified-skill.com). A visitor moving between them should feel they never left the same company.
 
-The idea comes from the name. Work in these products is a set of threads: a spec, the agents working it, the record left in git. The visual system is a quiet, cool page with one iris thread running through it, connecting the things that matter.
+The idea comes from the name. Work in these products is a set of threads: a spec, the agents working it, the record left in git. The visual system is a quiet, cool page with one iris thread running through it, connecting the things that matter, and gold marking what is active or selected.
 
 ## Principles
 
 1. **Show the real thing.** Use real screenshots of the apps, real commands, real scan results and real file names. No AI-generated scenes, stock people, glowing networks or fake UIs. When there is nothing real to show, draw a plain diagram with the Thread flow component.
-2. **Iris is a thread, not a wash.** `wv-iris` appears in small, meaningful places: the primary button, links, the focus ring, the current step, the thread line. Never as a background gradient, never on more than about 5% of a screen.
+2. **Two colors, two jobs, never a wash.** Iris (`wv-iris`) is for primary actions, links and focus: the primary button, links, the focus ring, and the thread line with its current step. Gold (`wv-accent`) is for active, selected and highlighted states, badges and markers. Neither is a background gradient, and together they cover no more than about 5% of a screen.
 3. **Evidence before adjectives.** Lead with what a thing does and what proves it (a passed check, a command, a number with its source). Cut claims that cannot be checked.
 4. **One family, one voice.** Every page uses the same tokens, type, components and copy rules. Products differ by their name and their content, not by their colors.
 5. **Calm by default, motion that explains.** A scroll sequence earns its place when it shows structure, layers or connections: the handoff between agents, a coordinator starting workers, a skill passing its checks. A page may have more than one when each explains something different. Nothing moves for decoration.
@@ -51,8 +51,12 @@ Real examples to copy the tone from:
 - Page ground is `wv-canvas` in both themes. Real objects (a window frame, a menu) sit on `wv-panel`. Code and commands sit in `wv-sunken`.
 - Text is `wv-ink`; secondary text is `wv-muted`. Both pass 5:1 on every surface in both themes.
 - Hairlines use `wv-line`. Controls that must be seen (inputs, secondary buttons) use `wv-control`, which passes 3:1.
-- `wv-iris` is the only accent. Fill the primary button with it and put `wv-on-iris` text on top. Hover goes to `wv-iris-strong`. Highlight a current row or the active product with `wv-iris-tint`.
-- Status is semantic and separate from the accent: `wv-pass`, `wv-warn`, `wv-fail` on their `-tint` grounds, always with a word, and the fail chip also changes shape. Never tell pass from fail by hue alone.
+- Iris is for primary actions, links and focus, and for the thread with what it draws (the thread line, the current step, the family bar underline). Fill the primary button with `wv-iris` and put `wv-on-iris` text on top. Hover goes to `wv-iris-strong`. `wv-iris-tint` is the ground of the iris chip.
+- Gold is for active, selected and highlighted states, badges and markers: the active tab or filter, a selected or highlighted row, a pinned item, a "new" badge, a marker dot, the highlighted part of a command in a code block (`wv-hl`). Put a selected or highlighted row on `wv-accent-tint` with `wv-ink` text, and use `wv-accent-strong` for a gold label on it. Gold text, icons and markers on a surface use `wv-accent`. A gold badge is `wv-chip--accent`: `wv-accent-fill` with `wv-on-accent` text and no status dot.
+- Gold is never the fill of a primary action button, never a link and never a status color.
+- In light theme gold text and markers use the deep `wv-accent`. The bright `wv-accent-fill` is only a ground under `wv-on-accent` text there, because it falls under 3:1 on light surfaces. In dark theme both are the same bright gold.
+- The UI gold is yellower than `wv-warn` (hue about 43 degrees against 35 to 39), so a gold marker never reads as a warning. The Persi mark keeps its own gold body (`#FFC24D`, deep `#9A6200`); UI uses the tokens, not the mark's colors.
+- Status is semantic and separate from iris and gold: `wv-pass`, `wv-warn`, `wv-fail` on their `-tint` grounds, always with a word, and the fail chip also changes shape. Never tell pass from fail by hue alone.
 - `wv-brand-tile` belongs to the SpecWithCode app icon. Do not use it in UI.
 - Dark theme is designed, not inverted: a deep violet-black ground, a lighter iris with dark text on fills.
 
@@ -95,7 +99,7 @@ Real examples to copy the tone from:
 
 ## Iconography
 
-- Lucide icons at 1.5 stroke, 16px in UI and 20px in notes, colored with `currentColor` (usually `wv-muted` or `wv-iris`).
+- Lucide icons at 1.5 stroke, 16px in UI and 20px in notes, colored with `currentColor` (usually `wv-muted`, `wv-iris` for an action, or `wv-accent` for an active or selected item).
 - No emoji, no Unicode glyphs as icons.
 
 ## Logos
