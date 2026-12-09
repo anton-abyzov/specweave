@@ -12,10 +12,11 @@ platforms:
 summary: >-
   Illustrated cards show how to use the Board, open and edit artifacts, and
   join, sync and hand off work across machines.
-status: draft
+status: approved
 source:
   pr: null
   commit: bd7e81927ae3
   hash: 608f8eccc675
+approvedAt: '2026-12-09'
 ---
 **Quick guides** on Overview shows how to use the SpecWeave Board, open and edit artifacts, and join, sync and hand off work across machines. Open the illustrated cards any time after setup.
