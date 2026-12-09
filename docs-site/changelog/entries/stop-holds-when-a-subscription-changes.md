@@ -13,10 +13,11 @@ platforms:
 summary: >-
   A subscription change no longer restarts an idle thread you stopped after it
   reported a usage limit.
-status: draft
+status: approved
 source:
   pr: null
   commit: 51c9a591a3ef
   hash: 2325cb022b41
+approvedAt: '2026-12-09'
 ---
 A subscription change now respects Stop on an idle thread whose last report named a usage limit.
