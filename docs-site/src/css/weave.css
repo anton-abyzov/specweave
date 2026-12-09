@@ -249,7 +249,7 @@
   overflow-x: auto;
 }
 .wv-code .wv-dim { color: var(--wv-muted); }
-.wv-code .wv-hl { color: var(--wv-iris); }
+.wv-code .wv-hl { color: var(--wv-accent); }
 
 /* Status chip: a dot plus a word, never color alone. */
 .wv-chip {
