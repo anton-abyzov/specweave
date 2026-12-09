@@ -1,3 +1,23 @@
+## [3.2.10] - 2026-12-09
+
+### Changed
+
+- 1725: approve the 40 backfilled Persi changelog entries (#2364)
+- 1725: unlisted Persi changelog: entry format, generator, pages, RSS (#2363)
+- Landing page figures describe SpecWithCode, not Codex usage (#2362)
+- 1716: remote claim refs for increment numbers (phase 2) (#2360)
+- docs-site: tutorial cards with real recording thumbnails (#2361)
+- docs-site: fix specwithcode.com/pricing 404, say 10 Connect machines on Pro (#2358)
+- 1716: stop increment number collisions (phase 1) (#2359)
+- 1692: rename Percy to Persi on the code page (#2355)
+- docs-site: Built with itself numbers through December 6, 2026 (#2354)
+- docs-site: Google scopes in privacy policy, add terms page (#2353)
+- 1649: pricing: Pro includes 10 Connect machines (#2352)
+- ci: cache docs and Playwright builds, add docs concurrency, and reduce watcher churn (#2351)
+- 1649: pricing: extra Connect machines at $8 a month or $80 a year (#2350)
+- Connect return page: a new Google or Apple account says Almost done (#2349)
+- docs-site: installer installs the release it checked and checks the app identifier (#2348)
+
 ## [3.2.9] - 2026-12-04
 
 ### Changed
