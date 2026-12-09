@@ -40,7 +40,7 @@ Sheets, whiteboards, forms, docs and designs are built in and kept on an Artifac
 
 ## Where the others are ahead
 
-Community size: SpecWithCode had 29 GitHub stars on December 4, 2026, and each page gives the other product's count on that date with its source. Conductor has no public repository we could find, so its page gives no count. SpecWithCode also has no Intel Mac build, no hosted web app, no issue list and no thread or worktree commands in its CLI. Each page names what its product does better, with sources.
+Community size: SpecWithCode had 29 GitHub stars on December 4, 2026, and each page gives the other product's count on that date with its source. Conductor has no public repository we could find, so its page gives no count. SpecWithCode also has no Intel Mac build, no hosted web app and no issue list. Version 1.1.28 had no thread or worktree commands in its CLI; 1.1.63 has them ([command line](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/user/command-line.md)). Each page names what its product does better, with sources.
 
 ## Try it
 
