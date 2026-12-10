@@ -16,14 +16,14 @@ export default function ChangelogIndex({weeks = [], tags = [], feed}: {weeks?: C
     .filter(week => week.entries.length > 0);
 
   return (
-    <Layout title="What's new in Persi" description="Every change that reaches Persi (formerly Persi), in plain words, with the version that shipped it.">
+    <Layout title="What's new in Persi" description="Every change that reaches Persi (formerly SpecWithCode), in plain words, with the version that shipped it.">
       <Head>
         <meta name="robots" content={ROBOTS} />
         <link rel="alternate" type="application/rss+xml" title="What's new in Persi" href={feed} />
       </Head>
       <main className={styles.page}>
         <header className={styles.hero}>
-          <p className={styles.eyebrow}>Changelog · formerly Persi</p>
+          <p className={styles.eyebrow}>Changelog · formerly SpecWithCode</p>
           <h1 className={styles.title}>What's new in Persi</h1>
           <p className={styles.lead}>Every change that reaches your machines, in plain words. New builds ship several times a day; each entry names the version that brought it.</p>
         </header>

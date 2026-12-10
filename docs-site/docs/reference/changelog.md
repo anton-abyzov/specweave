@@ -43,7 +43,7 @@ This page summarizes SpecWeave releases through **3.1.10** (24 October 2026). Th
 | 3.0.23 | 16 Oct | One-command machine onboarding in Switch; release publishes wait for green CI. |
 | 3.0.22 | 16 Oct | `specweave pickup` finds the latest session checkpoint by reading receipts newest first: 129 ms down to 25 ms with 2,660 checkpoints. |
 | 3.0.21 | 16 Oct | sw-increment runs a [Decide step](/docs/guides/decide-step) before writing spec.md. `planning.deepInterview` is `off`, `critical` (default, at most five questions) or `deep`. |
-| 3.0.19 | 15 Oct | Docs, the AGENTS.md template and handoff output call the app Persi. Paths, environment variables and identifiers are unchanged. |
+| 3.0.19 | 15 Oct | Docs, the AGENTS.md template and handoff output call the app SpecWithCode. Paths, environment variables and identifiers are unchanged. |
 | 3.0.18 | 15 Oct | Inside a Persi thread, ledger writes record the thread's increment in `~/.specweave/studio/threads/`, so the app can show the thread's plan card. |
 | 3.0.17 | 15 Oct | The duplicate check no longer reports suffixed increments such as `0657E` as duplicates of their base number. |
 | 3.0.14 | 11 Oct | Task tests check an acceptance criterion the way a user or caller would; no test mode or coverage target is set by default. |
