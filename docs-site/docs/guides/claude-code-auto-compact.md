@@ -1,6 +1,6 @@
 ---
 title: "Claude Code auto-compact: 400K, and how to keep the full 1M"
-description: "Claude Code 2.1.334 starts compacting most current 1M-context models near 400K by default, as the change rolls out. What SpecWeave and SpecWithCode already set, why /autocompact 1m does not lift a project's window, and the command that does. Codex keeps its own compaction."
+description: "Claude Code 2.1.334 starts compacting most current 1M-context models near 400K by default, as the change rolls out. What SpecWeave and Persi already set, why /autocompact 1m does not lift a project's window, and the command that does. Codex keeps its own compaction."
 slug: /guides/claude-code-auto-compact
 keywords: [claude code autocompact, claude code auto compact, /autocompact, /autocompact 1m, autoCompactWindow, claude code 400k auto-compact default, claude code 1m context usage, claude code compaction usage, claude code context window cost]
 ---
@@ -52,7 +52,7 @@ setting one.
 | `specweave autocompact on` | Writes the same to `~/.claude/settings.json`, for every project on this machine. `--at 600k` picks another window; `--project` writes the project file instead; `--local` writes `.claude/settings.local.json`, which is yours alone and outranks the project file. |
 | `specweave autocompact off` | Removes the window from that file, so Claude Code picks its own again. |
 | `specweave autocompact status` | Shows the window Claude Code will use and the file or variable it comes from, the per-model values in force with their files, the per-model values a different window replaces, and Codex's cap. |
-| SpecWithCode | Starts Claude sessions with a 400K window. Change it per Claude provider instance under **Auto-compact after**: `1000000` keeps the full 1M, `auto` leaves it to Claude Code. |
+| Persi | Starts Claude sessions with a 400K window. Change it per Claude provider instance under **Auto-compact after**: `1000000` keeps the full 1M, `auto` leaves it to Claude Code. |
 
 Claude Code compacts at the smaller of the setting and the model's context window,
 so 400K changes nothing on 200K models. It only acts on the 1M-context models,
@@ -105,7 +105,7 @@ For a value you saved with `/autocompact` it prints a command only when that one
 command would put the value back in force; behind a second override, or while
 the variable is set to a value it does not read, it prints none.
 
-In SpecWithCode, set **Auto-compact after** to `1000000` on the Claude provider.
+In Persi, set **Auto-compact after** to `1000000` on the Claude provider.
 The app passes its window with each session, so `/autocompact` does not change it
 there either.
 

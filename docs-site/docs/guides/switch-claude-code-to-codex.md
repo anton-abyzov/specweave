@@ -117,7 +117,7 @@ npx vskill i handoff
 It needs only `git` and a shell. If `specweave` is installed it uses it; otherwise it writes a compatible `handoff.md` from your git state.
 
 :::tip Prefer a desktop app?
-[SpecWithCode](/code/) is a free, open-source (MIT) desktop app that runs Claude Code and Codex side by side. When one subscription hits its limit, the thread continues on another signed-in provider by default. Watch [Keep working when a provider runs out](/tutorials/provider-runs-out/).
+[Persi](/code/) is a free, open-source (MIT) desktop app that runs Claude Code and Codex side by side. When one subscription hits its limit, the thread continues on another signed-in provider by default. Watch [Keep working when a provider runs out](/tutorials/provider-runs-out/).
 :::
 
 ## Common questions
@@ -137,4 +137,4 @@ It needs only `git` and a shell. If `specweave` is installed it uses it; otherwi
 - [What goes in handoff.md](/docs/guides/handoff-md/): the file the next agent reads, with a template
 - [Switch from Claude Code to OpenCode](/docs/guides/switch-claude-code-to-opencode/) or [to Cursor](/docs/guides/switch-claude-code-to-cursor/)
 - [Spec-driven development tools compared](/docs/compare/spec-driven-development-tools/): OpenSpec, Spec Kit, BMAD, Kiro and SpecWeave
-- [SpecWithCode](/code/): run several coding agents on your own machines
+- [Persi](/code/): run several coding agents on your own machines

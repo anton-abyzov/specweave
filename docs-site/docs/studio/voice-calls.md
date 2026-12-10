@@ -1,12 +1,12 @@
 ---
-title: "Voice calls with a SpecWithCode coordinator"
+title: "Voice calls with a Persi coordinator"
 sidebar_label: Voice calls
 description: "Call a project's coordinator from the composer: you speak, it answers aloud, and you can interrupt. Speech recognition and the default voice run on your Mac; an ElevenLabs voice with your own key is optional."
 ---
 
 # Voice calls
 
-You can talk to a project's coordinator instead of typing. A phone button beside **Attach** in the coordinator's composer starts a call: you speak, the coordinator's answer is read back, and you can talk over it to interrupt. Voice calls arrived in SpecWithCode 1.0.5 and are in the current release.
+You can talk to a project's coordinator instead of typing. A phone button beside **Attach** in the coordinator's composer starts a call: you speak, the coordinator's answer is read back, and you can talk over it to interrupt. Voice calls arrived in Persi 1.0.5 and are in the current release.
 
 ## During a call
 
@@ -36,4 +36,4 @@ Choose **ElevenLabs · Your own key**, enter your personal ElevenLabs API key an
 
 The key is encrypted with the operating system's secure storage on that Mac and never shown again; settings with it are never synced to other clients. If secure storage is unavailable, the app refuses to save the key. Remove the key to go back to the free on-device voice. A managed premium voice is labelled **Coming soon**; there is nothing to buy today.
 
-Reference: [Voice calls](https://github.com/anton-abyzov/specwithcode/blob/main/docs/voice-calls.md) in the SpecWithCode repository.
+Reference: [Voice calls](https://github.com/anton-abyzov/specwithcode/blob/main/docs/voice-calls.md) in the Persi repository.

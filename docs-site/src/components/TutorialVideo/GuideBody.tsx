@@ -36,7 +36,7 @@ function recordedLine(t: Tutorial, currentVersion: string): string {
   parts.push(`added ${formatDate(t.uploadDate)}`);
   let line = parts.join(', ');
   line = line.charAt(0).toUpperCase() + line.slice(1);
-  if (t.product === 'specwithcode') line += `. The current release is SpecWithCode ${currentVersion}`;
+  if (t.product === 'specwithcode') line += `. The current release is Persi ${currentVersion}`;
   return `${line}.`;
 }
 
@@ -79,7 +79,7 @@ function AgentNotes({tutorial: t}: {tutorial: Tutorial}) {
   const agent = agentLabel(t);
   return (
     <section className={styles.section} aria-labelledby="agent-title">
-      <h2 id="agent-title">Using {agent} with SpecWithCode</h2>
+      <h2 id="agent-title">Using {agent} with Persi</h2>
       <p className={styles.muted}>What differs for {agent}{t.testedOn ? `, as recorded on ${t.testedOn}` : ''}.</p>
       <ul className={styles.agentNotes}>
         {t.agentNotes.map(note => <li key={note}><InlineCode text={note} /></li>)}
@@ -187,7 +187,7 @@ export function GuideBody({tutorial: t, transcript = [], captures = [], startAt}
           <h1>{t.title}</h1>
           <p className={styles.outcome}>{t.outcome}</p>
           <ul className={styles.facts} aria-label="About this guide">
-            {/* Every SpecWithCode guide links the product page, whatever its action points at. */}
+            {/* Every Persi guide links the product page, whatever its action points at. */}
             <li>{t.product === 'specwithcode' ? <Link to="/code/">{productLabel(t.product)}</Link> : productLabel(t.product)}</li>
             <li>{formatDuration(t.durationSeconds)}</li>
             <li>{agentLabel(t)}</li>

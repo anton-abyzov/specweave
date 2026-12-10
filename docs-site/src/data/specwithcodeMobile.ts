@@ -1,5 +1,5 @@
 /**
- * The SpecWithCode apps for phones. A store URL turns its card on the site into a link;
+ * The Persi apps for phones. A store URL turns its card on the site into a link;
  * null shows the card as "coming soon". Set each one the day the listing goes live.
  */
 export type MobileStoreKey = 'ios' | 'android';

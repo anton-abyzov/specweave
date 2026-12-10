@@ -1,7 +1,7 @@
 ---
-title: "The SpecWithCode Status page: providers, GitHub, Tailscale and your computers in one place"
+title: "The Persi Status page: providers, GitHub, Tailscale and your computers in one place"
 sidebar_label: Status page
-description: "Status in SpecWithCode combines the public status pages of Claude, OpenAI, GitHub, Google, xAI and Tailscale with what your own computer saw, keeps 90 days of history on your computer, and names what each service affects."
+description: "Status in Persi combines the public status pages of Claude, OpenAI, GitHub, Google, xAI and Tailscale with what your own computer saw, keeps 90 days of history on your computer, and names what each service affects."
 ---
 
 # Status page
@@ -21,7 +21,7 @@ When a thread fails, the first question is whose fault it is: the provider, GitH
 | Grok | status.x.ai | Grok threads |
 | GitHub | githubstatus.com: Git operations, API requests, pull requests, Actions | Code Review and pull requests, clone and publish, app updates |
 | Tailscale | This machine and status.tailscale.com | The optional Tailscale route to remote machines, phone and browser |
-| Updates | The SpecWithCode release feed and the GitHub API | App updates, service updates on paired machines |
+| Updates | The Persi release feed and the GitHub API | App updates, service updates on paired machines |
 
 A provider's level combines its public status page with what this app saw in the last hour: sign-in, usage limits and failed turns. So trouble that only your account hits still shows up, even when the provider's page says everything is fine.
 

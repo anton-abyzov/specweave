@@ -70,13 +70,13 @@ describe('the get page', () => {
     browser(MAC, 0);
     render(<CodeGet />);
     expect(openPhoneStore).not.toHaveBeenCalled();
-    expect(screen.getByRole('heading', {level: 1})).toHaveTextContent('Get SpecWithCode on your phone');
+    expect(screen.getByRole('heading', {level: 1})).toHaveTextContent('Get Persi on your phone');
     // Nothing is opening, so nothing is announced.
     expect(screen.queryByRole('status')).toBeNull();
     expect(screen.getByText(/Open this page on your iPhone or Android phone/)).toBeInTheDocument();
     expect(screen.getByRole('link', {name: /App Store/})).toHaveAttribute('href', SPECWITHCODE_MOBILE.ios.url);
     expect(screen.getByRole('link', {name: /Google Play/})).toHaveAttribute('href', SPECWITHCODE_MOBILE.android.url);
-    expect(screen.getByRole('link', {name: 'Download SpecWithCode for Mac, Windows and Linux'})).toHaveAttribute('href', '/code/download/');
+    expect(screen.getByRole('link', {name: 'Download Persi for Mac, Windows and Linux'})).toHaveAttribute('href', '/code/download/');
   });
 
   it('keeps both store cards on a phone, for when the store does not open', () => {

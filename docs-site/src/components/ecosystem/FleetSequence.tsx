@@ -79,6 +79,6 @@ export default function FleetSequence() {
       </div>
     </figure>
 
-    <p className={styles.caption} id="fleet-caption">A diagram of the flow, not a capture; machine, task and provider names are examples. Threads run on the coordinator’s machine unless the project or the coordinator names another machine you allowed. Checked against SpecWithCode 1.0.44, 18 October 2026.</p>
+    <p className={styles.caption} id="fleet-caption">A diagram of the flow, not a capture; machine, task and provider names are examples. Threads run on the coordinator’s machine unless the project or the coordinator names another machine you allowed. Checked against Persi 1.0.44, 18 October 2026.</p>
   </section>;
 }

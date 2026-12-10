@@ -5,7 +5,7 @@ import {compareVersions} from '../specwithcodeReleasePick.mjs';
 const REPO = 'https://github.com/anton-abyzov/specwithcode';
 const ALL = [desktop.exe, desktop.exeArm64, desktop.appImage, desktop.appImageArm64, desktop.deb, desktop.debArm64];
 
-describe('SpecWithCode download constant', () => {
+describe('Persi download constant', () => {
   it('links the Mac installer and its checksums through the version-free latest link', () => {
     expect(release.version).toMatch(/^\d+\.\d+\.\d+$/);
     // No version in these two: a page built or opened before a release still serves that release.

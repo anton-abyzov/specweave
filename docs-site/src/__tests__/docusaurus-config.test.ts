@@ -51,7 +51,7 @@ describe('docusaurus.config.ts (AC-US7-03)', () => {
     expect(configContent).not.toMatch(/onBrokenLinks:\s*['"]warn['"]/);
   });
 
-  it('ships the eight SpecWithCode app languages with a locale switcher', () => {
+  it('ships the eight Persi app languages with a locale switcher', () => {
     expect(config.i18n.defaultLocale).toBe('en');
     expect(config.i18n.locales).toEqual(['en', 'de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN']);
     for (const locale of config.i18n.locales) {

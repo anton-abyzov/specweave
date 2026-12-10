@@ -1,13 +1,13 @@
 ---
 title: Terms of Service
-description: The terms for using SpecWeave, SpecWithCode and spec-weave.com.
+description: The terms for using SpecWeave, Persi and spec-weave.com.
 ---
 
 # Terms of Service
 
 Effective 6 December 2026.
 
-These terms cover the SpecWeave command-line tool, the SpecWithCode desktop app and service, the SpecWithCode iPhone and Android apps, the SpecWithCode Browser extension, the optional SpecWithCode Connect service, and this website, spec-weave.com (together, "the services"). They are made by Anton Abyzov ("we"). By using the services you agree to these terms. If you do not agree, do not use them.
+These terms cover the SpecWeave command-line tool, the Persi desktop app and service, the Persi iPhone and Android apps, the Persi Browser extension, the optional Persi Connect service, and this website, spec-weave.com (together, "the services"). They are made by Anton Abyzov ("we"). By using the services you agree to these terms. If you do not agree, do not use them.
 
 ## Using the services
 
@@ -17,25 +17,25 @@ Do not use the services to break the law, to infringe anyone's rights, to gain a
 
 ## Your content and your accounts
 
-Your projects, prompts, files and conversations stay yours. SpecWeave and SpecWithCode run on machines you own, and we do not receive that content, as described in the [Privacy Policy](/privacy/).
+Your projects, prompts, files and conversations stay yours. SpecWeave and Persi run on machines you own, and we do not receive that content, as described in the [Privacy Policy](/privacy/).
 
 When you use a coding agent or AI provider, or connect an account such as Google, you do so under your own agreement with that provider. Their terms and limits apply to that use, and you are responsible for following them and for any charges they make.
 
-Keep your devices, pairing links and sign-in credentials safe. Anyone who can use them can act as you in SpecWithCode.
+Keep your devices, pairing links and sign-in credentials safe. Anyone who can use them can act as you in Persi.
 
 ## Google account access
 
-Connecting a Google account is optional. SpecWithCode uses Google data only to carry out tasks you give agents in projects where you turned that service on, and sends email only after you click **Send** on that exact message. How Google data is used, stored and removed is described in the [Privacy Policy](/privacy/#google-account-data). You can disconnect at any time in Settings > Google account or at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+Connecting a Google account is optional. Persi uses Google data only to carry out tasks you give agents in projects where you turned that service on, and sends email only after you click **Send** on that exact message. How Google data is used, stored and removed is described in the [Privacy Policy](/privacy/#google-account-data). You can disconnect at any time in Settings > Google account or at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
-## SpecWithCode Connect and paid plans
+## Persi Connect and paid plans
 
-SpecWithCode Connect is an optional hosted service that helps your devices find and open your own computers. Paid plans and their prices are listed on the [pricing page](/pricing/). A paid plan renews for the period you chose until you cancel; cancelling stops the next renewal, and you keep what you paid for until the end of the current period. We may change prices for future periods and will tell you before a change applies to you. To close your Connect account, see [how to delete your account](/delete-account).
+Persi Connect is an optional hosted service that helps your devices find and open your own computers. Paid plans and their prices are listed on the [pricing page](/pricing/). A paid plan renews for the period you chose until you cancel; cancelling stops the next renewal, and you keep what you paid for until the end of the current period. We may change prices for future periods and will tell you before a change applies to you. To close your Connect account, see [how to delete your account](/delete-account).
 
-We may suspend or end access to SpecWithCode Connect for an account that breaks these terms or puts the service or other people at risk.
+We may suspend or end access to Persi Connect for an account that breaks these terms or puts the service or other people at risk.
 
 ## Changes and availability
 
-We improve the services often, and features may change or be removed. We do our best to keep SpecWithCode Connect available, but we do not promise it will always be available or free of errors.
+We improve the services often, and features may change or be removed. We do our best to keep Persi Connect available, but we do not promise it will always be available or free of errors.
 
 ## No warranty
 

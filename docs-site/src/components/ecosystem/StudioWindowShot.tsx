@@ -4,7 +4,7 @@ import Translate, { translate } from '@docusaurus/Translate';
 import s from './StudioWindowShot.module.css';
 
 /**
- * The whole SpecWithCode window from a real run (SpecWithCode 1.0.103, 27 October 2026):
+ * The whole Persi window from a real run (Persi 1.0.103, 27 October 2026):
  * project sidebar, coordinator chat and the Threads pane with two workers running.
  * Light and dark captures were taken a second apart and follow the site theme.
  * Provenance: static/img/studio/coordinator-capture-source.md.
@@ -18,15 +18,15 @@ export const STUDIO_WINDOW = {
   get alt(): string {
     return translate({
       id: 'studioWindow.alt',
-      message: 'The whole SpecWithCode window: the trip-budget project in the sidebar, the Claude Code coordinator reporting that both changes are done and all 23 tests pass, and the Threads pane with a Claude Code worker and a Codex worker running and seven finished threads',
-      description: 'Alt text of the full SpecWithCode app screenshot. Keep product names and "trip-budget" in English',
+      message: 'The whole Persi window: the trip-budget project in the sidebar, the Claude Code coordinator reporting that both changes are done and all 23 tests pass, and the Threads pane with a Claude Code worker and a Codex worker running and seven finished threads',
+      description: 'Alt text of the full Persi app screenshot. Keep product names and "trip-budget" in English',
     });
   },
   get caption(): string {
     return translate({
       id: 'studioWindow.caption',
-      message: 'A Claude Code coordinator reports back while a Claude Code worker and a Codex worker run in the Threads pane. SpecWithCode 1.0.103, 27 October 2026.',
-      description: 'Caption of the full SpecWithCode app screenshot. Keep product names and the version in English',
+      message: 'A Claude Code coordinator reports back while a Claude Code worker and a Codex worker run in the Threads pane. Persi 1.0.103, 27 October 2026.',
+      description: 'Caption of the full Persi app screenshot. Keep product names and the version in English',
     });
   },
 };

@@ -18,7 +18,7 @@ import {
 } from './specwithcodeReleasePick.mjs';
 
 /**
- * The SpecWithCode downloads a page shows, kept on the newest release while
+ * The Persi downloads a page shows, kept on the newest release while
  * the page is open.
  *
  * The site is static, so what a build wrote is as old as that build: a tab

@@ -1,11 +1,11 @@
 {
   "code.meta.title": {
-    "message": "Claude Code y Codex en tus propios equipos, sin quedarte parado por un límite: SpecWithCode (Spec with Code)",
-    "description": "Page title of the SpecWithCode landing page. Keep product names in English"
+    "message": "Claude Code y Codex en tus propios equipos, sin quedarte parado por un límite: Persi",
+    "description": "Page title of the Persi landing page. Keep product names in English"
   },
   "code.meta.description": {
-    "message": "SpecWithCode (Spec with Code): Claude Code y Codex en un solo chat en cada máquina. Al llegar a un límite, el siguiente agente continúa. Gratis. macOS, Windows, Linux.",
-    "description": "Meta description of the SpecWithCode landing page. Keep product names in English"
+    "message": "Persi: Claude Code y Codex en un solo chat en cada máquina. Al llegar a un límite, el siguiente agente continúa. Gratis. macOS, Windows, Linux.",
+    "description": "Meta description of the Persi landing page. Keep product names in English"
   },
   "code.downloads.mac.note": {
     "message": "Apple silicon, macOS 13+",
@@ -20,15 +20,15 @@
     "description": "Package note under the Linux download button. Keep product names in English"
   },
   "code.downloads.unsupported.intelMac": {
-    "message": "Este Mac tiene un chip Intel. SpecWithCode para Mac requiere Apple silicon; usa una máquina con Windows o Linux.",
+    "message": "Este Mac tiene un chip Intel. Persi para Mac requiere Apple silicon; usa una máquina con Windows o Linux.",
     "description": "Shown when the visitor uses an Intel Mac. Keep product names in English"
   },
   "code.downloads.unsupported.mobile": {
-    "message": "SpecWithCode funciona en un Mac, un PC con Windows o una máquina Linux. Abre esta página allí para descargarlo.",
+    "message": "Persi funciona en un Mac, un PC con Windows o una máquina Linux. Abre esta página allí para descargarlo.",
     "description": "Shown when the visitor is on a phone or tablet. Keep product names in English"
   },
   "code.downloads.list.ariaLabel": {
-    "message": "Descargar SpecWithCode",
+    "message": "Descargar Persi",
     "description": "Accessible label of the list of download buttons. Keep product names in English"
   },
   "code.downloads.button": {
@@ -60,7 +60,7 @@
     "description": "Link to the download section with every build"
   },
   "code.hero.chrome.title": {
-    "message": "Añadir SpecWithCode Browser a Chrome",
+    "message": "Añadir Persi Browser a Chrome",
     "description": "Title of the Chrome extension card under the hero download button; a link to the Chrome Web Store. Keep product names in English"
   },
   "code.hero.chrome.body": {
@@ -84,7 +84,7 @@
     "description": "Card title in the \"more\" section"
   },
   "code.more.builtWithItself.body": {
-    "message": "Del 9 de octubre al 6 de diciembre de 2026, SpecWithCode se planificó en 632 specs y recibió 2635 pull requests integradas, al menos 1033 de ellas desde sus propios hilos worker. Échale un vistazo al {link}.",
+    "message": "Del 9 de octubre al 6 de diciembre de 2026, Persi se planificó en 632 specs y recibió 2635 pull requests integradas, al menos 1033 de ellas desde sus propios hilos worker. Échale un vistazo al {link}.",
     "description": "Card text in the 'more' section; {link} is a link labelled 'source code'. Keep product names in English"
   },
   "code.more.builtWithItself.sourceLink": {
@@ -96,11 +96,11 @@
     "description": "Card link to the public folder of SpecWeave increments (specs) on GitHub"
   },
   "code.faq.free.q": {
-    "message": "¿SpecWithCode es realmente gratis?",
+    "message": "¿Persi es realmente gratis?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.free.a": {
-    "message": "Sí. SpecWithCode es gratis, de código abierto (MIT), en Mac, Windows y Linux. Nunca revende tokens ni añade recargos: inicias sesión con tus propias cuentas. Codex funciona con una cuenta gratuita de ChatGPT dentro de los límites de uso de ese plan. DeepSeek usa tu propia clave de API de DeepSeek, y DeepSeek te factura ese uso directamente.",
+    "message": "Sí. Persi es gratis, de código abierto (MIT), en Mac, Windows y Linux. Nunca revende tokens ni añade recargos: inicias sesión con tus propias cuentas. Codex funciona con una cuenta gratuita de ChatGPT dentro de los límites de uso de ese plan. DeepSeek usa tu propia clave de API de DeepSeek, y DeepSeek te factura ese uso directamente.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.limit.q": {
@@ -108,7 +108,7 @@
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.limit.a": {
-    "message": "El chat continúa con el siguiente agente que hayas configurado, como Codex con una cuenta gratuita de ChatGPT o DeepSeek, en el mismo hilo y con su historial. En nuestras pruebas del 4 de noviembre de 2026, con el límite de Claude provocado mediante un cambio de prueba, Codex (SpecWithCode 1.0.191) y DeepSeek recordaron cada uno una palabra clave dada a Claude antes del cambio. Para cada proyecto eliges si SpecWithCode cambia automáticamente, te ofrece el cambio o espera a que se restablezca el límite.",
+    "message": "El chat continúa con el siguiente agente que hayas configurado, como Codex con una cuenta gratuita de ChatGPT o DeepSeek, en el mismo hilo y con su historial. En nuestras pruebas del 4 de noviembre de 2026, con el límite de Claude provocado mediante un cambio de prueba, Codex (Persi 1.0.191) y DeepSeek recordaron cada uno una palabra clave dada a Claude antes del cambio. Para cada proyecto eliges si Persi cambia automáticamente, te ofrece el cambio o espera a que se restablezca el límite.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.paid.q": {
@@ -136,27 +136,27 @@
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.brand.q": {
-    "message": "¿Spec with Code es lo mismo que SpecWithCode?",
+    "message": "¿Persi es lo mismo que SpecWithCode?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.brand.a": {
-    "message": "Sí. SpecWithCode se escribe en una sola palabra y se pronuncia Spec with Code. Es una interfaz gratuita para los agentes de programación que ya usas. SpecWeave es la CLI independiente que guarda las especificaciones, la evidencia de las tareas y los traspasos en git.",
+    "message": "Sí. Persi se llamaba SpecWithCode hasta diciembre de 2026. Es una interfaz gratuita para los agentes de programación que ya usas. SpecWeave es la CLI independiente que guarda las especificaciones, la evidencia de las tareas y los traspasos en git.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.harness.q": {
-    "message": "¿SpecWithCode es un harness de agentes de programación?",
+    "message": "¿Persi es un harness de agentes de programación?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.harness.a": {
-    "message": "No. Un harness es el bucle del agente, las herramientas, los permisos y el inicio de sesión que un fabricante construye alrededor de su modelo, y Claude Code, Codex y GitHub Copilot CLI son harnesses. SpecWithCode es una interfaz sobre esos harnesses nativos: cada uno sigue ejecutando su propio agente, y la app añade encima proyectos, hilos de trabajo, límites de uso, máquinas y traspasos de contexto.",
+    "message": "No. Un harness es el bucle del agente, las herramientas, los permisos y el inicio de sesión que un fabricante construye alrededor de su modelo, y Claude Code, Codex y GitHub Copilot CLI son harnesses. Persi es una interfaz sobre esos harnesses nativos: cada uno sigue ejecutando su propio agente, y la app añade encima proyectos, hilos de trabajo, límites de uso, máquinas y traspasos de contexto.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.meta.ogImageAlt": {
-    "message": "SpecWithCode: una interfaz para tus agentes de programación en macOS, Windows y Linux. Gratis, de código abierto (MIT).",
+    "message": "Persi: una interfaz para tus agentes de programación en macOS, Windows y Linux. Gratis, de código abierto (MIT).",
     "description": "Alt text of the social preview image. Keep product names in English"
   },
   "code.meta.twitterImageAlt": {
-    "message": "SpecWithCode: una interfaz para tus agentes de programación. macOS, Windows y Linux.",
+    "message": "Persi: una interfaz para tus agentes de programación. macOS, Windows y Linux.",
     "description": "Alt text of the X/Twitter preview image. Keep product names in English"
   },
   "code.hero.badge": {
@@ -180,7 +180,7 @@
     "description": "First part of the figures section heading"
   },
   "code.stats.title.emphasis": {
-    "message": "SpecWithCode no te cobra nada.",
+    "message": "Persi no te cobra nada.",
     "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
   "code.stats.agents.label": {
@@ -192,11 +192,11 @@
     "description": "Link under the agents stat to the list of supported harnesses. Keep product names in English"
   },
   "code.stats.price.label": {
-    "message": "por SpecWithCode, gratis y de código abierto",
+    "message": "por Persi, gratis y de código abierto",
     "description": "Stat label after $0. Keep product names in English"
   },
   "code.stats.price.note": {
-    "message": "Tus planes y claves de API te facturan directamente. SpecWithCode no revende tokens.",
+    "message": "Tus planes y claves de API te facturan directamente. Persi no revende tokens.",
     "description": "Small note under the $0 stat. Keep product names in English"
   },
   "code.stats.price.source": {
@@ -204,7 +204,7 @@
     "description": "Link under the $0 stat to the license file"
   },
   "code.stats.threshold.label": {
-    "message": "donde SpecWithCode hace el traspaso por defecto, antes de que el límite te detenga",
+    "message": "donde Persi hace el traspaso por defecto, antes de que el límite te detenga",
     "description": "Stat label after 99%. Keep product names in English"
   },
   "code.stats.threshold.note": {
@@ -232,11 +232,11 @@
     "description": "Intro of the setup steps section"
   },
   "code.start.step1.title": {
-    "message": "Instala SpecWithCode",
+    "message": "Instala Persi",
     "description": "Setup step 1 title. Keep product names in English"
   },
   "code.start.step1.body": {
-    "message": "Descárgalo para tu Mac, PC con Windows o máquina Linux y ábrelo. No necesitas cuenta de SpecWithCode.",
+    "message": "Descárgalo para tu Mac, PC con Windows o máquina Linux y ábrelo. No necesitas cuenta de Persi.",
     "description": "Setup step 1 text. Keep product names in English"
   },
   "code.start.step1.link": {
@@ -260,7 +260,7 @@
     "description": "Setup step 3 text; Settings › Providers is a menu path in the app. Keep product names in English"
   },
   "code.start.step3.fine": {
-    "message": "DeepSeek te factura su uso de API directamente. SpecWithCode no añade nada encima.",
+    "message": "DeepSeek te factura su uso de API directamente. Persi no añade nada encima.",
     "description": "Fine print under setup step 3. Keep product names in English"
   },
   "code.start.note": {
@@ -272,7 +272,7 @@
     "description": "Bold question opening the note under the setup steps. Keep product names in English"
   },
   "code.downloads.title": {
-    "message": "Consigue SpecWithCode",
+    "message": "Consigue Persi",
     "description": "Heading of the download section. Keep product names in English"
   },
   "code.downloads.version.same": {
@@ -312,7 +312,7 @@
     "description": "Link text that ends the closing paragraph, as in keep the spec with the code"
   },
   "code.final.download": {
-    "message": "Descargar SpecWithCode",
+    "message": "Descargar Persi",
     "description": "Closing call-to-action button. Keep product names in English"
   },
   "code.final.source": {
@@ -369,7 +369,7 @@
   },
   "home.builtWith.specwithcode": {
     "message": "La propia app, planificada en 632 incrementos de SpecWeave, con 2635 pull requests integradas del 9 de octubre al 6 de diciembre de 2026.",
-    "description": "Description of SpecWithCode in the Built with SpecWeave list. Keep product names in English"
+    "description": "Description of Persi in the Built with SpecWeave list. Keep product names in English"
   },
   "home.builtWith.easychamp": {
     "message": "Herramientas para ligas y clubes, construidas en hilos de Claude Code, dos suscripciones y Codex.",
@@ -396,7 +396,7 @@
     "description": "Video length in seconds"
   },
   "home.download.ariaLabel": {
-    "message": "Descargar SpecWithCode {version} para macOS, Apple silicon, {size}",
+    "message": "Descargar Persi {version} para macOS, Apple silicon, {size}",
     "description": "Accessible label of the Download for Mac button; {version} is the app version, {size} the file size. Keep product names in English"
   },
   "home.download.button": {
@@ -420,7 +420,7 @@
     "description": "Heading of the product family section"
   },
   "home.family.lead": {
-    "message": "SpecWeave guarda el plan y la evidencia en tu repositorio. SpecWithCode ejecuta agentes sobre ese registro en tus máquinas. Verified Skill da a esos agentes skills que puedes comprobar antes.",
+    "message": "SpecWeave guarda el plan y la evidencia en tu repositorio. Persi ejecuta agentes sobre ese registro en tus máquinas. Verified Skill da a esos agentes skills que puedes comprobar antes.",
     "description": "Lead of the product family section. Keep product names in English"
   },
   "home.guides.ariaLabel": {
@@ -508,8 +508,8 @@
     "description": "Heading of the desktop app section"
   },
   "home.app.lead": {
-    "message": "SpecWithCode ejecuta estos incrementos como hilos en tus propias máquinas y suscripciones, con un coordinador por proyecto y workers en cualquier proveedor en el que hayas iniciado sesión.",
-    "description": "Lead of the desktop app section. Keep SpecWithCode in English"
+    "message": "Persi ejecuta estos incrementos como hilos en tus propias máquinas y suscripciones, con un coordinador por proyecto y workers en cualquier proveedor en el que hayas iniciado sesión.",
+    "description": "Lead of the desktop app section. Keep Persi in English"
   },
   "home.app.usage.window": {
     "message": "Uso y límites",
@@ -520,12 +520,12 @@
     "description": "Accessible label of the screenshot link"
   },
   "home.app.usage.alt": {
-    "message": "Pantalla de uso y límites de SpecWithCode: Codex semanal, queda 10 %; sesión de Claude 2 %, semanal 54 % y semanal Fable 84 %, cada uno con su hora de restablecimiento",
+    "message": "Pantalla de uso y límites de Persi: Codex semanal, queda 10 %; sesión de Claude 2 %, semanal 54 % y semanal Fable 84 %, cada uno con su hora de restablecimiento",
     "description": "Alt text of the usage screenshot. Keep product and model names in English"
   },
   "home.app.usage.caption": {
-    "message": "Las ventanas de sesión y semanales de cada cuenta con sesión iniciada, en una sola pantalla. De la grabación de SpecWithCode del 10 de octubre de 2026.",
-    "description": "Caption of the usage screenshot. Keep SpecWithCode in English"
+    "message": "Las ventanas de sesión y semanales de cada cuenta con sesión iniciada, en una sola pantalla. De la grabación de Persi del 10 de octubre de 2026.",
+    "description": "Caption of the usage screenshot. Keep Persi in English"
   },
   "studioWindow.viewFullSize": {
     "message": "Ver a tamaño completo",
@@ -536,7 +536,7 @@
     "description": "Window title bar label. Keep Codex in English"
   },
   "home.app.approval.caption": {
-    "message": "Un worker de Codex pregunta antes de ejecutar un comando, con la aprobación propia del proveedor. Recorte de la grabación de SpecWithCode del 15 de octubre de 2026.",
+    "message": "Un worker de Codex pregunta antes de ejecutar un comando, con la aprobación propia del proveedor. Recorte de la grabación de Persi del 15 de octubre de 2026.",
     "description": "Caption of the approval screenshot. Keep product names in English"
   },
   "home.app.machines.title": {
@@ -544,7 +544,7 @@
     "description": "Heading of the machines list"
   },
   "home.app.machines.add": {
-    "message": "Añade un Mac mini o una máquina Linux mediante SpecWithCode Connect: vincula Connect en ella con tu cuenta, elige Invite this machine en sus Settings o ejecuta {command} allí, y pega la línea en Add a machine, en Settings, Connections de tu Mac principal.",
+    "message": "Añade un Mac mini o una máquina Linux mediante Persi Connect: vincula Connect en ella con tu cuenta, elige Invite this machine en sus Settings o ejecuta {command} allí, y pega la línea en Add a machine, en Settings, Connections de tu Mac principal.",
     "description": "How to add a machine; {command} is a shell command, keep it. 'Invite this machine', 'Add a machine' and 'Settings, Connections' are app UI labels. Keep product names in English"
   },
   "home.app.boundary.title": {
@@ -556,8 +556,8 @@
     "description": "Body of the one-machine-per-subscription note. Keep product names in English"
   },
   "home.app.link": {
-    "message": "Descubre todo lo que hace SpecWithCode",
-    "description": "Link to the SpecWithCode page. Keep SpecWithCode in English"
+    "message": "Descubre todo lo que hace Persi",
+    "description": "Link to the Persi page. Keep Persi in English"
   },
   "home.tutorials.title": {
     "message": "Apréndelo en pocos minutos",
@@ -592,12 +592,12 @@
     "description": "Button linking to the pricing page"
   },
   "home.pricing.fact.app": {
-    "message": "App SpecWithCode",
-    "description": "Pricing fact term. Keep SpecWithCode in English"
+    "message": "App Persi",
+    "description": "Pricing fact term. Keep Persi in English"
   },
   "home.pricing.fact.app.value": {
     "message": "Gratis",
-    "description": "Price of the SpecWithCode app"
+    "description": "Price of the Persi app"
   },
   "home.pricing.fact.cli": {
     "message": "CLI de SpecWeave",
@@ -860,7 +860,7 @@
     "description": "Text after the $0 price of the Free plan"
   },
   "pricing.plan.free.who": {
-    "message": "La app SpecWithCode y la CLI de SpecWeave. La app no necesita cuenta con nosotros.",
+    "message": "La app Persi y la CLI de SpecWeave. La app no necesita cuenta con nosotros.",
     "description": "Free plan summary. Keep product names in English"
   },
   "pricing.plan.free.feature.workspace": {
@@ -944,7 +944,7 @@
     "description": "Pro plan feature"
   },
   "pricing.plan.pro.feature.billing": {
-    "message": "Facturación en tu cuenta de SpecWithCode",
+    "message": "Facturación en tu cuenta de Persi",
     "description": "Pro plan feature. Keep product names in English"
   },
   "pricing.plan.pro.cta": {
@@ -1044,7 +1044,7 @@
     "description": "Pricing FAQ question"
   },
   "pricing.faq.founder.a": {
-    "message": "Inicia sesión en Connect desde SpecWithCode y vincula una máquina. Las primeras 300 cuentas que lo hagan reciben un número de fundador y 10 máquinas, concedidos al vincular. El puesto queda con tu cuenta y no caduca; que Pro abra más adelante no te lo quita.",
+    "message": "Inicia sesión en Connect desde Persi y vincula una máquina. Las primeras 300 cuentas que lo hagan reciben un número de fundador y 10 máquinas, concedidos al vincular. El puesto queda con tu cuenta y no caduca; que Pro abra más adelante no te lo quita.",
     "description": "Pricing FAQ answer. Keep product names in English"
   },
   "pricing.faq.teams.q": {
@@ -1076,7 +1076,7 @@
     "description": "Link text to the auto-handoff guide"
   },
   "pricing.faq.ready.q": {
-    "message": "¿SpecWithCode está listo?",
+    "message": "¿Persi está listo?",
     "description": "Pricing FAQ question. Keep product names in English"
   },
   "pricing.faq.ready.a": {
@@ -1088,7 +1088,7 @@
     "description": "Pricing FAQ question"
   },
   "pricing.faq.pay.a": {
-    "message": "Hoy solo el piloto es de pago, con factura una vez que eliges la fecha de inicio. Los contratos de equipo se facturan anualmente. Pro se cobrará con tarjeta en tu cuenta de SpecWithCode cuando abra; a nadie en la lista de espera se le cobra antes.",
+    "message": "Hoy solo el piloto es de pago, con factura una vez que eliges la fecha de inicio. Los contratos de equipo se facturan anualmente. Pro se cobrará con tarjeta en tu cuenta de Persi cuando abra; a nadie en la lista de espera se le cobra antes.",
     "description": "Pricing FAQ answer. Keep product names in English"
   },
   "pricing.why.art.picksUp": {
@@ -1164,7 +1164,7 @@
     "description": "Pricing page title"
   },
   "pricing.meta.description": {
-    "message": "SpecWithCode y la CLI de SpecWeave son gratis para cualquier desarrollador y equipo, sin recargo sobre tus suscripciones de IA. Las primeras 300 cuentas de Connect reciben 10 máquinas gratis. Pro añade máquinas ilimitadas y skills privadas; los equipos pueden contratar configuración y soporte.",
+    "message": "Persi y la CLI de SpecWeave son gratis para cualquier desarrollador y equipo, sin recargo sobre tus suscripciones de IA. Las primeras 300 cuentas de Connect reciben 10 máquinas gratis. Pro añade máquinas ilimitadas y skills privadas; los equipos pueden contratar configuración y soporte.",
     "description": "Pricing page meta description. Keep product names in English"
   },
   "pricing.hero.chip": {
@@ -1180,11 +1180,11 @@
     "description": "Pricing hero headline"
   },
   "pricing.hero.sub": {
-    "message": "SpecWithCode ejecuta Claude Code, Codex, Cursor y más en paralelo, y pasa la tarea al siguiente cuando llega un límite de uso. Conservas tus propias suscripciones.",
+    "message": "Persi ejecuta Claude Code, Codex, Cursor y más en paralelo, y pasa la tarea al siguiente cuando llega un límite de uso. Conservas tus propias suscripciones.",
     "description": "Pricing hero subheading. Keep product names in English"
   },
   "pricing.hero.cta.download": {
-    "message": "Descargar SpecWithCode",
+    "message": "Descargar Persi",
     "description": "Hero download button. Keep product names in English"
   },
   "pricing.hero.cta.plans": {
@@ -1196,11 +1196,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "El panel de hilos de SpecWithCode: un hilo de Claude Code y un hilo de Codex trabajando en paralelo",
+    "message": "El panel de hilos de Persi: un hilo de Claude Code y un hilo de Codex trabajando en paralelo",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "Captura real · ventana de la app SpecWithCode, 27 de octubre de 2026",
+    "message": "Captura real · ventana de la app Persi, 27 de octubre de 2026",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -1248,7 +1248,7 @@
     "description": "Final call-to-action heading"
   },
   "pricing.final.cta.download": {
-    "message": "Descargar SpecWithCode",
+    "message": "Descargar Persi",
     "description": "Final download button. Keep product names in English"
   },
   "pricing.final.cta.team": {
@@ -1660,12 +1660,12 @@
     "description": "Section lead; {cmd} is a command. Keep product names in English"
   },
   "product.limits.capture.alt": {
-    "message": "Panel de uso de SpecWithCode: Codex semanal, queda 10 %; sesión de Claude, queda 2 %, semanal 54 % y semanal Fable 84 %, cada uno con su hora de restablecimiento",
+    "message": "Panel de uso de Persi: Codex semanal, queda 10 %; sesión de Claude, queda 2 %, semanal 54 % y semanal Fable 84 %, cada uno con su hora de restablecimiento",
     "description": "Alt text of the usage panel screenshot; keep product names in English"
   },
   "product.limits.capture.label": {
-    "message": "Captura real · panel de uso de SpecWithCode, las ventanas que vigila un hook",
-    "description": "Label under the usage panel screenshot; keep SpecWithCode in English"
+    "message": "Captura real · panel de uso de Persi, las ventanas que vigila un hook",
+    "description": "Label under the usage panel screenshot; keep Persi in English"
   },
   "product.limits.modesAria": {
     "message": "Modos en el umbral",
@@ -1697,7 +1697,7 @@
   },
   "product.limits.note": {
     "message": "¿Ejecutas agentes en {link}? Usa una máquina por suscripción de proveedor: mantén cada máquina con sesión iniciada en una sola cuenta por proveedor de forma permanente, y añade una máquina cuando necesites más capacidad en lugar de cambiar de suscripción a mano.",
-    "description": "Note; {link} is a link labelled SpecWithCode"
+    "description": "Note; {link} is a link labelled Persi"
   },
   "product.limits.guideLink": {
     "message": "Guía del traspaso automático",
@@ -1756,12 +1756,12 @@
     "description": "Section heading"
   },
   "product.specwithcode.body": {
-    "message": "Un hilo worker de SpecWithCode trabaja en una rama y abre una pull request, que es justo la forma de un incremento. Su lista de comprobación es la lista de tareas del incremento, y sus escrituras en el ledger son los comandos de esta página. Los hilos se dejan notas en el ledger en lugar de editar los archivos de los demás.",
-    "description": "Section body; keep SpecWithCode in English"
+    "message": "Un hilo worker de Persi trabaja en una rama y abre una pull request, que es justo la forma de un incremento. Su lista de comprobación es la lista de tareas del incremento, y sus escrituras en el ledger son los comandos de esta página. Los hilos se dejan notas en el ledger en lugar de editar los archivos de los demás.",
+    "description": "Section body; keep Persi in English"
   },
   "product.specwithcode.link": {
-    "message": "Conoce SpecWithCode",
-    "description": "Link to the SpecWithCode page; keep SpecWithCode in English"
+    "message": "Conoce Persi",
+    "description": "Link to the Persi page; keep Persi in English"
   },
   "product.final.heading": {
     "message": "Escribe qué significa «hecho» y cambia de herramienta con libertad",
@@ -1812,11 +1812,11 @@
     "description": "Guide meta for older recordings; {date} is the date it was added"
   },
   "tutorials.meta.title": {
-    "message": "Tutoriales: guías de la CLI de SpecWeave y de SpecWithCode",
+    "message": "Tutoriales: guías de la CLI de SpecWeave y de Persi",
     "description": "Page title of /tutorials; keep product names in English"
   },
   "tutorials.meta.description": {
-    "message": "Guías breves con grabaciones reales de la CLI de SpecWeave y de SpecWithCode: planifica y traspasa trabajo, ejecuta un proyecto con un coordinador y workers, mantén la memoria, verifica y programa tareas. Cada guía tiene pasos, capítulos, subtítulos y transcripción.",
+    "message": "Guías breves con grabaciones reales de la CLI de SpecWeave y de Persi: planifica y traspasa trabajo, ejecuta un proyecto con un coordinador y workers, mantén la memoria, verifica y programa tareas. Cada guía tiene pasos, capítulos, subtítulos y transcripción.",
     "description": "Meta description of /tutorials; keep product names in English"
   },
   "tutorials.hero.title": {
@@ -1824,7 +1824,7 @@
     "description": "Hero headline of /tutorials"
   },
   "tutorials.hero.lead": {
-    "message": "Guías breves basadas en grabaciones reales de la CLI de SpecWeave y de SpecWithCode. Cada una indica el resultado, muestra el vídeo con capítulos, enumera los pasos e incluye la transcripción.",
+    "message": "Guías breves basadas en grabaciones reales de la CLI de SpecWeave y de Persi. Cada una indica el resultado, muestra el vídeo con capítulos, enumera los pasos e incluye la transcripción.",
     "description": "Hero lead paragraph; keep product names in English"
   },
   "tutorials.hero.stats.guides": {
@@ -1972,7 +1972,7 @@
     "description": "Short provider list: {names} is a comma-separated list of coding agent product names (keep in English), {count} is how many more providers there are"
   },
   "builtWithItself.stat.specs": {
-    "message": "incrementos de SpecWithCode, cada uno con spec.md, criterios de aceptación numerados y un registro de tareas; 473 completados",
+    "message": "incrementos de Persi, cada uno con spec.md, criterios de aceptación numerados y un registro de tareas; 473 completados",
     "description": "Label under the number 632. Keep product names and spec.md in English"
   },
   "builtWithItself.stat.prs": {
@@ -2008,15 +2008,15 @@
     "description": "Title of a real merged pull request"
   },
   "builtWithItself.kicker": {
-    "message": "SpecWithCode · gratis, acceso anticipado",
+    "message": "Persi · gratis, acceso anticipado",
     "description": "Small label above the heading. Keep product names in English"
   },
   "builtWithItself.title": {
-    "message": "SpecWithCode está construido con SpecWithCode",
+    "message": "Persi está construido con Persi",
     "description": "Section heading. Keep product names in English"
   },
   "builtWithItself.lead": {
-    "message": "Construimos la app dentro de la app. Un coordinador mantiene el resumen de cada proyecto, hilos worker en Claude Code, Codex y otros agentes escriben los cambios y abren las pull requests, y el trabajo se reparte entre un Mac y un worker Linux unidos mediante SpecWithCode Connect.",
+    "message": "Construimos la app dentro de la app. Un coordinador mantiene el resumen de cada proyecto, hilos worker en Claude Code, Codex y otros agentes escriben los cambios y abren las pull requests, y el trabajo se reparte entre un Mac y un worker Linux unidos mediante Persi Connect.",
     "description": "Section lead paragraph. Keep product names in English"
   },
   "builtWithItself.statsSource": {
@@ -2036,7 +2036,7 @@
     "description": "Accessible label of the screenshot link; \"ministorm\" is a machine name, keep it"
   },
   "builtWithItself.shot.alt": {
-    "message": "Proyecto real de SpecWithCode: el coordinador en el Mac m4 inicia el hilo de prueba e2e de Ministorm en ministorm, una máquina Linux; el worker responde con la salida de uname Linux ministorm 7.0.0-38-generic x86_64 y Hello, ministorm, y guarda e2e-proof.txt",
+    "message": "Proyecto real de Persi: el coordinador en el Mac m4 inicia el hilo de prueba e2e de Ministorm en ministorm, una máquina Linux; el worker responde con la salida de uname Linux ministorm 7.0.0-38-generic x86_64 y Hello, ministorm, y guarda e2e-proof.txt",
     "description": "Alt text of the screenshot. Keep product names, machine names, command output and file names in English"
   },
   "builtWithItself.shot.caption": {
@@ -2068,8 +2068,8 @@
     "description": "Link text to the public GitHub source repository"
   },
   "builtWithItself.more": {
-    "message": "Descubre cómo SpecWithCode se construye a sí mismo",
-    "description": "Link to the SpecWithCode page section. Keep product names in English"
+    "message": "Descubre cómo Persi se construye a sí mismo",
+    "description": "Link to the Persi page section. Keep product names in English"
   },
   "code.flow.message.free.handoff": {
     "message": "Claude Code al {threshold} %. Codex, con tu cuenta gratuita de ChatGPT, continúa el hilo con su historial.",
@@ -2268,19 +2268,19 @@
     "description": "Caption under the hero diagram; {threshold} is the default handoff percentage"
   },
   "studioWindow.alt": {
-    "message": "Toda la ventana de SpecWithCode: el proyecto trip-budget en la barra lateral, el coordinador de Claude Code informando de que ambos cambios están hechos y los 23 tests pasan, y el panel Threads con un worker de Claude Code y uno de Codex en ejecución y siete hilos terminados",
-    "description": "Alt text of the full SpecWithCode app screenshot. Keep product names and \"trip-budget\" in English"
+    "message": "Toda la ventana de Persi: el proyecto trip-budget en la barra lateral, el coordinador de Claude Code informando de que ambos cambios están hechos y los 23 tests pasan, y el panel Threads con un worker de Claude Code y uno de Codex en ejecución y siete hilos terminados",
+    "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "Un coordinador de Claude Code informa mientras un worker de Claude Code y uno de Codex se ejecutan en el panel Threads. SpecWithCode 1.0.103, 27 de octubre de 2026.",
-    "description": "Caption of the full SpecWithCode app screenshot. Keep product names and the version in English"
+    "message": "Un coordinador de Claude Code informa mientras un worker de Claude Code y uno de Codex se ejecutan en el panel Threads. Persi 1.0.103, 27 de octubre de 2026.",
+    "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {
     "message": "Abrir la captura a tamaño completo",
     "description": "Accessible label of the link that opens the full-size app screenshot"
   },
   "home.family.app.crop.alt": {
-    "message": "Recorte del panel Threads de SpecWithCode: nada espera por ti, 2 en marcha: documentación README para --json y --people en Claude Code, y la opción --people de split.py en Codex",
+    "message": "Recorte del panel Threads de Persi: nada espera por ti, 2 en marcha: documentación README para --json y --people en Claude Code, y la opción --people de split.py en Codex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2332,7 +2332,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "Captura real · SpecWithCode 1.0.103, 27 oct 2026",
+    "message": "Captura real · Persi 1.0.103, 27 oct 2026",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -2345,15 +2345,15 @@
   },
   "home.family.app.chrome": {
     "message": "Los agentes también pueden abrir, leer, hacer clic y capturar páginas en tu propio perfil de Chrome, en un grupo de pestañas que puedes cerrar: {link}, vinculado en Settings, Chrome.",
-    "description": "App card extra line; {link} is a link to the Chrome extension labelled 'SpecWithCode Browser for Chrome'. 'Settings, Chrome' names the app's settings section. Keep product names in English"
+    "description": "App card extra line; {link} is a link to the Chrome extension labelled 'Persi Browser for Chrome'. 'Settings, Chrome' names the app's settings section. Keep product names in English"
   },
   "home.family.app.chrome.link": {
-    "message": "SpecWithCode Browser para Chrome",
+    "message": "Persi Browser para Chrome",
     "description": "Link text to the Chrome Web Store extension. Keep product names in English"
   },
   "home.family.app.link": {
-    "message": "Conoce SpecWithCode",
-    "description": "Link from the app card to the SpecWithCode page. Keep product names in English"
+    "message": "Conoce Persi",
+    "description": "Link from the app card to the Persi page. Keep product names in English"
   },
   "home.family.skill.illustration.ariaLabel": {
     "message": "Ilustración de los tres datos que muestra cada página de una skill",
@@ -2428,7 +2428,7 @@
     "description": "Chip on the announcement pill above the hero headline"
   },
   "home.hero.pill.text": {
-    "message": "SpecWithCode Browser: deja que Claude Code, Codex, GitHub Copilot o Grok usen tu propio Chrome",
+    "message": "Persi Browser: deja que Claude Code, Codex, GitHub Copilot o Grok usen tu propio Chrome",
     "description": "Announcement pill above the hero headline. Keep product names in English"
   },
   "home.hero.title": {
@@ -2436,8 +2436,8 @@
     "description": "Home page main headline"
   },
   "home.hero.lead": {
-    "message": "SpecWeave escribe el plan y cada tarea terminada en git, para que Claude Code, Codex o cualquier otro agente retome el mismo trabajo. {specwithcode} (se pronuncia «Spec with Code») es una interfaz sobre los harnesses nativos de esos agentes, en tus máquinas y con tus suscripciones.",
-    "description": "Hero lead paragraph; {specwithcode} is a link with the product name SpecWithCode. Keep product names in English"
+    "message": "SpecWeave escribe el plan y cada tarea terminada en git, para que Claude Code, Codex o cualquier otro agente retome el mismo trabajo. {specwithcode} es una interfaz sobre los harnesses nativos de esos agentes, en tus máquinas y con tus suscripciones.",
+    "description": "Hero lead paragraph; {specwithcode} is a link with the product name Persi. Keep product names in English"
   },
   "home.hero.getCli": {
     "message": "Obtener la CLI",
@@ -2445,10 +2445,10 @@
   },
   "home.hero.requirements": {
     "message": "Ambos gratis. La app funciona en Macs con Apple silicon y macOS 13 o posterior, en Windows 10 y 11, y en Linux: {link}.",
-    "description": "System requirements line; {link} is a link labelled 'download SpecWithCode'. Keep product and OS names in English"
+    "description": "System requirements line; {link} is a link labelled 'download Persi'. Keep product and OS names in English"
   },
   "home.hero.requirements.link": {
-    "message": "descarga SpecWithCode",
+    "message": "descarga Persi",
     "description": "Link text to the download page. Keep product names in English"
   },
   "home.hero.install.hint": {
@@ -2468,7 +2468,7 @@
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.caption": {
-    "message": "Capturas reales, recortadas. {windowCaption} Recortes flotantes: la misma ventana y grabaciones de SpecWithCode del 15 y el 10 de octubre de 2026. {fullSize}",
+    "message": "Capturas reales, recortadas. {windowCaption} Recortes flotantes: la misma ventana y grabaciones de Persi del 15 y el 10 de octubre de 2026. {fullSize}",
     "description": "Caption of the hero screenshots; {windowCaption} is the main screenshot's own caption, {fullSize} a 'View full size' link. Keep product names in English"
   },
   "home.planning.stat.prs": {
@@ -2540,7 +2540,7 @@
     "description": "{command} is the shell command specweave create-increment; keep it as is"
   },
   "home.planning.source": {
-    "message": "Pull requests integradas, registros de hilos de SpecWithCode y sesiones de Claude Code, del 6 de octubre al 3 de noviembre de 2026.",
+    "message": "Pull requests integradas, registros de hilos de Persi y sesiones de Claude Code, del 6 de octubre al 3 de noviembre de 2026.",
     "description": "Source note for the measurement. Keep product names in English"
   },
   "home.planning.source.link": {
@@ -2676,15 +2676,15 @@
     "description": "Screen-reader caption of the dashboard table; {id} is the increment id"
   },
   "motion.extension.aria": {
-    "message": "SpecWithCode Browser para Chrome",
+    "message": "Persi Browser para Chrome",
     "description": "Accessible label of the browser extension banner; keep product names in English"
   },
   "motion.extension.title": {
-    "message": "Novedad: SpecWithCode Browser para Chrome.",
+    "message": "Novedad: Persi Browser para Chrome.",
     "description": "Bold lead of the browser extension banner; keep product names in English"
   },
   "motion.extension.body": {
-    "message": "Deja que Claude Code, Codex, GitHub Copilot, Grok o cualquier agente de SpecWithCode abra, lea, haga clic y capture páginas en tu propio Chrome, dentro de un grupo de pestañas que puedes cerrar.",
+    "message": "Deja que Claude Code, Codex, GitHub Copilot, Grok o cualquier agente de Persi abra, lea, haga clic y capture páginas en tu propio Chrome, dentro de un grupo de pestañas que puedes cerrar.",
     "description": "Browser extension banner text; keep product names in English"
   },
   "motion.extension.cta": {
@@ -2696,11 +2696,11 @@
     "description": "Screen-reader hint after the Add to Chrome button; keep the leading space and Chrome Web Store in English"
   },
   "code.download.meta.title": {
-    "message": "Descargar SpecWithCode para Mac, Windows y Linux (gratis)",
+    "message": "Descargar Persi para Mac, Windows y Linux (gratis)",
     "description": "Download page title. Keep product names in English"
   },
   "code.download.meta.description": {
-    "message": "Descarga SpecWithCode (Spec with Code), el espacio de trabajo gratuito para agentes de programación con IA, para Macs con Apple silicon, Windows 10 y 11, y Linux.",
+    "message": "Descarga Persi, el espacio de trabajo gratuito para agentes de programación con IA, para Macs con Apple silicon, Windows 10 y 11, y Linux.",
     "description": "Download page meta description. Keep product names in English"
   },
   "code.download.steps.download.title": {
@@ -2712,7 +2712,7 @@
     "description": "Mac install step 1 body; {file} is the installer file name. Keep product names in English"
   },
   "code.download.steps.drag.title": {
-    "message": "Arrastra SpecWithCode a Applications",
+    "message": "Arrastra Persi a Applications",
     "description": "Mac install step 2 title. Keep product names in English"
   },
   "code.download.steps.drag.body": {
@@ -2816,7 +2816,7 @@
     "description": "After-install item label. Keep product names in English"
   },
   "code.download.next.chrome.detail": {
-    "message": "Añade la extensión gratuita de SpecWithCode desde {link} y vincúlala en Settings › Chrome. Los agentes trabajan entonces en tu propio Chrome, en un grupo de pestañas que puedes ver.",
+    "message": "Añade la extensión gratuita de Persi desde {link} y vincúlala en Settings › Chrome. Los agentes trabajan entonces en tu propio Chrome, en un grupo de pestañas que puedes ver.",
     "description": "After-install item; {link} is the Chrome Web Store link; Settings › Chrome is a menu path in the app. Keep product names in English"
   },
   "code.download.next.machine.name": {
@@ -2824,7 +2824,7 @@
     "description": "After-install item label"
   },
   "code.download.next.machine.detail": {
-    "message": "Añade un segundo Mac o un worker Linux mediante SpecWithCode Connect. Consulta {link}.",
+    "message": "Añade un segundo Mac o un worker Linux mediante Persi Connect. Consulta {link}.",
     "description": "After-install item; {link} links to a tutorial. Keep product names in English"
   },
   "code.download.next.machine.link": {
@@ -2832,15 +2832,15 @@
     "description": "Link text: tutorial title"
   },
   "code.download.faq.free.q": {
-    "message": "¿SpecWithCode es gratis?",
+    "message": "¿Persi es gratis?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.download.faq.free.a": {
-    "message": "Sí. SpecWithCode es gratis. El uso local no requiere una cuenta de SpecWithCode. Traes tus propias suscripciones o claves de API de proveedores y pagas directamente los cargos de cada proveedor.",
+    "message": "Sí. Persi es gratis. El uso local no requiere una cuenta de Persi. Traes tus propias suscripciones o claves de API de proveedores y pagas directamente los cargos de cada proveedor.",
     "description": "FAQ answer. Keep product names in English"
   },
   "code.download.faq.macs.q": {
-    "message": "¿En qué Mac funciona SpecWithCode?",
+    "message": "¿En qué Mac funciona Persi?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.download.faq.macs.a": {
@@ -2852,7 +2852,7 @@
     "description": "FAQ question. Keep product names in English"
   },
   "code.download.faq.windowsLinux.a": {
-    "message": "Sí. SpecWithCode {version} tiene instaladores de Windows para Windows 10 y 11 en x64 y arm64, y un AppImage y un .deb de Linux para x64 y arm64 en distribuciones basadas en glibc. Los instaladores de Windows aún no están firmados, así que Windows te pide confirmar la primera ejecución. Computer use es solo para macOS.",
+    "message": "Sí. Persi {version} tiene instaladores de Windows para Windows 10 y 11 en x64 y arm64, y un AppImage y un .deb de Linux para x64 y arm64 en distribuciones basadas en glibc. Los instaladores de Windows aún no están firmados, así que Windows te pide confirmar la primera ejecución. Computer use es solo para macOS.",
     "description": "FAQ answer; {version} is the release version. Keep product names in English"
   },
   "code.download.faq.safe.q": {
@@ -2864,11 +2864,11 @@
     "description": "FAQ answer; SHA256SUMS file names stay as is. Keep product names in English"
   },
   "code.download.faq.update.q": {
-    "message": "¿Cómo actualizo SpecWithCode?",
+    "message": "¿Cómo actualizo Persi?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.download.faq.update.a": {
-    "message": "Descarga el .dmg más reciente de las versiones de SpecWithCode en GitHub y reemplaza la app en Applications. Cuando una máquina ejecuta un servidor más antiguo que tu app, SpecWithCode muestra un aviso de actualización en la conversación y en Settings › Connections.",
+    "message": "Descarga el .dmg más reciente de las versiones de Persi en GitHub y reemplaza la app en Applications. Cuando una máquina ejecuta un servidor más antiguo que tu app, Persi muestra un aviso de actualización en la conversación y en Settings › Connections.",
     "description": "FAQ answer; Settings › Connections is a menu path in the app. Keep product names in English"
   },
   "code.download.ld.breadcrumb.download": {
@@ -2876,7 +2876,7 @@
     "description": "Breadcrumb name of the download page (structured data)"
   },
   "code.download.ld.howto.name": {
-    "message": "Instalar SpecWithCode en un Mac",
+    "message": "Instalar Persi en un Mac",
     "description": "Structured-data how-to name. Keep product names in English"
   },
   "code.download.ld.howto.step1": {
@@ -2884,11 +2884,11 @@
     "description": "Structured-data how-to step 1 text; keep the file name and address as is"
   },
   "code.download.ld.howto.step2": {
-    "message": "Abre el .dmg y arrastra SpecWithCode a Applications. Está firmada y notarizada, así que se abre sin saltarte ninguna protección de seguridad.",
+    "message": "Abre el .dmg y arrastra Persi a Applications. Está firmada y notarizada, así que se abre sin saltarte ninguna protección de seguridad.",
     "description": "Structured-data how-to step 2 text. Keep product names in English"
   },
   "code.download.ld.howto.step3": {
-    "message": "Abre SpecWithCode, inicia sesión en un agente de programación que ya uses, como Claude Code o Codex, y empieza un hilo.",
+    "message": "Abre Persi, inicia sesión en un agente de programación que ya uses, como Claude Code o Codex, y empieza un hilo.",
     "description": "Structured-data how-to step 3 text. Keep product names in English"
   },
   "code.download.hero.windowsLinuxButton": {
@@ -2896,7 +2896,7 @@
     "description": "Button that jumps to the Windows and Linux downloads. Keep product names in English"
   },
   "code.download.hero.requirements": {
-    "message": "SpecWithCode {version}, {file}, {size}.",
+    "message": "Persi {version}, {file}, {size}.",
     "description": "Installer facts under the download button; {version} is the version, {file} the file name, {size} the download size. Keep product names in English"
   },
   "code.download.hero.platformSentence": {
@@ -2924,7 +2924,7 @@
     "description": "Link to the Windows and Linux downloads. Keep product names in English"
   },
   "code.download.mobile.title": {
-    "message": "SpecWithCode es una app de escritorio.",
+    "message": "Persi es una app de escritorio.",
     "description": "Bold lead of the phone visitor notice. Keep product names in English"
   },
   "code.download.mobile.body": {
@@ -2960,11 +2960,11 @@
     "description": "Footer link to the downloads for every platform"
   },
   "code.download.meta.ogImageAlt": {
-    "message": "SpecWithCode: ejecuta agentes de Claude Code y Codex en tus propios equipos. macOS, Windows y Linux. Gratis, de código abierto (MIT).",
+    "message": "Persi: ejecuta agentes de Claude Code y Codex en tus propios equipos. macOS, Windows y Linux. Gratis, de código abierto (MIT).",
     "description": "Social share image alt text. Keep product names in English"
   },
   "code.download.meta.twitterImageAlt": {
-    "message": "SpecWithCode: agentes en tus propios equipos. macOS, Windows y Linux.",
+    "message": "Persi: agentes en tus propios equipos. macOS, Windows y Linux.",
     "description": "Twitter share image alt text. Keep product names in English"
   },
   "code.download.hero.productNote": {
@@ -2972,20 +2972,20 @@
     "description": "Short note next to the product name"
   },
   "code.download.hero.title": {
-    "message": "Descarga SpecWithCode",
+    "message": "Descarga Persi",
     "description": "Download page headline. Keep product names in English"
   },
   "code.download.hero.pronounced": {
-    "message": "SpecWithCode, que se pronuncia «Spec with Code», reúne a tus agentes de programación con IA en un solo espacio de trabajo.",
-    "description": "Hero sentence explaining the product name; keep SpecWithCode and Spec with Code in English"
+    "message": "Persi reúne a tus agentes de programación con IA en un solo espacio de trabajo.",
+    "description": "Hero sentence introducing the product; keep Persi in English"
   },
   "code.download.hero.lead": {
     "message": "Una app gratuita para {providers}, en tus propias máquinas y con las suscripciones que ya pagas.",
     "description": "Hero lead; {providers} is a list of coding agent product names"
   },
   "code.howItWorks.label": {
-    "message": "Cómo funciona SpecWithCode: envías una petición al coordinador; este reparte el trabajo entre workers, cada uno responsable de sus propios archivos; los workers se ejecutan a la vez en los modelos que elegiste; cada uno informa de los comandos que ejecutó, su salida y los archivos cambiados; después pasan las comprobaciones y se fusiona el pull request.",
-    "description": "Accessible description of the how it works animation. Keep SpecWithCode in English"
+    "message": "Cómo funciona Persi: envías una petición al coordinador; este reparte el trabajo entre workers, cada uno responsable de sus propios archivos; los workers se ejecutan a la vez en los modelos que elegiste; cada uno informa de los comandos que ejecutó, su salida y los archivos cambiados; después pasan las comprobaciones y se fusiona el pull request.",
+    "description": "Accessible description of the how it works animation. Keep Persi in English"
   },
   "code.howItWorks.step.request": {
     "message": "Petición",
@@ -3072,12 +3072,12 @@
     "description": "How it works animation: final state, the change is live"
   },
   "code.howItWorks.caption": {
-    "message": "Ilustración hecha con capturas de SpecWithCode {version}, 8 de noviembre de 2026.",
-    "description": "Caption under the how it works animation; {version} is an app version. Keep SpecWithCode in English"
+    "message": "Ilustración hecha con capturas de Persi {version}, 8 de noviembre de 2026.",
+    "description": "Caption under the how it works animation; {version} is an app version. Keep Persi in English"
   },
   "code.howItWorks.captionLink": {
     "message": "Descubre todo lo que hace",
-    "description": "Link from the how it works caption to the SpecWithCode page"
+    "description": "Link from the how it works caption to the Persi page"
   },
   "code.howItWorks.pause": {
     "message": "Pausar animación",
@@ -3092,7 +3092,7 @@
     "description": "Section heading. Keep product names in English"
   },
   "code.download.windowsLinux.body": {
-    "message": "SpecWithCode {version} para Windows 10 y 11 en x64 y arm64, y para Linux en x64 y arm64 (glibc). Los instaladores aún no están firmados. No está establecida la paridad con macOS en proveedores en vivo y funciones nativas, y las compilaciones de escritorio para Windows y Linux pueden ir por detrás de las versiones de Mac.",
+    "message": "Persi {version} para Windows 10 y 11 en x64 y arm64, y para Linux en x64 y arm64 (glibc). Los instaladores aún no están firmados. No está establecida la paridad con macOS en proveedores en vivo y funciones nativas, y las compilaciones de escritorio para Windows y Linux pueden ir por detrás de las versiones de Mac.",
     "description": "Windows and Linux section intro; {version} is the release version. Keep product names in English"
   },
   "code.download.install.title": {
@@ -3116,7 +3116,7 @@
     "description": "FAQ section heading"
   },
   "code.download.final.title": {
-    "message": "Consigue SpecWithCode para tu equipo",
+    "message": "Consigue Persi para tu equipo",
     "description": "Closing section heading. Keep product names in English"
   },
   "code.download.final.body": {
@@ -3240,7 +3240,7 @@
     "description": "Footer column title"
   },
   "footer.link.project.downloadSpecwithcode": {
-    "message": "Descargar SpecWithCode",
+    "message": "Descargar Persi",
     "description": "Footer link label. Keep product names in English"
   },
   "footer.link.project.pricing": {
@@ -3268,7 +3268,7 @@
     "description": "Accessible label for the GitHub Issues icon link in the footer. Keep product names in English"
   },
   "footer.copyright": {
-    "message": "© {year} SpecWeave. CLI de SpecWeave: licencia MIT. SpecWithCode: gratis, de código abierto (MIT).",
+    "message": "© {year} SpecWeave. CLI de SpecWeave: licencia MIT. Persi: gratis, de código abierto (MIT).",
     "description": "Footer copyright line; {year} is the current year. Keep product names in English"
   },
   "navbar.family.ariaLabel": {
@@ -3281,7 +3281,7 @@
   },
   "navbar.family.specwithcode.what": {
     "message": "espacio de trabajo de escritorio",
-    "description": "Short description shown after the product name SpecWithCode in the family bar"
+    "description": "Short description shown after the product name Persi in the family bar"
   },
   "navbar.family.verifiedSkill.what": {
     "message": "registro de skills",
@@ -3722,7 +3722,7 @@
     "description": "Accessible label of the row of other supported agents under the hero lead"
   },
   "code.mobile.title": {
-    "message": "SpecWithCode para iPhone y Android",
+    "message": "Persi para iPhone y Android",
     "description": "Heading of the phone apps row under the desktop downloads. Keep product names in English"
   },
   "code.mobile.ariaLabel": {
@@ -3738,15 +3738,15 @@
     "description": "Small line above the store name on a live store card"
   },
   "code.get.meta.title": {
-    "message": "Consigue SpecWithCode para iPhone y Android",
+    "message": "Consigue Persi para iPhone y Android",
     "description": "Title of the page that sends a phone to its app store. Keep product names in English"
   },
   "code.get.meta.description": {
-    "message": "Consigue la app de SpecWithCode para tu iPhone o teléfono Android. Abre esta página en el teléfono y te lleva al App Store o a Google Play.",
+    "message": "Consigue la app de Persi para tu iPhone o teléfono Android. Abre esta página en el teléfono y te lleva al App Store o a Google Play.",
     "description": "Meta description of the page that sends a phone to its app store. Keep product and store names in English"
   },
   "code.get.title": {
-    "message": "Consigue SpecWithCode en tu teléfono",
+    "message": "Consigue Persi en tu teléfono",
     "description": "Headline of the page that sends a phone to its app store. Keep product names in English"
   },
   "code.get.opening.ios": {
@@ -3766,7 +3766,7 @@
     "description": "Line under the store cards for someone on a computer; {link} is a link to the desktop download page"
   },
   "code.get.desktop.link": {
-    "message": "Descargar SpecWithCode para Mac, Windows y Linux",
+    "message": "Descargar Persi para Mac, Windows y Linux",
     "description": "Link text to the desktop download page. Keep product names in English"
   },
   "code.download.phones.title": {
@@ -3774,7 +3774,7 @@
     "description": "Section heading for the phone apps. Keep product names in English"
   },
   "code.download.phones.body": {
-    "message": "SpecWithCode para Android ya está en Google Play. La app para iPhone está en camino; su tarjeta de App Store se convertirá en enlace el día que la ficha esté publicada.",
+    "message": "Persi para Android ya está en Google Play. La app para iPhone está en camino; su tarjeta de App Store se convertirá en enlace el día que la ficha esté publicada.",
     "description": "Phone apps section intro. Keep product names in English"
   },
   "home.story.plan.title": {
@@ -3863,27 +3863,27 @@
   },
   "code.b.nav.agents": {
     "message": "Agentes",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.window.title": {
     "message": "Deja de cambiar de pestaña",
-    "description": "Benefit row on the SpecWithCode page: heading about one window for every coding agent. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about one window for every coding agent. Keep product names in English"
   },
   "code.b.nav.projects": {
     "message": "Proyectos",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.threads.title": {
     "message": "Hilos que ya conocen el proyecto",
-    "description": "Benefit row on the SpecWithCode page: heading about projects, the coordinator and threads. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about projects, the coordinator and threads. Keep product names in English"
   },
   "code.b.nav.aide": {
     "message": "Persi",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.aide.title": {
     "message": "Un asistente personal en la misma app",
-    "description": "Benefit row on the SpecWithCode page: heading about Persi, the personal assistant. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about Persi, the personal assistant. Keep product names in English"
   },
   "code.b.aide.link": {
     "message": "Proyectos personales",
@@ -3891,23 +3891,23 @@
   },
   "code.b.nav.designs": {
     "message": "Diseños",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.designs.title": {
     "message": "Los diseños viven en el proyecto",
-    "description": "Benefit row on the SpecWithCode page: heading about the Designs tab. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about the Designs tab. Keep product names in English"
   },
   "code.b.nav.machines": {
     "message": "Máquinas",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.machines.title": {
     "message": "Todas tus máquinas, en el mismo trabajo",
-    "description": "Benefit row on the SpecWithCode page: heading about running work on several machines. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about running work on several machines. Keep product names in English"
   },
   "code.b.nav.limits": {
     "message": "Límites",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.limits.link": {
     "message": "Memoria y uso",
@@ -3915,7 +3915,7 @@
   },
   "code.b.nav.skills": {
     "message": "Skills",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.index.label": {
     "message": "Qué hay en la app",
@@ -3923,343 +3923,343 @@
   },
   "code.b.window.body": {
     "message": "Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI y más funcionan lado a lado, cada uno con tu propia sesión. Cambia de agente a mitad de un hilo y continúa con la conversación reciente.",
-    "description": "Benefit row on the SpecWithCode page: text about one window for every coding agent. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about one window for every coding agent. Keep product names in English"
   },
   "code.b.window.point1": {
     "message": "Un selector de modelos para cada agente en el que iniciaste sesión",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.window.point2": {
     "message": "Cada agente conserva sus propias herramientas, aprobaciones e inicio de sesión",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.threads.body": {
     "message": "Un proyecto guarda su objetivo, instrucciones y memoria en un solo lugar. Dale un objetivo al coordinador y divide el trabajo en hilos que empiezan con ese contexto. No pegas nada ni abres chats extra para llevar el contexto.",
-    "description": "Benefit row on the SpecWithCode page: text about projects, the coordinator and threads. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about projects, the coordinator and threads. Keep product names in English"
   },
   "code.b.threads.point1": {
     "message": "Los hilos se ordenan por lo que te necesita, lo que está en curso y lo que está resuelto",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.threads.point2": {
     "message": "Los workers informan al coordinador y tú revisas el resultado",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.aide.body": {
     "message": "Persi te resume cada mañana el correo que necesita respuesta y tu día, con borradores listos. Solo envía las respuestas que apruebas. Habla con él en el escritorio, en tu iPhone o a través de tu propio bot de Telegram.",
-    "description": "Benefit row on the SpecWithCode page: text about Persi, the personal assistant. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about Persi, the personal assistant. Keep product names in English"
   },
   "code.b.aide.point1": {
     "message": "Lee las cuentas de Gmail, Calendar y Drive que permitas",
-    "description": "Benefit row on the SpecWithCode page: point; Gmail, Calendar and Drive logos sit before it. Keep product names in English"
+    "description": "Benefit row on the Persi page: point; Gmail, Calendar and Drive logos sit before it. Keep product names in English"
   },
   "code.b.aide.point2": {
     "message": "La app del teléfono también sigue tus hilos de código y te deja responder a las aprobaciones",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.aide.fine": {
     "message": "Persi se ejecuta en tu ordenador, así que responde mientras ese ordenador esté activo.",
-    "description": "Benefit row on the SpecWithCode page: fine print under the Persi row. Keep product names in English"
+    "description": "Benefit row on the Persi page: fine print under the Persi row. Keep product names in English"
   },
   "code.b.designs.body": {
     "message": "Cada proyecto tiene una pestaña Diseños. Tus agentes y tú dibujan en el mismo lienzo, y los archivos están en el repositorio en {path}, así que un diseño viaja con el código al que pertenece.",
-    "description": "Benefit row on the SpecWithCode page: text about the Designs tab; {path} is a folder path. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about the Designs tab; {path} is a folder path. Keep product names in English"
   },
   "code.b.designs.point1": {
     "message": "Los agentes crean, editan y capturan un diseño desde un hilo",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.designs.point2": {
     "message": "Empieza un sistema de diseño a partir de tu código, un archivo de tokens o variables importadas de Figma desktop",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.machines.body": {
     "message": "Añade un portátil libre, un PC con Windows o un servidor Linux. El coordinador coloca los hilos en ellos en el orden que fijes, y cada máquina define qué pueden ejecutar en ella otras máquinas.",
-    "description": "Benefit row on the SpecWithCode page: text about running work on several machines. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about running work on several machines. Keep product names in English"
   },
   "code.b.machines.point1": {
-    "message": "Las máquinas de una misma cuenta de SpecWithCode Connect se unen con un clic",
-    "description": "Benefit row on the SpecWithCode page: point; SpecWithCode Connect is a product name. Keep product names in English"
+    "message": "Las máquinas de una misma cuenta de Persi Connect se unen con un clic",
+    "description": "Benefit row on the Persi page: point; Persi Connect is a product name. Keep product names in English"
   },
   "code.b.machines.point2": {
     "message": "El ajuste de acceso de una máquina limita cada hilo que se le envía",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.machines.point3": {
     "message": "Pasa un proyecto a otra máquina con Git o copiando archivos",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.limits.body": {
     "message": "Usage › Limits muestra cada cuenta, la máquina donde tiene la sesión iniciada y cuándo se reinicia. Cuando un proveedor se agota, el proyecto cambia a otro, te ofrece el cambio o espera al reinicio. Tú eliges.",
-    "description": "Benefit row on the SpecWithCode page: text about usage limits; 'Usage › Limits' is a menu path in the app, translate it as the app labels it. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about usage limits; 'Usage › Limits' is a menu path in the app, translate it as the app labels it. Keep product names in English"
   },
   "code.b.limits.point1": {
     "message": "Cambia al 99 % de uso por defecto. Ajústalo entre 50 % y 100 %.",
-    "description": "Benefit row on the SpecWithCode page: point; 99% is the default, 50% to 100% the allowed range. Keep product names in English"
+    "description": "Benefit row on the Persi page: point; 99% is the default, 50% to 100% the allowed range. Keep product names in English"
   },
   "code.b.skills.body": {
     "message": "Las skills cambian lo que un agente hace con el mismo modelo, así que tú eliges cuáles ve cada uno. Settings › Skills lista las skills que cada agente encuentra en una máquina. Desactiva una para un solo agente, fija una versión o instálala en varias máquinas.",
-    "description": "Benefit row on the SpecWithCode page: text about skills; Settings › Skills is a menu path in the app. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about skills; Settings › Skills is a menu path in the app. Keep product names in English"
   },
   "code.b.skills.point1": {
     "message": "Escribe una skill en la app y publícala en {link} para su revisión",
-    "description": "Benefit row on the SpecWithCode page: point; {link} links to the Verified Skill registry. Keep product names in English"
+    "description": "Benefit row on the Persi page: point; {link} links to the Verified Skill registry. Keep product names in English"
   },
   "code.b.skills.point2": {
     "message": "Prueba una skill con tu propia tarea en {link} antes de quedártela",
-    "description": "Benefit row on the SpecWithCode page: point; {link} links to the Skill Studio docs. Keep product names in English"
+    "description": "Benefit row on the Persi page: point; {link} links to the Skill Studio docs. Keep product names in English"
   },
   "code.b.skills.fine": {
     "message": "Fijar una versión o instalar en otras máquinas usa la CLI gratuita vskill: {command}",
-    "description": "Benefit row on the SpecWithCode page: fine print under the skills row; vskill is a command-line tool and {command} is its install command. Keep product names in English"
+    "description": "Benefit row on the Persi page: fine print under the skills row; vskill is a command-line tool and {command} is its install command. Keep product names in English"
   },
   "code.b.title": {
     "message": "Una sola app, no un zoo de ellas",
-    "description": "Heading of the benefits section on the SpecWithCode page"
+    "description": "Heading of the benefits section on the Persi page"
   },
   "code.b.intro": {
     "message": "Tus agentes de código, un asistente personal, diseños, skills y todas tus máquinas comparten una ventana y una app de teléfono.",
-    "description": "Intro of the benefits section on the SpecWithCode page"
+    "description": "Intro of the benefits section on the Persi page"
   },
   "code.b.window.label": {
-    "message": "Un hilo en SpecWithCode. El selector de modelos lista Claude Code, Codex, GitHub Copilot y Gemini CLI, y el hilo continúa con el que elijas.",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the model picker drawing. Keep product names in English"
+    "message": "Un hilo en Persi. El selector de modelos lista Claude Code, Codex, GitHub Copilot y Gemini CLI, y el hilo continúa con el que elijas.",
+    "description": "Benefit diagram on the Persi page: accessible description of the model picker drawing. Keep product names in English"
   },
   "code.b.window.thread": {
     "message": "Arreglar el redondeo del checkout",
-    "description": "Benefit diagram on the SpecWithCode page: example thread title"
+    "description": "Benefit diagram on the Persi page: example thread title"
   },
   "code.b.window.ask": {
     "message": "Los totales difieren en un centavo en algunos pedidos.",
-    "description": "Benefit diagram on the SpecWithCode page: example message from the person"
+    "description": "Benefit diagram on the Persi page: example message from the person"
   },
   "code.b.window.answer": {
     "message": "Lo encontré: la línea de impuestos se redondea antes del descuento.",
-    "description": "Benefit diagram on the SpecWithCode page: example answer from the agent"
+    "description": "Benefit diagram on the Persi page: example answer from the agent"
   },
   "code.b.window.continued": {
     "message": "Continuado en {agent} con la conversación reciente",
-    "description": "Benefit diagram on the SpecWithCode page: line shown when a thread moves to another agent; {agent} is a product name"
+    "description": "Benefit diagram on the Persi page: line shown when a thread moves to another agent; {agent} is a product name"
   },
   "code.b.window.search": {
     "message": "Buscar modelos o proveedores",
-    "description": "Benefit diagram on the SpecWithCode page: placeholder of the model picker search box, as the app labels it"
+    "description": "Benefit diagram on the Persi page: placeholder of the model picker search box, as the app labels it"
   },
   "code.b.window.all": {
     "message": "Todos",
-    "description": "Benefit diagram on the SpecWithCode page: model picker filter chip"
+    "description": "Benefit diagram on the Persi page: model picker filter chip"
   },
   "code.b.window.favorites": {
     "message": "Favoritos",
-    "description": "Benefit diagram on the SpecWithCode page: model picker filter chip"
+    "description": "Benefit diagram on the Persi page: model picker filter chip"
   },
   "code.b.threads.working": {
     "message": "En curso",
-    "description": "Benefit diagram on the SpecWithCode page: thread status"
+    "description": "Benefit diagram on the Persi page: thread status"
   },
   "code.b.threads.needs": {
     "message": "Te necesita",
-    "description": "Benefit diagram on the SpecWithCode page: thread status: waiting for the person"
+    "description": "Benefit diagram on the Persi page: thread status: waiting for the person"
   },
   "code.b.threads.done": {
     "message": "Resuelto",
-    "description": "Benefit diagram on the SpecWithCode page: thread status, as the app labels a finished thread"
+    "description": "Benefit diagram on the Persi page: thread status, as the app labels a finished thread"
   },
   "code.b.threads.task.payments": {
     "message": "API de pagos",
-    "description": "Benefit diagram on the SpecWithCode page: example thread name"
+    "description": "Benefit diagram on the Persi page: example thread name"
   },
   "code.b.threads.task.checkout": {
     "message": "Pantalla de checkout",
-    "description": "Benefit diagram on the SpecWithCode page: example thread name"
+    "description": "Benefit diagram on the Persi page: example thread name"
   },
   "code.b.threads.task.tests": {
     "message": "Tests y CI",
-    "description": "Benefit diagram on the SpecWithCode page: example thread name"
+    "description": "Benefit diagram on the Persi page: example thread name"
   },
   "code.b.threads.label": {
-    "message": "Sin un proyecto, una barra lateral se llena de chats repetidos con el contexto del proyecto. En un proyecto de SpecWithCode el objetivo, las instrucciones y la memoria se guardan una sola vez y llegan a tres hilos, que muestran En curso, Te necesita o Resuelto.",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the project threads drawing"
+    "message": "Sin un proyecto, una barra lateral se llena de chats repetidos con el contexto del proyecto. En un proyecto de Persi el objetivo, las instrucciones y la memoria se guardan una sola vez y llegan a tres hilos, que muestran En curso, Te necesita o Resuelto.",
+    "description": "Benefit diagram on the Persi page: accessible description of the project threads drawing"
   },
   "code.b.threads.before": {
     "message": "Contexto guardado en chats",
-    "description": "Benefit diagram on the SpecWithCode page: column title: the old way"
+    "description": "Benefit diagram on the Persi page: column title: the old way"
   },
   "code.b.threads.contextChat": {
     "message": "Contexto del proyecto (5848bdc2…)",
-    "description": "Benefit diagram on the SpecWithCode page: a repeated chat title in another tool’s sidebar; keep the id as written"
+    "description": "Benefit diagram on the Persi page: a repeated chat title in another tool’s sidebar; keep the id as written"
   },
   "code.b.threads.after": {
     "message": "Guardado una vez, en el proyecto",
-    "description": "Benefit diagram on the SpecWithCode page: column title: the SpecWithCode way"
+    "description": "Benefit diagram on the Persi page: column title: the Persi way"
   },
   "code.b.machines.coordinator": {
     "message": "Coordinador",
-    "description": "Benefit diagram on the SpecWithCode page: role of the main machine"
+    "description": "Benefit diagram on the Persi page: role of the main machine"
   },
   "code.b.threads.context": {
     "message": "Objetivo · Instrucciones · Memoria",
-    "description": "Benefit diagram on the SpecWithCode page: the three things a project keeps for every thread"
+    "description": "Benefit diagram on the Persi page: the three things a project keeps for every thread"
   },
   "code.b.aide.label": {
     "message": "Persi en un teléfono. El resumen de las 08:00 lista dos correos que necesitan respuesta y los tres eventos de hoy, y luego muestra un borrador con Enviar y No enviar. No se envía nada hasta que eliges Enviar.",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the personal assistant drawing"
+    "description": "Benefit diagram on the Persi page: accessible description of the personal assistant drawing"
   },
   "code.b.aide.briefing": {
     "message": "Resumen proactivo",
-    "description": "Benefit diagram on the SpecWithCode page: name of the daily briefing routine, as the app labels it"
+    "description": "Benefit diagram on the Persi page: name of the daily briefing routine, as the app labels it"
   },
   "code.b.aide.replies": {
     "message": "Necesita tu respuesta · 2",
-    "description": "Benefit diagram on the SpecWithCode page: briefing line: two mails need a reply"
+    "description": "Benefit diagram on the Persi page: briefing line: two mails need a reply"
   },
   "code.b.aide.today": {
     "message": "Hoy · 3 eventos",
-    "description": "Benefit diagram on the SpecWithCode page: briefing line: three calendar events today"
+    "description": "Benefit diagram on the Persi page: briefing line: three calendar events today"
   },
   "code.b.aide.to": {
     "message": "Para Dana · Re: Factura de octubre",
-    "description": "Benefit diagram on the SpecWithCode page: recipient and subject of an example reply draft"
+    "description": "Benefit diagram on the Persi page: recipient and subject of an example reply draft"
   },
   "code.b.aide.draft": {
     "message": "Gracias, Dana. Pagado esta mañana, recibo adjunto.",
-    "description": "Benefit diagram on the SpecWithCode page: example reply draft text"
+    "description": "Benefit diagram on the Persi page: example reply draft text"
   },
   "code.b.aide.sent": {
     "message": "Enviado desde tu Gmail",
-    "description": "Benefit diagram on the SpecWithCode page: shown after the person chose Send"
+    "description": "Benefit diagram on the Persi page: shown after the person chose Send"
   },
   "code.b.aide.send": {
     "message": "Enviar",
-    "description": "Benefit diagram on the SpecWithCode page: reply card button, as the app labels it"
+    "description": "Benefit diagram on the Persi page: reply card button, as the app labels it"
   },
   "code.b.aide.dontSend": {
     "message": "No enviar",
-    "description": "Benefit diagram on the SpecWithCode page: reply card button, as the app labels it"
+    "description": "Benefit diagram on the Persi page: reply card button, as the app labels it"
   },
   "code.b.designs.tab.threads": {
     "message": "Hilos",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it"
   },
   "code.b.designs.tab.designs": {
     "message": "Diseños",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it"
   },
   "code.b.designs.tab.library": {
     "message": "Biblioteca",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it"
   },
   "code.b.designs.tab.prs": {
     "message": "PRs",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it: pull requests"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it: pull requests"
   },
   "code.b.designs.tab.routines": {
     "message": "Rutinas",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it"
   },
   "code.b.designs.label": {
     "message": "La pestaña Diseños de un proyecto. Un agente añade un encabezado, un formulario y un botón a un frame de 1440 por 1024 llamado Checkout. El archivo se guarda en .specweave/design/ del repositorio y se exporta a PNG, SVG, HTML, PDF o PPTX.",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the designs drawing. Keep file paths and formats as written"
+    "description": "Benefit diagram on the Persi page: accessible description of the designs drawing. Keep file paths and formats as written"
   },
   "code.b.machines.linux": {
     "message": "Servidor Linux",
-    "description": "Benefit diagram on the SpecWithCode page: machine name"
+    "description": "Benefit diagram on the Persi page: machine name"
   },
   "code.b.machines.windows": {
     "message": "PC con Windows",
-    "description": "Benefit diagram on the SpecWithCode page: machine name"
+    "description": "Benefit diagram on the Persi page: machine name"
   },
   "code.b.machines.access.full": {
     "message": "Acceso total",
-    "description": "Benefit diagram on the SpecWithCode page: permission mode, as the app labels it"
+    "description": "Benefit diagram on the Persi page: permission mode, as the app labels it"
   },
   "code.b.machines.access.auto": {
     "message": "Auto",
-    "description": "Benefit diagram on the SpecWithCode page: permission mode, as the app labels it"
+    "description": "Benefit diagram on the Persi page: permission mode, as the app labels it"
   },
   "code.b.machines.access.supervised": {
     "message": "Supervisado",
-    "description": "Benefit diagram on the SpecWithCode page: permission mode, as the app labels it"
+    "description": "Benefit diagram on the Persi page: permission mode, as the app labels it"
   },
   "code.b.machines.task.emails": {
     "message": "Plantillas de correo",
-    "description": "Benefit diagram on the SpecWithCode page: example thread name"
+    "description": "Benefit diagram on the Persi page: example thread name"
   },
   "code.b.machines.label": {
     "message": "Tres máquinas: un Mac que ejecuta el coordinador, un servidor Linux y un PC con Windows que ejecutan hilos worker. Cada una tiene su propio ajuste de acceso. Mientras el servidor Linux está desconectado, un hilo nuevo lo omite y empieza en el PC con Windows.",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the machines drawing"
+    "description": "Benefit diagram on the Persi page: accessible description of the machines drawing"
   },
   "code.b.machines.order": {
     "message": "Máquinas para workers",
-    "description": "Benefit diagram on the SpecWithCode page: project setting, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project setting, as the app labels it"
   },
   "code.b.machines.offline": {
     "message": "Sin conexión · omitida",
-    "description": "Benefit diagram on the SpecWithCode page: a machine that is offline is skipped when placing threads"
+    "description": "Benefit diagram on the Persi page: a machine that is offline is skipped when placing threads"
   },
   "code.b.limits.switch": {
     "message": "Cambiar automáticamente",
-    "description": "Benefit diagram on the SpecWithCode page: choice under \"When a provider runs out\", as the app labels it"
+    "description": "Benefit diagram on the Persi page: choice under \"When a provider runs out\", as the app labels it"
   },
   "code.b.limits.offer": {
     "message": "Ofrecer el respaldo",
-    "description": "Benefit diagram on the SpecWithCode page: choice under \"When a provider runs out\", as the app labels it"
+    "description": "Benefit diagram on the Persi page: choice under \"When a provider runs out\", as the app labels it"
   },
   "code.b.limits.wait": {
     "message": "Esperar al reinicio",
-    "description": "Benefit diagram on the SpecWithCode page: choice under \"When a provider runs out\", as the app labels it"
+    "description": "Benefit diagram on the Persi page: choice under \"When a provider runs out\", as the app labels it"
   },
   "code.b.limits.label": {
     "message": "Límites de uso de tres cuentas: Claude Max, ChatGPT Pro y Claude Pro. Cuando Claude Max llega al 99 % de uso, el hilo continúa en Codex. La regla está en Cambiar automáticamente; las otras opciones son Ofrecer el respaldo y Esperar al reinicio.",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the usage limits drawing. Keep product names in English"
+    "description": "Benefit diagram on the Persi page: accessible description of the usage limits drawing. Keep product names in English"
   },
   "code.b.limits.title": {
     "message": "Usage › Limits",
-    "description": "Benefit diagram on the SpecWithCode page: menu path in the app; translate it as the app labels it"
+    "description": "Benefit diagram on the Persi page: menu path in the app; translate it as the app labels it"
   },
   "code.b.limits.continued": {
     "message": "Claude Max al 99 %. Este hilo continuó en Codex.",
-    "description": "Benefit diagram on the SpecWithCode page: line shown when a thread moves to the fallback agent. Keep product names in English"
+    "description": "Benefit diagram on the Persi page: line shown when a thread moves to the fallback agent. Keep product names in English"
   },
   "code.b.limits.rule": {
     "message": "Cuando un proveedor se agota",
-    "description": "Benefit diagram on the SpecWithCode page: project setting, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project setting, as the app labels it"
   },
   "code.b.skills.label": {
     "message": "Settings, Skills: una tabla con tres skills, los agentes que ve cada una, su versión y su nivel. Una skill se desactiva solo para Codex, luego se actualiza de la versión 1.1.0 a la 1.2.0 y se instala en tres máquinas.",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the skills drawing"
+    "description": "Benefit diagram on the Persi page: accessible description of the skills drawing"
   },
   "code.b.skills.title": {
     "message": "Settings › Skills",
-    "description": "Benefit diagram on the SpecWithCode page: menu path in the app; translate it as the app labels it"
+    "description": "Benefit diagram on the Persi page: menu path in the app; translate it as the app labels it"
   },
   "code.b.skills.col.skill": {
     "message": "Skill",
-    "description": "Benefit diagram on the SpecWithCode page: table column, as the app labels it"
+    "description": "Benefit diagram on the Persi page: table column, as the app labels it"
   },
   "code.b.skills.col.providers": {
     "message": "Proveedores",
-    "description": "Benefit diagram on the SpecWithCode page: table column, as the app labels it"
+    "description": "Benefit diagram on the Persi page: table column, as the app labels it"
   },
   "code.b.skills.col.version": {
     "message": "Versión",
-    "description": "Benefit diagram on the SpecWithCode page: table column, as the app labels it"
+    "description": "Benefit diagram on the Persi page: table column, as the app labels it"
   },
   "code.b.skills.col.tier": {
     "message": "Nivel",
-    "description": "Benefit diagram on the SpecWithCode page: table column, as the app labels it"
+    "description": "Benefit diagram on the Persi page: table column, as the app labels it"
   },
   "code.b.skills.local": {
     "message": "local",
-    "description": "Benefit diagram on the SpecWithCode page: version cell of a skill that was not installed from the registry"
+    "description": "Benefit diagram on the Persi page: version cell of a skill that was not installed from the registry"
   },
   "code.b.skills.push": {
     "message": "Instalar en varias…",
-    "description": "Benefit diagram on the SpecWithCode page: button in Settings > Skills, as the app labels it"
+    "description": "Benefit diagram on the Persi page: button in Settings > Skills, as the app labels it"
   },
   "code.b.skills.heading": {
     "message": "Skills, gestionadas en un solo lugar",
-    "description": "Benefit row on the SpecWithCode page: heading of the skills row. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading of the skills row. Keep product names in English"
   },
   "code.download.hero.macAppleSiliconButton": {
     "message": "Mac, solo Apple silicon ({size})",
@@ -4270,7 +4270,7 @@
     "description": "Mac system requirements next to the Mac button. Keep product names in English"
   },
   "code.download.intelMac.willNotRun": {
-    "message": "SpecWithCode no funcionará en este Mac.",
+    "message": "Persi no funcionará en este Mac.",
     "description": "Bold lead of the Intel Mac notice. Keep product names in English"
   },
   "code.download.intelMac.plainBody": {
@@ -4286,11 +4286,11 @@
     "description": "Secondary button for the Windows arm64 installer, shown to Windows x64 visitors. Keep product names in English"
   },
   "code.faq.lockin.a": {
-    "message": "Sí. Tu código sigue en tu repositorio git, y la CLI opcional de SpecWeave guarda ahí las especificaciones y las pruebas de cada tarea en Markdown. Los diseños, hojas, documentos y pizarras que creas en un proyecto son archivos de su carpeta: los documentos son archivos de Word (.docx), las pizarras son archivos .excalidraw, las hojas se exportan a .xlsx y .csv, los diseños a PDF, SVG, PNG y HTML, y las presentaciones también a PowerPoint. Las conversaciones se guardan en una base de datos SQLite en tu propio equipo, y la app todavía no tiene exportación para ellas. SpecWithCode es de código abierto con licencia MIT.",
+    "message": "Sí. Tu código sigue en tu repositorio git, y la CLI opcional de SpecWeave guarda ahí las especificaciones y las pruebas de cada tarea en Markdown. Los diseños, hojas, documentos y pizarras que creas en un proyecto son archivos de su carpeta: los documentos son archivos de Word (.docx), las pizarras son archivos .excalidraw, las hojas se exportan a .xlsx y .csv, los diseños a PDF, SVG, PNG y HTML, y las presentaciones también a PowerPoint. Las conversaciones se guardan en una base de datos SQLite en tu propio equipo, y la app todavía no tiene exportación para ellas. Persi es de código abierto con licencia MIT.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English"
   },
   "code.faq.lockin.q": {
-    "message": "¿Puedo dejar SpecWithCode y conservar mi trabajo?",
+    "message": "¿Puedo dejar Persi y conservar mi trabajo?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.lockin.agents.body": {
@@ -4306,7 +4306,7 @@
     "description": "Card title in the no-lock-in section: several providers"
   },
   "code.lockin.fine": {
-    "message": "Antes de guardar sobre un archivo de Excel o Word, la app enumera las funciones que encontró y no puede conservar, como gráficos o tablas dinámicas. Las conversaciones se guardan en una base de datos SQLite en tu propio equipo; con SpecWithCode Connect, su relay alojado también puede guardar los títulos de proyectos, los títulos de hilos y el estado de actividad de los hilos para tu móvil. Los modelos en la nube siguen recibiendo los prompts y el contexto relevante a través del proveedor que elijas.",
+    "message": "Antes de guardar sobre un archivo de Excel o Word, la app enumera las funciones que encontró y no puede conservar, como gráficos o tablas dinámicas. Las conversaciones se guardan en una base de datos SQLite en tu propio equipo; con Persi Connect, su relay alojado también puede guardar los títulos de proyectos, los títulos de hilos y el estado de actividad de los hilos para tu móvil. Los modelos en la nube siguen recibiendo los prompts y el contexto relevante a través del proveedor que elijas.",
     "description": "Fine print under the no-lock-in section"
   },
   "code.lockin.folder.body": {
@@ -4330,7 +4330,7 @@
     "description": "Card title in the no-lock-in section: open file formats"
   },
   "code.lockin.intro": {
-    "message": "Las apps de agentes ya ejecutan proyectos enteros: un objetivo dividido en hilos en paralelo. Antes de llevar un proyecto a una de ellas, pregunta dónde vivirá su trabajo. En SpecWithCode, los archivos que crea un proyecto viven en la carpeta de tu proyecto, en ordenadores que son tuyos, y salen en formatos que abren otras herramientas.",
+    "message": "Las apps de agentes ya ejecutan proyectos enteros: un objetivo dividido en hilos en paralelo. Antes de llevar un proyecto a una de ellas, pregunta dónde vivirá su trabajo. En Persi, los archivos que crea un proyecto viven en la carpeta de tu proyecto, en ordenadores que son tuyos, y salen en formatos que abren otras herramientas.",
     "description": "Intro of the no-lock-in section. Keep product names in English"
   },
   "code.lockin.os.body": {

@@ -1,5 +1,5 @@
 /**
- * Picks which SpecWithCode release each download leads to, from the list the
+ * Picks which Persi release each download leads to, from the list the
  * GitHub releases API returns. One copy for both sides: the deploy build
  * (scripts/sync-specwithcode-release.mjs) and the browser
  * (specwithcodeLiveRelease.ts), so the page a visitor has open and the page

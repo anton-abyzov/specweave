@@ -8,7 +8,7 @@ import styles from './MeasuredPlanning.module.css';
 /*
   "When a spec pays off", from the maintainer's own work, 6 October to 3 November 2026:
   merged pull requests in specwithcode-dev, specweave, vskill, vskill-platform and specweave-umb
-  (releases excluded), the SpecWithCode thread records on the main Mac and Claude Code transcripts.
+  (releases excluded), the Persi thread records on the main Mac and Claude Code transcripts.
   Full method, tables and caveats: docs/guides/when-to-plan-an-increment.md. Keep the two in step.
 */
 
@@ -62,7 +62,7 @@ export default function MeasuredPlanning() {
         <ul>{PLAN.map(l => <li key={l}>{l}</li>)}</ul>
         <p><Translate id="home.planning.plan.command" description="{command} is the shell command specweave create-increment; keep it as is" values={{command: <code>specweave create-increment "&lt;title&gt;"</code>}}>{'{command}. These win over size.'}</Translate></p>
       </div>
-      <p className={styles.source}><Translate id="home.planning.source" description="Source note for the measurement. Keep product names in English">Merged pull requests, SpecWithCode thread records and Claude Code sessions, 6 October to 3 November 2026.</Translate> <Link className={clsx('wv-link', styles.link)} to="/docs/guides/when-to-plan-an-increment"><Translate id="home.planning.source.link" description="Link to the guide with the full measurement">Read the measurement</Translate></Link></p>
+      <p className={styles.source}><Translate id="home.planning.source" description="Source note for the measurement. Keep product names in English">Merged pull requests, Persi thread records and Claude Code sessions, 6 October to 3 November 2026.</Translate> <Link className={clsx('wv-link', styles.link)} to="/docs/guides/when-to-plan-an-increment"><Translate id="home.planning.source.link" description="Link to the guide with the full measurement">Read the measurement</Translate></Link></p>
     </div>
   </section>;
 }

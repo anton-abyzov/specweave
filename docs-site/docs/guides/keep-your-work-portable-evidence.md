@@ -1,6 +1,6 @@
 ---
 title: "Evidence: keep your work portable"
-description: "The source for every claim in the portability guide: exact quotes from Anthropic, Google and OpenAI, and file and line links into SpecWeave and SpecWithCode."
+description: "The source for every claim in the portability guide: exact quotes from Anthropic, Google and OpenAI, and file and line links into SpecWeave and Persi."
 slug: /guides/keep-your-work-portable-evidence
 ---
 
@@ -8,7 +8,7 @@ slug: /guides/keep-your-work-portable-evidence
 
 Sources for [Keep Claude Code. Keep your work portable.](/docs/guides/keep-your-work-portable)
 
-File and line references link to the exact commits that were read: SpecWithCode [`d286d0616`](https://github.com/anton-abyzov/specwithcode/tree/d286d06167a470bdec86db2f9f6b728076a45931) and SpecWeave [`be74fad0a`](https://github.com/anton-abyzov/specweave/tree/be74fad0a236690b2f98bfa285ca5a5af0912f6f).
+File and line references link to the exact commits that were read: Persi [`d286d0616`](https://github.com/anton-abyzov/specwithcode/tree/d286d06167a470bdec86db2f9f6b728076a45931) and SpecWeave [`be74fad0a`](https://github.com/anton-abyzov/specweave/tree/be74fad0a236690b2f98bfa285ca5a5af0912f6f).
 
 Anthropic pages were fetched on November 30, 2026. Quotes are exact.
 
@@ -17,7 +17,7 @@ Anthropic pages were fetched on November 30, 2026. Quotes are exact.
 | Claim | Source |
 |---|---|
 | Supported with Claude models only | "Anthropic doesn't endorse, maintain, or audit third-party gateway products, and doesn't support routing Claude Code to non-Claude models through any gateway." https://code.claude.com/docs/en/llm-gateway.md |
-| It can still be pointed at another endpoint | SpecWithCode's open-model route "runs Claude Code against a model that is not Anthropic's", with six presets: [`docs/studio/open-models.md:3,13-18`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/docs/studio/open-models.md#L3-L18) in the app repository |
+| It can still be pointed at another endpoint | Persi's open-model route "runs Claude Code against a model that is not Anthropic's", with six presets: [`docs/studio/open-models.md:3,13-18`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/docs/studio/open-models.md#L3-L18) in the app repository |
 | Session file, internal format, 30 days | "By default, Claude Code stores transcripts as JSONL at `~/.claude/projects/<project>/<session-id>.jsonl`"; "The entry format is internal to Claude Code and changes between versions, so scripts that parse these files directly can break on any release."; a settings table row: change the 30-day retention with `cleanupPeriodDays`. https://code.claude.com/docs/en/sessions.md |
 | Claude Code resumes its own transcript by path | Table row for `claude --resume <transcript-path>`: "Resumes the session stored in the `.jsonl` transcript file at that absolute path". https://code.claude.com/docs/en/sessions.md |
 | `/export` is plain text | "Run `/export` to open a menu that lets you copy the current conversation to your clipboard or save it as a plain-text file." Same page. |
@@ -53,11 +53,11 @@ Not found on Anthropic's pages: whether merely opening an app counts toward usag
 
 The ledger line in the explainer shows the real field names (`t`, `e`, `by`, `at`) with made-up values. 
 
-## Section 2: SpecWithCode
+## Section 2: Persi
 
 | Claim | Source  |
 |---|---|
-| Free, MIT, no account, no resale | "Free, no account, bring your own subscriptions or API keys. SpecWithCode sells no inference and adds no markup." [`README.md:69`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/README.md#L69); [`LICENSE:1-3`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/LICENSE#L1-L3) |
+| Free, MIT, no account, no resale | "Free, no account, bring your own subscriptions or API keys. Persi sells no inference and adds no markup." [`README.md:69`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/README.md#L69); [`LICENSE:1-3`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/LICENSE#L1-L3) |
 | Agents it runs | Drivers Codex, Claude, Cursor, Grok, Muse, OpenCode, Antigravity, Pi and the ACP registry: [`apps/server/src/provider/builtInDrivers.ts:55-65`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/apps/server/src/provider/builtInDrivers.ts#L55-L65). Copilot and Gemini CLI through ACP: [`docs/providers/harnesses.md:13`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/docs/providers/harnesses.md#L13) |
 | Gemini with a Gemini API key or Vertex AI, not a personal Google plan | Vertex AI with Application Default Credentials, verified October 17, 2026: [`docs/studio/copilot-and-grok.md:39-53`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/docs/studio/copilot-and-grok.md#L39-L53). Google stopped serving Gemini CLI to personal Google accounts, Google AI Pro and Ultra on June 18, 2026: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli. Antigravity terms, clause 6, call third-party tools on its sign-in a breach: https://antigravity.google/terms (read November 23, 2026). |
 | A thread moves to another provider, by rule at a limit | [`README.md:65`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/README.md#L65) ("a per-project rule moves the thread to another provider with its recent history, waits for the reset, or asks you") |
@@ -65,10 +65,10 @@ The ledger line in the explainer shows the real field names (`t`, `e`, `by`, `at
 | Platforms | [`README.md:112`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/README.md#L112) (Apple silicon macOS 13+, Windows 10 and 11, Linux; no Intel Mac) |
 | A page is one HTML file you can save | "from there you can view its source or save it" [`docs/user/html-renders.md:5`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/docs/user/html-renders.md#L5); stored as `<attachmentId>.html` with local images inlined, [`apps/server/src/htmlRender/HtmlRender.ts:647-653`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/apps/server/src/htmlRender/HtmlRender.ts#L647-L653); download button [`apps/web/src/components/chat/ThreadArtifacts.tsx:933-941`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/apps/web/src/components/chat/ThreadArtifacts.tsx#L933-L941) |
 | A page starts no agent turn | The page channel offers only notify, tray, always-on-top, shortcuts, open-file and copy-path: [`apps/desktop/src/artifactApps/ArtifactAppPowerService.ts:284-339`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/apps/desktop/src/artifactApps/ArtifactAppPowerService.ts#L284-L339) |
-| Installed page: launcher, needs the app and the thread | "the page always comes from the thread" [`packages/contracts/src/artifactApps.ts:7-10`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/packages/contracts/src/artifactApps.ts#L7-L10); "If SpecWithCode is not running, the loader starts it first." [`docs/studio/installed-pages.md:67`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/docs/studio/installed-pages.md#L67); "Its machine may be offline, or the thread was deleted." [`apps/web/src/components/artifactApps/ArtifactAppView.tsx:446-448`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/apps/web/src/components/artifactApps/ArtifactAppView.tsx#L446-L448) |
+| Installed page: launcher, needs the app and the thread | "the page always comes from the thread" [`packages/contracts/src/artifactApps.ts:7-10`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/packages/contracts/src/artifactApps.ts#L7-L10); "If Persi is not running, the loader starts it first." [`docs/studio/installed-pages.md:67`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/docs/studio/installed-pages.md#L67); "Its machine may be offline, or the thread was deleted." [`apps/web/src/components/artifactApps/ArtifactAppView.tsx:446-448`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/apps/web/src/components/artifactApps/ArtifactAppView.tsx#L446-L448) |
 | Page size | 512,000 characters inline, 25 MiB by path, 10 MiB per image: [`apps/server/src/mcp/toolkits/html/tools.ts:21,27`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/apps/server/src/mcp/toolkits/html/tools.ts#L21-L27), [`apps/server/src/htmlRender/HtmlRender.ts:50-51`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/apps/server/src/htmlRender/HtmlRender.ts#L50-L51) |
-| Desktop powers, asked per version | [`packages/contracts/src/artifactApps.ts:79-84`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/packages/contracts/src/artifactApps.ts#L79-L84); a SpecWithCode product decision |
-| Pages cannot call agents or connectors, or run programs, yet | A SpecWithCode product decision: full computer access and pages calling agents or connectors are held |
+| Desktop powers, asked per version | [`packages/contracts/src/artifactApps.ts:79-84`](https://github.com/anton-abyzov/specwithcode/blob/d286d06167a470bdec86db2f9f6b728076a45931/packages/contracts/src/artifactApps.ts#L79-L84); a Persi product decision |
+| Pages cannot call agents or connectors, or run programs, yet | A Persi product decision: full computer access and pages calling agents or connectors are held |
 
 **Not tested:** an installed page with the network off. The page is a local file served by the local app, so nothing in the design needs the internet for a page published on the same machine. Nobody has turned Wi-Fi off and tried. The explainer says "not yet tested", and video S1 depends on this test.
 

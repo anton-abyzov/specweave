@@ -2,7 +2,7 @@
  * Anonymous click counts for spec-weave.com.
  *
  * Cloudflare Web Analytics has no custom events, so a click on a control marked
- * with `data-track` is sent to the SpecWithCode relay's site-events endpoint
+ * with `data-track` is sent to the Persi relay's site-events endpoint
  * with navigator.sendBeacon. The payload carries only the event name, the
  * platform, the asset suffix, the control's placement and the page path: no
  * cookies, no storage, no identifiers. A page opened from a link carrying
@@ -10,7 +10,7 @@
  * on the page session's later events; it is held in memory only. Sending never delays navigation and is
  * skipped when Do Not Track is on.
  *
- * The shapes below mirror the relay's validator (SpecWithCode
+ * The shapes below mirror the relay's validator (Persi
  * packages/shared/src/crashReport.ts); the relay drops anything else.
  */
 export const SITE_EVENTS_DEFAULT_ORIGIN = 'https://relay.spec-weave.com';

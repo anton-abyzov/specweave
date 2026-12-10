@@ -153,8 +153,8 @@ export default function Tutorials() {
 
   return (
     <Layout
-      title={translate({id: 'tutorials.meta.title', message: 'Tutorials: SpecWeave CLI and SpecWithCode guides', description: 'Page title of /tutorials; keep product names in English'})}
-      description={translate({id: 'tutorials.meta.description', message: 'Short guides with real recordings of the SpecWeave CLI and SpecWithCode: plan and hand off work, run a project with a coordinator and workers, keep memory, verify and schedule. Each guide has steps, chapters, captions and a transcript.', description: 'Meta description of /tutorials; keep product names in English'})}
+      title={translate({id: 'tutorials.meta.title', message: 'Tutorials: SpecWeave CLI and Persi guides', description: 'Page title of /tutorials; keep product names in English'})}
+      description={translate({id: 'tutorials.meta.description', message: 'Short guides with real recordings of the SpecWeave CLI and Persi: plan and hand off work, run a project with a coordinator and workers, keep memory, verify and schedule. Each guide has steps, chapters, captions and a transcript.', description: 'Meta description of /tutorials; keep product names in English'})}
     >
       <Head>
         <script type="application/ld+json">{jsonLd}</script>
@@ -164,7 +164,7 @@ export default function Tutorials() {
           <div className={clsx(styles.heroText, m.enter)}>
             <h1 style={{['--i' as string]: 0}}><Translate id="tutorials.hero.title" description="Hero headline of /tutorials">Learn one task at a time</Translate></h1>
             <p className={styles.lead} style={{['--i' as string]: 1}}>
-              <Translate id="tutorials.hero.lead" description="Hero lead paragraph; keep product names in English">Short guides built on real recordings of the SpecWeave CLI and SpecWithCode. Each one names the outcome, shows the video with chapters, lists the steps and prints the transcript.</Translate>
+              <Translate id="tutorials.hero.lead" description="Hero lead paragraph; keep product names in English">Short guides built on real recordings of the SpecWeave CLI and Persi. Each one names the outcome, shows the video with chapters, lists the steps and prints the transcript.</Translate>
             </p>
             <p className={styles.heroStats} style={{['--i' as string]: 2}}>
               <span><Translate id="tutorials.hero.stats.guides" description="Hero stat; {count} is the number of guides" values={{count: <b><CountUp value={TUTORIALS.length} /></b>}}>{'{count} guides'}</Translate></span>

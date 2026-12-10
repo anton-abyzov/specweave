@@ -4,9 +4,9 @@ import path from 'path';
 
 const read = (p: string) => fs.readFileSync(path.resolve(__dirname, '..', p), 'utf8');
 
-// Guardrails for the SpecWithCode landing page (/code, specwithcode.com): claims stay
+// Guardrails for the Persi landing page (/code, specwithcode.com): claims stay
 // within what was tested, screenshots stay real, and brand rules hold.
-describe('SpecWithCode landing page', () => {
+describe('Persi landing page', () => {
   const page = read('pages/code.tsx');
   // Visible copy only: the header comment records test notes and is allowed to name what not to claim.
   const start = page.indexOf('const SITE');
@@ -38,7 +38,7 @@ describe('SpecWithCode landing page', () => {
 
   it('asks for a GitHub star once, in the closing section', () => {
     expect(copy.match(/Star on GitHub/g)).toHaveLength(1);
-    expect(copy).toContain('https://img.shields.io/github/stars/anton-abyzov/specwithcode?style=flat&label=SpecWithCode');
+    expect(copy).toContain('https://img.shields.io/github/stars/anton-abyzov/specwithcode?style=flat&label=Persi');
     expect(copy).not.toContain('img.shields.io/github/stars/anton-abyzov/specweave?');
   });
 
@@ -50,7 +50,7 @@ describe('SpecWithCode landing page', () => {
   it('names the test switch and version wherever it claims a Claude Code to Codex handoff', () => {
     // Retested on 1.0.191 on 4 November 2026, with the Claude limit simulated by the test switch.
     expect(copy).toMatch(/Claude Code nears its limit, Codex picks up the same thread/);
-    expect(copy).toMatch(/Codex \(SpecWithCode 1\.0\.191\)[^']*test switch|test switch[^']*Codex \(SpecWithCode 1\.0\.191\)/);
+    expect(copy).toMatch(/Codex \(Persi 1\.0\.191\)[^']*test switch|test switch[^']*Codex \(Persi 1\.0\.191\)/);
     expect(copy).not.toMatch(/uses them first/);
   });
 
@@ -127,7 +127,7 @@ describe('SpecWithCode landing page', () => {
     expect(missing).toEqual([]);
   });
 
-  it('never compares SpecWithCode with T3 Code or calls it a fork', () => {
+  it('never compares Persi with T3 Code or calls it a fork', () => {
     expect(copy).not.toMatch(/T3 Code|t3code/i);
     expect(copy).not.toMatch(/\bfork(ed)? of\b/i);
   });
@@ -177,7 +177,7 @@ describe('SpecWithCode landing page', () => {
     expect(page).toContain('<Benefits />');
   });
 
-  it('shows figures about SpecWithCode, each traceable to its source', () => {
+  it('shows figures about Persi, each traceable to its source', () => {
     expect(copy).not.toMatch(/Codex every week|millions use|constellationr/);
     // The agents figure equals the named rows of the Supported harnesses table (Grok Build once, "Other ACP agents" not counted).
     const table = read('../docs/studio/harnesses.md').split('## Supported harnesses')[1].split('\n## ')[0];
@@ -246,7 +246,7 @@ describe('SpecWithCode landing page', () => {
       expect(fs.existsSync(path.resolve(__dirname, '../../static/img/studio/providers', `${mark}.svg`))).toBe(true);
     }
     // The FAQ says what does not come out as files.
-    expect(copy).toMatch(/Can I leave SpecWithCode and keep my work\?/);
+    expect(copy).toMatch(/Can I leave Persi and keep my work\?/);
     expect(copy).toMatch(/the app has no export for them yet/);
     expect(copy).toMatch(/slide decks also to PowerPoint/);
     expect(copy).not.toMatch(/designs export to PowerPoint/);

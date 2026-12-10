@@ -16,7 +16,7 @@ import {ALL_DOWNLOADS_ANCHOR, useSpecWithCodeInstaller} from '../../data/specwit
 import styles from '../code.module.css';
 
 /*
-  The page people land on when they search "specwithcode download" or "SpecWithCode for Mac".
+  The page people land on when they search "specwithcode download" or "Persi for Mac".
   Install facts come from the app's docs/user/install.md (anton-abyzov/specwithcode-dev, main,
   19 October 2026) and the v1.0.152 release assets (2 November 2026).
 */
@@ -32,11 +32,11 @@ const RELEASE_KEY_FINGERPRINT = 'B10C BBD0 F489 3ACD 3FF6  F256 563A 3A09 8EE4 C
 const CHROME_URL = 'https://chromewebstore.google.com/detail/specwithcode-browser/okoinngelinfjfkmkcnbgndapeiofgbb';
 
 function pageTitle(): string {
-  return translate({id: 'code.download.meta.title', message: 'Download SpecWithCode for Mac, Windows and Linux (free)', description: 'Download page title. Keep product names in English'});
+  return translate({id: 'code.download.meta.title', message: 'Download Persi for Mac, Windows and Linux (free)', description: 'Download page title. Keep product names in English'});
 }
 
 function pageDescription(): string {
-  return translate({id: 'code.download.meta.description', message: 'Download SpecWithCode (Spec with Code), the free AI coding agent workspace, for Apple silicon Macs, Windows 10 and 11, and Linux.', description: 'Download page meta description. Keep product names in English'});
+  return translate({id: 'code.download.meta.description', message: 'Download Persi, the free AI coding agent workspace, for Apple silicon Macs, Windows 10 and 11, and Linux.', description: 'Download page meta description. Keep product names in English'});
 }
 
 function getSteps(): {title: string; body: React.ReactNode}[] {
@@ -46,7 +46,7 @@ function getSteps(): {title: string; body: React.ReactNode}[] {
       body: <Translate id="code.download.steps.download.body" description="Mac install step 1 body; {file} is the installer file name. Keep product names in English" values={{file: <code>SpecWithCode-arm64.dmg</code>}}>{'Click Download for Mac. You get {file}, from the release listed on this page.'}</Translate>,
     },
     {
-      title: translate({id: 'code.download.steps.drag.title', message: 'Drag SpecWithCode to Applications', description: 'Mac install step 2 title. Keep product names in English'}),
+      title: translate({id: 'code.download.steps.drag.title', message: 'Drag Persi to Applications', description: 'Mac install step 2 title. Keep product names in English'}),
       body: <Translate id="code.download.steps.drag.body" description="Mac install step 2 body. Keep product names in English">Open the .dmg and drag the app into Applications. It is signed with an Apple Developer ID and notarized, so it opens without a security override.</Translate>,
     },
     {
@@ -133,11 +133,11 @@ function getNext(): {name: string; detail: React.ReactNode}[] {
     },
     {
       name: translate({id: 'code.download.next.chrome.name', message: 'Let agents use your Chrome', description: 'After-install item label. Keep product names in English'}),
-      detail: <Translate id="code.download.next.chrome.detail" description="After-install item; {link} is the Chrome Web Store link; Settings › Chrome is a menu path in the app. Keep product names in English" values={{link: <a className="wv-link" href={CHROME_URL}>Chrome Web Store</a>}}>{'Add the free SpecWithCode extension from the {link} and pair it in Settings › Chrome. Agents then work in your own Chrome, in a tab group you can see.'}</Translate>,
+      detail: <Translate id="code.download.next.chrome.detail" description="After-install item; {link} is the Chrome Web Store link; Settings › Chrome is a menu path in the app. Keep product names in English" values={{link: <a className="wv-link" href={CHROME_URL}>Chrome Web Store</a>}}>{'Add the free Persi extension from the {link} and pair it in Settings › Chrome. Agents then work in your own Chrome, in a tab group you can see.'}</Translate>,
     },
     {
       name: translate({id: 'code.download.next.machine.name', message: 'Add another machine', description: 'After-install item label'}),
-      detail: <Translate id="code.download.next.machine.detail" description="After-install item; {link} links to a tutorial. Keep product names in English" values={{link: <Link className="wv-link" to="/tutorials/add-a-machine/"><Translate id="code.download.next.machine.link" description="Link text: tutorial title">Add a second machine</Translate></Link>}}>{'Add a second Mac or a Linux worker over SpecWithCode Connect. See {link}.'}</Translate>,
+      detail: <Translate id="code.download.next.machine.detail" description="After-install item; {link} links to a tutorial. Keep product names in English" values={{link: <Link className="wv-link" to="/tutorials/add-a-machine/"><Translate id="code.download.next.machine.link" description="Link text: tutorial title">Add a second machine</Translate></Link>}}>{'Add a second Mac or a Linux worker over Persi Connect. See {link}.'}</Translate>,
     },
   ];
 }
@@ -145,24 +145,24 @@ function getNext(): {name: string; detail: React.ReactNode}[] {
 function getFaq(desktop: SpecWithCodeDesktopRelease): {q: string; a: string}[] {
   return [
     {
-      q: translate({id: 'code.download.faq.free.q', message: 'Is SpecWithCode free?', description: 'FAQ question. Keep product names in English'}),
-      a: translate({id: 'code.download.faq.free.a', message: 'Yes. SpecWithCode is free. Local use does not require a SpecWithCode account. You bring your own provider subscriptions or API keys and pay any provider charges directly.', description: 'FAQ answer. Keep product names in English'}),
+      q: translate({id: 'code.download.faq.free.q', message: 'Is Persi free?', description: 'FAQ question. Keep product names in English'}),
+      a: translate({id: 'code.download.faq.free.a', message: 'Yes. Persi is free. Local use does not require a Persi account. You bring your own provider subscriptions or API keys and pay any provider charges directly.', description: 'FAQ answer. Keep product names in English'}),
     },
     {
-      q: translate({id: 'code.download.faq.macs.q', message: 'Which Macs does SpecWithCode run on?', description: 'FAQ question. Keep product names in English'}),
+      q: translate({id: 'code.download.faq.macs.q', message: 'Which Macs does Persi run on?', description: 'FAQ question. Keep product names in English'}),
       a: translate({id: 'code.download.faq.macs.a', message: 'Apple silicon Macs (M1 or later) with macOS 13 or later. Intel Macs are not supported.', description: 'FAQ answer. Keep product names in English'}),
     },
     {
       q: translate({id: 'code.download.faq.windowsLinux.q', message: 'Is there a Windows or Linux download?', description: 'FAQ question. Keep product names in English'}),
-      a: translate({id: 'code.download.faq.windowsLinux.signedA', message: 'Yes. SpecWithCode {version} has Windows installers for Windows 10 and 11 on x64 and arm64, signed by EasyChamp, Inc., and a Linux AppImage and .deb for x64 and arm64 on glibc-based distributions, each with a GPG signature. Computer use is macOS only.', description: 'FAQ answer; {version} is the release version. Keep product and company names in English'}, {version: desktop.version}),
+      a: translate({id: 'code.download.faq.windowsLinux.signedA', message: 'Yes. Persi {version} has Windows installers for Windows 10 and 11 on x64 and arm64, signed by EasyChamp, Inc., and a Linux AppImage and .deb for x64 and arm64 on glibc-based distributions, each with a GPG signature. Computer use is macOS only.', description: 'FAQ answer; {version} is the release version. Keep product and company names in English'}, {version: desktop.version}),
     },
     {
       q: translate({id: 'code.download.faq.safe.q', message: 'Is the download safe?', description: 'FAQ question'}),
       a: translate({id: 'code.download.faq.safe.signedA', message: 'Every release is built in GitHub Actions from the public source, and each file has a build provenance attestation that ties it to that build. The Mac app is signed with an Apple Developer ID and notarized by Apple. The Windows installers are signed by EasyChamp, Inc. with Azure Trusted Signing. The Linux AppImage and .deb have GPG signatures. Every file is listed with its SHA-256 in the release notes. See Verify your download below.', description: 'FAQ answer; "Verify your download" is the heading of a section on this page. Keep product and company names in English'}),
     },
     {
-      q: translate({id: 'code.download.faq.update.q', message: 'How do I update SpecWithCode?', description: 'FAQ question. Keep product names in English'}),
-      a: translate({id: 'code.download.faq.update.a', message: 'Download the newest .dmg from the SpecWithCode GitHub releases and replace the app in Applications. When a machine runs an older server than your app, SpecWithCode shows an update notice in the conversation and in Settings › Machines.', description: 'FAQ answer; Settings › Machines is a menu path in the app. Keep product names in English'}),
+      q: translate({id: 'code.download.faq.update.q', message: 'How do I update Persi?', description: 'FAQ question. Keep product names in English'}),
+      a: translate({id: 'code.download.faq.update.a', message: 'Download the newest .dmg from the Persi GitHub releases and replace the app in Applications. When a machine runs an older server than your app, Persi shows an update notice in the conversation and in Settings › Machines.', description: 'FAQ answer; Settings › Machines is a menu path in the app. Keep product names in English'}),
     },
   ];
 }
@@ -186,15 +186,15 @@ function downloadLd(release: SpecWithCodeMacRelease, pageUrl: string, codeUrl: s
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumb`,
         itemListElement: [
-          {'@type': 'ListItem', position: 1, name: 'SpecWithCode', item: codeUrl},
+          {'@type': 'ListItem', position: 1, name: 'Persi', item: codeUrl},
           {'@type': 'ListItem', position: 2, name: translate({id: 'code.download.ld.breadcrumb.download', message: 'Download', description: 'Breadcrumb name of the download page (structured data)'}), item: pageUrl},
         ],
       },
       {
         '@type': 'SoftwareApplication',
         '@id': `${SITE}/code/#app`,
-        name: 'SpecWithCode',
-        alternateName: 'Spec with Code',
+        name: 'Persi',
+        alternateName: 'SpecWithCode',
         url: `${SITE}/code/`,
         applicationCategory: 'DeveloperApplication',
         operatingSystem: SPECWITHCODE_OPERATING_SYSTEMS,
@@ -209,11 +209,11 @@ function downloadLd(release: SpecWithCodeMacRelease, pageUrl: string, codeUrl: s
       {
         '@type': 'HowTo',
         '@id': `${pageUrl}#install`,
-        name: translate({id: 'code.download.ld.howto.name', message: 'Install SpecWithCode on a Mac', description: 'Structured-data how-to name. Keep product names in English'}),
+        name: translate({id: 'code.download.ld.howto.name', message: 'Install Persi on a Mac', description: 'Structured-data how-to name. Keep product names in English'}),
         step: [
           {'@type': 'HowToStep', position: 1, name: steps[0].title, text: translate({id: 'code.download.ld.howto.step1', message: 'Download SpecWithCode-arm64.dmg from spec-weave.com/code/download.', description: 'Structured-data how-to step 1 text; keep the file name and address as is'}), url: release.dmgUrl},
-          {'@type': 'HowToStep', position: 2, name: steps[1].title, text: translate({id: 'code.download.ld.howto.step2', message: 'Open the .dmg and drag SpecWithCode into Applications. It is signed and notarized, so it opens without a security override.', description: 'Structured-data how-to step 2 text. Keep product names in English'})},
-          {'@type': 'HowToStep', position: 3, name: steps[2].title, text: translate({id: 'code.download.ld.howto.step3', message: 'Open SpecWithCode, sign in to a coding agent you already use, such as Claude Code or Codex, and start a thread.', description: 'Structured-data how-to step 3 text. Keep product names in English'})},
+          {'@type': 'HowToStep', position: 2, name: steps[1].title, text: translate({id: 'code.download.ld.howto.step2', message: 'Open the .dmg and drag Persi into Applications. It is signed and notarized, so it opens without a security override.', description: 'Structured-data how-to step 2 text. Keep product names in English'})},
+          {'@type': 'HowToStep', position: 3, name: steps[2].title, text: translate({id: 'code.download.ld.howto.step3', message: 'Open Persi, sign in to a coding agent you already use, such as Claude Code or Codex, and start a thread.', description: 'Structured-data how-to step 3 text. Keep product names in English'})},
         ],
       },
       {
@@ -243,7 +243,7 @@ function HeroDownload() {
       {isMac && <a className="wv-btn wv-btn--secondary wv-btn--lg" href={ALL_DOWNLOADS_ANCHOR}><Translate id="code.download.hero.windowsLinuxButton" description="Button that jumps to the Windows and Linux downloads. Keep product names in English">Windows and Linux</Translate></a>}
     </div>
     <p className={styles.requirements} data-testid="download-requirements">
-      <Translate id="code.download.hero.requirements" description="Installer facts under the download button; {version} is the version, {file} the file name, {size} the download size. Keep product names in English" values={{version: installer.version, file: <code>{installer.file}</code>, size: installer.size}}>{'SpecWithCode {version}, {file}, {size}.'}</Translate>{' '}{isMac ? translate({id: 'code.download.hero.macAppleSiliconOnly', message: 'Apple silicon only (M1 or later), macOS 13 or later.', description: 'Mac system requirements next to the Mac button. Keep product names in English'}) : translate({id: 'code.download.hero.platformSentence', message: '{platform}.', description: 'Who the installer is for, as a sentence; {platform} is a phrase such as Windows 10 and 11 on x64'}, {platform: installer.platformName})}
+      <Translate id="code.download.hero.requirements" description="Installer facts under the download button; {version} is the version, {file} the file name, {size} the download size. Keep product names in English" values={{version: installer.version, file: <code>{installer.file}</code>, size: installer.size}}>{'Persi {version}, {file}, {size}.'}</Translate>{' '}{isMac ? translate({id: 'code.download.hero.macAppleSiliconOnly', message: 'Apple silicon only (M1 or later), macOS 13 or later.', description: 'Mac system requirements next to the Mac button. Keep product names in English'}) : translate({id: 'code.download.hero.platformSentence', message: '{platform}.', description: 'Who the installer is for, as a sentence; {platform} is a phrase such as Windows 10 and 11 on x64'}, {platform: installer.platformName})}
       {detected && !unsupported && <>{' '}{archGuessed
         ? <Translate id="code.download.hero.pickedArmGuess" description="Shown when the installer was picked for the visitor but the CPU is unknown; {link} jumps to other platforms" values={{link: <a className="wv-link" href={ALL_DOWNLOADS_ANCHOR}><Translate id="code.download.hero.otherPlatforms" description="Link to the downloads for other platforms">Other platforms</Translate></a>}}>{'Picked for your computer; on an Arm machine choose arm64 below. {link}.'}</Translate>
         : <Translate id="code.download.hero.picked" description="Shown when the installer was picked for the visitor; {link} jumps to other platforms" values={{link: <a className="wv-link" href={ALL_DOWNLOADS_ANCHOR}><Translate id="code.download.hero.otherPlatforms" description="Link to the downloads for other platforms">Other platforms</Translate></a>}}>{'Picked for your computer. {link}.'}</Translate>}</>}
@@ -251,11 +251,11 @@ function HeroDownload() {
     </p>
     {unsupported === 'intel-mac' && <div className={clsx('wv-note', styles.qualification)} role="note">
       <Info {...icon} />
-      <p><strong><Translate id="code.download.intelMac.willNotRun" description="Bold lead of the Intel Mac notice. Keep product names in English">SpecWithCode will not run on this Mac.</Translate></strong>{' '}<Translate id="code.download.intelMac.plainBody" description="Intel Mac notice; {link} jumps to the Windows and Linux downloads. Keep product names in English" values={{link: <a className="wv-link" href={ALL_DOWNLOADS_ANCHOR}><Translate id="code.download.intelMac.link" description="Link to the Windows and Linux downloads. Keep product names in English">Windows and Linux</Translate></a>}}>{'Your browser reports an Intel chip, and the Mac app runs only on Apple silicon (M1 or later); there is no Intel build. A Windows or Linux computer can run it instead, see {link}.'}</Translate></p>
+      <p><strong><Translate id="code.download.intelMac.willNotRun" description="Bold lead of the Intel Mac notice. Keep product names in English">Persi will not run on this Mac.</Translate></strong>{' '}<Translate id="code.download.intelMac.plainBody" description="Intel Mac notice; {link} jumps to the Windows and Linux downloads. Keep product names in English" values={{link: <a className="wv-link" href={ALL_DOWNLOADS_ANCHOR}><Translate id="code.download.intelMac.link" description="Link to the Windows and Linux downloads. Keep product names in English">Windows and Linux</Translate></a>}}>{'Your browser reports an Intel chip, and the Mac app runs only on Apple silicon (M1 or later); there is no Intel build. A Windows or Linux computer can run it instead, see {link}.'}</Translate></p>
     </div>}
     {unsupported === 'mobile' && <div className={clsx('wv-note', styles.qualification)} role="note">
       <Info {...icon} />
-      <p><strong><Translate id="code.download.mobile.title" description="Bold lead of the phone visitor notice. Keep product names in English">SpecWithCode is a desktop app.</Translate></strong>{' '}<Translate id="code.download.mobile.body" description="Phone visitor notice. Keep product names in English">Open this page on your Mac, Windows or Linux computer to download it.</Translate></p>
+      <p><strong><Translate id="code.download.mobile.title" description="Bold lead of the phone visitor notice. Keep product names in English">Persi is a desktop app.</Translate></strong>{' '}<Translate id="code.download.mobile.body" description="Phone visitor notice. Keep product names in English">Open this page on your Mac, Windows or Linux computer to download it.</Translate></p>
     </div>}
     {isMac
       ? !unsupported && <div className={clsx('wv-note', styles.qualification)}>
@@ -295,13 +295,13 @@ export default function CodeDownload() {
       <title>{TITLE}</title>
       <meta property="og:title" content={TITLE} />
       <meta name="twitter:title" content={TITLE} />
-      <meta property="og:site_name" content="SpecWithCode" />
+      <meta property="og:site_name" content="Persi" />
       <meta property="og:image" content={OG_IMAGE} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={translate({id: 'code.download.meta.ogImageAlt', message: 'SpecWithCode: run Claude Code and Codex agents on your own computers. macOS, Windows and Linux. Free and open source (MIT).', description: 'Social share image alt text. Keep product names in English'})} />
+      <meta property="og:image:alt" content={translate({id: 'code.download.meta.ogImageAlt', message: 'Persi: run Claude Code and Codex agents on your own computers. macOS, Windows and Linux. Free and open source (MIT).', description: 'Social share image alt text. Keep product names in English'})} />
       <meta name="twitter:image" content={OG_IMAGE} />
-      <meta name="twitter:image:alt" content={translate({id: 'code.download.meta.twitterImageAlt', message: 'SpecWithCode: agents on your own computers. macOS, Windows and Linux.', description: 'Twitter share image alt text. Keep product names in English'})} />
+      <meta name="twitter:image:alt" content={translate({id: 'code.download.meta.twitterImageAlt', message: 'Persi: agents on your own computers. macOS, Windows and Linux.', description: 'Twitter share image alt text. Keep product names in English'})} />
       <script type="application/ld+json">{JSON.stringify(DOWNLOAD_LD)}</script>
     </Head>
     <main className={clsx('wv-root', styles.page)}>
@@ -309,11 +309,11 @@ export default function CodeDownload() {
         <div className={styles.heroCopy}>
           <p className={styles.product}>
             <img src="/img/studio/specwithcode-icon.png" alt="" width="28" height="28" />
-            <span className={styles.productName}><Link to="/code/">SpecWithCode</Link></span>
+            <span className={styles.productName}><Link to="/code/">Persi</Link></span>
             <span className={styles.productNote}><Translate id="code.download.hero.productNote" description="Short note next to the product name">Free and open source (MIT)</Translate></span>
           </p>
-          <h1><Translate id="code.download.hero.title" description="Download page headline. Keep product names in English">Download SpecWithCode</Translate></h1>
-          <p><Translate id="code.download.hero.pronounced" description="Hero sentence explaining the product name; keep SpecWithCode and Spec with Code in English">SpecWithCode, pronounced “Spec with Code”, brings your AI coding agents into one workspace.</Translate></p>
+          <h1><Translate id="code.download.hero.title" description="Download page headline. Keep product names in English">Download Persi</Translate></h1>
+          <p><Translate id="code.download.hero.pronounced" description="Hero sentence introducing the product; keep Persi in English">Persi brings your AI coding agents into one workspace.</Translate></p>
           <p className={styles.lead}><Translate id="code.download.hero.lead" description="Hero lead; {providers} is a list of coding agent product names" values={{providers: providerSummary(4)}}>{'One free app for {providers}, on your own machines and the subscriptions you already pay for.'}</Translate></p>
           <HeroDownload />
         </div>
@@ -325,7 +325,7 @@ export default function CodeDownload() {
       <section className={clsx(styles.shell, styles.section, styles.split)} aria-labelledby="windows-linux-title" data-desktop-version={desktop.version}>
         <div className={styles.sectionHead}>
           <h2 id="windows-linux-title"><Translate id="code.download.windowsLinux.title" description="Section heading. Keep product names in English">Windows and Linux</Translate></h2>
-          <p><Translate id="code.download.windowsLinux.signedBody" description="Windows and Linux section intro; {version} is the release version. Keep product names in English" values={{version: desktop.version}}>{'SpecWithCode {version} for Windows 10 and 11 on x64 and arm64, and for Linux on x64 and arm64 (glibc). Live-provider and native-feature parity with macOS is not established, and Windows and Linux desktop builds may trail Mac releases.'}</Translate>{' '}<a className="wv-link" href={desktop.notesUrl}><Translate id="code.download.releaseNotes" description="Link to the release notes">Release notes</Translate></a> · <a className="wv-link" href={desktop.sumsUrl}>SHA256SUMS</a></p>
+          <p><Translate id="code.download.windowsLinux.signedBody" description="Windows and Linux section intro; {version} is the release version. Keep product names in English" values={{version: desktop.version}}>{'Persi {version} for Windows 10 and 11 on x64 and arm64, and for Linux on x64 and arm64 (glibc). Live-provider and native-feature parity with macOS is not established, and Windows and Linux desktop builds may trail Mac releases.'}</Translate>{' '}<a className="wv-link" href={desktop.notesUrl}><Translate id="code.download.releaseNotes" description="Link to the release notes">Release notes</Translate></a> · <a className="wv-link" href={desktop.sumsUrl}>SHA256SUMS</a></p>
           <div className={styles.actions}>
             <a className="wv-btn wv-btn--primary" href={desktop.exe.url} data-track="download_click" data-placement="download-page-windows"><Download {...btnIcon} />Windows x64 ({desktop.exe.size})</a>
             <a className="wv-btn wv-btn--secondary" href={desktop.exeArm64.url} data-track="download_click" data-placement="download-page-windows-arm64"><Download {...btnIcon} />Windows arm64 ({desktop.exeArm64.size})</a>
@@ -361,7 +361,7 @@ export default function CodeDownload() {
       <section className={clsx(styles.shell, styles.section)} aria-labelledby="phones-title">
         <div className={styles.sectionHead}>
           <h2 id="phones-title"><Translate id="code.download.phones.title" description="Section heading for the phone apps. Keep product names in English">On your phone</Translate></h2>
-          <p><Translate id="code.download.phones.body" description="Phone apps section intro. Keep product names in English">SpecWithCode for Android is on Google Play. The iPhone app is on its way; its App Store card becomes a link the day the listing goes live.</Translate></p>
+          <p><Translate id="code.download.phones.body" description="Phone apps section intro. Keep product names in English">Persi for Android is on Google Play. The iPhone app is on its way; its App Store card becomes a link the day the listing goes live.</Translate></p>
           <MobileStores placement="download-page" kicker={false} />
         </div>
       </section>
@@ -405,7 +405,7 @@ export default function CodeDownload() {
       <FeedbackLinks className={clsx(styles.shell, styles.section)} />
 
       <section className={clsx(styles.shell, styles.final)} aria-labelledby="download-final-title">
-        <h2 id="download-final-title"><Translate id="code.download.final.title" description="Closing section heading. Keep product names in English">Get SpecWithCode for your computer</Translate></h2>
+        <h2 id="download-final-title"><Translate id="code.download.final.title" description="Closing section heading. Keep product names in English">Get Persi for your computer</Translate></h2>
         <p><Translate id="code.download.final.body" description="Closing section text. Keep product names in English">Free, open source (MIT), no account. Choose macOS on Apple silicon, Windows 10 and 11 (x64 or arm64), or Linux (x64 or arm64).</Translate></p>
         <div className={styles.actions}>
           <FooterDownload />

@@ -1,21 +1,21 @@
 ---
-title: Delete your SpecWithCode account
-description: How to delete your SpecWithCode Connect account and what is deleted.
+title: Delete your Persi account
+description: How to delete your Persi Connect account and what is deleted.
 ---
 
-# Delete your SpecWithCode account
+# Delete your Persi account
 
-This page is for the SpecWithCode Connect account you sign in with in the SpecWithCode apps, including SpecWithCode for Android and iPhone. SpecWithCode is made by Anton Abyzov.
+This page is for the Persi Connect account you sign in with in the Persi apps, including Persi for Android and iPhone. Persi is made by Anton Abyzov.
 
 ## How to request deletion
 
-1. Email [anton.abyzov@gmail.com](mailto:anton.abyzov@gmail.com?subject=Delete%20my%20SpecWithCode%20account) from the email address you sign in with.
-2. Use the subject "Delete my SpecWithCode account".
+1. Email [anton.abyzov@gmail.com](mailto:anton.abyzov@gmail.com?subject=Delete%20my%20Persi%20account) from the email address you sign in with.
+2. Use the subject "Delete my Persi account".
 3. We confirm by email when the account is deleted, within 30 days.
 
 ## What is deleted
 
-- Your SpecWithCode Connect account at Clerk, our sign-in provider: your email address, your name and the sign-in methods you linked (for example Google or GitHub).
+- Your Persi Connect account at Clerk, our sign-in provider: your email address, your name and the sign-in methods you linked (for example Google or GitHub).
 - The relay's records for your account: the computers linked to it and the phones registered to it.
 
 ## What is kept

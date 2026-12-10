@@ -1,20 +1,20 @@
 ---
-title: "Run SpecWithCode workers on a Linux VPS or server"
+title: "Run Persi workers on a Linux VPS or server"
 sidebar_label: Linux worker
-description: "Add a Linux machine on x64 or arm64, such as a Hetzner, DigitalOcean or AWS VPS, to your SpecWithCode fleet: verify and unpack the release archive, run it as a systemd user service, link SpecWithCode Connect, and pair it with fleet invite. Tailscale is an optional fallback."
+description: "Add a Linux machine on x64 or arm64, such as a Hetzner, DigitalOcean or AWS VPS, to your Persi fleet: verify and unpack the release archive, run it as a systemd user service, link Persi Connect, and pair it with fleet invite. Tailscale is an optional fallback."
 ---
 
 # Linux worker
 
-A Linux machine you control can run workers for the coordinators on your main computer: a small VPS, a cloud VM or a box at home. It runs the same SpecWithCode server as a Mac worker; only the install differs. You rent the machine and sign its provider CLIs in with your own accounts. SpecWithCode does not start sessions on anyone else's cloud.
+A Linux machine you control can run workers for the coordinators on your main computer: a small VPS, a cloud VM or a box at home. It runs the same Persi server as a Mac worker; only the install differs. You rent the machine and sign its provider CLIs in with your own accounts. Persi does not start sessions on anyone else's cloud.
 
-The machine reaches your main computer through [SpecWithCode Connect](/docs/studio/connect), the same way your other machines do. You need no Tailscale and no open inbound port.
+The machine reaches your main computer through [Persi Connect](/docs/studio/connect), the same way your other machines do. You need no Tailscale and no open inbound port.
 
 ## Subscriptions or API keys
 
-A Linux worker signs its agents in exactly as a Mac or Windows worker does: each agent's own sign-in, such as `claude auth login` for Claude Code or Connect with ChatGPT (or `codex login`) for Codex. Subscriptions work, and SpecWithCode needs no API key. On a Linux machine you own, at home or in an office, sign in with your subscriptions as you would on a Mac.
+A Linux worker signs its agents in exactly as a Mac or Windows worker does: each agent's own sign-in, such as `claude auth login` for Claude Code or Connect with ChatGPT (or `codex login`) for Codex. Subscriptions work, and Persi needs no API key. On a Linux machine you own, at home or in an office, sign in with your subscriptions as you would on a Mac.
 
-> **On a server you rent, we recommend API keys.** Providers can treat subscription sign-ins from datacenter addresses (Hetzner, AWS and the like), and one account active on several machines at once, as signs of reselling, and accounts have been locked for it. On a rented server, use an Anthropic Console key or an OpenAI API key, billed per token, as in [Give the agents API keys](#give-the-agents-api-keys). This is our advice, not a limit: SpecWithCode does not check it.
+> **On a server you rent, we recommend API keys.** Providers can treat subscription sign-ins from datacenter addresses (Hetzner, AWS and the like), and one account active on several machines at once, as signs of reselling, and accounts have been locked for it. On a rented server, use an Anthropic Console key or an OpenAI API key, billed per token, as in [Give the agents API keys](#give-the-agents-api-keys). This is our advice, not a limit: Persi does not check it.
 
 Every release ships `studio-<version>-linux-x64-….tar.gz` and `studio-<version>-linux-arm64-….tar.gz` with a `SHA256SUMS` file ([latest release assets](https://github.com/anton-abyzov/specwithcode/releases/latest)).
 
@@ -22,7 +22,7 @@ Every release ships `studio-<version>-linux-x64-….tar.gz` and `studio-<version
 
 - Linux on x64 or arm64 with glibc and a systemd user session: Debian 12, Ubuntu 22.04 or later, or Fedora 40 or later. AWS Graviton, Hetzner CAX and Azure Dpsv5 machines are arm64.
 - Node.js 22.20 or a later 22.x release.
-- A SpecWithCode Connect account, the same one your main computer is signed in to. Connect includes 3 machines; see [how many machines](/docs/studio/connect#how-many-machines).
+- A Persi Connect account, the same one your main computer is signed in to. Connect includes 3 machines; see [how many machines](/docs/studio/connect#how-many-machines).
 - The provider CLIs you want to run there (`claude`, `codex` and others), signed in with your subscriptions on a machine you own, or with API keys on a rented server (see [Subscriptions or API keys](#subscriptions-or-api-keys)).
 
 The server opens the Connect link outward, so the machine needs no open inbound port. Leave the provider's firewall closed to everything but SSH. A Windows 10 or 11 PC on x64 can be a worker too: install the Windows desktop app and follow [Add a machine](/docs/studio/add-a-machine).
@@ -98,7 +98,7 @@ claude -p "Reply with OK"
 
 For Codex, install it with `sudo npm install -g @openai/codex`, then run `printenv OPENAI_API_KEY | codex login --with-api-key` with the key in that variable. Do not run `claude login` or `codex login` with a subscription on a rented server. Run `specwithcode service restart` afterwards.
 
-## Link SpecWithCode Connect
+## Link Persi Connect
 
 On the server, run:
 
@@ -118,7 +118,7 @@ specwithcode fleet invite --coordinator '<main-machine-environment-id>' --via co
 
 It prints one line starting with `swc-machine-`. Treat it like a password. With Connect linked, the line carries the machine's Connect address and works once, within an hour. On your main computer, paste it under **Settings > Machines > Add a machine** and choose **Add machine**, or run `specwithcode fleet add <that line>`. Then, on the new machine's row, choose **Allow** to allow workers. Reaching the machine does not let anyone use it: the line and allowing workers are what grant access. [Add a machine](/docs/studio/add-a-machine) covers the rest, including the one-subscription-per-machine recommendation.
 
-If your main computer cannot reach the worker, **Machines** shows a banner that it is not on SpecWithCode Connect. Run `specwithcode connect` on the worker again and make a new line.
+If your main computer cannot reach the worker, **Machines** shows a banner that it is not on Persi Connect. Run `specwithcode connect` on the worker again and make a new line.
 
 From then on a coordinator starts work there when you ask, for example "run the tests on the Hetzner VPS".
 
@@ -128,8 +128,8 @@ You do not need Tailscale. If the server and your main computer are also on the 
 
 ## Projects on the worker
 
-Clone each project on the worker from the same remote as on the Mac and register it in SpecWithCode there, so the coordinator can match the two. Install the project's toolchain on the worker. Nothing is synchronized between machines: not files, not provider sign-ins, not browser logins.
+Clone each project on the worker from the same remote as on the Mac and register it in Persi there, so the coordinator can match the two. Install the project's toolchain on the worker. Nothing is synchronized between machines: not files, not provider sign-ins, not browser logins.
 
 ## Cost
 
-An idle worker uses well under one CPU and a few hundred MB of memory; the agents it runs decide the rest. A 2 vCPU, 4 GB VPS is enough for one or two agents at a time. You pay the host directly; SpecWithCode adds nothing.
+An idle worker uses well under one CPU and a few hundred MB of memory; the agents it runs decide the rest. A 2 vCPU, 4 GB VPS is enough for one or two agents at a time. You pay the host directly; Persi adds nothing.

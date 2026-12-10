@@ -1,32 +1,32 @@
 ---
-title: "SpecWithCode vs bb"
-description: "SpecWithCode 1.1.28 and bb desktop 0.51.0 compared: agents, orchestration, usage limits, other machines, phone, platforms and license."
+title: "Persi vs bb"
+description: "Persi 1.1.28 and bb desktop 0.51.0 compared: agents, orchestration, usage limits, other machines, phone, platforms and license."
 ---
 
 <head>
-  <title>SpecWithCode vs bb</title>
-  <meta property="og:title" content="SpecWithCode vs bb" />
-  <meta name="twitter:title" content="SpecWithCode vs bb" />
-  <meta property="og:site_name" content="SpecWithCode" />
+  <title>Persi vs bb</title>
+  <meta property="og:title" content="Persi vs bb" />
+  <meta name="twitter:title" content="Persi vs bb" />
+  <meta property="og:site_name" content="Persi" />
   <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
 </head>
 
-# SpecWithCode vs bb
+# Persi vs bb
 
-**SpecWithCode: the app that finishes the job.**
+**Persi: the app that finishes the job.**
 
-**Last verified: December 4, 2026.** This page compares SpecWithCode 1.1.28 with bb desktop 0.51.0, released December 2, 2026. Every statement about bb links to its own README, docs or plugin files at the `desktop-v0.51.0` tag, or to getbb.app, re-read on December 4, 2026. Both products change quickly, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.
+**Last verified: December 4, 2026.** This page compares Persi 1.1.28 with bb desktop 0.51.0, released December 2, 2026. Every statement about bb links to its own README, docs or plugin files at the `desktop-v0.51.0` tag, or to getbb.app, re-read on December 4, 2026. Both products change quickly, so follow the links for the current state. Persi is our product, so read this page with that in mind.
 
 ## In short
 
-bb's [README](https://github.com/get-bb/bb/blob/desktop-v0.51.0/README.md) calls it "an agentic IDE that builds itself" and notes it is in active development. It is a free, MIT-licensed ([LICENSE](https://github.com/get-bb/bb/blob/desktop-v0.51.0/LICENSE)) app you extend with plugins, where an agent can start threads on any provider and message them as they work ([compare page](https://getbb.app/compare/t3-code-alternatives)). SpecWithCode is a desktop app over the agents' own harnesses, with a standing coordinator per project, continuation of a limited thread on another signed-in provider when the project's rule allows it, and plans kept as files in git. Pick bb if you want to reshape the tool itself with plugins; pick SpecWithCode if you want signed installers on three platforms and a thread that can continue on another signed-in provider at a limit, when the project's limit rule allows it and that provider has room.
+bb's [README](https://github.com/get-bb/bb/blob/desktop-v0.51.0/README.md) calls it "an agentic IDE that builds itself" and notes it is in active development. It is a free, MIT-licensed ([LICENSE](https://github.com/get-bb/bb/blob/desktop-v0.51.0/LICENSE)) app you extend with plugins, where an agent can start threads on any provider and message them as they work ([compare page](https://getbb.app/compare/t3-code-alternatives)). Persi is a desktop app over the agents' own harnesses, with a standing coordinator per project, continuation of a limited thread on another signed-in provider when the project's rule allows it, and plans kept as files in git. Pick bb if you want to reshape the tool itself with plugins; pick Persi if you want signed installers on three platforms and a thread that can continue on another signed-in provider at a limit, when the project's limit rule allows it and that provider has room.
 
 ## At a glance
 
-| | SpecWithCode 1.1.28 | bb desktop 0.51.0 |
+| | Persi 1.1.28 | bb desktop 0.51.0 |
 |---|---|---|
 | **What runs the agent** | Each vendor's own harness. Built in: Codex, Claude Code, Cursor, Grok, Muse Code (preview), OpenCode, Antigravity, Pi, plus any agent from the ACP Registry, such as GitHub Copilot or Gemini CLI ([harnesses](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/providers/harnesses.md)) | The agents' own CLIs: Claude Code, Codex, Pi, Grok Build via ACP, or another ACP agent ([bb-app README](https://github.com/get-bb/bb/blob/desktop-v0.51.0/packages/bb-app/README.md)); ready-made ACP providers for Grok Build, opencode, omp, Hermes Agent, Antigravity and fx ([ACP plugin](https://github.com/get-bb/bb/blob/desktop-v0.51.0/plugins/provider-acp/PLUGIN_OVERVIEW.md)) |
 | **Providers** | The plans you already pay for, through each agent's own sign-in. | The agent plans or API keys you already use ([compare page](https://getbb.app/compare/t3-code-alternatives)) |
@@ -41,13 +41,13 @@ bb's [README](https://github.com/get-bb/bb/blob/desktop-v0.51.0/README.md) calls
 
 ## Where bb is the better pick
 
-- **Change the tool without forking it.** Plugins add panels, commands and agents, and bb says "400+ are already in the marketplace" ([compare page](https://getbb.app/compare/t3-code-alternatives)). SpecWithCode has no plugin marketplace; mods install from a local folder ([mods](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/studio/mods.md)).
-- **Several accounts of one vendor.** Account Pooler (Experimental) puts the Claude and Codex accounts you own behind a local hub and picks one per request ([account pool](https://github.com/get-bb/bb/blob/desktop-v0.51.0/plugins/account-pool/PLUGIN_OVERVIEW.md)). SpecWithCode can continue the thread on another signed-in provider instead, when the project's limit rule allows it and that provider has room ([usage](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/user/usage.md)).
-- **Intel Macs.** bb runs on an Intel Mac through `npx` ([README](https://github.com/get-bb/bb/blob/desktop-v0.51.0/README.md)); SpecWithCode has no Intel build.
-- **One server for a team.** A team can share one bb on an always-on machine and see the same projects and threads ([compare page](https://getbb.app/compare/t3-code-alternatives)); a browser device can drive it ([multiple devices](https://github.com/get-bb/bb/blob/desktop-v0.51.0/docs/multiple-devices.md)). SpecWithCode has no shared multi-user workspace and no hosted web app.
+- **Change the tool without forking it.** Plugins add panels, commands and agents, and bb says "400+ are already in the marketplace" ([compare page](https://getbb.app/compare/t3-code-alternatives)). Persi has no plugin marketplace; mods install from a local folder ([mods](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/studio/mods.md)).
+- **Several accounts of one vendor.** Account Pooler (Experimental) puts the Claude and Codex accounts you own behind a local hub and picks one per request ([account pool](https://github.com/get-bb/bb/blob/desktop-v0.51.0/plugins/account-pool/PLUGIN_OVERVIEW.md)). Persi can continue the thread on another signed-in provider instead, when the project's limit rule allows it and that provider has room ([usage](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/user/usage.md)).
+- **Intel Macs.** bb runs on an Intel Mac through `npx` ([README](https://github.com/get-bb/bb/blob/desktop-v0.51.0/README.md)); Persi has no Intel build.
+- **One server for a team.** A team can share one bb on an always-on machine and see the same projects and threads ([compare page](https://getbb.app/compare/t3-code-alternatives)); a browser device can drive it ([multiple devices](https://github.com/get-bb/bb/blob/desktop-v0.51.0/docs/multiple-devices.md)). Persi has no shared multi-user workspace and no hosted web app.
 - **A larger community.** bb had 6,414 GitHub stars to our 29 on December 4, 2026.
 
-## Where SpecWithCode is the better pick
+## Where Persi is the better pick
 
 - **Continuing on another provider at a limit, if you allow it.** Under the project's Switch automatically rule, a limited turn continues on the fallback model or on another signed-in provider that is not full, unless the limit resets within the project's wait window (30 minutes by default), with a budgeted slice of the history ([usage](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/user/usage.md), [portable handoffs](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/user/portable-handoffs.md)). That is how you get more out of the plans you already pay for. bb retries after the reset or moves to another account of the same vendor, and provider switching in a thread is still a request ([#8553](https://github.com/get-bb/bb/issues/8553)).
 - **A coordinator that belongs to the project.** Each project keeps one coordinator thread that opens workers on any provider or model ([project orchestration](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/studio/project-orchestration.md)).
@@ -58,7 +58,7 @@ bb's [README](https://github.com/get-bb/bb/blob/desktop-v0.51.0/README.md) calls
 
 Gaps to weigh on our side: Cursor and Antigravity have no recorded project run yet, Muse Code is a preview, the Android app lags the iPhone app, and Linux builds carry GPG signatures only.
 
-## Also in SpecWithCode
+## Also in Persi
 
 Editable sheets, whiteboards, forms, docs and designs are built in and kept on an Artifacts shelf. bb adds panels through plugins; this page does not compare them.
 
@@ -95,7 +95,7 @@ bb (tag `desktop-v0.51.0`, released December 2, 2026):
 - https://getbb.app/compare/t3-code-alternatives
 - https://github.com/get-bb/bb (star and fork counts)
 
-SpecWithCode (tag `v1.1.28`, released December 4, 2026):
+Persi (tag `v1.1.28`, released December 4, 2026):
 
 - https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/providers/harnesses.md
 - https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/studio/project-orchestration.md

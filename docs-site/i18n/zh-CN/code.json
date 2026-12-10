@@ -48,12 +48,12 @@
     "description": "Short provider list: {names} is a comma-separated list of coding agent product names (keep in English), {count} is how many more providers there are"
   },
   "code.meta.title": {
-    "message": "在你自己的电脑上用 Claude Code 和 Codex，永不被额度卡住：SpecWithCode (Spec with Code)",
-    "description": "Page title of the SpecWithCode landing page. Keep product names in English"
+    "message": "在你自己的电脑上用 Claude Code 和 Codex，永不被额度卡住：Persi",
+    "description": "Page title of the Persi landing page. Keep product names in English"
   },
   "code.meta.description": {
-    "message": "SpecWithCode (Spec with Code)：在每台机器上，用同一个对话运行 Claude Code 和 Codex。触达用量上限时，下一个智能体接手。免费。支持 macOS、Windows、Linux。",
-    "description": "Meta description of the SpecWithCode landing page. Keep product names in English"
+    "message": "Persi：在每台机器上，用同一个对话运行 Claude Code 和 Codex。触达用量上限时，下一个智能体接手。免费。支持 macOS、Windows、Linux。",
+    "description": "Meta description of the Persi landing page. Keep product names in English"
   },
   "code.downloads.mac.note": {
     "message": "Apple silicon，macOS 13+",
@@ -68,15 +68,15 @@
     "description": "Package note under the Linux download button. Keep product names in English"
   },
   "code.downloads.unsupported.intelMac": {
-    "message": "这台 Mac 使用 Intel 芯片。Mac 版 SpecWithCode 需要 Apple silicon，请改用 Windows 或 Linux 机器。",
+    "message": "这台 Mac 使用 Intel 芯片。Mac 版 Persi 需要 Apple silicon，请改用 Windows 或 Linux 机器。",
     "description": "Shown when the visitor uses an Intel Mac. Keep product names in English"
   },
   "code.downloads.unsupported.mobile": {
-    "message": "SpecWithCode 可运行在 Mac、Windows 电脑或 Linux 机器上。请在这些设备上打开本页下载。",
+    "message": "Persi 可运行在 Mac、Windows 电脑或 Linux 机器上。请在这些设备上打开本页下载。",
     "description": "Shown when the visitor is on a phone or tablet. Keep product names in English"
   },
   "code.downloads.list.ariaLabel": {
-    "message": "下载 SpecWithCode",
+    "message": "下载 Persi",
     "description": "Accessible label of the list of download buttons. Keep product names in English"
   },
   "code.downloads.button": {
@@ -108,7 +108,7 @@
     "description": "Link to the download section with every build"
   },
   "code.hero.chrome.title": {
-    "message": "将 SpecWithCode Browser 添加到 Chrome",
+    "message": "将 Persi Browser 添加到 Chrome",
     "description": "Title of the Chrome extension card under the hero download button; a link to the Chrome Web Store. Keep product names in English"
   },
   "code.hero.chrome.body": {
@@ -132,7 +132,7 @@
     "description": "Card title in the \"more\" section"
   },
   "code.more.builtWithItself.body": {
-    "message": "2026 年 10 月 9 日至 12 月 6 日，SpecWithCode 用 632 份规格做规划，合并了 2,635 个拉取请求，其中至少 1,033 个来自它自己的工作线程。欢迎查看{link}。",
+    "message": "2026 年 10 月 9 日至 12 月 6 日，Persi 用 632 份规格做规划，合并了 2,635 个拉取请求，其中至少 1,033 个来自它自己的工作线程。欢迎查看{link}。",
     "description": "Card text in the 'more' section; {link} is a link labelled 'source code'. Keep product names in English"
   },
   "code.more.builtWithItself.sourceLink": {
@@ -144,11 +144,11 @@
     "description": "Card link to the public folder of SpecWeave increments (specs) on GitHub"
   },
   "code.faq.free.q": {
-    "message": "SpecWithCode 真的免费吗？",
+    "message": "Persi 真的免费吗？",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.free.a": {
-    "message": "是的。SpecWithCode 免费，开源（MIT），支持 Mac、Windows 和 Linux。它从不转售 token，也不加价：你用自己的账号登录即可。Codex 可使用免费的 ChatGPT 账号，受该套餐用量上限的约束。DeepSeek 使用你自己的 DeepSeek API 密钥，费用由 DeepSeek 直接向你计费。",
+    "message": "是的。Persi 免费，开源（MIT），支持 Mac、Windows 和 Linux。它从不转售 token，也不加价：你用自己的账号登录即可。Codex 可使用免费的 ChatGPT 账号，受该套餐用量上限的约束。DeepSeek 使用你自己的 DeepSeek API 密钥，费用由 DeepSeek 直接向你计费。",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.limit.q": {
@@ -156,7 +156,7 @@
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.limit.a": {
-    "message": "对话会在同一个线程里带着历史记录，继续交给你设置的下一个智能体，比如使用免费 ChatGPT 账号的 Codex 或 DeepSeek。2026 年 11 月 4 日的测试中，我们用测试开关触发 Claude 的上限，Codex（SpecWithCode 1.0.191）和 DeepSeek 都仍然记得切换前告诉 Claude 的暗号。每个项目都可以选择：自动切换、提示后再切换，或等待额度重置。",
+    "message": "对话会在同一个线程里带着历史记录，继续交给你设置的下一个智能体，比如使用免费 ChatGPT 账号的 Codex 或 DeepSeek。2026 年 11 月 4 日的测试中，我们用测试开关触发 Claude 的上限，Codex（Persi 1.0.191）和 DeepSeek 都仍然记得切换前告诉 Claude 的暗号。每个项目都可以选择：自动切换、提示后再切换，或等待额度重置。",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.paid.q": {
@@ -184,27 +184,27 @@
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.brand.q": {
-    "message": "Spec with Code 和 SpecWithCode 是一回事吗？",
+    "message": "Persi 和 SpecWithCode 是一回事吗？",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.brand.a": {
-    "message": "是的。SpecWithCode 写作一个词，读作 Spec with Code。它是你已在用的编码智能体的免费统一界面。SpecWeave 则是另一个 CLI，负责把规格、任务证据和交接记录保存在 git 里。",
+    "message": "是的。Persi 在 2026 年 12 月之前名为 SpecWithCode。它是你已在用的编码智能体的免费统一界面。SpecWeave 则是另一个 CLI，负责把规格、任务证据和交接记录保存在 git 里。",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.harness.q": {
-    "message": "SpecWithCode 是编码智能体框架吗？",
+    "message": "Persi 是编码智能体框架吗？",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.harness.a": {
-    "message": "不是。框架是厂商围绕自家模型构建的智能体循环、工具、权限和登录机制，Claude Code、Codex 和 GitHub Copilot CLI 都是框架。SpecWithCode 是这些原生框架之上的界面：每个框架照常运行自己的智能体，应用在其上提供项目、工作线程、用量上限、多机器和上下文交接。",
+    "message": "不是。框架是厂商围绕自家模型构建的智能体循环、工具、权限和登录机制，Claude Code、Codex 和 GitHub Copilot CLI 都是框架。Persi 是这些原生框架之上的界面：每个框架照常运行自己的智能体，应用在其上提供项目、工作线程、用量上限、多机器和上下文交接。",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.meta.ogImageAlt": {
-    "message": "SpecWithCode：在 macOS、Windows 和 Linux 上统一使用你的编码智能体。免费，开源（MIT）。",
+    "message": "Persi：在 macOS、Windows 和 Linux 上统一使用你的编码智能体。免费，开源（MIT）。",
     "description": "Alt text of the social preview image. Keep product names in English"
   },
   "code.meta.twitterImageAlt": {
-    "message": "SpecWithCode：统一使用你的编码智能体。支持 macOS、Windows 和 Linux。",
+    "message": "Persi：统一使用你的编码智能体。支持 macOS、Windows 和 Linux。",
     "description": "Alt text of the X/Twitter preview image. Keep product names in English"
   },
   "code.hero.badge": {
@@ -228,7 +228,7 @@
     "description": "First part of the figures section heading"
   },
   "code.stats.title.emphasis": {
-    "message": "SpecWithCode 不另收费。",
+    "message": "Persi 不另收费。",
     "description": "Second, emphasized part of the figures section heading. Keep product names in English"
   },
   "code.stats.agents.label": {
@@ -240,11 +240,11 @@
     "description": "Link under the agents stat to the list of supported harnesses. Keep product names in English"
   },
   "code.stats.price.label": {
-    "message": "SpecWithCode 免费且开源",
+    "message": "Persi 免费且开源",
     "description": "Stat label after $0. Keep product names in English"
   },
   "code.stats.price.note": {
-    "message": "套餐和 API 密钥的费用由各提供方直接向你收取。SpecWithCode 不转售 token。",
+    "message": "套餐和 API 密钥的费用由各提供方直接向你收取。Persi 不转售 token。",
     "description": "Small note under the $0 stat. Keep product names in English"
   },
   "code.stats.price.source": {
@@ -252,7 +252,7 @@
     "description": "Link under the $0 stat to the license file"
   },
   "code.stats.threshold.label": {
-    "message": "SpecWithCode 默认的交接点，在额度耗尽前就切换",
+    "message": "Persi 默认的交接点，在额度耗尽前就切换",
     "description": "Stat label after 99%. Keep product names in English"
   },
   "code.stats.threshold.note": {
@@ -280,11 +280,11 @@
     "description": "Intro of the setup steps section"
   },
   "code.start.step1.title": {
-    "message": "安装 SpecWithCode",
+    "message": "安装 Persi",
     "description": "Setup step 1 title. Keep product names in English"
   },
   "code.start.step1.body": {
-    "message": "下载到你的 Mac、Windows 电脑或 Linux 机器上并打开。无需 SpecWithCode 账号。",
+    "message": "下载到你的 Mac、Windows 电脑或 Linux 机器上并打开。无需 Persi 账号。",
     "description": "Setup step 1 text. Keep product names in English"
   },
   "code.start.step1.link": {
@@ -308,7 +308,7 @@
     "description": "Setup step 3 text; Settings › Providers is a menu path in the app. Keep product names in English"
   },
   "code.start.step3.fine": {
-    "message": "DeepSeek 的 API 用量由其直接向你计费。SpecWithCode 不加任何费用。",
+    "message": "DeepSeek 的 API 用量由其直接向你计费。Persi 不加任何费用。",
     "description": "Fine print under setup step 3. Keep product names in English"
   },
   "code.start.note": {
@@ -320,7 +320,7 @@
     "description": "Bold question opening the note under the setup steps. Keep product names in English"
   },
   "code.downloads.title": {
-    "message": "获取 SpecWithCode",
+    "message": "获取 Persi",
     "description": "Heading of the download section. Keep product names in English"
   },
   "code.downloads.version.same": {
@@ -360,7 +360,7 @@
     "description": "Link text that ends the closing paragraph, as in keep the spec with the code"
   },
   "code.final.download": {
-    "message": "下载 SpecWithCode",
+    "message": "下载 Persi",
     "description": "Closing call-to-action button. Keep product names in English"
   },
   "code.final.source": {
@@ -417,7 +417,7 @@
   },
   "home.builtWith.specwithcode": {
     "message": "应用本身，用 632 个 SpecWeave 增量规划，2026 年 10 月 9 日至 12 月 6 日合并了 2,635 个拉取请求。",
-    "description": "Description of SpecWithCode in the Built with SpecWeave list. Keep product names in English"
+    "description": "Description of Persi in the Built with SpecWeave list. Keep product names in English"
   },
   "home.builtWith.easychamp": {
     "message": "联赛和俱乐部工具，由多个 Claude Code 线程、两个订阅和 Codex 共同构建。",
@@ -444,7 +444,7 @@
     "description": "Video length in seconds"
   },
   "home.download.ariaLabel": {
-    "message": "下载 SpecWithCode {version}，适用于 macOS（Apple silicon），{size}",
+    "message": "下载 Persi {version}，适用于 macOS（Apple silicon），{size}",
     "description": "Accessible label of the Download for Mac button; {version} is the app version, {size} the file size. Keep product names in English"
   },
   "home.download.button": {
@@ -468,7 +468,7 @@
     "description": "Heading of the product family section"
   },
   "home.family.lead": {
-    "message": "SpecWeave 把计划和证据保存在你的仓库里。SpecWithCode 在你的机器上，依据这份记录运行智能体。Verified Skill 为这些智能体提供可以先行检查的技能。",
+    "message": "SpecWeave 把计划和证据保存在你的仓库里。Persi 在你的机器上，依据这份记录运行智能体。Verified Skill 为这些智能体提供可以先行检查的技能。",
     "description": "Lead of the product family section. Keep product names in English"
   },
   "home.guides.ariaLabel": {
@@ -556,8 +556,8 @@
     "description": "Heading of the desktop app section"
   },
   "home.app.lead": {
-    "message": "SpecWithCode 在你自己的机器和订阅上，以线程的形式运行这些增量：每个项目一个协调器，工作线程可使用你已登录的任一提供商。",
-    "description": "Lead of the desktop app section. Keep SpecWithCode in English"
+    "message": "Persi 在你自己的机器和订阅上，以线程的形式运行这些增量：每个项目一个协调器，工作线程可使用你已登录的任一提供商。",
+    "description": "Lead of the desktop app section. Keep Persi in English"
   },
   "home.app.usage.window": {
     "message": "用量与额度",
@@ -568,12 +568,12 @@
     "description": "Accessible label of the screenshot link"
   },
   "home.app.usage.alt": {
-    "message": "SpecWithCode 的“用量与额度”界面：Codex 每周剩余 10%；Claude 会话剩余 2%，每周剩余 54%，每周 Fable 剩余 84%，每项都附带重置时间",
+    "message": "Persi 的“用量与额度”界面：Codex 每周剩余 10%；Claude 会话剩余 2%，每周剩余 54%，每周 Fable 剩余 84%，每项都附带重置时间",
     "description": "Alt text of the usage screenshot. Keep product and model names in English"
   },
   "home.app.usage.caption": {
-    "message": "所有已登录账号的会话窗口和每周窗口，集中在一个界面。截取自 2026 年 10 月 10 日的 SpecWithCode 录屏。",
-    "description": "Caption of the usage screenshot. Keep SpecWithCode in English"
+    "message": "所有已登录账号的会话窗口和每周窗口，集中在一个界面。截取自 2026 年 10 月 10 日的 Persi 录屏。",
+    "description": "Caption of the usage screenshot. Keep Persi in English"
   },
   "studioWindow.viewFullSize": {
     "message": "查看原图",
@@ -584,7 +584,7 @@
     "description": "Window title bar label. Keep Codex in English"
   },
   "home.app.approval.caption": {
-    "message": "Codex 工作线程在运行命令前先征求同意，使用提供商自己的审批机制。截取自 2026 年 10 月 15 日的 SpecWithCode 录屏。",
+    "message": "Codex 工作线程在运行命令前先征求同意，使用提供商自己的审批机制。截取自 2026 年 10 月 15 日的 Persi 录屏。",
     "description": "Caption of the approval screenshot. Keep product names in English"
   },
   "home.app.machines.title": {
@@ -592,7 +592,7 @@
     "description": "Heading of the machines list"
   },
   "home.app.machines.add": {
-    "message": "通过 SpecWithCode Connect 添加 Mac mini 或 Linux 机器：在那台机器上用你的账号关联 Connect，在其“设置”里选择“邀请这台机器”，或在那里运行 {command}，然后把得到的那一行粘贴到主 Mac 的“设置”“连接”下的“添加机器”中。",
+    "message": "通过 Persi Connect 添加 Mac mini 或 Linux 机器：在那台机器上用你的账号关联 Connect，在其“设置”里选择“邀请这台机器”，或在那里运行 {command}，然后把得到的那一行粘贴到主 Mac 的“设置”“连接”下的“添加机器”中。",
     "description": "How to add a machine; {command} is a shell command, keep it. 'Invite this machine', 'Add a machine' and 'Settings, Connections' are app UI labels. Keep product names in English"
   },
   "home.app.boundary.title": {
@@ -604,8 +604,8 @@
     "description": "Body of the one-machine-per-subscription note. Keep product names in English"
   },
   "home.app.link": {
-    "message": "查看 SpecWithCode 的全部功能",
-    "description": "Link to the SpecWithCode page. Keep SpecWithCode in English"
+    "message": "查看 Persi 的全部功能",
+    "description": "Link to the Persi page. Keep Persi in English"
   },
   "home.tutorials.title": {
     "message": "几分钟学会",
@@ -640,12 +640,12 @@
     "description": "Button linking to the pricing page"
   },
   "home.pricing.fact.app": {
-    "message": "SpecWithCode 应用",
-    "description": "Pricing fact term. Keep SpecWithCode in English"
+    "message": "Persi 应用",
+    "description": "Pricing fact term. Keep Persi in English"
   },
   "home.pricing.fact.app.value": {
     "message": "免费",
-    "description": "Price of the SpecWithCode app"
+    "description": "Price of the Persi app"
   },
   "home.pricing.fact.cli": {
     "message": "SpecWeave CLI",
@@ -908,7 +908,7 @@
     "description": "Text after the $0 price of the Free plan"
   },
   "pricing.plan.free.who": {
-    "message": "SpecWithCode 应用和 SpecWeave CLI。应用无需我们这边的账号。",
+    "message": "Persi 应用和 SpecWeave CLI。应用无需我们这边的账号。",
     "description": "Free plan summary. Keep product names in English"
   },
   "pricing.plan.free.feature.workspace": {
@@ -992,7 +992,7 @@
     "description": "Pro plan feature"
   },
   "pricing.plan.pro.feature.billing": {
-    "message": "在你的 SpecWithCode 账号中计费",
+    "message": "在你的 Persi 账号中计费",
     "description": "Pro plan feature. Keep product names in English"
   },
   "pricing.plan.pro.cta": {
@@ -1092,7 +1092,7 @@
     "description": "Pricing FAQ question"
   },
   "pricing.faq.founder.a": {
-    "message": "在 SpecWithCode 中登录 Connect 并关联一台机器。前 300 个这样做的账号会获得创始用户编号和 10 台机器，关联时即授予。席位永久属于你的账号，不会过期；之后 Pro 开放也不会收回。",
+    "message": "在 Persi 中登录 Connect 并关联一台机器。前 300 个这样做的账号会获得创始用户编号和 10 台机器，关联时即授予。席位永久属于你的账号，不会过期；之后 Pro 开放也不会收回。",
     "description": "Pricing FAQ answer. Keep product names in English"
   },
   "pricing.faq.teams.q": {
@@ -1124,7 +1124,7 @@
     "description": "Link text to the auto-handoff guide"
   },
   "pricing.faq.ready.q": {
-    "message": "SpecWithCode 可以用了吗？",
+    "message": "Persi 可以用了吗？",
     "description": "Pricing FAQ question. Keep product names in English"
   },
   "pricing.faq.ready.a": {
@@ -1136,7 +1136,7 @@
     "description": "Pricing FAQ question"
   },
   "pricing.faq.pay.a": {
-    "message": "目前只有试点项目收费，确定开始日期后开具发票。团队合同按年开票。Pro 开放后将在你的 SpecWithCode 账号中刷卡计费；候补名单上的人在此之前不会被收费。",
+    "message": "目前只有试点项目收费，确定开始日期后开具发票。团队合同按年开票。Pro 开放后将在你的 Persi 账号中刷卡计费；候补名单上的人在此之前不会被收费。",
     "description": "Pricing FAQ answer. Keep product names in English"
   },
   "pricing.why.art.picksUp": {
@@ -1212,7 +1212,7 @@
     "description": "Pricing page title"
   },
   "pricing.meta.description": {
-    "message": "SpecWithCode 和 SpecWeave CLI 对每位开发者和团队免费，不对你的 AI 订阅加价。前 300 个 Connect 账号免费获得 10 台机器。Pro 提供不限数量的机器和私有技能；团队可购买部署和支持服务。",
+    "message": "Persi 和 SpecWeave CLI 对每位开发者和团队免费，不对你的 AI 订阅加价。前 300 个 Connect 账号免费获得 10 台机器。Pro 提供不限数量的机器和私有技能；团队可购买部署和支持服务。",
     "description": "Pricing page meta description. Keep product names in English"
   },
   "pricing.hero.chip": {
@@ -1228,11 +1228,11 @@
     "description": "Pricing hero headline"
   },
   "pricing.hero.sub": {
-    "message": "SpecWithCode 让 Claude Code、Codex、Cursor 等并肩运行，触达用量上限时把任务交给下一个。订阅仍是你自己的。",
+    "message": "Persi 让 Claude Code、Codex、Cursor 等并肩运行，触达用量上限时把任务交给下一个。订阅仍是你自己的。",
     "description": "Pricing hero subheading. Keep product names in English"
   },
   "pricing.hero.cta.download": {
-    "message": "下载 SpecWithCode",
+    "message": "下载 Persi",
     "description": "Hero download button. Keep product names in English"
   },
   "pricing.hero.cta.plans": {
@@ -1244,11 +1244,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "SpecWithCode 线程面板：一个 Claude Code 线程和一个 Codex 线程并排工作",
+    "message": "Persi 线程面板：一个 Claude Code 线程和一个 Codex 线程并排工作",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "真实截图 · SpecWithCode 应用窗口，2026 年 10 月 27 日",
+    "message": "真实截图 · Persi 应用窗口，2026 年 10 月 27 日",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -1296,7 +1296,7 @@
     "description": "Final call-to-action heading"
   },
   "pricing.final.cta.download": {
-    "message": "下载 SpecWithCode",
+    "message": "下载 Persi",
     "description": "Final download button. Keep product names in English"
   },
   "pricing.final.cta.team": {
@@ -1708,12 +1708,12 @@
     "description": "Section lead; {cmd} is a command. Keep product names in English"
   },
   "product.limits.capture.alt": {
-    "message": "SpecWithCode 用量面板：Codex 每周剩余 10%，Claude 会话剩余 2%，每周剩余 54%，每周 Fable 剩余 84%，每项都附带重置时间",
+    "message": "Persi 用量面板：Codex 每周剩余 10%，Claude 会话剩余 2%，每周剩余 54%，每周 Fable 剩余 84%，每项都附带重置时间",
     "description": "Alt text of the usage panel screenshot; keep product names in English"
   },
   "product.limits.capture.label": {
-    "message": "真实截图 · SpecWithCode 用量面板，钩子监控的窗口",
-    "description": "Label under the usage panel screenshot; keep SpecWithCode in English"
+    "message": "真实截图 · Persi 用量面板，钩子监控的窗口",
+    "description": "Label under the usage panel screenshot; keep Persi in English"
   },
   "product.limits.modesAria": {
     "message": "触达阈值时的模式",
@@ -1745,7 +1745,7 @@
   },
   "product.limits.note": {
     "message": "在 {link} 中运行智能体？请一台机器对应一个提供商订阅：让每台机器长期只登录每个提供商的一个账号，需要更多额度时添加机器，而不是手动切换订阅。",
-    "description": "Note; {link} is a link labelled SpecWithCode"
+    "description": "Note; {link} is a link labelled Persi"
   },
   "product.limits.guideLink": {
     "message": "自动交接指南",
@@ -1804,12 +1804,12 @@
     "description": "Section heading"
   },
   "product.specwithcode.body": {
-    "message": "SpecWithCode 的工作线程在一个分支上工作，并提交一个拉取请求，这正是增量的形态。它的清单就是增量的任务列表，它写入台账的操作就是本页上的这些命令。线程之间通过台账互留备注，而不是互相编辑对方的文件。",
-    "description": "Section body; keep SpecWithCode in English"
+    "message": "Persi 的工作线程在一个分支上工作，并提交一个拉取请求，这正是增量的形态。它的清单就是增量的任务列表，它写入台账的操作就是本页上的这些命令。线程之间通过台账互留备注，而不是互相编辑对方的文件。",
+    "description": "Section body; keep Persi in English"
   },
   "product.specwithcode.link": {
-    "message": "了解 SpecWithCode",
-    "description": "Link to the SpecWithCode page; keep SpecWithCode in English"
+    "message": "了解 Persi",
+    "description": "Link to the Persi page; keep Persi in English"
   },
   "product.final.heading": {
     "message": "先写下“完成”的含义，再自由切换工具",
@@ -1860,11 +1860,11 @@
     "description": "Guide meta for older recordings; {date} is the date it was added"
   },
   "tutorials.meta.title": {
-    "message": "教程：SpecWeave CLI 和 SpecWithCode 指南",
+    "message": "教程：SpecWeave CLI 和 Persi 指南",
     "description": "Page title of /tutorials; keep product names in English"
   },
   "tutorials.meta.description": {
-    "message": "配有真实录屏的简短指南，涵盖 SpecWeave CLI 和 SpecWithCode：规划并交接工作、用协调器和工作线程运行项目、保留记忆、验证与定时运行。每篇指南都有步骤、章节、字幕和文字记录。",
+    "message": "配有真实录屏的简短指南，涵盖 SpecWeave CLI 和 Persi：规划并交接工作、用协调器和工作线程运行项目、保留记忆、验证与定时运行。每篇指南都有步骤、章节、字幕和文字记录。",
     "description": "Meta description of /tutorials; keep product names in English"
   },
   "tutorials.hero.title": {
@@ -1872,7 +1872,7 @@
     "description": "Hero headline of /tutorials"
   },
   "tutorials.hero.lead": {
-    "message": "基于 SpecWeave CLI 和 SpecWithCode 真实录屏的简短指南。每篇都写明成果，播放带章节的视频，列出步骤，并附上文字记录。",
+    "message": "基于 SpecWeave CLI 和 Persi 真实录屏的简短指南。每篇都写明成果，播放带章节的视频，列出步骤，并附上文字记录。",
     "description": "Hero lead paragraph; keep product names in English"
   },
   "tutorials.hero.stats.guides": {
@@ -1972,7 +1972,7 @@
     "description": "Standard card body; keep spec-weave.com in English"
   },
   "home.family.app.crop.alt": {
-    "message": "SpecWithCode“线程”面板的截图局部：没有等待你处理的事项，2 个进行中：Claude Code 上的 README docs for --json and --people，以及 Codex 上的 split.py --people option",
+    "message": "Persi“线程”面板的截图局部：没有等待你处理的事项，2 个进行中：Claude Code 上的 README docs for --json and --people，以及 Codex 上的 split.py --people option",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2024,7 +2024,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "真实截图 · SpecWithCode 1.0.103，2026 年 10 月 27 日",
+    "message": "真实截图 · Persi 1.0.103，2026 年 10 月 27 日",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -2037,15 +2037,15 @@
   },
   "home.family.app.chrome": {
     "message": "智能体还可以在你自己的 Chrome 配置文件里，通过一个可随时关闭的标签组来打开、阅读、点击页面并截图：{link}，在“设置”“Chrome”中配对。",
-    "description": "App card extra line; {link} is a link to the Chrome extension labelled 'SpecWithCode Browser for Chrome'. 'Settings, Chrome' names the app's settings section. Keep product names in English"
+    "description": "App card extra line; {link} is a link to the Chrome extension labelled 'Persi Browser for Chrome'. 'Settings, Chrome' names the app's settings section. Keep product names in English"
   },
   "home.family.app.chrome.link": {
-    "message": "适用于 Chrome 的 SpecWithCode Browser",
+    "message": "适用于 Chrome 的 Persi Browser",
     "description": "Link text to the Chrome Web Store extension. Keep product names in English"
   },
   "home.family.app.link": {
-    "message": "了解 SpecWithCode",
-    "description": "Link from the app card to the SpecWithCode page. Keep product names in English"
+    "message": "了解 Persi",
+    "description": "Link from the app card to the Persi page. Keep product names in English"
   },
   "home.family.skill.illustration.ariaLabel": {
     "message": "每个技能页面都会展示的三项信息示意图",
@@ -2120,7 +2120,7 @@
     "description": "Chip on the announcement pill above the hero headline"
   },
   "home.hero.pill.text": {
-    "message": "SpecWithCode Browser：让 Claude Code、Codex、GitHub Copilot 或 Grok 使用你自己的 Chrome",
+    "message": "Persi Browser：让 Claude Code、Codex、GitHub Copilot 或 Grok 使用你自己的 Chrome",
     "description": "Announcement pill above the hero headline. Keep product names in English"
   },
   "home.hero.title": {
@@ -2128,8 +2128,8 @@
     "description": "Home page main headline"
   },
   "home.hero.lead": {
-    "message": "SpecWeave 把计划和每个已完成的任务写入 git，Claude Code、Codex 或任何其他智能体都能接手同一份工作。{specwithcode}（读作“Spec with Code”）是覆盖这些智能体各自原生框架的统一界面，运行在你的机器和订阅上。",
-    "description": "Hero lead paragraph; {specwithcode} is a link with the product name SpecWithCode. Keep product names in English"
+    "message": "SpecWeave 把计划和每个已完成的任务写入 git，Claude Code、Codex 或任何其他智能体都能接手同一份工作。{specwithcode} 是覆盖这些智能体各自原生框架的统一界面，运行在你的机器和订阅上。",
+    "description": "Hero lead paragraph; {specwithcode} is a link with the product name Persi. Keep product names in English"
   },
   "home.hero.getCli": {
     "message": "获取 CLI",
@@ -2137,10 +2137,10 @@
   },
   "home.hero.requirements": {
     "message": "两者都免费。应用支持 macOS 13 或更高版本的 Apple silicon Mac、Windows 10 和 11 以及 Linux：{link}。",
-    "description": "System requirements line; {link} is a link labelled 'download SpecWithCode'. Keep product and OS names in English"
+    "description": "System requirements line; {link} is a link labelled 'download Persi'. Keep product and OS names in English"
   },
   "home.hero.requirements.link": {
-    "message": "下载 SpecWithCode",
+    "message": "下载 Persi",
     "description": "Link text to the download page. Keep product names in English"
   },
   "home.hero.install.hint": {
@@ -2160,7 +2160,7 @@
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.caption": {
-    "message": "真实截图，已裁剪。{windowCaption} 浮动的裁剪图：同一窗口，以及 2026 年 10 月 15 日和 10 日的 SpecWithCode 录屏。{fullSize}",
+    "message": "真实截图，已裁剪。{windowCaption} 浮动的裁剪图：同一窗口，以及 2026 年 10 月 15 日和 10 日的 Persi 录屏。{fullSize}",
     "description": "Caption of the hero screenshots; {windowCaption} is the main screenshot's own caption, {fullSize} a 'View full size' link. Keep product names in English"
   },
   "home.planning.stat.prs": {
@@ -2232,7 +2232,7 @@
     "description": "{command} is the shell command specweave create-increment; keep it as is"
   },
   "home.planning.source": {
-    "message": "已合并的拉取请求、SpecWithCode 线程记录和 Claude Code 会话，2026 年 10 月 6 日至 11 月 3 日。",
+    "message": "已合并的拉取请求、Persi 线程记录和 Claude Code 会话，2026 年 10 月 6 日至 11 月 3 日。",
     "description": "Source note for the measurement. Keep product names in English"
   },
   "home.planning.source.link": {
@@ -2240,12 +2240,12 @@
     "description": "Link to the guide with the full measurement"
   },
   "studioWindow.alt": {
-    "message": "完整的 SpecWithCode 窗口：侧边栏里的 trip-budget 项目，Claude Code 协调器汇报两项更改均已完成、23 项测试全部通过，“线程”面板中有一个 Claude Code 工作线程和一个 Codex 工作线程在运行，以及七个已完成的线程",
-    "description": "Alt text of the full SpecWithCode app screenshot. Keep product names and \"trip-budget\" in English"
+    "message": "完整的 Persi 窗口：侧边栏里的 trip-budget 项目，Claude Code 协调器汇报两项更改均已完成、23 项测试全部通过，“线程”面板中有一个 Claude Code 工作线程和一个 Codex 工作线程在运行，以及七个已完成的线程",
+    "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "Claude Code 协调器汇报进展，同时一个 Claude Code 工作线程和一个 Codex 工作线程在“线程”面板中运行。SpecWithCode 1.0.103，2026 年 10 月 27 日。",
-    "description": "Caption of the full SpecWithCode app screenshot. Keep product names and the version in English"
+    "message": "Claude Code 协调器汇报进展，同时一个 Claude Code 工作线程和一个 Codex 工作线程在“线程”面板中运行。Persi 1.0.103，2026 年 10 月 27 日。",
+    "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {
     "message": "打开完整大小的截图",
@@ -2324,7 +2324,7 @@
     "description": "Status line after the install command was copied to the clipboard"
   },
   "builtWithItself.stat.specs": {
-    "message": "个 SpecWithCode 增量，每个都有 spec.md、编号的验收标准和任务账本；已完成 473 个",
+    "message": "个 Persi 增量，每个都有 spec.md、编号的验收标准和任务账本；已完成 473 个",
     "description": "Label under the number 632. Keep product names and spec.md in English"
   },
   "builtWithItself.stat.prs": {
@@ -2360,15 +2360,15 @@
     "description": "Title of a real merged pull request"
   },
   "builtWithItself.kicker": {
-    "message": "SpecWithCode · 免费，抢先体验",
+    "message": "Persi · 免费，抢先体验",
     "description": "Small label above the heading. Keep product names in English"
   },
   "builtWithItself.title": {
-    "message": "SpecWithCode 是用 SpecWithCode 构建的",
+    "message": "Persi 是用 Persi 构建的",
     "description": "Section heading. Keep product names in English"
   },
   "builtWithItself.lead": {
-    "message": "我们在应用里构建应用。协调器保管每个项目的简报，Claude Code、Codex 等智能体上的工作线程编写更改并提交拉取请求，整个工作跨越一台 Mac 和一台通过 SpecWithCode Connect 加入的 Linux 工作机器。",
+    "message": "我们在应用里构建应用。协调器保管每个项目的简报，Claude Code、Codex 等智能体上的工作线程编写更改并提交拉取请求，整个工作跨越一台 Mac 和一台通过 Persi Connect 加入的 Linux 工作机器。",
     "description": "Section lead paragraph. Keep product names in English"
   },
   "builtWithItself.statsSource": {
@@ -2388,7 +2388,7 @@
     "description": "Accessible label of the screenshot link; \"ministorm\" is a machine name, keep it"
   },
   "builtWithItself.shot.alt": {
-    "message": "实际的 SpecWithCode 项目：m4 Mac 上的协调器在 Linux 机器 ministorm 上启动 Ministorm e2e proof 线程；工作线程回复 uname 输出 Linux ministorm 7.0.0-38-generic x86_64 和 Hello, ministorm，并保存了 e2e-proof.txt",
+    "message": "实际的 Persi 项目：m4 Mac 上的协调器在 Linux 机器 ministorm 上启动 Ministorm e2e proof 线程；工作线程回复 uname 输出 Linux ministorm 7.0.0-38-generic x86_64 和 Hello, ministorm，并保存了 e2e-proof.txt",
     "description": "Alt text of the screenshot. Keep product names, machine names, command output and file names in English"
   },
   "builtWithItself.shot.caption": {
@@ -2420,8 +2420,8 @@
     "description": "Link text to the public GitHub source repository"
   },
   "builtWithItself.more": {
-    "message": "看 SpecWithCode 如何构建自己",
-    "description": "Link to the SpecWithCode page section. Keep product names in English"
+    "message": "看 Persi 如何构建自己",
+    "description": "Link to the Persi page section. Keep product names in English"
   },
   "code.flow.message.free.handoff": {
     "message": "Claude Code 已达 {threshold}%。使用免费 ChatGPT 账号的 Codex 接着做这个线程，历史记录保留。",
@@ -2676,15 +2676,15 @@
     "description": "Screen-reader caption of the dashboard table; {id} is the increment id"
   },
   "motion.extension.aria": {
-    "message": "适用于 Chrome 的 SpecWithCode Browser",
+    "message": "适用于 Chrome 的 Persi Browser",
     "description": "Accessible label of the browser extension banner; keep product names in English"
   },
   "motion.extension.title": {
-    "message": "新品：适用于 Chrome 的 SpecWithCode Browser。",
+    "message": "新品：适用于 Chrome 的 Persi Browser。",
     "description": "Bold lead of the browser extension banner; keep product names in English"
   },
   "motion.extension.body": {
-    "message": "让 SpecWithCode 里的 Claude Code、Codex、GitHub Copilot、Grok 或任何智能体，在你自己的 Chrome 中打开、阅读、点击页面并截图，全程在一个可随时关闭的标签组里。",
+    "message": "让 Persi 里的 Claude Code、Codex、GitHub Copilot、Grok 或任何智能体，在你自己的 Chrome 中打开、阅读、点击页面并截图，全程在一个可随时关闭的标签组里。",
     "description": "Browser extension banner text; keep product names in English"
   },
   "motion.extension.cta": {
@@ -2696,11 +2696,11 @@
     "description": "Screen-reader hint after the Add to Chrome button; keep the leading space and Chrome Web Store in English"
   },
   "code.download.meta.title": {
-    "message": "下载 SpecWithCode：Mac、Windows、Linux 版（免费）",
+    "message": "下载 Persi：Mac、Windows、Linux 版（免费）",
     "description": "Download page title. Keep product names in English"
   },
   "code.download.meta.description": {
-    "message": "下载 SpecWithCode (Spec with Code)，免费的 AI 编码智能体工作区，支持 Apple silicon Mac、Windows 10 和 11 以及 Linux。",
+    "message": "下载 Persi，免费的 AI 编码智能体工作区，支持 Apple silicon Mac、Windows 10 和 11 以及 Linux。",
     "description": "Download page meta description. Keep product names in English"
   },
   "code.download.steps.download.title": {
@@ -2712,7 +2712,7 @@
     "description": "Mac install step 1 body; {file} is the installer file name. Keep product names in English"
   },
   "code.download.steps.drag.title": {
-    "message": "把 SpecWithCode 拖进“应用程序”",
+    "message": "把 Persi 拖进“应用程序”",
     "description": "Mac install step 2 title. Keep product names in English"
   },
   "code.download.steps.drag.body": {
@@ -2816,7 +2816,7 @@
     "description": "After-install item label. Keep product names in English"
   },
   "code.download.next.chrome.detail": {
-    "message": "从{link}添加免费的 SpecWithCode 扩展，并在“设置 › Chrome”中配对。之后智能体就在你自己的 Chrome 里工作，使用一个你看得见的标签组。",
+    "message": "从{link}添加免费的 Persi 扩展，并在“设置 › Chrome”中配对。之后智能体就在你自己的 Chrome 里工作，使用一个你看得见的标签组。",
     "description": "After-install item; {link} is the Chrome Web Store link; Settings › Chrome is a menu path in the app. Keep product names in English"
   },
   "code.download.next.machine.name": {
@@ -2824,7 +2824,7 @@
     "description": "After-install item label"
   },
   "code.download.next.machine.detail": {
-    "message": "通过 SpecWithCode Connect 添加第二台 Mac 或一台 Linux 工作机器。参见{link}。",
+    "message": "通过 Persi Connect 添加第二台 Mac 或一台 Linux 工作机器。参见{link}。",
     "description": "After-install item; {link} links to a tutorial. Keep product names in English"
   },
   "code.download.next.machine.link": {
@@ -2832,15 +2832,15 @@
     "description": "Link text: tutorial title"
   },
   "code.download.faq.free.q": {
-    "message": "SpecWithCode 免费吗？",
+    "message": "Persi 免费吗？",
     "description": "FAQ question. Keep product names in English"
   },
   "code.download.faq.free.a": {
-    "message": "是的。SpecWithCode 免费。本地使用不需要 SpecWithCode 账号。你自带提供商的订阅或 API 密钥，提供商的费用由你直接支付。",
+    "message": "是的。Persi 免费。本地使用不需要 Persi 账号。你自带提供商的订阅或 API 密钥，提供商的费用由你直接支付。",
     "description": "FAQ answer. Keep product names in English"
   },
   "code.download.faq.macs.q": {
-    "message": "SpecWithCode 能在哪些 Mac 上运行？",
+    "message": "Persi 能在哪些 Mac 上运行？",
     "description": "FAQ question. Keep product names in English"
   },
   "code.download.faq.macs.a": {
@@ -2852,7 +2852,7 @@
     "description": "FAQ question. Keep product names in English"
   },
   "code.download.faq.windowsLinux.a": {
-    "message": "有。SpecWithCode {version} 提供适用于 Windows 10 和 11（x64 和 arm64）的 Windows 安装包，以及适用于基于 glibc 的发行版（x64 和 arm64）的 Linux AppImage 和 .deb。Windows 安装包暂未进行代码签名，所以首次运行时 Windows 会要求你确认。电脑操控功能仅限 macOS。",
+    "message": "有。Persi {version} 提供适用于 Windows 10 和 11（x64 和 arm64）的 Windows 安装包，以及适用于基于 glibc 的发行版（x64 和 arm64）的 Linux AppImage 和 .deb。Windows 安装包暂未进行代码签名，所以首次运行时 Windows 会要求你确认。电脑操控功能仅限 macOS。",
     "description": "FAQ answer; {version} is the release version. Keep product names in English"
   },
   "code.download.faq.safe.q": {
@@ -2864,11 +2864,11 @@
     "description": "FAQ answer; SHA256SUMS file names stay as is. Keep product names in English"
   },
   "code.download.faq.update.q": {
-    "message": "如何更新 SpecWithCode？",
+    "message": "如何更新 Persi？",
     "description": "FAQ question. Keep product names in English"
   },
   "code.download.faq.update.a": {
-    "message": "从 SpecWithCode 的 GitHub releases 下载最新的 .dmg，替换“应用程序”里的应用。当某台机器上的服务端版本比你的应用旧时，SpecWithCode 会在对话中以及“设置 › 连接”里显示更新提示。",
+    "message": "从 Persi 的 GitHub releases 下载最新的 .dmg，替换“应用程序”里的应用。当某台机器上的服务端版本比你的应用旧时，Persi 会在对话中以及“设置 › 连接”里显示更新提示。",
     "description": "FAQ answer; Settings › Connections is a menu path in the app. Keep product names in English"
   },
   "code.download.ld.breadcrumb.download": {
@@ -2876,7 +2876,7 @@
     "description": "Breadcrumb name of the download page (structured data)"
   },
   "code.download.ld.howto.name": {
-    "message": "在 Mac 上安装 SpecWithCode",
+    "message": "在 Mac 上安装 Persi",
     "description": "Structured-data how-to name. Keep product names in English"
   },
   "code.download.ld.howto.step1": {
@@ -2884,11 +2884,11 @@
     "description": "Structured-data how-to step 1 text; keep the file name and address as is"
   },
   "code.download.ld.howto.step2": {
-    "message": "打开 .dmg，把 SpecWithCode 拖进“应用程序”。它已签名并经过公证，无需绕过安全提示即可打开。",
+    "message": "打开 .dmg，把 Persi 拖进“应用程序”。它已签名并经过公证，无需绕过安全提示即可打开。",
     "description": "Structured-data how-to step 2 text. Keep product names in English"
   },
   "code.download.ld.howto.step3": {
-    "message": "打开 SpecWithCode，登录你已在用的编码智能体，比如 Claude Code 或 Codex，然后开始一个线程。",
+    "message": "打开 Persi，登录你已在用的编码智能体，比如 Claude Code 或 Codex，然后开始一个线程。",
     "description": "Structured-data how-to step 3 text. Keep product names in English"
   },
   "code.download.hero.windowsLinuxButton": {
@@ -2896,7 +2896,7 @@
     "description": "Button that jumps to the Windows and Linux downloads. Keep product names in English"
   },
   "code.download.hero.requirements": {
-    "message": "SpecWithCode {version}，{file}，{size}。",
+    "message": "Persi {version}，{file}，{size}。",
     "description": "Installer facts under the download button; {version} is the version, {file} the file name, {size} the download size. Keep product names in English"
   },
   "code.download.hero.platformSentence": {
@@ -2924,7 +2924,7 @@
     "description": "Link to the Windows and Linux downloads. Keep product names in English"
   },
   "code.download.mobile.title": {
-    "message": "SpecWithCode 是桌面应用。",
+    "message": "Persi 是桌面应用。",
     "description": "Bold lead of the phone visitor notice. Keep product names in English"
   },
   "code.download.mobile.body": {
@@ -2960,11 +2960,11 @@
     "description": "Footer link to the downloads for every platform"
   },
   "code.download.meta.ogImageAlt": {
-    "message": "SpecWithCode：在你自己的电脑上运行 Claude Code 和 Codex 智能体。支持 macOS、Windows 和 Linux。免费，开源（MIT）。",
+    "message": "Persi：在你自己的电脑上运行 Claude Code 和 Codex 智能体。支持 macOS、Windows 和 Linux。免费，开源（MIT）。",
     "description": "Social share image alt text. Keep product names in English"
   },
   "code.download.meta.twitterImageAlt": {
-    "message": "SpecWithCode：在你自己的电脑上运行智能体。支持 macOS、Windows 和 Linux。",
+    "message": "Persi：在你自己的电脑上运行智能体。支持 macOS、Windows 和 Linux。",
     "description": "Twitter share image alt text. Keep product names in English"
   },
   "code.download.hero.productNote": {
@@ -2972,20 +2972,20 @@
     "description": "Short note next to the product name"
   },
   "code.download.hero.title": {
-    "message": "下载 SpecWithCode",
+    "message": "下载 Persi",
     "description": "Download page headline. Keep product names in English"
   },
   "code.download.hero.pronounced": {
-    "message": "SpecWithCode，读作“Spec with Code”，把你的 AI 编码智能体集中到一个工作区。",
-    "description": "Hero sentence explaining the product name; keep SpecWithCode and Spec with Code in English"
+    "message": "Persi 把你的 AI 编码智能体集中到一个工作区。",
+    "description": "Hero sentence introducing the product; keep Persi in English"
   },
   "code.download.hero.lead": {
     "message": "一个免费应用，统一使用 {providers}，运行在你自己的机器上，用你已在付费的订阅。",
     "description": "Hero lead; {providers} is a list of coding agent product names"
   },
   "code.howItWorks.label": {
-    "message": "SpecWithCode 的工作方式：你向协调器发送一个请求；它把工作拆给多个工作线程，每个负责自己的文件；工作线程在你选定的模型上同时运行；每个都会报告运行的命令、输出和改动的文件；最后检查通过，拉取请求被合并。",
-    "description": "Accessible description of the how it works animation. Keep SpecWithCode in English"
+    "message": "Persi 的工作方式：你向协调器发送一个请求；它把工作拆给多个工作线程，每个负责自己的文件；工作线程在你选定的模型上同时运行；每个都会报告运行的命令、输出和改动的文件；最后检查通过，拉取请求被合并。",
+    "description": "Accessible description of the how it works animation. Keep Persi in English"
   },
   "code.howItWorks.step.request": {
     "message": "请求",
@@ -3072,12 +3072,12 @@
     "description": "How it works animation: final state, the change is live"
   },
   "code.howItWorks.caption": {
-    "message": "基于 SpecWithCode {version} 截图制作的示意图，2026 年 11 月 8 日。",
-    "description": "Caption under the how it works animation; {version} is an app version. Keep SpecWithCode in English"
+    "message": "基于 Persi {version} 截图制作的示意图，2026 年 11 月 8 日。",
+    "description": "Caption under the how it works animation; {version} is an app version. Keep Persi in English"
   },
   "code.howItWorks.captionLink": {
     "message": "查看它的全部功能",
-    "description": "Link from the how it works caption to the SpecWithCode page"
+    "description": "Link from the how it works caption to the Persi page"
   },
   "code.howItWorks.pause": {
     "message": "暂停动画",
@@ -3092,7 +3092,7 @@
     "description": "Section heading. Keep product names in English"
   },
   "code.download.windowsLinux.body": {
-    "message": "SpecWithCode {version} 适用于 Windows 10 和 11（x64 和 arm64），以及 Linux（x64 和 arm64，glibc）。安装程序暂未进行代码签名。与 macOS 版在真实提供商接入和原生功能方面是否一致，目前尚未验证，Windows 和 Linux 桌面版本可能落后于 Mac 版本。",
+    "message": "Persi {version} 适用于 Windows 10 和 11（x64 和 arm64），以及 Linux（x64 和 arm64，glibc）。安装程序暂未进行代码签名。与 macOS 版在真实提供商接入和原生功能方面是否一致，目前尚未验证，Windows 和 Linux 桌面版本可能落后于 Mac 版本。",
     "description": "Windows and Linux section intro; {version} is the release version. Keep product names in English"
   },
   "code.download.install.title": {
@@ -3116,7 +3116,7 @@
     "description": "FAQ section heading"
   },
   "code.download.final.title": {
-    "message": "为你的电脑获取 SpecWithCode",
+    "message": "为你的电脑获取 Persi",
     "description": "Closing section heading. Keep product names in English"
   },
   "code.download.final.body": {
@@ -3240,7 +3240,7 @@
     "description": "Footer column title"
   },
   "footer.link.project.downloadSpecwithcode": {
-    "message": "下载 SpecWithCode",
+    "message": "下载 Persi",
     "description": "Footer link label. Keep product names in English"
   },
   "footer.link.project.pricing": {
@@ -3268,7 +3268,7 @@
     "description": "Accessible label for the GitHub Issues icon link in the footer. Keep product names in English"
   },
   "footer.copyright": {
-    "message": "© {year} SpecWeave。SpecWeave CLI：MIT 许可。SpecWithCode：免费，开源（MIT）。",
+    "message": "© {year} SpecWeave。SpecWeave CLI：MIT 许可。Persi：免费，开源（MIT）。",
     "description": "Footer copyright line; {year} is the current year. Keep product names in English"
   },
   "navbar.family.ariaLabel": {
@@ -3281,7 +3281,7 @@
   },
   "navbar.family.specwithcode.what": {
     "message": "桌面工作区",
-    "description": "Short description shown after the product name SpecWithCode in the family bar"
+    "description": "Short description shown after the product name Persi in the family bar"
   },
   "navbar.family.verifiedSkill.what": {
     "message": "技能注册表",
@@ -3722,7 +3722,7 @@
     "description": "Accessible label of the row of other supported agents under the hero lead"
   },
   "code.mobile.title": {
-    "message": "SpecWithCode iPhone 和 Android 版",
+    "message": "Persi iPhone 和 Android 版",
     "description": "Heading of the phone apps row under the desktop downloads. Keep product names in English"
   },
   "code.mobile.ariaLabel": {
@@ -3738,15 +3738,15 @@
     "description": "Small line above the store name on a live store card"
   },
   "code.get.meta.title": {
-    "message": "获取 iPhone 和 Android 版 SpecWithCode",
+    "message": "获取 iPhone 和 Android 版 Persi",
     "description": "Title of the page that sends a phone to its app store. Keep product names in English"
   },
   "code.get.meta.description": {
-    "message": "获取适用于 iPhone 或 Android 手机的 SpecWithCode 应用。在手机上打开此页面，即可前往 App Store 或 Google Play。",
+    "message": "获取适用于 iPhone 或 Android 手机的 Persi 应用。在手机上打开此页面，即可前往 App Store 或 Google Play。",
     "description": "Meta description of the page that sends a phone to its app store. Keep product and store names in English"
   },
   "code.get.title": {
-    "message": "在手机上获取 SpecWithCode",
+    "message": "在手机上获取 Persi",
     "description": "Headline of the page that sends a phone to its app store. Keep product names in English"
   },
   "code.get.opening.ios": {
@@ -3766,7 +3766,7 @@
     "description": "Line under the store cards for someone on a computer; {link} is a link to the desktop download page"
   },
   "code.get.desktop.link": {
-    "message": "下载 Mac、Windows、Linux 版 SpecWithCode",
+    "message": "下载 Mac、Windows、Linux 版 Persi",
     "description": "Link text to the desktop download page. Keep product names in English"
   },
   "code.download.phones.title": {
@@ -3774,7 +3774,7 @@
     "description": "Section heading for the phone apps. Keep product names in English"
   },
   "code.download.phones.body": {
-    "message": "SpecWithCode Android 版已在 Google Play 上架。iPhone 版正在路上，App Store 卡片会在上架当天变成链接。",
+    "message": "Persi Android 版已在 Google Play 上架。iPhone 版正在路上，App Store 卡片会在上架当天变成链接。",
     "description": "Phone apps section intro. Keep product names in English"
   },
   "home.story.plan.title": {
@@ -3863,27 +3863,27 @@
   },
   "code.b.nav.agents": {
     "message": "智能体",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.window.title": {
     "message": "不用再来回切换标签页",
-    "description": "Benefit row on the SpecWithCode page: heading about one window for every coding agent. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about one window for every coding agent. Keep product names in English"
   },
   "code.b.nav.projects": {
     "message": "项目",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.threads.title": {
     "message": "一开始就了解项目的线程",
-    "description": "Benefit row on the SpecWithCode page: heading about projects, the coordinator and threads. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about projects, the coordinator and threads. Keep product names in English"
   },
   "code.b.nav.aide": {
     "message": "Persi",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.aide.title": {
     "message": "同一个应用里的个人助理",
-    "description": "Benefit row on the SpecWithCode page: heading about Persi, the personal assistant. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about Persi, the personal assistant. Keep product names in English"
   },
   "code.b.aide.link": {
     "message": "个人项目",
@@ -3891,23 +3891,23 @@
   },
   "code.b.nav.designs": {
     "message": "设计",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.designs.title": {
     "message": "设计就在项目里",
-    "description": "Benefit row on the SpecWithCode page: heading about the Designs tab. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about the Designs tab. Keep product names in English"
   },
   "code.b.nav.machines": {
     "message": "机器",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.machines.title": {
     "message": "你的每台机器，一起干同一件事",
-    "description": "Benefit row on the SpecWithCode page: heading about running work on several machines. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading about running work on several machines. Keep product names in English"
   },
   "code.b.nav.limits": {
     "message": "额度",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.limits.link": {
     "message": "记忆与用量",
@@ -3915,7 +3915,7 @@
   },
   "code.b.nav.skills": {
     "message": "技能",
-    "description": "Short name of a benefit row in the index of rows on the SpecWithCode page"
+    "description": "Short name of a benefit row in the index of rows on the Persi page"
   },
   "code.b.index.label": {
     "message": "应用里有什么",
@@ -3923,343 +3923,343 @@
   },
   "code.b.window.body": {
     "message": "Claude Code、Codex、GitHub Copilot、Cursor、Gemini CLI 等并排运行，各用各的登录账号。在线程中途换一个智能体，它会带着最近的对话继续。",
-    "description": "Benefit row on the SpecWithCode page: text about one window for every coding agent. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about one window for every coding agent. Keep product names in English"
   },
   "code.b.window.point1": {
     "message": "一个模型选择器，涵盖你登录过的所有智能体",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.window.point2": {
     "message": "每个智能体都保留自己的工具、审批和登录",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.threads.body": {
     "message": "项目把目标、说明和记忆集中放在一处。给协调器一个目标，它会把工作拆成线程，每个线程一开始就带着这些上下文。你不用粘贴任何东西，也不用另开聊天来传递上下文。",
-    "description": "Benefit row on the SpecWithCode page: text about projects, the coordinator and threads. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about projects, the coordinator and threads. Keep product names in English"
   },
   "code.b.threads.point1": {
     "message": "线程按“需要你”、“运行中”和“已解决”排序",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.threads.point2": {
     "message": "工作线程向协调器汇报，你来审阅结果",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.aide.body": {
     "message": "Persi 每天早上为你汇总需要回复的邮件和当天安排，并备好草稿。它只发送你批准的回复。你可以在桌面端、iPhone 上，或通过你自己的 Telegram 机器人和它对话。",
-    "description": "Benefit row on the SpecWithCode page: text about Persi, the personal assistant. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about Persi, the personal assistant. Keep product names in English"
   },
   "code.b.aide.point1": {
     "message": "读取你授权的 Gmail、Calendar 和 Drive 账号",
-    "description": "Benefit row on the SpecWithCode page: point; Gmail, Calendar and Drive logos sit before it. Keep product names in English"
+    "description": "Benefit row on the Persi page: point; Gmail, Calendar and Drive logos sit before it. Keep product names in English"
   },
   "code.b.aide.point2": {
     "message": "这个手机应用还会跟进你的编码线程，并让你回复审批请求",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.aide.fine": {
     "message": "Persi 在你的电脑上运行，所以电脑处于唤醒状态时它才会响应。",
-    "description": "Benefit row on the SpecWithCode page: fine print under the Persi row. Keep product names in English"
+    "description": "Benefit row on the Persi page: fine print under the Persi row. Keep product names in English"
   },
   "code.b.designs.body": {
     "message": "每个项目都有“设计”标签页。你和你的智能体在同一块画布上作画，文件保存在仓库的 {path} 下，所以设计会跟着它所属的代码走。",
-    "description": "Benefit row on the SpecWithCode page: text about the Designs tab; {path} is a folder path. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about the Designs tab; {path} is a folder path. Keep product names in English"
   },
   "code.b.designs.point1": {
     "message": "智能体可在线程中创建、编辑设计并截图",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.designs.point2": {
     "message": "可从你的代码、令牌文件或从 Figma 桌面端导入的变量开始建立设计系统",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.machines.body": {
     "message": "添加闲置的笔记本、Windows 电脑或 Linux 服务器。协调器按你设定的顺序把线程放到这些机器上，每台机器自己设定其他机器可以在它上面运行什么。",
-    "description": "Benefit row on the SpecWithCode page: text about running work on several machines. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about running work on several machines. Keep product names in English"
   },
   "code.b.machines.point1": {
-    "message": "同一个 SpecWithCode Connect 账号下的机器，一键即可加入",
-    "description": "Benefit row on the SpecWithCode page: point; SpecWithCode Connect is a product name. Keep product names in English"
+    "message": "同一个 Persi Connect 账号下的机器，一键即可加入",
+    "description": "Benefit row on the Persi page: point; Persi Connect is a product name. Keep product names in English"
   },
   "code.b.machines.point2": {
     "message": "机器的访问设置会限制发到它上面的每个线程",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.machines.point3": {
     "message": "用 Git 或文件复制，把项目交给另一台机器",
-    "description": "Benefit row on the SpecWithCode page: point. Keep product names in English"
+    "description": "Benefit row on the Persi page: point. Keep product names in English"
   },
   "code.b.limits.body": {
     "message": "“用量 › 额度”会显示每个账号、登录它的机器以及重置时间。提供商额度用完时，项目会切换到另一个、询问是否切换，或等待重置。由你决定。",
-    "description": "Benefit row on the SpecWithCode page: text about usage limits; 'Usage › Limits' is a menu path in the app, translate it as the app labels it. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about usage limits; 'Usage › Limits' is a menu path in the app, translate it as the app labels it. Keep product names in English"
   },
   "code.b.limits.point1": {
     "message": "默认在用到 99% 时切换，可设为 50% 到 100%。",
-    "description": "Benefit row on the SpecWithCode page: point; 99% is the default, 50% to 100% the allowed range. Keep product names in English"
+    "description": "Benefit row on the Persi page: point; 99% is the default, 50% to 100% the allowed range. Keep product names in English"
   },
   "code.b.skills.body": {
     "message": "同一个模型下，技能会改变智能体的做法，所以由你选择每个智能体能看到哪些技能。“设置 › 技能”列出每个智能体在一台机器上能找到的技能。可以只对某个智能体关闭一个技能、锁定版本，或安装到多台机器上。",
-    "description": "Benefit row on the SpecWithCode page: text about skills; Settings › Skills is a menu path in the app. Keep product names in English"
+    "description": "Benefit row on the Persi page: text about skills; Settings › Skills is a menu path in the app. Keep product names in English"
   },
   "code.b.skills.point1": {
     "message": "在应用里编写技能，并发布到 {link} 接受审核",
-    "description": "Benefit row on the SpecWithCode page: point; {link} links to the Verified Skill registry. Keep product names in English"
+    "description": "Benefit row on the Persi page: point; {link} links to the Verified Skill registry. Keep product names in English"
   },
   "code.b.skills.point2": {
     "message": "留下一个技能之前，先在 {link} 里用你自己的任务试一试",
-    "description": "Benefit row on the SpecWithCode page: point; {link} links to the Skill Studio docs. Keep product names in English"
+    "description": "Benefit row on the Persi page: point; {link} links to the Skill Studio docs. Keep product names in English"
   },
   "code.b.skills.fine": {
     "message": "锁定版本或安装到其他机器由免费的 vskill CLI 执行：{command}",
-    "description": "Benefit row on the SpecWithCode page: fine print under the skills row; vskill is a command-line tool and {command} is its install command. Keep product names in English"
+    "description": "Benefit row on the Persi page: fine print under the skills row; vskill is a command-line tool and {command} is its install command. Keep product names in English"
   },
   "code.b.title": {
     "message": "一个应用，而不是一堆应用",
-    "description": "Heading of the benefits section on the SpecWithCode page"
+    "description": "Heading of the benefits section on the Persi page"
   },
   "code.b.intro": {
     "message": "你的编码智能体、个人助理、设计、技能和所有机器，共用一个窗口和一个手机应用。",
-    "description": "Intro of the benefits section on the SpecWithCode page"
+    "description": "Intro of the benefits section on the Persi page"
   },
   "code.b.window.label": {
-    "message": "SpecWithCode 中的一个线程。模型选择器列出 Claude Code、Codex、GitHub Copilot 和 Gemini CLI，线程会在你选的那个上继续。",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the model picker drawing. Keep product names in English"
+    "message": "Persi 中的一个线程。模型选择器列出 Claude Code、Codex、GitHub Copilot 和 Gemini CLI，线程会在你选的那个上继续。",
+    "description": "Benefit diagram on the Persi page: accessible description of the model picker drawing. Keep product names in English"
   },
   "code.b.window.thread": {
     "message": "修复结账金额取整",
-    "description": "Benefit diagram on the SpecWithCode page: example thread title"
+    "description": "Benefit diagram on the Persi page: example thread title"
   },
   "code.b.window.ask": {
     "message": "有些订单的合计差了一分钱。",
-    "description": "Benefit diagram on the SpecWithCode page: example message from the person"
+    "description": "Benefit diagram on the Persi page: example message from the person"
   },
   "code.b.window.answer": {
     "message": "找到了：税额行在折扣之前取整。",
-    "description": "Benefit diagram on the SpecWithCode page: example answer from the agent"
+    "description": "Benefit diagram on the Persi page: example answer from the agent"
   },
   "code.b.window.continued": {
     "message": "已带着最近的对话转到 {agent} 继续",
-    "description": "Benefit diagram on the SpecWithCode page: line shown when a thread moves to another agent; {agent} is a product name"
+    "description": "Benefit diagram on the Persi page: line shown when a thread moves to another agent; {agent} is a product name"
   },
   "code.b.window.search": {
     "message": "搜索模型或提供商",
-    "description": "Benefit diagram on the SpecWithCode page: placeholder of the model picker search box, as the app labels it"
+    "description": "Benefit diagram on the Persi page: placeholder of the model picker search box, as the app labels it"
   },
   "code.b.window.all": {
     "message": "全部",
-    "description": "Benefit diagram on the SpecWithCode page: model picker filter chip"
+    "description": "Benefit diagram on the Persi page: model picker filter chip"
   },
   "code.b.window.favorites": {
     "message": "收藏",
-    "description": "Benefit diagram on the SpecWithCode page: model picker filter chip"
+    "description": "Benefit diagram on the Persi page: model picker filter chip"
   },
   "code.b.threads.working": {
     "message": "运行中",
-    "description": "Benefit diagram on the SpecWithCode page: thread status"
+    "description": "Benefit diagram on the Persi page: thread status"
   },
   "code.b.threads.needs": {
     "message": "需要你",
-    "description": "Benefit diagram on the SpecWithCode page: thread status: waiting for the person"
+    "description": "Benefit diagram on the Persi page: thread status: waiting for the person"
   },
   "code.b.threads.done": {
     "message": "已解决",
-    "description": "Benefit diagram on the SpecWithCode page: thread status, as the app labels a finished thread"
+    "description": "Benefit diagram on the Persi page: thread status, as the app labels a finished thread"
   },
   "code.b.threads.task.payments": {
     "message": "支付 API",
-    "description": "Benefit diagram on the SpecWithCode page: example thread name"
+    "description": "Benefit diagram on the Persi page: example thread name"
   },
   "code.b.threads.task.checkout": {
     "message": "结账页面",
-    "description": "Benefit diagram on the SpecWithCode page: example thread name"
+    "description": "Benefit diagram on the Persi page: example thread name"
   },
   "code.b.threads.task.tests": {
     "message": "测试与 CI",
-    "description": "Benefit diagram on the SpecWithCode page: example thread name"
+    "description": "Benefit diagram on the Persi page: example thread name"
   },
   "code.b.threads.label": {
-    "message": "没有项目时，侧边栏会被重复的项目上下文聊天塞满。在 SpecWithCode 项目里，目标、说明和记忆只保存一份，并同步给三个线程，线程显示运行中、需要你或已解决。",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the project threads drawing"
+    "message": "没有项目时，侧边栏会被重复的项目上下文聊天塞满。在 Persi 项目里，目标、说明和记忆只保存一份，并同步给三个线程，线程显示运行中、需要你或已解决。",
+    "description": "Benefit diagram on the Persi page: accessible description of the project threads drawing"
   },
   "code.b.threads.before": {
     "message": "上下文散落在聊天里",
-    "description": "Benefit diagram on the SpecWithCode page: column title: the old way"
+    "description": "Benefit diagram on the Persi page: column title: the old way"
   },
   "code.b.threads.contextChat": {
     "message": "项目上下文（5848bdc2…）",
-    "description": "Benefit diagram on the SpecWithCode page: a repeated chat title in another tool’s sidebar; keep the id as written"
+    "description": "Benefit diagram on the Persi page: a repeated chat title in another tool’s sidebar; keep the id as written"
   },
   "code.b.threads.after": {
     "message": "只存一份，在项目里",
-    "description": "Benefit diagram on the SpecWithCode page: column title: the SpecWithCode way"
+    "description": "Benefit diagram on the Persi page: column title: the Persi way"
   },
   "code.b.machines.coordinator": {
     "message": "协调器",
-    "description": "Benefit diagram on the SpecWithCode page: role of the main machine"
+    "description": "Benefit diagram on the Persi page: role of the main machine"
   },
   "code.b.threads.context": {
     "message": "目标 · 说明 · 记忆",
-    "description": "Benefit diagram on the SpecWithCode page: the three things a project keeps for every thread"
+    "description": "Benefit diagram on the Persi page: the three things a project keeps for every thread"
   },
   "code.b.aide.label": {
     "message": "手机上的 Persi。08:00 的简报列出两封需要回复的邮件和今天的三个日程，然后显示一份草稿，带有“发送”和“不发送”。在你选择“发送”之前，什么都不会发出。",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the personal assistant drawing"
+    "description": "Benefit diagram on the Persi page: accessible description of the personal assistant drawing"
   },
   "code.b.aide.briefing": {
     "message": "主动简报",
-    "description": "Benefit diagram on the SpecWithCode page: name of the daily briefing routine, as the app labels it"
+    "description": "Benefit diagram on the Persi page: name of the daily briefing routine, as the app labels it"
   },
   "code.b.aide.replies": {
     "message": "需要你回复 · 2",
-    "description": "Benefit diagram on the SpecWithCode page: briefing line: two mails need a reply"
+    "description": "Benefit diagram on the Persi page: briefing line: two mails need a reply"
   },
   "code.b.aide.today": {
     "message": "今天 · 3 个日程",
-    "description": "Benefit diagram on the SpecWithCode page: briefing line: three calendar events today"
+    "description": "Benefit diagram on the Persi page: briefing line: three calendar events today"
   },
   "code.b.aide.to": {
     "message": "收件人 Dana · 回复：十月发票",
-    "description": "Benefit diagram on the SpecWithCode page: recipient and subject of an example reply draft"
+    "description": "Benefit diagram on the Persi page: recipient and subject of an example reply draft"
   },
   "code.b.aide.draft": {
     "message": "谢谢 Dana。今天早上已付款，收据见附件。",
-    "description": "Benefit diagram on the SpecWithCode page: example reply draft text"
+    "description": "Benefit diagram on the Persi page: example reply draft text"
   },
   "code.b.aide.sent": {
     "message": "已通过你的 Gmail 发送",
-    "description": "Benefit diagram on the SpecWithCode page: shown after the person chose Send"
+    "description": "Benefit diagram on the Persi page: shown after the person chose Send"
   },
   "code.b.aide.send": {
     "message": "发送",
-    "description": "Benefit diagram on the SpecWithCode page: reply card button, as the app labels it"
+    "description": "Benefit diagram on the Persi page: reply card button, as the app labels it"
   },
   "code.b.aide.dontSend": {
     "message": "不发送",
-    "description": "Benefit diagram on the SpecWithCode page: reply card button, as the app labels it"
+    "description": "Benefit diagram on the Persi page: reply card button, as the app labels it"
   },
   "code.b.designs.tab.threads": {
     "message": "线程",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it"
   },
   "code.b.designs.tab.designs": {
     "message": "设计",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it"
   },
   "code.b.designs.tab.library": {
     "message": "资料库",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it"
   },
   "code.b.designs.tab.prs": {
     "message": "PR",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it: pull requests"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it: pull requests"
   },
   "code.b.designs.tab.routines": {
     "message": "例行任务",
-    "description": "Benefit diagram on the SpecWithCode page: project tab, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project tab, as the app labels it"
   },
   "code.b.designs.label": {
     "message": "项目的“设计”标签页。智能体在名为 Checkout、尺寸 1440 × 1024 的画板上添加页眉、表单和按钮。文件保存在仓库的 .specweave/design/ 下，可导出为 PNG、SVG、HTML、PDF 或 PPTX。",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the designs drawing. Keep file paths and formats as written"
+    "description": "Benefit diagram on the Persi page: accessible description of the designs drawing. Keep file paths and formats as written"
   },
   "code.b.machines.linux": {
     "message": "Linux 服务器",
-    "description": "Benefit diagram on the SpecWithCode page: machine name"
+    "description": "Benefit diagram on the Persi page: machine name"
   },
   "code.b.machines.windows": {
     "message": "Windows 电脑",
-    "description": "Benefit diagram on the SpecWithCode page: machine name"
+    "description": "Benefit diagram on the Persi page: machine name"
   },
   "code.b.machines.access.full": {
     "message": "完全访问",
-    "description": "Benefit diagram on the SpecWithCode page: permission mode, as the app labels it"
+    "description": "Benefit diagram on the Persi page: permission mode, as the app labels it"
   },
   "code.b.machines.access.auto": {
     "message": "自动",
-    "description": "Benefit diagram on the SpecWithCode page: permission mode, as the app labels it"
+    "description": "Benefit diagram on the Persi page: permission mode, as the app labels it"
   },
   "code.b.machines.access.supervised": {
     "message": "受监督",
-    "description": "Benefit diagram on the SpecWithCode page: permission mode, as the app labels it"
+    "description": "Benefit diagram on the Persi page: permission mode, as the app labels it"
   },
   "code.b.machines.task.emails": {
     "message": "邮件模板",
-    "description": "Benefit diagram on the SpecWithCode page: example thread name"
+    "description": "Benefit diagram on the Persi page: example thread name"
   },
   "code.b.machines.label": {
     "message": "三台机器：一台运行协调器的 Mac，一台 Linux 服务器和一台 Windows 电脑运行工作线程。每台都有自己的访问设置。Linux 服务器离线期间，新线程会跳过它，改在 Windows 电脑上启动。",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the machines drawing"
+    "description": "Benefit diagram on the Persi page: accessible description of the machines drawing"
   },
   "code.b.machines.order": {
     "message": "工作机器",
-    "description": "Benefit diagram on the SpecWithCode page: project setting, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project setting, as the app labels it"
   },
   "code.b.machines.offline": {
     "message": "离线 · 已跳过",
-    "description": "Benefit diagram on the SpecWithCode page: a machine that is offline is skipped when placing threads"
+    "description": "Benefit diagram on the Persi page: a machine that is offline is skipped when placing threads"
   },
   "code.b.limits.switch": {
     "message": "自动切换",
-    "description": "Benefit diagram on the SpecWithCode page: choice under \"When a provider runs out\", as the app labels it"
+    "description": "Benefit diagram on the Persi page: choice under \"When a provider runs out\", as the app labels it"
   },
   "code.b.limits.offer": {
     "message": "提供备用方案",
-    "description": "Benefit diagram on the SpecWithCode page: choice under \"When a provider runs out\", as the app labels it"
+    "description": "Benefit diagram on the Persi page: choice under \"When a provider runs out\", as the app labels it"
   },
   "code.b.limits.wait": {
     "message": "等待额度重置",
-    "description": "Benefit diagram on the SpecWithCode page: choice under \"When a provider runs out\", as the app labels it"
+    "description": "Benefit diagram on the Persi page: choice under \"When a provider runs out\", as the app labels it"
   },
   "code.b.limits.label": {
     "message": "三个账号的用量上限：Claude Max、ChatGPT Pro 和 Claude Pro。Claude Max 用到 99% 时，线程转到 Codex 继续。规则设为“自动切换”；其他选项是“提供备用方案”和“等待额度重置”。",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the usage limits drawing. Keep product names in English"
+    "description": "Benefit diagram on the Persi page: accessible description of the usage limits drawing. Keep product names in English"
   },
   "code.b.limits.title": {
     "message": "用量 › 额度",
-    "description": "Benefit diagram on the SpecWithCode page: menu path in the app; translate it as the app labels it"
+    "description": "Benefit diagram on the Persi page: menu path in the app; translate it as the app labels it"
   },
   "code.b.limits.continued": {
     "message": "Claude Max 已达 99%。此线程已转到 Codex 继续。",
-    "description": "Benefit diagram on the SpecWithCode page: line shown when a thread moves to the fallback agent. Keep product names in English"
+    "description": "Benefit diagram on the Persi page: line shown when a thread moves to the fallback agent. Keep product names in English"
   },
   "code.b.limits.rule": {
     "message": "当提供商额度用完时",
-    "description": "Benefit diagram on the SpecWithCode page: project setting, as the app labels it"
+    "description": "Benefit diagram on the Persi page: project setting, as the app labels it"
   },
   "code.b.skills.label": {
     "message": "设置，技能：一张包含三个技能的表格，列出能看到每个技能的智能体、版本和层级。其中一个技能仅对 Codex 关闭，随后从 1.1.0 版更新到 1.2.0 版，并安装到三台机器上。",
-    "description": "Benefit diagram on the SpecWithCode page: accessible description of the skills drawing"
+    "description": "Benefit diagram on the Persi page: accessible description of the skills drawing"
   },
   "code.b.skills.title": {
     "message": "设置 › 技能",
-    "description": "Benefit diagram on the SpecWithCode page: menu path in the app; translate it as the app labels it"
+    "description": "Benefit diagram on the Persi page: menu path in the app; translate it as the app labels it"
   },
   "code.b.skills.col.skill": {
     "message": "技能",
-    "description": "Benefit diagram on the SpecWithCode page: table column, as the app labels it"
+    "description": "Benefit diagram on the Persi page: table column, as the app labels it"
   },
   "code.b.skills.col.providers": {
     "message": "提供商",
-    "description": "Benefit diagram on the SpecWithCode page: table column, as the app labels it"
+    "description": "Benefit diagram on the Persi page: table column, as the app labels it"
   },
   "code.b.skills.col.version": {
     "message": "版本",
-    "description": "Benefit diagram on the SpecWithCode page: table column, as the app labels it"
+    "description": "Benefit diagram on the Persi page: table column, as the app labels it"
   },
   "code.b.skills.col.tier": {
     "message": "层级",
-    "description": "Benefit diagram on the SpecWithCode page: table column, as the app labels it"
+    "description": "Benefit diagram on the Persi page: table column, as the app labels it"
   },
   "code.b.skills.local": {
     "message": "本地",
-    "description": "Benefit diagram on the SpecWithCode page: version cell of a skill that was not installed from the registry"
+    "description": "Benefit diagram on the Persi page: version cell of a skill that was not installed from the registry"
   },
   "code.b.skills.push": {
     "message": "安装到多台…",
-    "description": "Benefit diagram on the SpecWithCode page: button in Settings > Skills, as the app labels it"
+    "description": "Benefit diagram on the Persi page: button in Settings > Skills, as the app labels it"
   },
   "code.b.skills.heading": {
     "message": "技能，集中管理",
-    "description": "Benefit row on the SpecWithCode page: heading of the skills row. Keep product names in English"
+    "description": "Benefit row on the Persi page: heading of the skills row. Keep product names in English"
   },
   "code.download.hero.macAppleSiliconButton": {
     "message": "Mac，仅限 Apple silicon（{size}）",
@@ -4270,7 +4270,7 @@
     "description": "Mac system requirements next to the Mac button. Keep product names in English"
   },
   "code.download.intelMac.willNotRun": {
-    "message": "SpecWithCode 无法在这台 Mac 上运行。",
+    "message": "Persi 无法在这台 Mac 上运行。",
     "description": "Bold lead of the Intel Mac notice. Keep product names in English"
   },
   "code.download.intelMac.plainBody": {
@@ -4286,11 +4286,11 @@
     "description": "Secondary button for the Windows arm64 installer, shown to Windows x64 visitors. Keep product names in English"
   },
   "code.faq.lockin.a": {
-    "message": "可以。你的代码一直在你的 git 仓库里，可选的 SpecWeave CLI 会把规格和任务证据以 Markdown 存在那里。你在项目中创建的设计、表格、文档和白板都是其文件夹里的文件：文档是 Word 文件（.docx），白板是 .excalidraw 文件，表格可导出为 .xlsx 和 .csv，设计可导出为 PDF、SVG、PNG 和 HTML，幻灯片还可导出为 PowerPoint。聊天记录保存在你自己电脑上的 SQLite 数据库中，应用暂时还不能导出它们。SpecWithCode 以 MIT 许可证开源。",
+    "message": "可以。你的代码一直在你的 git 仓库里，可选的 SpecWeave CLI 会把规格和任务证据以 Markdown 存在那里。你在项目中创建的设计、表格、文档和白板都是其文件夹里的文件：文档是 Word 文件（.docx），白板是 .excalidraw 文件，表格可导出为 .xlsx 和 .csv，设计可导出为 PDF、SVG、PNG 和 HTML，幻灯片还可导出为 PowerPoint。聊天记录保存在你自己电脑上的 SQLite 数据库中，应用暂时还不能导出它们。Persi 以 MIT 许可证开源。",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names and file extensions in English"
   },
   "code.faq.lockin.q": {
-    "message": "离开 SpecWithCode 后，我的工作还能保留吗？",
+    "message": "离开 Persi 后，我的工作还能保留吗？",
     "description": "FAQ question. Keep product names in English"
   },
   "code.lockin.agents.body": {
@@ -4306,7 +4306,7 @@
     "description": "Card title in the no-lock-in section: several providers"
   },
   "code.lockin.fine": {
-    "message": "在覆盖保存 Excel 或 Word 文件之前，应用会列出它发现但无法保留的功能，例如图表或数据透视表。聊天记录保存在你自己电脑上的 SQLite 数据库中；使用 SpecWithCode Connect 时，其托管中继也可能为你的手机保存项目标题、线程标题和线程的活动状态。云端模型仍会通过你选择的服务商收到提示词和相关上下文。",
+    "message": "在覆盖保存 Excel 或 Word 文件之前，应用会列出它发现但无法保留的功能，例如图表或数据透视表。聊天记录保存在你自己电脑上的 SQLite 数据库中；使用 Persi Connect 时，其托管中继也可能为你的手机保存项目标题、线程标题和线程的活动状态。云端模型仍会通过你选择的服务商收到提示词和相关上下文。",
     "description": "Fine print under the no-lock-in section"
   },
   "code.lockin.folder.body": {
@@ -4330,7 +4330,7 @@
     "description": "Card title in the no-lock-in section: open file formats"
   },
   "code.lockin.intro": {
-    "message": "智能体应用现在能运行整个项目：一个目标拆成多个并行线程。把项目搬进去之前，先问问它的工作会存在哪里。在 SpecWithCode 中，项目创建的文件存在你自己电脑上的项目文件夹里，并能以其他工具也能打开的格式导出。",
+    "message": "智能体应用现在能运行整个项目：一个目标拆成多个并行线程。把项目搬进去之前，先问问它的工作会存在哪里。在 Persi 中，项目创建的文件存在你自己电脑上的项目文件夹里，并能以其他工具也能打开的格式导出。",
     "description": "Intro of the no-lock-in section. Keep product names in English"
   },
   "code.lockin.os.body": {

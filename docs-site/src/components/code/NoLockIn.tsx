@@ -45,7 +45,7 @@ export default function NoLockIn() {
   return <section id="no-lock-in" className={styles.section} aria-labelledby="no-lock-in-title">
     <div className={styles.head}>
       <h2 id="no-lock-in-title"><Translate id="code.lockin.title.main" description="First part of the no-lock-in section heading">No vendor lock-in.</Translate> <em><Translate id="code.lockin.title.emphasis" description="Second, emphasized part of the no-lock-in section heading">Your work stays in files you own.</Translate></em></h2>
-      <p><Translate id="code.lockin.intro" description="Intro of the no-lock-in section. Keep product names in English">Agent apps now run whole projects, with one goal split into parallel threads. Before a project moves into one, ask where its work will live. In SpecWithCode, the files a project makes live in your project folder on computers you own, and leave in formats other tools open.</Translate></p>
+      <p><Translate id="code.lockin.intro" description="Intro of the no-lock-in section. Keep product names in English">Agent apps now run whole projects, with one goal split into parallel threads. Before a project moves into one, ask where its work will live. In Persi, the files a project makes live in your project folder on computers you own, and leave in formats other tools open.</Translate></p>
     </div>
     <ul className={styles.grid}>
       <li className={styles.card}>
@@ -83,6 +83,6 @@ export default function NoLockIn() {
         </ul>
       </li>
     </ul>
-    <p className={styles.fine}><Translate id="code.lockin.fine" description="Fine print under the no-lock-in section">Before it saves over an Excel or Word file, the app lists the features it found that it cannot keep, such as charts or pivot tables. Chat transcripts are stored in a SQLite database on your own machine; with SpecWithCode Connect, its hosted relay can also keep project titles, thread titles and thread activity status for your phone. Cloud models still receive prompts and relevant context through the provider you choose.</Translate></p>
+    <p className={styles.fine}><Translate id="code.lockin.fine" description="Fine print under the no-lock-in section">Before it saves over an Excel or Word file, the app lists the features it found that it cannot keep, such as charts or pivot tables. Chat transcripts are stored in a SQLite database on your own machine; with Persi Connect, its hosted relay can also keep project titles, thread titles and thread activity status for your phone. Cloud models still receive prompts and relevant context through the provider you choose.</Translate></p>
   </section>;
 }

@@ -67,7 +67,7 @@ A `Stop` hook in `~/.codex/hooks.json` runs at the end of each turn and reads th
 - **Work from a written spec.** A short `spec.md` with acceptance criteria means fewer rounds of "that's not what I meant".
 
 :::tip Prefer a desktop app?
-[SpecWithCode](/code/) is a free, open-source (MIT) desktop app that runs Codex and Claude Code side by side with your own sign-ins. When Codex hits its limit, the thread can continue on another compatible provider you are signed in to, if the project allows it. Watch [Keep working when a provider runs out](/tutorials/provider-runs-out/).
+[Persi](/code/) is a free, open-source (MIT) desktop app that runs Codex and Claude Code side by side with your own sign-ins. When Codex hits its limit, the thread can continue on another compatible provider you are signed in to, if the project allows it. Watch [Keep working when a provider runs out](/tutorials/provider-runs-out/).
 :::
 
 ## Common questions
@@ -86,4 +86,4 @@ A `Stop` hook in `~/.codex/hooks.json` runs at the end of each turn and reads th
 - [Claude Code vs Codex](/docs/guides/claude-code-vs-codex/): differences that matter day to day
 - [Handoff and pickup](/docs/guides/cross-tool-handoff/)
 - [Auto-handoff rules](/docs/guides/auto-handoff/)
-- [SpecWithCode](/code/): run several coding agents on your own machines
+- [Persi](/code/): run several coding agents on your own machines

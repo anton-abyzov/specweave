@@ -7,7 +7,7 @@ import {ArrowRight, Check, Circle, CircleAlert, CircleCheck, Laptop, LoaderCircl
 import styles from './FlowStage.module.css';
 
 /*
-  The /code hero: a self-running picture of how SpecWithCode works, with almost no text.
+  The /code hero: a self-running picture of how Persi works, with almost no text.
   Left: the one chat you talk to. You type a goal, the coordinator answers with a plan, and the
   plan's tasks tick from pending to running to done, or to "needs you" when a task does not finish.
   Right: the worker threads the coordinator starts, one per machine, each on an agent and a plan.

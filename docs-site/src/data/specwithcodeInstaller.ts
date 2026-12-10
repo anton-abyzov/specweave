@@ -5,7 +5,7 @@ import {BUILT_DOWNLOADS, useSpecWithCodeRelease, type SpecWithCodeDownloads} fro
 import {detectVisitorPlatform, type VisitorPlatform} from '../lib/visitorPlatform';
 
 /**
- * The SpecWithCode installer a download button leads with. The server render and
+ * The Persi installer a download button leads with. The server render and
  * no-JS visitors get the Mac .dmg; after hydration the button switches to the
  * visitor's own platform.
  */

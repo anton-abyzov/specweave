@@ -7,7 +7,7 @@ import {ArrowUp, Check, CircleCheck, FileCode2, FileText, GitMerge, GitPullReque
 import styles from './HowItWorks.module.css';
 
 /*
-  How SpecWithCode works, in five beats that loop on their own (16 s):
+  How Persi works, in five beats that loop on their own (16 s):
   1 Request: the typed request reaches the coordinator.
   2 Split: the coordinator starts two workers, each owning its own file.
   3 Parallel: both workers run at once, each on the model you chose (both ran on Demo Mac).
@@ -145,8 +145,8 @@ export default function HowItWorks({showLink = true, className}: {showLink?: boo
   const {ref, paused, userPaused, toggle} = useLivePause();
   const label = translate({
     id: 'code.howItWorks.label',
-    message: 'How SpecWithCode works: you send one request to the coordinator; it splits the work into workers that each own their files; the workers run at once on the models you chose; each one reports the commands it ran, their output and the changed files; then checks pass and the pull request merges.',
-    description: 'Accessible description of the how it works animation. Keep SpecWithCode in English',
+    message: 'How Persi works: you send one request to the coordinator; it splits the work into workers that each own their files; the workers run at once on the models you chose; each one reports the commands it ran, their output and the changed files; then checks pass and the pull request merges.',
+    description: 'Accessible description of the how it works animation. Keep Persi in English',
   });
   return <figure className={clsx(styles.figure, className)}>
     <div ref={ref} className={styles.stage} role="img" aria-label={label} data-paused={paused ? 'true' : undefined}>
@@ -243,8 +243,8 @@ export default function HowItWorks({showLink = true, className}: {showLink?: boo
     </div>
     <figcaption className={styles.caption}>
       <span>
-      <Translate id="code.howItWorks.caption" description="Caption under the how it works animation; {version} is an app version. Keep SpecWithCode in English" values={{version: CAPTURE_VERSION}}>{'Illustration built from SpecWithCode {version} captures, November 8, 2026.'}</Translate>
-      {showLink && <>{' '}<Link className="wv-link" to="/code/"><Translate id="code.howItWorks.captionLink" description="Link from the how it works caption to the SpecWithCode page">See everything it does</Translate></Link></>}
+      <Translate id="code.howItWorks.caption" description="Caption under the how it works animation; {version} is an app version. Keep Persi in English" values={{version: CAPTURE_VERSION}}>{'Illustration built from Persi {version} captures, November 8, 2026.'}</Translate>
+      {showLink && <>{' '}<Link className="wv-link" to="/code/"><Translate id="code.howItWorks.captionLink" description="Link from the how it works caption to the Persi page">See everything it does</Translate></Link></>}
       </span>
       <button type="button" className={styles.toggle} onClick={toggle}>
         {userPaused ? <Play size={12} strokeWidth={2.25} aria-hidden="true" /> : <Pause size={12} strokeWidth={2.25} aria-hidden="true" />}

@@ -99,7 +99,7 @@ With [`git.autoCommitIncrement`](/docs/reference/configuration#git) on, `claim`,
 
 See [cross-tool handoff](/docs/guides/cross-tool-handoff) for the full flow.
 
-Inside a SpecWithCode thread, every ledger write (`task claim`, `task done`, `task block`, `task skip`, `task release`, auto-claim, `pickup`, `note` and `handoff`) also records the thread's increment in `~/.specweave/studio/threads/<thread>.json`. SpecWithCode reads it to show the thread's plan card. The file lives outside the repository, holds no task state, and a failed write never fails the command (since 3.0.18).
+Inside a Persi thread, every ledger write (`task claim`, `task done`, `task block`, `task skip`, `task release`, auto-claim, `pickup`, `note` and `handoff`) also records the thread's increment in `~/.specweave/studio/threads/<thread>.json`. Persi reads it to show the thread's plan card. The file lives outside the repository, holds no task state, and a failed write never fails the command (since 3.0.18).
 
 ## Autonomy
 

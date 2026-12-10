@@ -1,7 +1,7 @@
 ---
-title: "Add a machine to SpecWithCode: link Connect, join the main machine, allow workers"
+title: "Add a machine to Persi: link Connect, join the main machine, allow workers"
 sidebar_label: Add a machine
-description: "Let coordinators on your main computer start workers on a second Mac, a Linux box or a VPS. Sign in to SpecWithCode Connect on both machines, choose Let another of your machines run work here in Settings > Machines (or Join one of your machines for another account), approve the 6-character code, and allow workers. Tailscale is an optional fallback."
+description: "Let coordinators on your main computer start workers on a second Mac, a Linux box or a VPS. Sign in to Persi Connect on both machines, choose Let another of your machines run work here in Settings > Machines (or Join one of your machines for another account), approve the 6-character code, and allow workers. Tailscale is an optional fallback."
 ---
 
 import TutorialEmbed from '@site/src/components/TutorialVideo/TutorialEmbed';
@@ -10,13 +10,13 @@ import TutorialEmbed from '@site/src/components/TutorialVideo/TutorialEmbed';
 
 Coordinators on your main machine can start workers on your other computers: a second Mac, a Windows PC, a Linux box at home or a rented VPS. Each worker runs in its own checkout on that machine, with that machine's own provider sign-ins.
 
-Machines reach each other through [SpecWithCode Connect](/docs/studio/connect), so it does not matter which network each one is on, and nothing on your router changes. Everything below is in **Settings > Machines**; you never need a terminal on a Mac with the desktop app.
+Machines reach each other through [Persi Connect](/docs/studio/connect), so it does not matter which network each one is on, and nothing on your router changes. Everything below is in **Settings > Machines**; you never need a terminal on a Mac with the desktop app.
 
-Adding a machine with SpecWithCode Connect has two routes depending on whether both computers share the same Connect account:
+Adding a machine with Persi Connect has two routes depending on whether both computers share the same Connect account:
 
 ### Same Connect account (recommended)
 
-1. Sign in to [SpecWithCode Connect](/docs/studio/connect) on both computers. Each machine links automatically over the encrypted relay.
+1. Sign in to [Persi Connect](/docs/studio/connect) on both computers. Each machine links automatically over the encrypted relay.
 2. On the new machine (during first-run setup, or under **Settings > Machines > Let another of your machines run work here**), pick your main machine from your account list.
 3. If this desktop has not been approved on that main machine yet, type the one-time six-character code shown on screen into the approval prompt on the main machine (valid for 30 minutes). **Allow** unlocks as soon as the device is approved.
 4. Press **Allow** (and confirm when prompted in Settings; first-run setup skips the extra confirmation). No join line is needed.
@@ -24,19 +24,19 @@ Adding a machine with SpecWithCode Connect has two routes depending on whether b
 
 ### Main machine on another account or signed out of Connect
 
-Link SpecWithCode Connect on the joining (worker) machine first, then open **Settings > Machines > Join one of your machines > Make a join line** and paste that `swc-machine-…` line into **Add a machine > Use a join line** on your main machine (detailed below). The main machine does not need to be signed in to Connect or to the same account.
+Link Persi Connect on the joining (worker) machine first, then open **Settings > Machines > Join one of your machines > Make a join line** and paste that `swc-machine-…` line into **Add a machine > Use a join line** on your main machine (detailed below). The main machine does not need to be signed in to Connect or to the same account.
 
 Only want to open a machine from your phone, a browser or another computer, without starting workers on it? Sign in to Connect and approve the one-time six-character device code once per machine (valid for 30 minutes): see [Connect](/docs/studio/connect).
 
 ## Watch the current Connect tutorials
 
-Start with [Connect your devices with SpecWithCode Connect](/tutorials/connect-devices/), then continue with [Set machine permissions and worker access](/tutorials/machine-permissions/) and [Fix offline machines, codes and Connect routes](/tutorials/connect-troubleshooting/) in the [tutorials hub](/tutorials/#path-connect-devices).
+Start with [Connect your devices with Persi Connect](/tutorials/connect-devices/), then continue with [Set machine permissions and worker access](/tutorials/machine-permissions/) and [Fix offline machines, codes and Connect routes](/tutorials/connect-troubleshooting/) in the [tutorials hub](/tutorials/#path-connect-devices).
 
 <TutorialEmbed slug="connect-devices" />
 
 ## 1. Link Connect on the worker
 
-On the worker, choose **Sign in to SpecWithCode Connect** at the bottom of the Settings sidebar, then turn on **SpecWithCode Connect** under **Settings > Machines**. On a server without the desktop app, run `specwithcode connect` there instead. [Connect](/docs/studio/connect#link-a-machine) has the details.
+On the worker, choose **Sign in to Persi Connect** at the bottom of the Settings sidebar, then turn on **Persi Connect** under **Settings > Machines**. On a server without the desktop app, run `specwithcode connect` there instead. [Connect](/docs/studio/connect#link-a-machine) has the details.
 
 Only the worker needs Connect. The main machine does not have to be signed in to Connect, or to the same account: the line works because the worker checks that the main machine's environment ID matches the one you enter in step 2. If the main machine cannot reach a machine, **Machines** shows a banner that says which machine is not linked yet.
 
@@ -54,7 +54,7 @@ The line holds a management credential for the worker. Treat it like a password:
 
 Then:
 
-1. The app checks that Connect is linked here. If not, it shows **Link SpecWithCode Connect first** and clears on its own once you sign in and turn Connect on.
+1. The app checks that Connect is linked here. If not, it shows **Link Persi Connect first** and clears on its own once you sign in and turn Connect on.
 2. Paste your main machine's environment ID under **Main machine environment ID**. The main machine shows it in its **Add a machine** steps under **Settings > Machines**. This approves that machine, and only that one, to manage this worker.
 3. Optionally type a name under **Name on the main machine**. Left empty, the machine's own name is used.
 4. Choose **Make the line**, then **Copy** the `swc-machine-…` line. A line with a Connect address works once, within an hour.
@@ -63,7 +63,7 @@ The line is shown only once: copy it before you close the dialog, or make a new 
 
 ### Without the desktop app
 
-One line installs SpecWithCode on an Apple silicon Mac or a Linux machine (x64 or arm64, with glibc and systemd) and starts it as a background service:
+One line installs Persi on an Apple silicon Mac or a Linux machine (x64 or arm64, with glibc and systemd) and starts it as a background service:
 
 ```bash
 curl -fsSL https://github.com/anton-abyzov/specwithcode/releases/latest/download/install.sh | bash
@@ -73,9 +73,9 @@ The installer checks the archive against `SHA256SUMS` and brings its own Node.js
 
 For a Linux server or VPS that should keep running after you log out, follow [Linux worker](/docs/studio/linux-worker) instead.
 
-## Historical walkthrough (SpecWithCode 1.0.47)
+## Historical walkthrough (Persi 1.0.47)
 
-This earlier recording from SpecWithCode 1.0.47 shows the manual join-line flow over Tailscale: creating an invitation line on a Mac mini, pasting it on the main Mac, and entering the 1.0.47 pairing code when allowing workers. For the current SpecWithCode Connect flow, watch [Connect your devices with SpecWithCode Connect](/tutorials/connect-devices/) above.
+This earlier recording from Persi 1.0.47 shows the manual join-line flow over Tailscale: creating an invitation line on a Mac mini, pasting it on the main Mac, and entering the 1.0.47 pairing code when allowing workers. For the current Persi Connect flow, watch [Connect your devices with Persi Connect](/tutorials/connect-devices/) above.
 
 <TutorialEmbed slug="add-a-machine" />
 
@@ -85,7 +85,7 @@ Setting up a new Mac from scratch? [Join a new Mac to your main machine](/tutori
 
 We recommend one machine for each AI-provider subscription you pay for. Sign each machine in once, one account per provider, and leave it that way: for example, Claude Code signed in to one Anthropic account on the MacBook, and Codex signed in to another OpenAI account on the Mac mini.
 
-Do not switch subscriptions by hand on those machines. A machine that changes accounts makes everything harder to read: which account ran which thread, which limit is full, where a handoff can continue. SpecWithCode reads limits per account and per machine, and it never offers **Continue on** a machine signed in to the same account that just ran out.
+Do not switch subscriptions by hand on those machines. A machine that changes accounts makes everything harder to read: which account ran which thread, which limit is full, where a handoff can continue. Persi reads limits per account and per machine, and it never offers **Continue on** a machine signed in to the same account that just ran out.
 
 When you need more capacity, add another machine with its own subscription. Two machines signed in to the same account share that account's limits, so running agents on both spends the limit faster, not slower.
 
@@ -102,7 +102,7 @@ You do not need Tailscale. If both machines are also on the same tailnet, the ma
 
 From a terminal on the main machine, `specwithcode fleet add swc-machine-…` does the same. `specwithcode fleet list` shows every machine and whether it answers now; `specwithcode fleet remove <name>` takes one off the list.
 
-Keep SpecWithCode running on the worker. Coordinators can start work there only while its app or server runs and its Connect link is online.
+Keep Persi running on the worker. Coordinators can start work there only while its app or server runs and its Connect link is online.
 
 ## With Connect only
 
@@ -115,15 +115,15 @@ Everything coordinators need works over Connect alone. Two conveniences still ne
 
 ## What the worker needs for a project
 
-The project must exist on the worker as its own checkout, cloned from the same remote as on the main machine, and registered in SpecWithCode there. Install the project's toolchain on the worker as you would on any machine. Workers a coordinator starts run on the coordinator's own machine unless you name another one, for example "use the Mac mini".
+The project must exist on the worker as its own checkout, cloned from the same remote as on the main machine, and registered in Persi there. Install the project's toolchain on the worker as you would on any machine. Workers a coordinator starts run on the coordinator's own machine unless you name another one, for example "use the Mac mini".
 
 ## Keep your provider accounts safe
 
 - Each machine's agents talk to Anthropic, OpenAI and the other providers from that machine's own connection, with that machine's own sign-in. Connect and Tailscale change nothing about how a provider sees your account.
 - Workers on a Mac, Linux or Windows sign in the same way: each agent's own sign-in, such as `claude auth login` or Connect with ChatGPT for Codex, subscriptions included. Nothing requires an API key.
-- Prefer machines you own on a home or office connection for subscription sign-ins. On a server you rent in a datacenter, we recommend API keys instead, as [Linux worker](/docs/studio/linux-worker#subscriptions-or-api-keys) explains. SpecWithCode does not check this for you.
+- Prefer machines you own on a home or office connection for subscription sign-ins. On a server you rent in a datacenter, we recommend API keys instead, as [Linux worker](/docs/studio/linux-worker#subscriptions-or-api-keys) explains. Persi does not check this for you.
 - Never route one subscription through a shared proxy or pool several behind one endpoint.
-- Turn on two-factor sign-in for your SpecWithCode Connect account, and for Tailscale if you use it. They are the keys to every machine in the fleet.
+- Turn on two-factor sign-in for your Persi Connect account, and for Tailscale if you use it. They are the keys to every machine in the fleet.
 
 ## Revoke a line
 
@@ -133,13 +133,13 @@ A line works for a year unless you revoke it (`fleet invite --ttl` changes that)
 
 | You see | What to do |
 |---|---|
-| A banner says a machine "isn't on SpecWithCode Connect" | On that machine, open **Settings > Machines > SpecWithCode Connect** and link it. It then connects on its own. |
+| A banner says a machine "isn't on Persi Connect" | On that machine, open **Settings > Machines > Persi Connect** and link it. It then connects on its own. |
 | The invite asks for Tailscale | Connect is not linked on this machine yet. Link it (step 1) and choose **Make a join line** again. |
 | "Tailscale is not installed", "no Tailscale name" or "could not publish on HTTPS port 443" | Only for the optional Tailscale route: install and sign in to Tailscale, turn on MagicDNS and HTTPS Certificates. Or skip Tailscale and use Connect. |
-| "No running SpecWithCode server found." | Open the desktop app, or start `specwithcode serve`, then run `fleet invite` again. |
+| "No running Persi server found." | Open the desktop app, or start `specwithcode serve`, then run `fleet invite` again. |
 | "This is not a machine invitation." | Part of the line is missing. Make a new one and copy all of it. |
-| "This machine is unavailable. Check its private connection and retry." | The worker is off, asleep or not running SpecWithCode, or its Connect link is offline. See [when a machine shows as offline](/docs/studio/connect#when-a-machine-shows-as-offline). |
+| "This machine is unavailable. Check its private connection and retry." | The worker is off, asleep or not running Persi, or its Connect link is offline. See [when a machine shows as offline](/docs/studio/connect#when-a-machine-shows-as-offline). |
 
 A laptop that moves to another Wi-Fi keeps its Connect address, so nothing needs to change. While a machine is offline, its threads show "Host offline", and a chat whose machine dropped can continue on another machine.
 
-The full reference is in the SpecWithCode repository: [Add a machine](https://github.com/anton-abyzov/specwithcode/blob/main/docs/user/add-a-machine.md).
+The full reference is in the Persi repository: [Add a machine](https://github.com/anton-abyzov/specwithcode/blob/main/docs/user/add-a-machine.md).

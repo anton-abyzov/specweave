@@ -126,16 +126,16 @@ const schemaNodes = doc => [...doc.querySelectorAll('script[type="application/ld
   .flatMap(script => { const data = JSON.parse(script.textContent); return data['@graph'] ?? [data]; });
 for (const path of ['/code/', '/code/download/']) {
   const doc = pageFor(path);
-  assert(doc.querySelector('main').textContent.includes('Spec with Code'), `Missing visible brand pronunciation: ${path}`);
-  assert(doc.querySelector('meta[name="description"]').content.includes('Spec with Code'), `Missing brand alias in description: ${path}`);
+  assert(doc.querySelector('main').textContent.includes('Persi'), `Missing visible brand: ${path}`);
+  assert(doc.querySelector('meta[name="description"]').content.includes('Persi'), `Missing brand in description: ${path}`);
   assert(doc.querySelector('meta[name="description"]').content.length <= 160, `Long product description: ${path}`);
   for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
     assert.equal(doc.querySelector(selector)?.content, `${origin}/img/studio/og-specwithcode.jpg?v=icon-20261115`, `Wrong product share image: ${path}`);
   }
   const nodes = schemaNodes(doc);
   assert(nodes.some(node => node['@type'] === 'WebSite' && node['@id'] === `${origin}/#website`), `Unresolved site entity: ${path}`);
-  const app = nodes.find(node => node['@type'] === 'SoftwareApplication' && node.name === 'SpecWithCode');
-  assert.equal(app?.alternateName, 'Spec with Code', `Missing product alias: ${path}`);
+  const app = nodes.find(node => node['@type'] === 'SoftwareApplication' && node.name === 'Persi');
+  assert.equal(app?.alternateName, 'SpecWithCode', `Missing product alias: ${path}`);
   assert.equal(app?.['@id'], `${origin}/code/#app`, `Split product identity: ${path}`);
   const webPage = nodes.find(node => node['@type'] === 'WebPage');
   assert.equal(webPage?.isPartOf?.['@id'], `${origin}/#website`, `Page must belong to root WebSite: ${path}`);
@@ -148,7 +148,7 @@ for (const os of ['macOS', 'Windows', 'Linux']) {
   assert(schemaNodes(product).find(node => node['@type'] === 'SoftwareApplication')?.operatingSystem.includes(os), `Missing structured platform: ${os}`);
 }
 
-assert(product.title.includes('Spec with Code'), 'Product title must explain the spaced brand');
+assert(product.title.includes('Persi'), 'Product title must name the product');
 assert.equal(schemaNodes(product).find(node => node['@type'] === 'WebPage')?.mainEntity?.['@id'], `${origin}/code/#app`);
 for (const faq of schemaNodes(product).filter(node => node['@type'] === 'FAQPage')) {
   for (const question of faq.mainEntity) {

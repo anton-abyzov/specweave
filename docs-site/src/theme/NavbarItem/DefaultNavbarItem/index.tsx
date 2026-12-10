@@ -11,6 +11,6 @@ export default function DefaultNavbarItemWrapper(props: Props): ReactNode {
     && currentProduct(pathname) === 'specwithcode';
   return <DefaultNavbarItem {...props} {...(appGitHub ? {
     href: 'https://github.com/anton-abyzov/specwithcode',
-    'aria-label': 'SpecWithCode on GitHub',
+    'aria-label': 'Persi on GitHub',
   } : {})} />;
 }

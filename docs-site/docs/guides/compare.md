@@ -1,13 +1,13 @@
 ---
 title: "Compare AI coding tools and spec frameworks"
-description: "SpecWeave and SpecWithCode compared with OpenSpec, GitHub Spec Kit, the BMAD Method, Kiro, OpenCode and BridgeMind, plus Claude Code vs Codex."
+description: "SpecWeave and Persi compared with OpenSpec, GitHub Spec Kit, the BMAD Method, Kiro, OpenCode and BridgeMind, plus Claude Code vs Codex."
 slug: /compare/
 keywords: [spec-driven development tools, openspec alternative, github spec kit alternative, bmad method alternative, claude code vs codex, agents.md vs claude.md]
 ---
 
 # Compare AI coding tools and spec frameworks
 
-Every comparison on this site in one place. Most pages describe the other product from its own docs or repository and say when that was checked. SpecWeave and SpecWithCode are our products, so read the pages with that in mind.
+Every comparison on this site in one place. Most pages describe the other product from its own docs or repository and say when that was checked. SpecWeave and Persi are our products, so read the pages with that in mind.
 
 ## Spec-driven frameworks
 
@@ -31,8 +31,8 @@ How the agents themselves differ, and how to use more than one.
 
 Apps that run several coding agents for you.
 
-- [SpecWithCode vs OpenCode and cloud agents](/docs/compare/specwithcode-vs-opencode/): what runs the agent, where code runs, subscriptions and price.
-- [SpecWithCode vs BridgeMind](/docs/compare/specwithcode-vs-bridgemind/): price, platforms and where the record of the work is kept.
+- [Persi vs OpenCode and cloud agents](/docs/compare/specwithcode-vs-opencode/): what runs the agent, where code runs, subscriptions and price.
+- [Persi vs BridgeMind](/docs/compare/specwithcode-vs-bridgemind/): price, platforms and where the record of the work is kept.
 
 ## Switching guides
 

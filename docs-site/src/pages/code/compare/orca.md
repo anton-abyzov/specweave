@@ -1,32 +1,32 @@
 ---
-title: "SpecWithCode vs Orca"
-description: "SpecWithCode 1.1.28 and Orca 1.4.290 compared: agents, orchestration, usage limits, other machines, phone, platforms and license."
+title: "Persi vs Orca"
+description: "Persi 1.1.28 and Orca 1.4.290 compared: agents, orchestration, usage limits, other machines, phone, platforms and license."
 ---
 
 <head>
-  <title>SpecWithCode vs Orca</title>
-  <meta property="og:title" content="SpecWithCode vs Orca" />
-  <meta name="twitter:title" content="SpecWithCode vs Orca" />
-  <meta property="og:site_name" content="SpecWithCode" />
+  <title>Persi vs Orca</title>
+  <meta property="og:title" content="Persi vs Orca" />
+  <meta name="twitter:title" content="Persi vs Orca" />
+  <meta property="og:site_name" content="Persi" />
   <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
 </head>
 
-# SpecWithCode vs Orca
+# Persi vs Orca
 
-**SpecWithCode: the app that finishes the job.**
+**Persi: the app that finishes the job.**
 
-**Last verified: December 4, 2026.** This page compares SpecWithCode 1.1.28 with Orca 1.4.290, released the same day. Every statement about Orca links to its own README, docs or source at the `v1.4.290` tag, or to orca.dev, re-read on that date. Both products change quickly, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.
+**Last verified: December 4, 2026.** This page compares Persi 1.1.28 with Orca 1.4.290, released the same day. Every statement about Orca links to its own README, docs or source at the `v1.4.290` tag, or to orca.dev, re-read on that date. Both products change quickly, so follow the links for the current state. Persi is our product, so read this page with that in mind.
 
 ## In short
 
-Orca describes itself as a desktop IDE for running several AI coding agents side by side, each task in its own git worktree with its own terminal and browser tab ([what is Orca](https://github.com/stablyai/orca/blob/v1.4.290/docs/site/content/docs/index.mdx)). It works with any agent that runs in a terminal ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)) and had 155,800 GitHub stars on December 4, 2026 ([repo](https://github.com/stablyai/orca)). SpecWithCode is a desktop app over the agents' own harnesses, with a standing coordinator per project, continuation of a limited thread on another signed-in provider when the project's rule allows it, and plans kept as files in git. Pick Orca if you live in terminals and want to run any terminal agent; pick SpecWithCode if you want one coordinator per project and a thread that can continue on another signed-in provider at a limit, when the project's limit rule allows it and that provider has room.
+Orca describes itself as a desktop IDE for running several AI coding agents side by side, each task in its own git worktree with its own terminal and browser tab ([what is Orca](https://github.com/stablyai/orca/blob/v1.4.290/docs/site/content/docs/index.mdx)). It works with any agent that runs in a terminal ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)) and had 155,800 GitHub stars on December 4, 2026 ([repo](https://github.com/stablyai/orca)). Persi is a desktop app over the agents' own harnesses, with a standing coordinator per project, continuation of a limited thread on another signed-in provider when the project's rule allows it, and plans kept as files in git. Pick Orca if you live in terminals and want to run any terminal agent; pick Persi if you want one coordinator per project and a thread that can continue on another signed-in provider at a limit, when the project's limit rule allows it and that provider has room.
 
 ## At a glance
 
-| | SpecWithCode 1.1.28 | Orca 1.4.290 |
+| | Persi 1.1.28 | Orca 1.4.290 |
 |---|---|---|
 | **What runs the agent** | Each vendor's own harness. Built in: Codex, Claude Code, Cursor, Grok, Muse Code (preview), OpenCode, Antigravity, Pi, plus any agent from the ACP Registry, such as GitHub Copilot or Gemini CLI ([harnesses](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/providers/harnesses.md)) | The agents' own CLIs in terminals: 34 named in the README "+ any CLI agent" ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)). Claude Code and Codex get deep integration, others auto-setup ([supported agents](https://github.com/stablyai/orca/blob/v1.4.290/docs/site/content/docs/agents/supported.mdx)) |
 | **Providers** | The plans you already pay for, through each agent's own sign-in. | "Not a model." Bring your own Claude, Codex or OpenCode subscription ([what is Orca](https://github.com/stablyai/orca/blob/v1.4.290/docs/site/content/docs/index.mdx)) |
@@ -41,14 +41,14 @@ Orca describes itself as a desktop IDE for running several AI coding agents side
 
 ## Where Orca is the better pick
 
-- **Any terminal agent.** If it runs in a terminal, Orca can run it; the README names 34 agents, from Amp and Cline to Qwen Code and Rovo Dev ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)). SpecWithCode covers its built-in drivers plus ACP agents.
-- **Intel Macs and computer use beyond the Mac.** Orca ships a macOS Intel build ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)), and its computer use (beta) ships native helpers per platform ([computer use](https://github.com/stablyai/orca/blob/v1.4.290/docs/site/content/docs/cli/computer-use.mdx)). SpecWithCode has no Intel build, and its computer use is macOS only.
+- **Any terminal agent.** If it runs in a terminal, Orca can run it; the README names 34 agents, from Amp and Cline to Qwen Code and Rovo Dev ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)). Persi covers its built-in drivers plus ACP agents.
+- **Intel Macs and computer use beyond the Mac.** Orca ships a macOS Intel build ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)), and its computer use (beta) ships native helpers per platform ([computer use](https://github.com/stablyai/orca/blob/v1.4.290/docs/site/content/docs/cli/computer-use.mdx)). Persi has no Intel build, and its computer use is macOS only.
 - **Pull request workflow.** Orca links worktrees to pull requests on GitHub, GitLab, Bitbucket, Azure DevOps and Gitea, with GitHub auto-merge and stacked pull requests ([GitHub review](https://github.com/stablyai/orca/blob/v1.4.290/docs/site/content/docs/review/github.mdx)), and line notes on AI diffs go back to the agent you pick ([annotate AI diff](https://github.com/stablyai/orca/blob/v1.4.290/docs/site/content/docs/review/annotate-ai-diff.mdx)).
-- **Bots in Slack, Linear and GitHub.** Ask a bot there to fix a bug and come back to a tested pull request, running on your own Claude Code or Codex ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)); Slack, GitHub and Linear need an Orca sign-in ([bots](https://orca.dev/docs/bots)). SpecWithCode has a Telegram bot to a project's coordinator, text only ([Telegram](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/studio/telegram-channel.md)), and no Slack, Linear or GitHub bot.
-- **Plugins and community.** A plugin catalog adds themes, editors, languages and panels ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)), and its community is far larger than ours (counts above). SpecWithCode has no plugin marketplace.
-- **Control from the shell.** Orca's `orca` CLI can create worktrees, start and message agents and drive the browser ([CLI source](https://github.com/stablyai/orca/tree/v1.4.290/src/cli/specs)). SpecWithCode's CLI has no thread or worktree commands; agents inside the app use its MCP tools.
+- **Bots in Slack, Linear and GitHub.** Ask a bot there to fix a bug and come back to a tested pull request, running on your own Claude Code or Codex ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)); Slack, GitHub and Linear need an Orca sign-in ([bots](https://orca.dev/docs/bots)). Persi has a Telegram bot to a project's coordinator, text only ([Telegram](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/studio/telegram-channel.md)), and no Slack, Linear or GitHub bot.
+- **Plugins and community.** A plugin catalog adds themes, editors, languages and panels ([README](https://github.com/stablyai/orca/blob/v1.4.290/README.md)), and its community is far larger than ours (counts above). Persi has no plugin marketplace.
+- **Control from the shell.** Orca's `orca` CLI can create worktrees, start and message agents and drive the browser ([CLI source](https://github.com/stablyai/orca/tree/v1.4.290/src/cli/specs)). Persi's CLI has no thread or worktree commands; agents inside the app use its MCP tools.
 
-## Where SpecWithCode is the better pick
+## Where Persi is the better pick
 
 - **A coordinator that belongs to the project.** Each project keeps one coordinator thread that opens workers on any provider or model ([project orchestration](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/studio/project-orchestration.md)). Orca's orchestration sits behind an Experimental switch ([orchestration](https://github.com/stablyai/orca/blob/v1.4.290/docs/site/content/docs/cli/orchestration.mdx)), and its bots live on one computer ([bots](https://orca.dev/docs/bots)).
 - **Continuing on another provider, not only after the reset.** Under the project's Switch automatically rule, a limited turn continues on the fallback model or on another signed-in provider that is not full, unless the limit resets within the project's wait window (30 minutes by default), with a budgeted slice of the history ([usage](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/user/usage.md), [portable handoffs](https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/user/portable-handoffs.md)). That is how you get more out of the plans you already pay for. Orca's setting continues the chat when the limit resets ([settings source](https://github.com/stablyai/orca/blob/v1.4.290/src/renderer/src/components/settings/chat/chat-behavior-search.ts)).
@@ -58,7 +58,7 @@ Orca describes itself as a desktop IDE for running several AI coding agents side
 
 Gaps to weigh on our side: Cursor and Antigravity have no recorded project run yet, Muse Code is a preview, the Android app lags the iPhone app, and Linux builds carry GPG signatures only.
 
-## Also in SpecWithCode
+## Also in Persi
 
 Editable sheets, whiteboards, forms, docs and designs are built in and kept on an Artifacts shelf. Orca has artifact features of its own; this page does not compare them.
 
@@ -98,7 +98,7 @@ Orca (tag `v1.4.290`, released December 4, 2026):
 - https://github.com/stablyai/orca (star and fork counts)
 - https://github.com/stablyai/orca/tree/v1.4.290/src/cli/specs
 
-SpecWithCode (tag `v1.1.28`, released December 4, 2026):
+Persi (tag `v1.1.28`, released December 4, 2026):
 
 - https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/providers/harnesses.md
 - https://github.com/anton-abyzov/specwithcode/blob/v1.1.28/docs/studio/project-orchestration.md

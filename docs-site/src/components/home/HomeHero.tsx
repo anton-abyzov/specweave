@@ -18,7 +18,7 @@ import s from './HomeHero.module.css';
     front  three readable crops of real captures, floating at different depths
     text   the headline, which does not move
   Every picture is a real capture; crops are CSS only. Sources:
-    window and its crops   code-window-20261027-{light,dark}.webp, SpecWithCode 1.0.103, 27 October 2026
+    window and its crops   code-window-20261027-{light,dark}.webp, Persi 1.0.103, 27 October 2026
     worker list            flow-dispatch-20261015.webp, recording of 15 October 2026
     usage limits           flow-usage-limits.webp, recording of 10 October 2026
 */
@@ -58,21 +58,21 @@ export default function HomeHero() {
   usePointerGlow(stage, 6);
   const { MAIN, TESTS, THREADS, DISPATCH, USAGE } = crops();
   const { release } = useSpecWithCodeRelease();
-  const downloadLabel = translate({ id: 'home.download.ariaLabel', message: 'Download SpecWithCode {version} for macOS, Apple silicon, {size}', description: 'Accessible label of the Download for Mac button; {version} is the app version, {size} the file size. Keep product names in English' }, { version: release.version, size: release.size });
+  const downloadLabel = translate({ id: 'home.download.ariaLabel', message: 'Download Persi {version} for macOS, Apple silicon, {size}', description: 'Accessible label of the Download for Mac button; {version} is the app version, {size} the file size. Keep product names in English' }, { version: release.version, size: release.size });
   return <section className={s.hero}>
     <div className={s.text}>
       <a className={s.pill} href={CHROME_EXTENSION_URL} rel="noopener">
         <span className="wv-chip wv-chip--iris"><Translate id="home.hero.pill.new" description="Chip on the announcement pill above the hero headline">New</Translate></span>
         <ChromeIcon />
-        <span><Translate id="home.hero.pill.text" description="Announcement pill above the hero headline. Keep product names in English">SpecWithCode Browser: let Claude Code, Codex, GitHub Copilot or Grok use your own Chrome</Translate></span>
+        <span><Translate id="home.hero.pill.text" description="Announcement pill above the hero headline. Keep product names in English">Persi Browser: let Claude Code, Codex, GitHub Copilot or Grok use your own Chrome</Translate></span>
       </a>
       <h1><Translate id="home.hero.title" description="Home page main headline">Switch AI tools without losing your place.</Translate></h1>
-      <p className={s.lead}><Translate id="home.hero.lead" description="Hero lead paragraph; {specwithcode} is a link with the product name SpecWithCode. Keep product names in English" values={{ specwithcode: <Link className={s.inline} to="/code/">SpecWithCode</Link> }}>{'SpecWeave writes the plan and every finished task into git, so Claude Code, Codex or any other agent can pick up the same work. {specwithcode} (pronounced “Spec with Code”) is one interface over those agents’ own native harnesses, on your machines and subscriptions.'}</Translate></p>
+      <p className={s.lead}><Translate id="home.hero.lead" description="Hero lead paragraph; {specwithcode} is a link with the product name Persi. Keep product names in English" values={{ specwithcode: <Link className={s.inline} to="/code/">Persi</Link> }}>{'SpecWeave writes the plan and every finished task into git, so Claude Code, Codex or any other agent can pick up the same work. {specwithcode} is one interface over those agents’ own native harnesses, on your machines and subscriptions.'}</Translate></p>
       <div className={s.actions}>
         <a className={base.primary} href={release.dmgUrl} aria-label={downloadLabel}><Translate id="home.download.button" description="Primary button that downloads the Mac app">Download for Mac</Translate></a>
         <Link className={base.secondary} to="/product"><Translate id="home.hero.getCli" description="Secondary hero button linking to the CLI page">Get the CLI</Translate></Link>
       </div>
-      <p className={s.requirements}><Translate id="home.hero.requirements" description="System requirements line; {link} is a link labelled 'download SpecWithCode'. Keep product and OS names in English" values={{ link: <Link className={s.inline} to="/code/download/"><Translate id="home.hero.requirements.link" description="Link text to the download page. Keep product names in English">download SpecWithCode</Translate></Link> }}>{'Both free. The app runs on Apple silicon Macs with macOS 13 or later, Windows 10 and 11, and Linux: {link}.'}</Translate></p>
+      <p className={s.requirements}><Translate id="home.hero.requirements" description="System requirements line; {link} is a link labelled 'download Persi'. Keep product and OS names in English" values={{ link: <Link className={s.inline} to="/code/download/"><Translate id="home.hero.requirements.link" description="Link text to the download page. Keep product names in English">download Persi</Translate></Link> }}>{'Both free. The app runs on Apple silicon Macs with macOS 13 or later, Windows 10 and 11, and Linux: {link}.'}</Translate></p>
       <InstallCommand hint={translate({ id: 'home.hero.install.hint', message: 'The open-source CLI: MIT licensed, local first, no account.', description: 'Hint under the npm install command in the hero' })} />
     </div>
 
@@ -81,7 +81,7 @@ export default function HomeHero() {
         <div className={s.back} aria-hidden="true" />
         <div className={s.mid}>
           <div className={clsx('wv-window', s.window)}>
-            <div className="wv-window__bar"><span>SpecWithCode</span><span>trip-budget</span></div>
+            <div className="wv-window__bar"><span>Persi</span><span>trip-budget</span></div>
             <Crop spec={MAIN} eager />
           </div>
         </div>
@@ -107,7 +107,7 @@ export default function HomeHero() {
           </div>
         </div>
       </div>
-      <figcaption className={s.caption}><Translate id="home.hero.caption" description="Caption of the hero screenshots; {windowCaption} is the main screenshot's own caption, {fullSize} a 'View full size' link. Keep product names in English" values={{ windowCaption: STUDIO_WINDOW.caption, fullSize: <StudioWindowFullSize className={s.inline} /> }}>{'Real captures, cropped. {windowCaption} Floating crops: the same window and SpecWithCode recordings of 15 and 10 October 2026. {fullSize}'}</Translate></figcaption>
+      <figcaption className={s.caption}><Translate id="home.hero.caption" description="Caption of the hero screenshots; {windowCaption} is the main screenshot's own caption, {fullSize} a 'View full size' link. Keep product names in English" values={{ windowCaption: STUDIO_WINDOW.caption, fullSize: <StudioWindowFullSize className={s.inline} /> }}>{'Real captures, cropped. {windowCaption} Floating crops: the same window and Persi recordings of 15 and 10 October 2026. {fullSize}'}</Translate></figcaption>
     </figure>
   </section>;
 }

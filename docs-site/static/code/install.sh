@@ -1,5 +1,5 @@
 #!/bin/sh
-# Gets SpecWithCode with one line.
+# Gets Persi with one line.
 #
 #   curl -fsSL https://specwithcode.com/install.sh | bash
 #
@@ -44,7 +44,7 @@ usage() {
   cat <<'EOF'
 Usage: curl -fsSL https://specwithcode.com/install.sh | bash [-s -- OPTIONS]
 
-Mac with Apple silicon: downloads the SpecWithCode desktop app, checks it and opens it.
+Mac with Apple silicon: downloads the Persi desktop app, checks it and opens it.
 The app installs itself into Applications.
 Linux: runs the release's server installer; options it does not know here are passed on.
 
@@ -110,8 +110,8 @@ check_sum() {
     fail "$2 does not match the release's SHA256SUMS (expected $expected, got $actual). Nothing was opened."
 }
 
-# signed_by_us APP: the bundle's code signature is valid, from SpecWithCode's Developer ID team,
-# and for the SpecWithCode app itself, not another app of that team.
+# signed_by_us APP: the bundle's code signature is valid, from Persi's Developer ID team,
+# and for the Persi app itself, not another app of that team.
 signed_by_us() {
   codesign --verify --deep --strict "$1" >/dev/null 2>&1 || return 1
   signing="$(codesign -dv "$1" 2>&1)"
@@ -131,28 +131,28 @@ check_sums_signature() {
   key_fprs="$(gpg --homedir "$keyring" --batch --with-colons --fingerprint 2>/dev/null |
     awk -F: '$1 == "pub" { want = 1; next } $1 == "fpr" && want { print $10; want = 0 }')"
   [ "$key_fprs" = "$release_key_fpr" ] ||
-    fail "the release key is not SpecWithCode's (expected ${release_key_fpr}). Nothing was run."
+    fail "the release key is not Persi's (expected ${release_key_fpr}). Nothing was run."
   gpg --homedir "$keyring" --batch --status-fd 1 --verify "$1/SHA256SUMS.asc" "$1/SHA256SUMS" 2>/dev/null |
     grep -q '^\[GNUPG:\] VALIDSIG ' ||
-    fail "SHA256SUMS is not signed by SpecWithCode's release key. Nothing was run."
+    fail "SHA256SUMS is not signed by Persi's release key. Nothing was run."
 }
 
 install_mac() {
   # Under Rosetta `uname -m` says x86_64 on an Apple silicon Mac.
   if [ "$arch" != arm64 ]; then
     if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" != 1 ] || [ -n "$forced_arch" ]; then
-      fail "Apple silicon only: SpecWithCode has no build for Intel Macs."
+      fail "Apple silicon only: Persi has no build for Intel Macs."
     fi
   fi
 
   if existing="$(installed_app)"; then
     if "$dry_run"; then
-      say "SpecWithCode is already installed at ${existing}. Would open it and change nothing."
+      say "Persi is already installed at ${existing}. Would open it and change nothing."
       return 0
     fi
     signed_by_us "$existing" ||
-      fail "${existing} is not signed by SpecWithCode's Developer ID team (${team_id}). Nothing was opened. Move it away and run this again."
-    say "SpecWithCode is already installed at ${existing}. Opening it; it updates itself."
+      fail "${existing} is not signed by Persi's Developer ID team (${team_id}). Nothing was opened. Move it away and run this again."
+    say "Persi is already installed at ${existing}. Opening it; it updates itself."
     open "$existing" || fail "could not open ${existing}"
     return 0
   fi
@@ -160,13 +160,13 @@ install_mac() {
   if "$dry_run"; then
     say "Would download ${base_url}/${dmg_name}"
     say "Would check it against ${base_url}/SHA256SUMS and the Developer ID team ${team_id}"
-    say "Would open SpecWithCode from the disk image; the app then installs itself into Applications."
+    say "Would open Persi from the disk image; the app then installs itself into Applications."
     return 0
   fi
 
   macos_major="$(sw_vers -productVersion 2>/dev/null | cut -d. -f1)"
   if [ -n "$macos_major" ] && [ "$macos_major" -lt 13 ]; then
-    fail "SpecWithCode needs macOS 13 or later; this Mac runs $(sw_vers -productVersion)."
+    fail "Persi needs macOS 13 or later; this Mac runs $(sw_vers -productVersion)."
   fi
 
   work="$(mktemp -d "${TMPDIR:-/tmp}/specwithcode-install.XXXXXX")"
@@ -176,14 +176,14 @@ install_mac() {
     if [ -n "$device" ]; then
       hdiutil detach "$device" -quiet >/dev/null 2>&1 ||
         hdiutil detach "$device" -force -quiet >/dev/null 2>&1 ||
-        say "Could not eject the SpecWithCode disk image (${device}). Eject it in Finder."
+        say "Could not eject the Persi disk image (${device}). Eject it in Finder."
     fi
     rm -rf "$work"
   }
   trap cleanup EXIT
   trap 'exit 130' INT TERM
 
-  say "Downloading SpecWithCode for Mac..."
+  say "Downloading Persi for Mac..."
   fetch "${base_url}/SHA256SUMS" "${work}/SHA256SUMS" || fail "could not download SHA256SUMS from ${base_url}"
   fetch "${base_url}/${dmg_name}" "${work}/${dmg_name}" progress || fail "could not download ${dmg_name} from ${base_url}"
   check_sum "${work}/${dmg_name}" "$dmg_name" "${work}/SHA256SUMS"
@@ -215,7 +215,7 @@ install_mac() {
     [ -d "$mounted" ] || rm -rf "$work"
   ) >/dev/null 2>&1 &
   say ""
-  say "SpecWithCode is opening. When it asks, click Install to move it into Applications."
+  say "Persi is opening. When it asks, click Install to move it into Applications."
   say "The download is in ${work} and is removed once the app has ejected its disk image."
   say "If the image is still in Finder later, eject it there and delete that folder."
   say "Then sign in to a coding agent (for example Claude Code or Codex) to start."
@@ -233,7 +233,7 @@ names_a_version() {
 install_linux() {
   if "$dry_run"; then
     say "Would download ${base_url}/install.sh, check ${base_url}/SHA256SUMS against the release key's signature, check the installer against it and run it."
-    say "It installs the SpecWithCode server and its background service. Desktop packages: ${download_page}"
+    say "It installs the Persi server and its background service. Desktop packages: ${download_page}"
     return 0
   fi
   work="$(mktemp -d "${TMPDIR:-/tmp}/specwithcode-install.XXXXXX")"

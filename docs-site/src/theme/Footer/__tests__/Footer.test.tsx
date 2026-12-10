@@ -61,7 +61,7 @@ describe('Footer', () => {
 
   it('labels both repositories separately', () => {
     render(<Footer />);
-    expect(screen.getByText('SpecWithCode GitHub')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specwithcode');
+    expect(screen.getByText('Persi GitHub')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specwithcode');
     expect(screen.getByText('SpecWeave GitHub')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specweave');
   });
 
@@ -71,7 +71,7 @@ describe('Footer', () => {
       render(<Footer />);
       expect(screen.getByLabelText('GitHub')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specwithcode');
       expect(screen.getByLabelText('GitHub Issues')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specwithcode/issues');
-      expect(screen.getByText('Download SpecWithCode')).toHaveAttribute('href', '/code/download/');
+      expect(screen.getByText('Download Persi')).toHaveAttribute('href', '/code/download/');
     } finally {
       location.pathname = '/';
     }

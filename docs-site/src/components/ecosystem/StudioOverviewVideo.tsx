@@ -6,7 +6,7 @@ const SRC = '/video/studio-overview.mp4';
 
 export default function StudioOverviewVideo() {
   return <TutorialVideo
-    title="SpecWithCode overview"
+    title="Persi overview"
     src={SRC}
     poster="/img/studio/studio-overview-cover.jpg"
     captionsVtt="/img/studio/studio-overview.vtt"
@@ -18,7 +18,7 @@ export default function StudioOverviewVideo() {
       {start: 11.9, title: 'One workbench'},
       {start: 18.6, title: 'Task ownership'},
     ]}
-    ariaLabel="SpecWithCode overview with actual interface captures"
+    ariaLabel="Persi overview with actual interface captures"
     caption={<>30 seconds / Actual early-access interface captures, 8 October 2026, with narrated navigation guidance. This overview is not a live execution recording. AI narration using Anton’s voice; music: “Make Funk” by HoliznaCC0, CC0.</>}
   />;
 }

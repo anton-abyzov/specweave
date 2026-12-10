@@ -1,7 +1,7 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 /**
- * SpecWeave 3.x and SpecWithCode documentation.
+ * SpecWeave 3.x and Persi documentation.
  *
  * Ordered the way a new reader needs it: what it is, install, the concepts,
  * the daily loop, switching tools, integrations, then reference. Pages that
@@ -24,10 +24,10 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'SpecWithCode',
+      label: 'Persi',
       collapsed: false,
       items: [
-        {type: 'doc', id: 'overview/studio', label: 'SpecWithCode overview'},
+        {type: 'doc', id: 'overview/studio', label: 'Persi overview'},
         {type: 'doc', id: 'studio/harnesses', label: 'Harnesses and models'},
         {type: 'doc', id: 'studio/projects', label: 'Projects and threads'},
         {type: 'doc', id: 'studio/memory-and-usage', label: 'Memory and usage'},
@@ -38,7 +38,7 @@ const sidebars: SidebarsConfig = {
         {type: 'doc', id: 'studio/add-a-machine', label: 'Add a machine'},
         {type: 'doc', id: 'studio/linux-worker', label: 'Linux worker'},
         {type: 'doc', id: 'studio/computer-use', label: 'Computer use'},
-        {type: 'doc', id: 'studio/browser', label: 'SpecWithCode Browser'},
+        {type: 'doc', id: 'studio/browser', label: 'Persi Browser'},
         {type: 'doc', id: 'studio/voice-calls', label: 'Voice calls'},
         {type: 'doc', id: 'studio/status-page', label: 'Status page'},
         {type: 'doc', id: 'studio/connections-library', label: 'Connections library'},
@@ -93,8 +93,8 @@ const sidebars: SidebarsConfig = {
         {type: 'doc', id: 'guides/spec-as-code', label: 'Spec as code and intent-first'},
         {type: 'doc', id: 'guides/claude-code-vs-codex', label: 'Claude Code vs Codex'},
         {type: 'doc', id: 'guides/agents-md-vs-claude-md', label: 'AGENTS.md vs CLAUDE.md'},
-        {type: 'doc', id: 'guides/specwithcode-vs-opencode', label: 'SpecWithCode vs OpenCode'},
-        {type: 'doc', id: 'guides/specwithcode-vs-bridgemind', label: 'SpecWithCode vs BridgeMind'},
+        {type: 'doc', id: 'guides/specwithcode-vs-opencode', label: 'Persi vs OpenCode'},
+        {type: 'doc', id: 'guides/specwithcode-vs-bridgemind', label: 'Persi vs BridgeMind'},
       ],
     },
     {

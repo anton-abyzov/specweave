@@ -108,7 +108,7 @@ export default function TutorialVideo({
     return (
       <figure id={id} className={clsx(styles.root, layout === 'split' && styles.split, className)} style={style}>
         <div className={styles.placeholder} role="img" aria-label={`${title}. Coming soon.${outline?.length ? ` Planned: ${outline.join(', ')}.` : ''}`}>
-          <span className={styles.placeholderEyebrow}>SpecWithCode tutorial</span>
+          <span className={styles.placeholderEyebrow}>Persi tutorial</span>
           {agentLabel && <span className={styles.placeholderAgent}>{agentLabel}</span>}
           <span className={styles.soon}>Coming soon</span>
           {outline && outline.length > 0 && (

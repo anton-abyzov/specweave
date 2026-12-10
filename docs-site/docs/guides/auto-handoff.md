@@ -129,9 +129,9 @@ specweave auto-handoff on --mode suggest      # back to the heads-up at the thre
 
 In checkpoint-only mode the Stop hook never steers the model and a rate-limited turn only saves a checkpoint. Running `on` again keeps the mode, threshold and wait you chose.
 
-## Inside SpecWithCode
+## Inside Persi
 
-[SpecWithCode](/code/) runs Claude Code and Codex sessions itself and can switch a thread from one provider to the other between turns, by a per-project rule: offer the fallback, wait for the reset, or switch automatically at a percentage you pick. When SpecWithCode starts a provider session it sets `SPECWEAVE_STUDIO_THREAD_ID`. With that variable set, the hooks never ask the model to hand off, because a pushed handoff in the middle of a SpecWithCode thread would release claims the next provider still needs. They only save the checkpoint, and also write it to `~/.specweave/checkpoints/studio/<thread>.json`, one file per SpecWithCode thread whichever provider wrote it. Outside SpecWithCode, the same machine keeps handing off as above.
+[Persi](/code/) runs Claude Code and Codex sessions itself and can switch a thread from one provider to the other between turns, by a per-project rule: offer the fallback, wait for the reset, or switch automatically at a percentage you pick. When Persi starts a provider session it sets `SPECWEAVE_STUDIO_THREAD_ID`. With that variable set, the hooks never ask the model to hand off, because a pushed handoff in the middle of a Persi thread would release claims the next provider still needs. They only save the checkpoint, and also write it to `~/.specweave/checkpoints/studio/<thread>.json`, one file per Persi thread whichever provider wrote it. Outside Persi, the same machine keeps handing off as above.
 
 ## Pick up in the next tool
 
@@ -157,7 +157,7 @@ specweave handoff list
       .claude/worktrees/studio-routing (branch codex/studio-routing)
   0880  Project memory and routines · claude@m4 · 40m ago · usage limit reached
       .specweave/increments/0880-memory-import/handoff.md
-  0874  SpecWithCode release tested on the Mac · claude@m4 · 2h ago · out of tokens
+  0874  Persi release tested on the Mac · claude@m4 · 2h ago · out of tokens
       .specweave/increments/0874-studio-release/handoff.md
 Take one with `specweave pickup <id>` (say "pick up <id>"); plain "pick up" takes the newest.
 ```
