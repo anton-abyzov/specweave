@@ -27,7 +27,7 @@ const release = (version: string, assets: object[], extra: object = {}) => ({
   ...extra,
 });
 
-describe('SpecWithCode download sync', () => {
+describe('Persi download sync', () => {
   it('takes the newest stable release for Mac and the newest with every installer for Windows and Linux', () => {
     const picked = pickReleases([
       release('9.0.9', macAssets),

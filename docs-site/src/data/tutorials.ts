@@ -184,7 +184,7 @@ export const AGENTS: ReadonlyArray<{id: AgentId; label: string}> = [
 
 export const PRODUCTS: ReadonlyArray<{id: CatalogueProduct; label: string}> = [
   {id: 'cli', label: 'SpecWeave CLI'},
-  {id: 'specwithcode', label: 'SpecWithCode'},
+  {id: 'specwithcode', label: 'Persi'},
   {id: 'verified-skill', label: 'Verified Skill'},
 ];
 
@@ -212,11 +212,11 @@ export function agentLabel(tutorial: Pick<Tutorial, 'agent' | 'agentsShown'>): s
 
 /**
  * True when the recording shows the current generation of the product: SpecWeave 3.x or
- * SpecWithCode 1.x. Older recordings (SpecWithCode 0.2.x, or no version on record) still
+ * Persi 1.x. Older recordings (Persi 0.2.x, or no version on record) still
  * teach the task but show an older interface.
  */
 export function isCurrentRecording(t: Pick<Tutorial, 'testedOn'>): boolean {
-  return /^(SpecWeave 3\.|SpecWithCode 1\.)/.test(t.testedOn ?? '');
+  return /^(SpecWeave 3\.|Persi 1\.)/.test(t.testedOn ?? '');
 }
 
 /** Current recordings first; catalogue order within each group. */

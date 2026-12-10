@@ -12,7 +12,7 @@ const PILOT_MAILTO =
   'Repository%20to%20start%20with%3A%0AWhat%20breaks%20today%20when%20someone%20hits%20a%20usage%20limit%3A%0A';
 
 const ENTERPRISE_MAILTO =
-  'mailto:anton.abyzov@gmail.com?subject=SpecWithCode%20for%20our%20team' +
+  'mailto:anton.abyzov@gmail.com?subject=Persi%20for%20our%20team' +
   '&body=Team%3A%0APeople%20on%20the%20team%20(2%E2%80%9310)%3A%0ATools%20in%20use%20(Claude%20Code%2C%20Codex%2C%20Cursor%2C%20other)%3A%0A' +
   'What%20you%20need%20(rollout%2C%20support%2C%20audit%2C%20SSO%2C%20policy%2C%20other)%3A%0A';
 
@@ -65,7 +65,7 @@ function usePlans(): Plan[] {
       name: translate({id: 'pricing.plan.free.name', message: 'Free', description: 'Plan name'}),
       price: '$0',
       unit: translate({id: 'pricing.plan.free.unit', message: 'forever, for every developer and team', description: 'Text after the $0 price of the Free plan'}),
-      who: translate({id: 'pricing.plan.free.who', message: 'The SpecWithCode app and the SpecWeave CLI. The app needs no account with us.', description: 'Free plan summary. Keep product names in English'}),
+      who: translate({id: 'pricing.plan.free.who', message: 'The Persi app and the SpecWeave CLI. The app needs no account with us.', description: 'Free plan summary. Keep product names in English'}),
       features: [
         translate({id: 'pricing.plan.free.feature.workspace', message: 'Claude Code, Codex, Grok, Gemini CLI, Cursor in one workspace', description: 'Free plan feature. Keep product names in English'}),
         translate({id: 'pricing.plan.free.feature.handoff', message: 'Auto-handoff before a usage limit stops you', description: 'Free plan feature'}),
@@ -100,7 +100,7 @@ function usePlans(): Plan[] {
         translate({id: 'pricing.plan.pro.feature.tenMachines', message: '10 Connect machines', description: 'Pro plan feature. Connect is a product name; keep it in English'}),
         translate({id: 'pricing.plan.pro.feature.privateSkills', message: 'Private skills, hosted and versioned', description: 'Pro plan feature'}),
         translate({id: 'pricing.plan.pro.feature.scan', message: 'Security scan on every skill version', description: 'Pro plan feature'}),
-        translate({id: 'pricing.plan.pro.feature.billing', message: 'Billed in your SpecWithCode account', description: 'Pro plan feature. Keep product names in English'}),
+        translate({id: 'pricing.plan.pro.feature.billing', message: 'Billed in your Persi account', description: 'Pro plan feature. Keep product names in English'}),
       ],
       cta: {label: translate({id: 'pricing.plan.pro.cta', message: 'Join the waitlist', description: 'Pro plan button'}), href: WAITLIST_URL},
     },
@@ -134,12 +134,12 @@ function useFaq(): Array<{q: string; a: React.ReactNode}> {
   return [
     {q: translate({id: 'pricing.faq.free.q', message: 'Will it stay free?', description: 'Pricing FAQ question'}), a: <Translate id="pricing.faq.free.a" description="Pricing FAQ answer">Yes. The app, the CLI and running agents on your machines stay free, for one developer or a whole team. Paid plans only add what costs us to run (hosted relay capacity, hosted private skills) and support.</Translate>},
     {q: translate({id: 'pricing.faq.machines.q', message: 'How many machines can I connect?', description: 'Pricing FAQ question'}), a: <Translate id="pricing.faq.machines.a2" description="Pricing FAQ answer. {link} is a link reading 'How Connect works'. Connect and Tailscale are product names; keep them in English" values={{link: <Link to="/docs/studio/connect"><Translate id="pricing.faq.machines.a.link" description="Link text to the Connect docs. Connect is a product name; keep it in English">How Connect works</Translate></Link>}}>{'Connect, the hosted relay that reaches your machines from anywhere and from your phone, includes 3 machines. Founders get 10 while free capacity lasts. Each machine past that will cost $8 a month or $80 a year once checkout opens; until then we raise limits by hand. Direct routes over your local network, SSH, Tailscale or your own tunnel are never counted. {link}.'}</Translate>},
-    {q: translate({id: 'pricing.faq.founder.q', message: 'How do I become a founder?', description: 'Pricing FAQ question'}), a: <Translate id="pricing.faq.founder.a2" description="Pricing FAQ answer. Keep product names in English">Sign in to Connect in SpecWithCode and link a machine. The first 300 accounts to do that get a founder number and 10 machines, granted on that link. The seat stays with your account; new links past 3 depend on free capacity, and a machine already linked is never unlinked for it.</Translate>},
+    {q: translate({id: 'pricing.faq.founder.q', message: 'How do I become a founder?', description: 'Pricing FAQ question'}), a: <Translate id="pricing.faq.founder.a2" description="Pricing FAQ answer. Keep product names in English">Sign in to Connect in Persi and link a machine. The first 300 accounts to do that get a founder number and 10 machines, granted on that link. The seat stays with your account; new links past 3 depend on free capacity, and a machine already linked is never unlinked for it.</Translate>},
     {q: translate({id: 'pricing.faq.teams.q', message: 'What do teams pay for?', description: 'Pricing FAQ question'}), a: <Translate id="pricing.faq.teams.a2" description="Pricing FAQ answer. Keep product names in English">Setup for your team of 2–10, support with response times, and controls like audit export or SSO. Pro covers hosted private skills and 10 Connect machines for one account.</Translate>},
     {q: translate({id: 'pricing.faq.code.q', message: 'Where does our code go?', description: 'Pricing FAQ question'}), a: <Translate id="pricing.faq.code.a" description="Pricing FAQ answer">Nowhere new. Specs and handoffs are files in your repo, and agents run on your machines with your subscriptions.</Translate>},
     {q: translate({id: 'pricing.faq.autoHandoff.q', message: 'How does auto-handoff work?', description: 'Pricing FAQ question'}), a: <Translate id="pricing.faq.autoHandoff.a" description="Pricing FAQ answer. {onCommand} and {pickupCommand} are CLI commands shown as code; {link} is a link reading 'Details'" values={{onCommand: <code>specweave auto-handoff on</code>, pickupCommand: <code>specweave pickup</code>, link: <Link to="/docs/guides/auto-handoff"><Translate id="pricing.faq.autoHandoff.a.link" description="Link text to the auto-handoff guide">Details</Translate></Link>}}>{'{onCommand} hands off at 90 percent of a usage window, or a threshold you pick. The next tool runs {pickupCommand}. {link}.'}</Translate>},
-    {q: translate({id: 'pricing.faq.ready.q', message: 'Is SpecWithCode ready?', description: 'Pricing FAQ question. Keep product names in English'}), a: <Translate id="pricing.faq.ready.a" description="Pricing FAQ answer. {command} is a CLI command shown as code. Keep product names in English" values={{command: <code>npm install -g specweave</code>}}>{'It is in early access with downloads for macOS (Apple silicon), Windows 10 and 11, and Linux (x64 and arm64). The SpecWeave CLI works everywhere with {command}.'}</Translate>},
-    {q: translate({id: 'pricing.faq.pay.q', message: 'How do we pay?', description: 'Pricing FAQ question'}), a: <Translate id="pricing.faq.pay.a" description="Pricing FAQ answer. Keep product names in English">Today only the pilot is paid, invoiced once you pick a start date. Team contracts are invoiced annually. Pro will be billed by card in your SpecWithCode account when it opens; nobody on the waitlist is charged before then.</Translate>},
+    {q: translate({id: 'pricing.faq.ready.q', message: 'Is Persi ready?', description: 'Pricing FAQ question. Keep product names in English'}), a: <Translate id="pricing.faq.ready.a" description="Pricing FAQ answer. {command} is a CLI command shown as code. Keep product names in English" values={{command: <code>npm install -g specweave</code>}}>{'It is in early access with downloads for macOS (Apple silicon), Windows 10 and 11, and Linux (x64 and arm64). The SpecWeave CLI works everywhere with {command}.'}</Translate>},
+    {q: translate({id: 'pricing.faq.pay.q', message: 'How do we pay?', description: 'Pricing FAQ question'}), a: <Translate id="pricing.faq.pay.a" description="Pricing FAQ answer. Keep product names in English">Today only the pilot is paid, invoiced once you pick a start date. Team contracts are invoiced annually. Pro will be billed by card in your Persi account when it opens; nobody on the waitlist is charged before then.</Translate>},
   ];
 }
 
@@ -214,15 +214,15 @@ export default function Pricing() {
   const PLANS = usePlans();
   const PILOT_STEPS = usePilotSteps();
   const FAQ = useFaq();
-  return <Layout title={translate({id: 'pricing.meta.title', message: 'Pricing', description: 'Pricing page title'})} description={translate({id: 'pricing.meta.description2', message: 'SpecWithCode and the SpecWeave CLI are free for every developer and team, with no markup on your AI subscriptions. The first 300 Connect accounts get 10 machines free. Pro adds 10 machines and private skills; teams can buy setup and support.', description: 'Pricing page meta description. Keep product names in English'})}>
+  return <Layout title={translate({id: 'pricing.meta.title', message: 'Pricing', description: 'Pricing page title'})} description={translate({id: 'pricing.meta.description2', message: 'Persi and the SpecWeave CLI are free for every developer and team, with no markup on your AI subscriptions. The first 300 Connect accounts get 10 machines free. Pro adds 10 machines and private skills; teams can buy setup and support.', description: 'Pricing page meta description. Keep product names in English'})}>
     <main className={`${styles.page} ${p.page}`}>
       <header className={p.hero}>
         <div className={`${p.heroText} ${m.enter}`}>
           <p className={p.kicker} style={{['--i' as string]: 0}}><span className="wv-chip wv-chip--iris"><Translate id="pricing.hero.chip" description="Hero chip">Pricing</Translate></span><span><Translate id="pricing.hero.kicker" description="Hero kicker next to the chip">Free for every developer and team</Translate></span></p>
           <h1 style={{['--i' as string]: 1}}><Translate id="pricing.hero.title" description="Pricing hero headline">Every coding agent in one workspace, free for everyone.</Translate></h1>
-          <p className={p.sub} style={{['--i' as string]: 2}}><Translate id="pricing.hero.sub" description="Pricing hero subheading. Keep product names in English">SpecWithCode runs Claude Code, Codex, Cursor and more side by side, and hands the task to the next one when a usage limit hits. You keep your own subscriptions.</Translate></p>
+          <p className={p.sub} style={{['--i' as string]: 2}}><Translate id="pricing.hero.sub" description="Pricing hero subheading. Keep product names in English">Persi runs Claude Code, Codex, Cursor and more side by side, and hands the task to the next one when a usage limit hits. You keep your own subscriptions.</Translate></p>
           <div className={p.heroActions} style={{['--i' as string]: 3}}>
-            <Link className={styles.primary} to="/code/"><Translate id="pricing.hero.cta.download" description="Hero download button. Keep product names in English">Download SpecWithCode</Translate></Link>
+            <Link className={styles.primary} to="/code/"><Translate id="pricing.hero.cta.download" description="Hero download button. Keep product names in English">Download Persi</Translate></Link>
             <a className={styles.textLink} href="#plans"><Translate id="pricing.hero.cta.plans" description="Hero link that jumps to the plans">See plans</Translate></a>
           </div>
           <p className={p.runsOn} style={{['--i' as string]: 4}}>
@@ -236,9 +236,9 @@ export default function Pricing() {
             <Capture
               src="/img/studio/code-window-20261027-light.webp"
               srcDark="/img/studio/code-window-20261027-dark.webp"
-              alt={translate({id: 'pricing.hero.capture.alt', message: 'The SpecWithCode threads panel: a Claude Code thread and a Codex thread working side by side', description: 'Alt text for the hero screenshot. Keep product names in English'})}
+              alt={translate({id: 'pricing.hero.capture.alt', message: 'The Persi threads panel: a Claude Code thread and a Codex thread working side by side', description: 'Alt text for the hero screenshot. Keep product names in English'})}
               width={2400} height={1500} ratio="16 / 11" focus="100% 0%" zoom={2.3} eager className={p.heroCapture}
-              label={translate({id: 'pricing.hero.capture.label', message: 'Real capture · SpecWithCode app window, 27 October 2026', description: 'Label on the hero screenshot. Keep product names in English'})}
+              label={translate({id: 'pricing.hero.capture.label', message: 'Real capture · Persi app window, 27 October 2026', description: 'Label on the hero screenshot. Keep product names in English'})}
             />
           </div>
           <div className={`${p.float} ${p.floatPrice} ${m.planeFront}`} aria-hidden="true">
@@ -314,7 +314,7 @@ export default function Pricing() {
 
       <section className={`${styles.finalCta} ${p.final}`}>
         <h2><Translate id="pricing.final.title" description="Final call-to-action heading">Free for everyone, with help when your team needs it</Translate></h2>
-        <Link className={styles.primary} to="/code/"><Translate id="pricing.final.cta.download" description="Final download button. Keep product names in English">Download SpecWithCode</Translate></Link>
+        <Link className={styles.primary} to="/code/"><Translate id="pricing.final.cta.download" description="Final download button. Keep product names in English">Download Persi</Translate></Link>
         <a className={styles.textLink} href={ENTERPRISE_MAILTO}><Translate id="pricing.final.cta.team" description="Final link that opens an email about team plans">Talk to us about your team</Translate></a>
       </section>
     </main>

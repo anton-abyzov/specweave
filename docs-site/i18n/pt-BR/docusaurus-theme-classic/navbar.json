@@ -3,9 +3,9 @@
     "message": "SpecWeave",
     "description": "The title in the navbar"
   },
-  "item.label.SpecWithCode": {
-    "message": "SpecWithCode",
-    "description": "Navbar item with label SpecWithCode"
+  "item.label.Persi": {
+    "message": "Persi",
+    "description": "Navbar item with label Persi"
   },
   "item.label.CLI": {
     "message": "CLI",

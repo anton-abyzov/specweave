@@ -1,5 +1,5 @@
 /**
- * The SpecWithCode desktop download linked from /studio, the homepage and the docs.
+ * The Persi desktop download linked from /studio, the homepage and the docs.
  * The Mac installer and its checksums are GitHub's version-free "latest" links,
  * so the button serves the newest release the moment it is published, also from
  * a page that was built or opened before it. The version, size and release
@@ -7,7 +7,7 @@
  * `useSpecWithCodeRelease` replaces them with the newest release on GitHub.
  * `scripts/sync-specwithcode-release.mjs` rewrites the constants
  * below from the newest published release before every deploy build
- * (deploy-docs.yml), and the SpecWithCode release script starts that deploy,
+ * (deploy-docs.yml), and the Persi release script starts that deploy,
  * so the values committed here are only the fallback for when GitHub cannot
  * be read. Keep each constant on its own `const NAME = value;` line.
  * To refresh the fallback, run `node scripts/sync-specwithcode-release.mjs`, then

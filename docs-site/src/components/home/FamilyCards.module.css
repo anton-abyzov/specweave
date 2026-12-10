@@ -371,7 +371,7 @@
   to { transform: none; }
 }
 
-/* Product name with its icon: the generated set for the CLI and the registry, the real app icon for SpecWithCode. */
+/* Product name with its icon: the generated set for the CLI and the registry, the real app icon for Persi. */
 .body .name {
   display: flex;
   align-items: center;

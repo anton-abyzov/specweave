@@ -1,5 +1,5 @@
 /**
- * Picks which SpecWithCode release each download leads to, from the list the
+ * Picks which Persi release each download leads to, from the list the
  * GitHub releases API returns. One copy for both sides: the deploy build
  * (scripts/sync-specwithcode-release.mjs) and the browser
  * (specwithcodeLiveRelease.ts), so the page a visitor has open and the page
@@ -29,9 +29,9 @@ export const DESKTOP_ASSETS = [
 export const DESKTOP_LATEST_ASSETS = [
   'SpecWithCode-x64.exe',
   'SpecWithCode-arm64.exe',
-  'SpecWithCode-x86_64.AppImage',
+  'Persi-x86_64.AppImage',
   'SpecWithCode-arm64.AppImage',
-  'SpecWithCode-amd64.deb',
+  'Persi-amd64.deb',
   'SpecWithCode-arm64.deb',
 ];
 

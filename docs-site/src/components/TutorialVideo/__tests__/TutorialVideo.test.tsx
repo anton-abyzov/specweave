@@ -70,10 +70,10 @@ describe('TutorialVideo', () => {
 
   it('shows a coming-soon card instead of a player when there is no video yet', () => {
     const {container} = render(
-      <TutorialVideo title="SpecWithCode with Codex" agentLabel="Codex" outline={['Set up', 'One real task']} />,
+      <TutorialVideo title="Persi with Codex" agentLabel="Codex" outline={['Set up', 'One real task']} />,
     );
     expect(container.querySelector('video')).toBeNull();
-    expect(screen.getByRole('img', {name: /SpecWithCode with Codex\. Coming soon\. Planned: Set up, One real task\./})).toBeInTheDocument();
+    expect(screen.getByRole('img', {name: /Persi with Codex\. Coming soon\. Planned: Set up, One real task\./})).toBeInTheDocument();
     expect(screen.getByText('Coming soon')).toBeInTheDocument();
     expect(screen.getByText('Codex')).toBeInTheDocument();
   });

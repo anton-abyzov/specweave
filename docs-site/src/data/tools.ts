@@ -1,6 +1,6 @@
 /**
  * The one provider list for spec-weave.com. Every page that names the coding agents
- * SpecWithCode runs reads it from here, so the site never lists a different set.
+ * Persi runs reads it from here, so the site never lists a different set.
  *
  * Checked against the specwithcode source at v1.0.44 (18 October 2026; builtInDrivers.ts unchanged from v1.0.43):
  * - built-in drivers: apps/server/src/provider/builtInDrivers.ts
@@ -13,7 +13,7 @@ import {translate} from '@docusaurus/Translate';
 
 export type Provider = {
   name: string;
-  /** How SpecWithCode runs it: its own built-in driver, or through the ACP registry. */
+  /** How Persi runs it: its own built-in driver, or through the ACP registry. */
   via: 'built-in' | 'acp-registry';
 };
 
@@ -56,7 +56,7 @@ export function providerSentence(names: string[] = providerNames): string {
 }
 
 /**
- * Coding agents shown in the home page's "Works with" row: the agents SpecWithCode
+ * Coding agents shown in the home page's "Works with" row: the agents Persi
  * runs, from the list above. The SpecWeave CLI's record works with any agent that
  * reads files and runs commands.
  */

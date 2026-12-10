@@ -1,5 +1,5 @@
 /* Replaces @docusaurus/theme-classic Navbar/Logo: the brand slot shows the product the page
-   belongs to (SpecWeave, or SpecWithCode under /code/) and links to that product's home. */
+   belongs to (SpecWeave, or Persi under /code/) and links to that product's home. */
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useUnprefixedPathname from '@site/src/hooks/useUnprefixedPathname';

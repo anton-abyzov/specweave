@@ -1,24 +1,24 @@
 ---
-title: "SpecWithCode vs Conductor"
-description: "SpecWithCode 1.1.63 and Conductor 0.104 compared: agents, usage limits, cloud, phone, platforms and price, after Meta acquired Conductor."
+title: "Persi vs Conductor"
+description: "Persi 1.1.63 and Conductor 0.104 compared: agents, usage limits, cloud, phone, platforms and price, after Meta acquired Conductor."
 ---
 
 <head>
-  <title>SpecWithCode vs Conductor</title>
-  <meta property="og:title" content="SpecWithCode vs Conductor" />
-  <meta name="twitter:title" content="SpecWithCode vs Conductor" />
-  <meta property="og:site_name" content="SpecWithCode" />
+  <title>Persi vs Conductor</title>
+  <meta property="og:title" content="Persi vs Conductor" />
+  <meta name="twitter:title" content="Persi vs Conductor" />
+  <meta property="og:site_name" content="Persi" />
   <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
 </head>
 
-# SpecWithCode vs Conductor
+# Persi vs Conductor
 
-**SpecWithCode: the app that finishes the job.**
+**Persi: the app that finishes the job.**
 
-**Last verified: December 9, 2026.** This page compares SpecWithCode 1.1.63 with Conductor 0.104, released December 4, 2026 ([changelog](https://www.conductor.build/changelog/0.104.0-free-muse-ember-1-1-through-conductor)). Every statement about Conductor links to its own site, docs or changelog, or to the news report of its acquisition, read on that date. Both products change quickly, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.
+**Last verified: December 9, 2026.** This page compares Persi 1.1.63 with Conductor 0.104, released December 4, 2026 ([changelog](https://www.conductor.build/changelog/0.104.0-free-muse-ember-1-1-through-conductor)). Every statement about Conductor links to its own site, docs or changelog, or to the news report of its acquisition, read on that date. Both products change quickly, so follow the links for the current state. Persi is our product, so read this page with that in mind.
 
 ## What changed in November
 
@@ -26,11 +26,11 @@ Meta acquired Conductor on November 4, 2026 ([TechCrunch](https://techcrunch.com
 
 ## In short
 
-Conductor is a Mac app that runs Claude Code, Codex, Cursor, OpenCode, Muse Code and Antigravity in parallel ([docs](https://www.conductor.build/docs)), each task in its own git worktree with its own files, branch, chats and review flow ([git worktrees](https://www.conductor.build/docs/concepts/git-worktrees)). It is free to use and does not bill or resell model usage ([harnesses](https://www.conductor.build/docs/reference/harnesses)). SpecWithCode is a desktop app for macOS, Windows and Linux over the agents' own harnesses, with a standing coordinator per project and plans kept as files in git. Pick Conductor for a polished review-and-merge loop on one Mac and hosted cloud workspaces; pick SpecWithCode if you want one coordinator per project, Windows or Linux, and a thread that continues on another provider at a limit as a new turn with recent history, not the first agent's reasoning or tool state, when that provider is signed in and has room and the project's limit rule is Switch automatically (under Offer you press Continue; under Wait for the reset nothing moves).
+Conductor is a Mac app that runs Claude Code, Codex, Cursor, OpenCode, Muse Code and Antigravity in parallel ([docs](https://www.conductor.build/docs)), each task in its own git worktree with its own files, branch, chats and review flow ([git worktrees](https://www.conductor.build/docs/concepts/git-worktrees)). It is free to use and does not bill or resell model usage ([harnesses](https://www.conductor.build/docs/reference/harnesses)). Persi is a desktop app for macOS, Windows and Linux over the agents' own harnesses, with a standing coordinator per project and plans kept as files in git. Pick Conductor for a polished review-and-merge loop on one Mac and hosted cloud workspaces; pick Persi if you want one coordinator per project, Windows or Linux, and a thread that continues on another provider at a limit as a new turn with recent history, not the first agent's reasoning or tool state, when that provider is signed in and has room and the project's limit rule is Switch automatically (under Offer you press Continue; under Wait for the reset nothing moves).
 
 ## At a glance
 
-| | SpecWithCode 1.1.63 | Conductor 0.104 |
+| | Persi 1.1.63 | Conductor 0.104 |
 |---|---|---|
 | **What runs the agent** | Each vendor's own harness: Codex, Claude Code, Grok Build (CLI and Cursor account), OpenCode and Pi ([harnesses](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/providers/harnesses.md)), Muse Code as a preview ([Muse Code](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/studio/muse-code.md)), and agents from the ACP Registry such as GitHub Copilot, Gemini CLI and Antigravity ([ACP agents](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/user/providers-acp.md), [Antigravity](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/user/providers-antigravity.md)) | Claude Code, Codex, Cursor, OpenCode, Muse Code and Antigravity ([docs](https://www.conductor.build/docs)). Muse Ember 1.1 is free in local workspaces without your own Meta subscription or API key ([0.104.0](https://www.conductor.build/changelog/0.104.0-free-muse-ember-1-1-through-conductor)) |
 | **Providers** | The plans you already pay for, through each agent's own sign-in. | Usage is billed through your provider account or API key ([harnesses](https://www.conductor.build/docs/reference/harnesses)); by default it uses the auth tokens already on your machine ([FAQ](https://www.conductor.build/docs/faq)) |
@@ -44,15 +44,15 @@ Conductor is a Mac app that runs Claude Code, Codex, Cursor, OpenCode, Muse Code
 
 ## Where Conductor is the better pick
 
-- **Review and merge in one place.** The diff viewer takes comments on changed lines and sends them to the agent ([diff viewer](https://www.conductor.build/docs/reference/diff-viewer)), and the Checks tab gathers git status, CI, deployments, comments and todos before you merge ([first workspace](https://www.conductor.build/docs/first-workspace), [checks](https://www.conductor.build/docs/reference/checks)). SpecWithCode has no line comments on diffs.
-- **Starting from an issue.** A workspace can start from a branch, pull request, GitHub issue or Linear issue ([first workspace](https://www.conductor.build/docs/first-workspace)). SpecWithCode has no issue list and no Linear integration.
-- **Hosted cloud workspaces.** Conductor Cloud keeps agents working when you close the app, on its own sandboxes ([0.78.0](https://www.conductor.build/changelog/0.78.0-introducing-conductor-cloud)). SpecWithCode is not a cloud service: work runs on a machine you own or rent, and stops when it sleeps ([README](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/README.md)).
-- **A free model in the box.** Muse Ember 1.1 runs free in local workspaces without your own Meta subscription or API key ([0.104.0](https://www.conductor.build/changelog/0.104.0-free-muse-ember-1-1-through-conductor)). SpecWithCode runs only on the plans and keys you bring.
+- **Review and merge in one place.** The diff viewer takes comments on changed lines and sends them to the agent ([diff viewer](https://www.conductor.build/docs/reference/diff-viewer)), and the Checks tab gathers git status, CI, deployments, comments and todos before you merge ([first workspace](https://www.conductor.build/docs/first-workspace), [checks](https://www.conductor.build/docs/reference/checks)). Persi has no line comments on diffs.
+- **Starting from an issue.** A workspace can start from a branch, pull request, GitHub issue or Linear issue ([first workspace](https://www.conductor.build/docs/first-workspace)). Persi has no issue list and no Linear integration.
+- **Hosted cloud workspaces.** Conductor Cloud keeps agents working when you close the app, on its own sandboxes ([0.78.0](https://www.conductor.build/changelog/0.78.0-introducing-conductor-cloud)). Persi is not a cloud service: work runs on a machine you own or rent, and stops when it sleeps ([README](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/README.md)).
+- **A free model in the box.** Muse Ember 1.1 runs free in local workspaces without your own Meta subscription or API key ([0.104.0](https://www.conductor.build/changelog/0.104.0-free-muse-ember-1-1-through-conductor)). Persi runs only on the plans and keys you bring.
 - **Switching a chat by hand.** Conductor lets you move a chat to another agent's model and keeps the conversation, with the new agent caught up ([0.104.0 notes, "New in 0.104.1"](https://www.conductor.build/changelog/0.104.0-free-muse-ember-1-1-through-conductor)).
 
-## Where SpecWithCode is the better pick
+## Where Persi is the better pick
 
-- **Windows and Linux.** SpecWithCode ships for macOS, Windows and Linux ([install](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/user/install.md)). Conductor is not available for Windows or Linux yet ([install](https://www.conductor.build/docs/installation)).
+- **Windows and Linux.** Persi ships for macOS, Windows and Linux ([install](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/user/install.md)). Conductor is not available for Windows or Linux yet ([install](https://www.conductor.build/docs/installation)).
 - **Continuing on another provider at a limit, without you.** A limited turn continues on another provider by itself, as a new turn with a budgeted slice of recent history and not the first agent's reasoning or tool state, only when that provider is signed in and has room and the project's limit rule is Switch automatically (under Offer you press Continue; under Wait for the reset nothing moves), and not when the limit resets within the project's wait window ([usage](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/user/usage.md), [portable handoffs](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/user/portable-handoffs.md)). Conductor's auto-resume waits for the same provider's reset ([0.99.0](https://www.conductor.build/changelog/0.99.0-auto-resume-for-claude-code-and-codex)), and its switch to another agent is a choice you make in the chat ([0.104.0 notes](https://www.conductor.build/changelog/0.104.0-free-muse-ember-1-1-through-conductor)).
 - **A coordinator that belongs to the project.** Each project keeps one coordinator thread that opens workers on any provider or model ([project orchestration](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/studio/project-orchestration.md)).
 - **Plans and evidence in git.** With SpecWeave set up in a project (one press), each plan is a spec with tasks in the repository ([plans and board](https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/user/plans-and-board.md)). Conductor keeps scripts and actions in each person's app, not in the repository ([scripts](https://www.conductor.build/docs/reference/scripts)).
@@ -100,7 +100,7 @@ Conductor (0.104, released December 4, 2026):
 - https://www.conductor.build/docs/reference/checks
 - https://www.conductor.build/terms
 
-SpecWithCode (tag `v1.1.63`, released December 8, 2026):
+Persi (tag `v1.1.63`, released December 8, 2026):
 
 - https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/README.md
 - https://github.com/anton-abyzov/specwithcode/blob/v1.1.63/docs/providers/harnesses.md

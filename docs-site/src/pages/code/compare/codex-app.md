@@ -1,32 +1,32 @@
 ---
-title: "SpecWithCode vs the Codex app"
-description: "SpecWithCode compared with OpenAI's Codex app in the ChatGPT desktop app: agents, providers, coordination, usage limits, machines, phone and price."
+title: "Persi vs the Codex app"
+description: "Persi compared with OpenAI's Codex app in the ChatGPT desktop app: agents, providers, coordination, usage limits, machines, phone and price."
 ---
 
 <head>
-  <title>SpecWithCode vs the Codex app</title>
-  <meta property="og:title" content="SpecWithCode vs the Codex app" />
-  <meta name="twitter:title" content="SpecWithCode vs the Codex app" />
-  <meta property="og:site_name" content="SpecWithCode" />
+  <title>Persi vs the Codex app</title>
+  <meta property="og:title" content="Persi vs the Codex app" />
+  <meta name="twitter:title" content="Persi vs the Codex app" />
+  <meta property="og:site_name" content="Persi" />
   <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
 </head>
 
-# SpecWithCode vs the Codex app
+# Persi vs the Codex app
 
-**SpecWithCode: the app that finishes the job.**
+**Persi: the app that finishes the job.**
 
-**Last verified: December 4, 2026.** We compared SpecWithCode 1.1.28 with Codex app 26.1120 (November 23, 2026) and Codex CLI 0.174.0 (December 4, 2026), per OpenAI's [changelog](https://learn.chatgpt.com/docs/changelog). OpenAI's Codex docs now live at learn.chatgpt.com and describe Codex as a mode of the ChatGPT desktop app: on first launch you "Choose ChatGPT or Codex" ([app docs](https://learn.chatgpt.com/docs/app)). Every claim about Codex below links to OpenAI's own docs, read on that date. They change often, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.
+**Last verified: December 4, 2026.** We compared Persi 1.1.28 with Codex app 26.1120 (November 23, 2026) and Codex CLI 0.174.0 (December 4, 2026), per OpenAI's [changelog](https://learn.chatgpt.com/docs/changelog). OpenAI's Codex docs now live at learn.chatgpt.com and describe Codex as a mode of the ChatGPT desktop app: on first launch you "Choose ChatGPT or Codex" ([app docs](https://learn.chatgpt.com/docs/app)). Every claim about Codex below links to OpenAI's own docs, read on that date. They change often, so follow the links for the current state. Persi is our product, so read this page with that in mind.
 
 ## In short
 
-The Codex app is OpenAI's own coding agent inside the ChatGPT desktop app, with [worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees) that let several chats run in one project, [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), `/review` ([code review](https://learn.chatgpt.com/docs/code-review)), [cloud tasks](https://learn.chatgpt.com/docs/cloud), a [phone client](https://learn.chatgpt.com/docs/remote-connections) and [automations](https://learn.chatgpt.com/docs/automations). OpenAI includes it in the ChatGPT Free, Go, Plus, Pro, Business, Edu and Enterprise plans ([pricing](https://learn.chatgpt.com/docs/pricing)). It runs OpenAI's agent ([app docs](https://learn.chatgpt.com/docs/app)). SpecWithCode is a free, MIT-licensed desktop app that puts several vendors' agents (Codex, Claude Code, GitHub Copilot, Cursor, OpenCode and more) in one window, with a standing coordinator per project. Pick the Codex app if Codex is the only agent you use; look at SpecWithCode if you pay for more than one vendor's plan and want them in one place.
+The Codex app is OpenAI's own coding agent inside the ChatGPT desktop app, with [worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees) that let several chats run in one project, [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), `/review` ([code review](https://learn.chatgpt.com/docs/code-review)), [cloud tasks](https://learn.chatgpt.com/docs/cloud), a [phone client](https://learn.chatgpt.com/docs/remote-connections) and [automations](https://learn.chatgpt.com/docs/automations). OpenAI includes it in the ChatGPT Free, Go, Plus, Pro, Business, Edu and Enterprise plans ([pricing](https://learn.chatgpt.com/docs/pricing)). It runs OpenAI's agent ([app docs](https://learn.chatgpt.com/docs/app)). Persi is a free, MIT-licensed desktop app that puts several vendors' agents (Codex, Claude Code, GitHub Copilot, Cursor, OpenCode and more) in one window, with a standing coordinator per project. Pick the Codex app if Codex is the only agent you use; look at Persi if you pay for more than one vendor's plan and want them in one place.
 
 ## At a glance
 
-| | SpecWithCode 1.1.28 | Codex app |
+| | Persi 1.1.28 | Codex app |
 |---|---|---|
 | **What runs the agent** | Each vendor's own agent. For Codex it uses Codex's own app-server with your ChatGPT plan or existing Codex login | OpenAI's Codex, in Codex mode of the ChatGPT desktop app ([app docs](https://learn.chatgpt.com/docs/app)) |
 | **Providers** | Nine built-in drivers (Codex, Claude, Cursor, Grok, Muse, OpenCode, Antigravity, Pi, ACP Registry); GitHub Copilot and Gemini CLI through ACP. Some are previews or have no recorded project run yet | OpenAI models through your ChatGPT account. Codex's `config.toml` reserves built-in provider ids for `ollama`, `lmstudio`, `amazon-bedrock` and `gcp`, and `--oss` runs a local model ([advanced config](https://learn.chatgpt.com/docs/config-file/config-advanced)) |
@@ -42,12 +42,12 @@ The Codex app is OpenAI's own coding agent inside the ChatGPT desktop app, with 
 ## Where the Codex app is the better pick
 
 - **It is OpenAI's own app.** New OpenAI models and Codex features arrive there first, and it lives inside the ChatGPT app you may already have, so there is nothing extra to install.
-- **It comes with ChatGPT plans from Free and Go up to Enterprise** ([pricing](https://learn.chatgpt.com/docs/pricing)). SpecWithCode is free too, but it needs a provider plan or key behind it.
-- **Work keeps going while your computer sleeps.** Cloud tasks run on OpenAI's side ([cloud](https://learn.chatgpt.com/docs/cloud)). SpecWithCode runs everything on your own machines, so one of them has to stay on.
-- **More built-in reach.** Computer use on macOS and Windows in supported regions ([computer use](https://learn.chatgpt.com/docs/computer-use)), and automations that react to Slack channels and GitHub pull requests ([automations](https://learn.chatgpt.com/docs/automations)). SpecWithCode's computer use is macOS only, and its only chat bot is Telegram, text only.
-- **A much larger community.** See the stars in the table above; SpecWithCode is a young project with a small community.
+- **It comes with ChatGPT plans from Free and Go up to Enterprise** ([pricing](https://learn.chatgpt.com/docs/pricing)). Persi is free too, but it needs a provider plan or key behind it.
+- **Work keeps going while your computer sleeps.** Cloud tasks run on OpenAI's side ([cloud](https://learn.chatgpt.com/docs/cloud)). Persi runs everything on your own machines, so one of them has to stay on.
+- **More built-in reach.** Computer use on macOS and Windows in supported regions ([computer use](https://learn.chatgpt.com/docs/computer-use)), and automations that react to Slack channels and GitHub pull requests ([automations](https://learn.chatgpt.com/docs/automations)). Persi's computer use is macOS only, and its only chat bot is Telegram, text only.
+- **A much larger community.** See the stars in the table above; Persi is a young project with a small community.
 
-## Where SpecWithCode is the better pick
+## Where Persi is the better pick
 
 - **Several vendors in one window.** Codex, Claude Code, GitHub Copilot, Cursor, OpenCode and other agents sit side by side, each signed in with its own plan. The Codex app runs OpenAI's agent ([app docs](https://learn.chatgpt.com/docs/app)).
 - **A coordinator that mixes providers.** The project coordinator can start one worker on Codex and another on Claude Code, and send review to a model from another family.
@@ -56,9 +56,9 @@ The Codex app is OpenAI's own coding agent inside the ChatGPT desktop app, with 
 - **Plan and evidence in git.** With SpecWeave set up, each plan is a `spec.md` and a ledger in your repository.
 - **Open source.** The whole app is MIT-licensed, and you can read or change its code.
 
-SpecWithCode sells no inference: Codex usage is billed to you under your own ChatGPT plan or API key. Codex and ChatGPT are OpenAI's products; SpecWithCode is not made or endorsed by OpenAI.
+Persi sells no inference: Codex usage is billed to you under your own ChatGPT plan or API key. Codex and ChatGPT are OpenAI's products; Persi is not made or endorsed by OpenAI.
 
-## Also in SpecWithCode
+## Also in Persi
 
 Editable sheets, whiteboards, forms, docs and designs are built in and kept on an Artifacts shelf. The Codex app has artifact features of its own; this page does not compare them.
 
@@ -90,4 +90,4 @@ All read on December 4, 2026. Every `developers.openai.com/codex/*` page now red
 - Automations: https://learn.chatgpt.com/docs/automations
 - Open source components: https://learn.chatgpt.com/docs/open-source
 - Codex CLI repository and stars (GitHub API): https://github.com/openai/codex
-- SpecWithCode 1.1.28 release: https://github.com/anton-abyzov/specwithcode/releases/tag/v1.1.28
+- Persi 1.1.28 release: https://github.com/anton-abyzov/specwithcode/releases/tag/v1.1.28

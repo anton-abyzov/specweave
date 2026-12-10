@@ -1,18 +1,18 @@
 ---
 title: "Connections library: compare MCP servers across Codex and Claude Code"
 sidebar_label: Connections library
-description: "Settings > Integrations > MCP connections in SpecWithCode shows which MCP servers Codex and Claude Code have declared on each machine and in each project, what each state means, and what the library never reads or changes."
+description: "Settings > Integrations > MCP connections in Persi shows which MCP servers Codex and Claude Code have declared on each machine and in each project, what each state means, and what the library never reads or changes."
 ---
 
 # Connections library
 
-Each coding agent keeps its own list of MCP servers in its own file. The Connections library in SpecWithCode reads those files on a machine and lays them side by side, so you can see what Codex has that Claude Code does not, and what a project adds on top.
+Each coding agent keeps its own list of MCP servers in its own file. The Connections library in Persi reads those files on a machine and lays them side by side, so you can see what Codex has that Claude Code does not, and what a project adds on top.
 
 ## Open it
 
 Open **Settings > Integrations**, find **MCP connections** and select the machine you want to look at. A matrix compares the MCP declarations in Codex's and Claude Code's configuration on that machine. Select a cell to see its source file, its scope, the other declarations with the same name, and who owns access to it. **Refresh configurations** reads the machine again.
 
-Open a project's **Environment** to include that project's own configuration from its registered checkout. User declarations are shared across projects; project and private-project declarations can override them. Connections that SpecWithCode itself manages keep their own per-project tool grants.
+Open a project's **Environment** to include that project's own configuration from its registered checkout. User declarations are shared across projects; project and private-project declarations can override them. Connections that Persi itself manages keep their own per-project tool grants.
 
 ## What each state means
 
@@ -42,6 +42,6 @@ Codex project tables inherit fields they leave out from the user entry with the 
 - It accepts a registered project, never a file path typed in a browser, and needs filesystem read permission on the machine.
 - Each file is read up to 2 MiB and 200 declarations.
 
-Grants in SpecWithCode control the calls SpecWithCode itself manages. The library does not import the agents' own connections into those grants, and it does not enforce what a native agent may call.
+Grants in Persi control the calls Persi itself manages. The library does not import the agents' own connections into those grants, and it does not enforce what a native agent may call.
 
-Reference: [Connections library](https://github.com/anton-abyzov/specwithcode/blob/main/docs/connections-library.md) in the SpecWithCode repository, which also describes plugin servers and other tools' columns added after 1.0.43.
+Reference: [Connections library](https://github.com/anton-abyzov/specwithcode/blob/main/docs/connections-library.md) in the Persi repository, which also describes plugin servers and other tools' columns added after 1.0.43.

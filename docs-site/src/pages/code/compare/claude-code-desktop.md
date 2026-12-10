@@ -1,32 +1,32 @@
 ---
-title: "SpecWithCode vs Claude Code desktop"
-description: "SpecWithCode compared with Claude Code in Anthropic's Claude desktop app: agents, providers, coordinator, usage limits, machines, phone and price."
+title: "Persi vs Claude Code desktop"
+description: "Persi compared with Claude Code in Anthropic's Claude desktop app: agents, providers, coordinator, usage limits, machines, phone and price."
 ---
 
 <head>
-  <title>SpecWithCode vs Claude Code desktop</title>
-  <meta property="og:title" content="SpecWithCode vs Claude Code desktop" />
-  <meta name="twitter:title" content="SpecWithCode vs Claude Code desktop" />
-  <meta property="og:site_name" content="SpecWithCode" />
+  <title>Persi vs Claude Code desktop</title>
+  <meta property="og:title" content="Persi vs Claude Code desktop" />
+  <meta name="twitter:title" content="Persi vs Claude Code desktop" />
+  <meta property="og:site_name" content="Persi" />
   <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
 </head>
 
-# SpecWithCode vs Claude Code desktop
+# Persi vs Claude Code desktop
 
-**SpecWithCode: the app that finishes the job.**
+**Persi: the app that finishes the job.**
 
-**Last verified: December 4, 2026.** We compared SpecWithCode 1.1.28 with the Code tab of Anthropic's Claude desktop app, which runs Claude Code (Claude Code CLI 2.1.336 on npm; the desktop download page shows no version number). Every claim about Claude below links to Anthropic's own docs or pages, read on that date. They change often, so follow the links for the current state. SpecWithCode is our product, so read this page with that in mind.
+**Last verified: December 4, 2026.** We compared Persi 1.1.28 with the Code tab of Anthropic's Claude desktop app, which runs Claude Code (Claude Code CLI 2.1.336 on npm; the desktop download page shows no version number). Every claim about Claude below links to Anthropic's own docs or pages, read on that date. They change often, so follow the links for the current state. Persi is our product, so read this page with that in mind.
 
 ## In short
 
-Claude Code desktop is Anthropic's own app for Claude Code: parallel sessions, a browser pane and plan mode ([desktop docs](https://code.claude.com/docs/en/desktop)) and, in beta, Projects with a Project coordinator that runs threads in Anthropic's cloud or on your computer ([Projects](https://code.claude.com/docs/en/claude-projects)). Anthropic supports it with Claude models only ([LLM gateways](https://code.claude.com/docs/en/llm-gateway)). SpecWithCode is a free, MIT-licensed desktop app that puts several vendors' agents (Claude Code, Codex, GitHub Copilot, Cursor, OpenCode and more) in one window, with a standing coordinator per project. Pick Claude Code desktop if Claude is the only agent you use; look at SpecWithCode if you pay for more than one vendor's plan and want them in one place.
+Claude Code desktop is Anthropic's own app for Claude Code: parallel sessions, a browser pane and plan mode ([desktop docs](https://code.claude.com/docs/en/desktop)) and, in beta, Projects with a Project coordinator that runs threads in Anthropic's cloud or on your computer ([Projects](https://code.claude.com/docs/en/claude-projects)). Anthropic supports it with Claude models only ([LLM gateways](https://code.claude.com/docs/en/llm-gateway)). Persi is a free, MIT-licensed desktop app that puts several vendors' agents (Claude Code, Codex, GitHub Copilot, Cursor, OpenCode and more) in one window, with a standing coordinator per project. Pick Claude Code desktop if Claude is the only agent you use; look at Persi if you pay for more than one vendor's plan and want them in one place.
 
 ## At a glance
 
-| | SpecWithCode 1.1.28 | Claude Code desktop |
+| | Persi 1.1.28 | Claude Code desktop |
 |---|---|---|
 | **What runs the agent** | Each vendor's own agent. For Claude it runs the Claude Code CLI installed on your machine, which keeps its own sign-in | Claude Code inside the Claude desktop app ([desktop docs](https://code.claude.com/docs/en/desktop)) |
 | **Providers** | Nine built-in drivers (Claude, Codex, Cursor, Grok, Muse, OpenCode, Antigravity, Pi, ACP Registry); GitHub Copilot and Gemini CLI through ACP. Some are previews or have no recorded project run yet | Claude models, through a claude.ai plan, an API key, Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry or a gateway ([Linux page](https://code.claude.com/docs/en/desktop-linux)); Anthropic "doesn't support routing Claude Code to non-Claude models through any gateway" ([LLM gateways](https://code.claude.com/docs/en/llm-gateway)) |
@@ -42,12 +42,12 @@ Claude Code desktop is Anthropic's own app for Claude Code: parallel sessions, a
 ## Where Claude Code desktop is the better pick
 
 - **It is Anthropic's own app.** New Claude models and Claude Code features arrive there first, with no second app to install or keep updated.
-- **Work keeps going with your laptop closed.** Cloud sessions and Projects threads run on Anthropic-managed infrastructure by default ([mobile](https://code.claude.com/docs/en/mobile)). SpecWithCode runs everything on your own machines, so one of them has to stay on.
+- **Work keeps going with your laptop closed.** Cloud sessions and Projects threads run on Anthropic-managed infrastructure by default ([mobile](https://code.claude.com/docs/en/mobile)). Persi runs everything on your own machines, so one of them has to stay on.
 - **Projects is a coordinator built by the model vendor.** It starts parallel threads that share repositories, instructions and memory, and you can reach it from claude.ai/code, the desktop app and the phone app ([Projects](https://code.claude.com/docs/en/claude-projects)). It is in beta.
-- **Wider desktop reach.** An Intel Mac build, and computer use on macOS and Windows for Pro, Max and Ultra ([desktop docs](https://code.claude.com/docs/en/desktop)). SpecWithCode has no Intel Mac build, and its computer use is macOS only.
-- **A much larger community.** See the stars in the table above; SpecWithCode is a young project with a small community.
+- **Wider desktop reach.** An Intel Mac build, and computer use on macOS and Windows for Pro, Max and Ultra ([desktop docs](https://code.claude.com/docs/en/desktop)). Persi has no Intel Mac build, and its computer use is macOS only.
+- **A much larger community.** See the stars in the table above; Persi is a young project with a small community.
 
-## Where SpecWithCode is the better pick
+## Where Persi is the better pick
 
 - **Several vendors in one window.** Claude Code, Codex, GitHub Copilot, Cursor, OpenCode and other agents sit side by side, each signed in with its own plan. Anthropic supports Claude Code with Claude models only ([LLM gateways](https://code.claude.com/docs/en/llm-gateway)).
 - **A coordinator that mixes providers.** The project coordinator can start one worker on Claude Code and another on Codex, and send review to a model from another family.
@@ -56,9 +56,9 @@ Claude Code desktop is Anthropic's own app for Claude Code: parallel sessions, a
 - **Plan and evidence in git.** With SpecWeave set up, each plan is a `spec.md` and a ledger in your repository.
 - **Open source.** The app is MIT-licensed, and you can read or change its code.
 
-SpecWithCode runs the Claude Code CLI installed on your machine, which keeps its own sign-in. SpecWithCode never reads that sign-in and sells no inference; Claude usage is billed to you under your own Anthropic plan. Claude and Claude Code are Anthropic's products; SpecWithCode is not made or endorsed by Anthropic.
+Persi runs the Claude Code CLI installed on your machine, which keeps its own sign-in. Persi never reads that sign-in and sells no inference; Claude usage is billed to you under your own Anthropic plan. Claude and Claude Code are Anthropic's products; Persi is not made or endorsed by Anthropic.
 
-## Also in SpecWithCode
+## Also in Persi
 
 Editable sheets, whiteboards, forms, docs and designs are built in and kept on an Artifacts shelf. Claude Code desktop has artifact features of its own; this page does not compare them.
 
@@ -89,4 +89,4 @@ All read on December 4, 2026.
 - Claude Code license: https://github.com/anthropics/claude-code/blob/main/LICENSE.md
 - Claude Code repository stars (GitHub API): https://github.com/anthropics/claude-code
 - Claude Code CLI version (npm): https://www.npmjs.com/package/@anthropic-ai/claude-code
-- SpecWithCode 1.1.28 release: https://github.com/anton-abyzov/specwithcode/releases/tag/v1.1.28
+- Persi 1.1.28 release: https://github.com/anton-abyzov/specwithcode/releases/tag/v1.1.28

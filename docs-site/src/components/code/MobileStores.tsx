@@ -27,7 +27,7 @@ export default function MobileStores({placement, align = 'start', kicker = true}
   ];
   const soon = translate({id: 'code.mobile.soon', message: 'Coming soon', description: 'Tag on a phone app store card whose listing is not live yet'});
   return <div className={clsx(styles.mobile, align === 'center' && styles.center)}>
-    {kicker && <p className={styles.kicker}><Translate id="code.mobile.title" description="Heading of the phone apps row under the desktop downloads. Keep product names in English">SpecWithCode for iPhone and Android</Translate></p>}
+    {kicker && <p className={styles.kicker}><Translate id="code.mobile.title" description="Heading of the phone apps row under the desktop downloads. Keep product names in English">Persi for iPhone and Android</Translate></p>}
     <ul className={styles.stores} aria-label={translate({id: 'code.mobile.ariaLabel', message: 'Phone apps', description: 'Accessible label of the list of phone app store cards'})}>
       {stores.map(s => {
         const inner = <>

@@ -20,9 +20,9 @@ SpecWeave never asks you to move a repository. This is how each layout joins a w
 | Siblings or anywhere on disk | `~/code/api` beside `~/code/planning` | `specweave get ../api`. Never guessed. |
 | Git submodules | `libs/ui` holding a `.git` file | Part of the parent repository. |
 
-`specweave handoff --all` walks the same three levels and reports local-only work in every nested checkout and submodule, registered or not. SpecWithCode lists nested checkouts on its own too; add a sibling repository on the project's Environment page.
+`specweave handoff --all` walks the same three levels and reports local-only work in every nested checkout and submodule, registered or not. Persi lists nested checkouts on its own too; add a sibling repository on the project's Environment page.
 
-Starting a new multi-repo product? Let `specweave get` clone into `repositories/<owner>/<repo>`. Everything then sits under one folder: one folder to approve in SpecWithCode, one copy to move to another machine, and task `Files` paths that name their repository. That is the whole case for it; repositories you already have can stay where they are.
+Starting a new multi-repo product? Let `specweave get` clone into `repositories/<owner>/<repo>`. Everything then sits under one folder: one folder to approve in Persi, one copy to move to another machine, and task `Files` paths that name their repository. That is the whole case for it; repositories you already have can stay where they are.
 
 ## Preview and register
 
@@ -81,7 +81,7 @@ Existing IDs, prefixes, sync bindings and paths are preserved. New IDs include t
 
 Concurrent adoption calls serialize through `.specweave/config.json.adoption.lock` and replace the config atomically. If a process is interrupted, a leftover lock fails closed after a bounded wait. Check the PID recorded in that lock before removing it; never remove a live writer's lock. Other tools should not edit the config concurrently. There is no automatic mass relocation or historical increment renumbering.
 
-SpecWithCode can read this same inventory to preview and attach existing repositories. Its approved-folder permissions, local project identity and native plans remain separate; registration in SpecWeave alone does not grant the app filesystem access or change its planning root.
+Persi can read this same inventory to preview and attach existing repositories. Its approved-folder permissions, local project identity and native plans remain separate; registration in SpecWeave alone does not grant the app filesystem access or change its planning root.
 
 ## Configuration schema
 

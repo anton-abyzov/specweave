@@ -14,7 +14,7 @@ import s from './FamilyCards.module.css';
 /*
   #family: three product cards, each with one visual.
     SpecWeave CLI   real `specweave pickup` output (the same run quoted on /product, lines copied verbatim)
-    SpecWithCode    real crop of the Threads pane, SpecWithCode 1.0.103, 27 October 2026
+    Persi    real crop of the Threads pane, Persi 1.0.103, 27 October 2026
     Verified Skill  an illustration of what every skill page shows (labelled as one)
 */
 
@@ -31,7 +31,7 @@ const PICKUP: Array<[string, boolean?]> = [
 function threadsCrop(): CropSpec {
   return {
     ...WINDOW, x: 1728, y: 56, cw: 604, ch: 470,
-    alt: translate({ id: 'home.family.app.crop.alt', message: 'Crop of the SpecWithCode Threads pane: nothing is waiting on you, 2 working: README docs for --json and --people on Claude Code, and split.py --people option on Codex', description: 'Alt text of a screenshot crop. Keep product and file names and command flags in English' }),
+    alt: translate({ id: 'home.family.app.crop.alt', message: 'Crop of the Persi Threads pane: nothing is waiting on you, 2 working: README docs for --json and --people on Claude Code, and split.py --people option on Codex', description: 'Alt text of a screenshot crop. Keep product and file names and command flags in English' }),
   };
 }
 
@@ -49,7 +49,7 @@ export default function FamilyCards({ cliVersion, cliDate }: { cliVersion: strin
   const THREADS = threadsCrop();
   const SKILL_ROWS = skillRows();
   const { release } = useSpecWithCodeRelease();
-  const downloadLabel = translate({ id: 'home.download.ariaLabel', message: 'Download SpecWithCode {version} for macOS, Apple silicon, {size}', description: 'Accessible label of the Download for Mac button; {version} is the app version, {size} the file size. Keep product names in English' }, { version: release.version, size: release.size });
+  const downloadLabel = translate({ id: 'home.download.ariaLabel', message: 'Download Persi {version} for macOS, Apple silicon, {size}', description: 'Accessible label of the Download for Mac button; {version} is the app version, {size} the file size. Keep product names in English' }, { version: release.version, size: release.size });
   return <ol className={s.cards} ref={list}>
     <li className={s.card} data-glow>
       <figure className={clsx(s.visual, s.term)}>
@@ -69,16 +69,16 @@ export default function FamilyCards({ cliVersion, cliDate }: { cliVersion: strin
     <li className={clsx(s.card, s.featured)} data-glow>
       <figure className={clsx(s.visual, s.shot)}>
         <Crop spec={THREADS} />
-        <figcaption className={s.source}><Translate id="home.family.app.source" description="Caption of the app screenshot crop. Keep product names and the version in English">Real capture · SpecWithCode 1.0.103, 27 Oct 2026</Translate></figcaption>
+        <figcaption className={s.source}><Translate id="home.family.app.source" description="Caption of the app screenshot crop. Keep product names and the version in English">Real capture · Persi 1.0.103, 27 Oct 2026</Translate></figcaption>
       </figure>
       <div className={s.body}>
-        <h3 className={s.name}><img className={s.appIcon} src="/img/studio/specwithcode-icon.png" alt="" width={36} height={36} loading="lazy" decoding="async" />SpecWithCode</h3>
+        <h3 className={s.name}><img className={s.appIcon} src="/img/studio/specwithcode-icon.png" alt="" width={36} height={36} loading="lazy" decoding="async" />Persi</h3>
         <p className={s.kind}><Translate id="home.family.app.kind" description="App card subtitle; {version} is the app version. Keep OS names in English" values={{ version: release.version }}>{'Free app for Mac, Windows and Linux. Version {version}.'}</Translate></p>
         <p><Translate id="home.family.app.body" description="App card body. Keep product names in English">A coordinator per project starts worker threads in the agents you already pay for, on your own machines. Each thread shows its SpecWeave increment and task progress, and its reports are saved beside the increment. Start here if you want one window for several agents.</Translate></p>
-        <p className={s.extra}><Translate id="home.family.app.chrome" description="App card extra line; {link} is a link to the Chrome extension labelled 'SpecWithCode Browser for Chrome'. 'Settings, Chrome' names the app's settings section. Keep product names in English" values={{ link: <a className={s.inline} href={CHROME_EXTENSION_URL} rel="noopener"><Translate id="home.family.app.chrome.link" description="Link text to the Chrome Web Store extension. Keep product names in English">SpecWithCode Browser for Chrome</Translate></a> }}>{'Agents can also open, read, click and screenshot pages in your own Chrome profile, in a tab group you can close: {link}, paired in Settings, Chrome.'}</Translate></p>
+        <p className={s.extra}><Translate id="home.family.app.chrome" description="App card extra line; {link} is a link to the Chrome extension labelled 'Persi Browser for Chrome'. 'Settings, Chrome' names the app's settings section. Keep product names in English" values={{ link: <a className={s.inline} href={CHROME_EXTENSION_URL} rel="noopener"><Translate id="home.family.app.chrome.link" description="Link text to the Chrome Web Store extension. Keep product names in English">Persi Browser for Chrome</Translate></a> }}>{'Agents can also open, read, click and screenshot pages in your own Chrome profile, in a tab group you can close: {link}, paired in Settings, Chrome.'}</Translate></p>
         <div className={s.actions}>
           <a className={base.primary} href={release.dmgUrl} aria-label={downloadLabel}><Translate id="home.download.button" description="Primary button that downloads the Mac app">Download for Mac</Translate></a>
-          <Link className={base.textLink} to="/code/"><Translate id="home.family.app.link" description="Link from the app card to the SpecWithCode page. Keep product names in English">See SpecWithCode</Translate></Link>
+          <Link className={base.textLink} to="/code/"><Translate id="home.family.app.link" description="Link from the app card to the Persi page. Keep product names in English">See Persi</Translate></Link>
         </div>
       </div>
     </li>

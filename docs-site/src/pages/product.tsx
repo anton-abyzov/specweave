@@ -298,9 +298,9 @@ export default function Product() {
           <Capture
             className={m.unveil}
             src="/img/studio/flow-usage-limits.webp"
-            alt={translate({id: 'product.limits.capture.alt', message: 'SpecWithCode usage panel: Codex weekly 10% left, Claude session 2% left, weekly 54% left and weekly Fable 84% left, each with its reset time', description: 'Alt text of the usage panel screenshot; keep product names in English'})}
+            alt={translate({id: 'product.limits.capture.alt', message: 'Persi usage panel: Codex weekly 10% left, Claude session 2% left, weekly 54% left and weekly Fable 84% left, each with its reset time', description: 'Alt text of the usage panel screenshot; keep product names in English'})}
             width={1040} height={520} ratio="2 / 1"
-            label={translate({id: 'product.limits.capture.label', message: 'Real capture · SpecWithCode usage panel, the windows a hook watches', description: 'Label under the usage panel screenshot; keep SpecWithCode in English'})}
+            label={translate({id: 'product.limits.capture.label', message: 'Real capture · Persi usage panel, the windows a hook watches', description: 'Label under the usage panel screenshot; keep Persi in English'})}
           />
         </div>
         <ul className={`${s.modes} ${m.stagger}`} ref={glowModes} aria-label={translate({id: 'product.limits.modesAria', message: 'Modes at the threshold', description: 'Accessible label of the list of auto-handoff modes'})}>
@@ -320,7 +320,7 @@ export default function Product() {
         </ul>
         <div className={`wv-note ${s.note}`}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
-          <p><Translate id="product.limits.note" description="Note; {link} is a link labelled SpecWithCode" values={{link: <Link className={s.inlineLink} to="/code/">SpecWithCode</Link>}}>{'Running agents in {link}? Use one machine per provider subscription: keep each machine signed in to one account per provider for good, and add a machine when you need more capacity instead of switching subscriptions by hand.'}</Translate></p>
+          <p><Translate id="product.limits.note" description="Note; {link} is a link labelled Persi" values={{link: <Link className={s.inlineLink} to="/code/">Persi</Link>}}>{'Running agents in {link}? Use one machine per provider subscription: keep each machine signed in to one account per provider for good, and add a machine when you need more capacity instead of switching subscriptions by hand.'}</Translate></p>
         </div>
         <Link className={styles.textLink} to="/docs/guides/auto-handoff"><Translate id="product.limits.guideLink" description="Link to the auto-handoff guide">Auto-handoff guide</Translate></Link>
       </section>
@@ -377,8 +377,8 @@ export default function Product() {
       <section className={`${styles.section} ${styles.connectionSection} ${s.last} ${s.tight}`} id="specwithcode">
         <div className={m.reveal}>
           <h2><Translate id="product.specwithcode.heading" description="Section heading">Run the same increments in a desktop app</Translate></h2>
-          <p><Translate id="product.specwithcode.body" description="Section body; keep SpecWithCode in English">{"A SpecWithCode worker thread works on one branch and opens one pull request, which is exactly an increment's shape. Its checklist is the increment's task list, and its ledger writes are the commands on this page. Threads leave each other notes in the ledger instead of editing each other's files."}</Translate></p>
-          <Link className={styles.textLink} to="/code/"><Translate id="product.specwithcode.link" description="Link to the SpecWithCode page; keep SpecWithCode in English">See SpecWithCode</Translate></Link>
+          <p><Translate id="product.specwithcode.body" description="Section body; keep Persi in English">{"A Persi worker thread works on one branch and opens one pull request, which is exactly an increment's shape. Its checklist is the increment's task list, and its ledger writes are the commands on this page. Threads leave each other notes in the ledger instead of editing each other's files."}</Translate></p>
+          <Link className={styles.textLink} to="/code/"><Translate id="product.specwithcode.link" description="Link to the Persi page; keep Persi in English">See Persi</Translate></Link>
         </div>
         <HowItWorks showLink={false} className={`${s.window} ${m.unveil}`} />
       </section>

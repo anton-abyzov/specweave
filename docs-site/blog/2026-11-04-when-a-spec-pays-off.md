@@ -9,13 +9,13 @@ keywords: [spec-driven development, does spec-driven development slow you down, 
 
 # When does a spec pay off?
 
-SpecWeave asks agents to plan work as an increment: a `spec.md` with acceptance criteria and tasks. We build SpecWeave, SpecWithCode and Verified Skill with it, so we asked a plain question of our own last four weeks: does planning make the work longer, bigger or more complicated?
+SpecWeave asks agents to plan work as an increment: a `spec.md` with acceptance criteria and tasks. We build SpecWeave, Persi and Verified Skill with it, so we asked a plain question of our own last four weeks: does planning make the work longer, bigger or more complicated?
 
 <!-- truncate -->
 
 ## The data
 
-From 6 October to 3 November 2026: 1,476 merged pull requests across five repositories, 1,142 SpecWithCode threads and 1,445 Claude Code sessions. About a third of the pull requests (515, 35%) were tied to an increment. The rest were done directly. This is one team's history, not a controlled experiment.
+From 6 October to 3 November 2026: 1,476 merged pull requests across five repositories, 1,142 Persi threads and 1,445 Claude Code sessions. About a third of the pull requests (515, 35%) were tied to an increment. The rest were done directly. This is one team's history, not a controlled experiment.
 
 ## Small changes: about the same
 

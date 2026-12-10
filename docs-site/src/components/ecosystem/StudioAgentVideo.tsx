@@ -14,7 +14,7 @@ export default function StudioAgentVideo() {
     durationSeconds={walkthrough.durationSeconds}
     chapters={walkthrough.chapters}
     style={{margin: 0}}
-    ariaLabel="SpecWithCode browser walkthrough: an agent request, real tool output, result and model switching preview"
-    caption={<>Actual SpecWithCode browser recording. The completed synthetic native task is from 7 October 2026 in a disposable repository; the model-switching scene previews the new confirmation UI in an isolated fixture. No new inference runs during recording. Read the <a href="/docs/overview/studio-architecture#under-the-hood-optional-cli-deep-dive">optional CLI deep dive</a> for the mechanics agents manage.</>}
+    ariaLabel="Persi browser walkthrough: an agent request, real tool output, result and model switching preview"
+    caption={<>Actual Persi browser recording. The completed synthetic native task is from 7 October 2026 in a disposable repository; the model-switching scene previews the new confirmation UI in an isolated fixture. No new inference runs during recording. Read the <a href="/docs/overview/studio-architecture#under-the-hood-optional-cli-deep-dive">optional CLI deep dive</a> for the mechanics agents manage.</>}
   />;
 }

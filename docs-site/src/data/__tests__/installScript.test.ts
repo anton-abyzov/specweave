@@ -171,12 +171,12 @@ describe.runIf(posix)('specwithcode.com/install.sh', () => {
     };
     const otherKey = run([], {...env, FAKE_GPG_FPR: 'A'.repeat(40), FAKE_GPG_VALID: '1'});
     expect(otherKey.status).toBe(1);
-    expect(otherKey.text).toContain("the release key is not SpecWithCode's");
+    expect(otherKey.text).toContain("the release key is not Persi's");
     expect(otherKey.text).not.toContain('inner installer ran');
 
     const badSignature = run([], {...env, FAKE_GPG_FPR: releaseKey, FAKE_GPG_VALID: '0'});
     expect(badSignature.status).toBe(1);
-    expect(badSignature.text).toContain("not signed by SpecWithCode's release key");
+    expect(badSignature.text).toContain("not signed by Persi's release key");
     expect(badSignature.text).not.toContain('inner installer ran');
 
     fs.rmSync(path.join(release, 'SHA256SUMS.asc'));
@@ -185,7 +185,7 @@ describe.runIf(posix)('specwithcode.com/install.sh', () => {
     expect(noSignature.text).not.toContain('inner installer ran');
   });
 
-  it('opens an installed copy only when it is signed by the SpecWithCode team', () => {
+  it('opens an installed copy only when it is signed by the Persi team', () => {
     const apps = temp();
     const app = path.join(apps, 'SpecWithCode.app');
     fs.mkdirSync(app);

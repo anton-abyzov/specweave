@@ -57,7 +57,7 @@ const memoryStorage = () => {
 const answering = (body: unknown, ok = true) =>
   vi.fn(async () => ({ok, json: async () => body}) as unknown as Response);
 
-describe('SpecWithCode downloads while a page is open', () => {
+describe('Persi downloads while a page is open', () => {
   it('starts from what the build recorded', () => {
     expect(BUILT_DOWNLOADS).toEqual({release: SPECWITHCODE_RELEASE, desktop: SPECWITHCODE_WINDOWS_LINUX});
     expect(createLiveReleaseStore().get()).toBe(BUILT_DOWNLOADS);

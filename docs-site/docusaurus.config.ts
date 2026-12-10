@@ -24,7 +24,7 @@ const weavePrismTheme: PrismTheme = {
   ],
 };
 
-// Same set the SpecWithCode app ships. English is the default and the fallback.
+// Same set the Persi app ships. English is the default and the fallback.
 const TRANSLATED_LOCALES = ['de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN'];
 
 const config: Config = {
@@ -234,7 +234,7 @@ const config: Config = {
           },
           editUrl: `https://github.com/anton-abyzov/specweave/tree/${process.env.DOCS_SOURCE_REF || 'develop'}/docs-site/`,
           blogTitle: 'SpecWeave Blog',
-          blogDescription: 'SpecWeave and SpecWithCode releases, tutorials and notes on running Claude Code, Codex and other coding agents together.',
+          blogDescription: 'SpecWeave and Persi releases, tutorials and notes on running Claude Code, Codex and other coding agents together.',
           postsPerPage: 10,
           blogSidebarTitle: 'Recent posts',
           blogSidebarCount: 5,
@@ -385,7 +385,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
 
-    // Navbar: SpecWeave is a wordmark (no image); the indigo tile belongs to SpecWithCode.
+    // Navbar: SpecWeave is a wordmark (no image); the indigo tile belongs to Persi.
     // The Weave family bar above it lives in src/theme/Navbar/index.tsx.
     navbar: {
       title: 'SpecWeave',

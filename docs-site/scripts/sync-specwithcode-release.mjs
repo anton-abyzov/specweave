@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Points the SpecWithCode downloads in src/data/specwithcodeRelease.ts at the
+ * Points the Persi downloads in src/data/specwithcodeRelease.ts at the
  * newest published release of anton-abyzov/specwithcode.
  *
  * deploy-docs.yml runs it before every build, and specwithcode-release-watch.yml
@@ -110,12 +110,12 @@ async function checkLive(url, releases) {
   const ahead = releasesAhead(pickReleases(releases), linked);
   const shown = `Mac ${linked.mac ?? 'unknown'}, Windows and Linux ${linked.desktop ?? 'unknown'}`;
   if (ahead.length === 0) {
-    console.log(`SpecWithCode downloads: ${url} is current (${shown}).`);
+    console.log(`Persi downloads: ${url} is current (${shown}).`);
     return 0;
   }
   const newest = ahead.map((release) => release.version).sort(compareVersions).pop();
   const since = ahead.map((release) => release.readyAt).filter(Boolean).sort().pop() ?? '';
-  console.log(`SpecWithCode downloads: ${url} is behind ${newest} (${shown}).`);
+  console.log(`Persi downloads: ${url} is behind ${newest} (${shown}).`);
   console.log(`since=${since}`);
   return 10;
 }
@@ -146,7 +146,7 @@ async function main() {
   } catch (error) {
     const mark = process.env.GITHUB_ACTIONS ? '::warning::' : '';
     const kept = liveUrl ? 'could not compare the deployed page' : 'kept the recorded release';
-    console.warn(`${mark}SpecWithCode downloads: ${kept} (${error.message}).`);
+    console.warn(`${mark}Persi downloads: ${kept} (${error.message}).`);
     process.exit(strict ? 1 : 0);
   }
   const picked = pickReleases(releases);
@@ -156,15 +156,15 @@ async function main() {
   const summary = `Mac ${recorded('VERSION')}, Windows and Linux ${recorded('DESKTOP_VERSION')}` +
     `${recorded('DESKTOP_LATEST') === 'true' ? ' (latest links)' : ''}`;
   if (next === source) {
-    console.log(`SpecWithCode downloads: already current (${summary}).`);
+    console.log(`Persi downloads: already current (${summary}).`);
     return;
   }
   if (check) {
-    console.log(`SpecWithCode downloads: behind the latest release (would become ${summary}).`);
+    console.log(`Persi downloads: behind the latest release (would become ${summary}).`);
     process.exit(1);
   }
   fs.writeFileSync(DATA_FILE, next);
-  console.log(`SpecWithCode downloads: now ${summary}.`);
+  console.log(`Persi downloads: now ${summary}.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

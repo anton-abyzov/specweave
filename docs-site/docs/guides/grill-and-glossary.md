@@ -38,7 +38,7 @@ Say "grill me", "interview me" or "stress-test this plan", or run it by name (`/
       Recommended: per API key.
    ```
 
-   In tools with a structured question tool, such as Claude Code and Codex, the round arrives as a card; SpecWithCode shows it as a question card in the thread.
+   In tools with a structured question tool, such as Claude Code and Codex, the round arrives as a card; Persi shows it as a question card in the thread.
 5. **Recomputes after every answer** and asks the next round, until nothing is open and you agree you share one picture. "Enough" or "your call" stops early, and every decision left takes the recommendation as a stated default.
 
 The answers land in the increment's `spec.md` under `## Decisions`, split into Asked, Defaulted and Open, and are applied to Scope, the acceptance criteria and Approach. The do skill refuses to run unattended while `### Open` has entries.

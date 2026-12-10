@@ -12,7 +12,7 @@ describe('GuideCard', () => {
     expect(img).toHaveAttribute('src', '/video/tutorials/thumbs/connect-devices.jpg');
     expect(img).toHaveAttribute('width', '1280');
     expect(img).toHaveAttribute('height', '720');
-    expect(screen.getByText('SpecWithCode')).toBeInTheDocument();
+    expect(screen.getByText('Persi')).toBeInTheDocument();
     expect(screen.getAllByText(formatDuration(t.durationSeconds), {exact: false}).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText(`${t.chapters.length} chapters · ${formatDuration(t.durationSeconds)}`)).toBeInTheDocument();
     expect(screen.getByRole('link')).toHaveAttribute('href', '/tutorials/connect-devices/');

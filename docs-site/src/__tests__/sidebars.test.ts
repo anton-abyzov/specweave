@@ -129,7 +129,7 @@ describe('Docusaurus navbar items (Weave)', () => {
     expect(cta('specwithcode').map((item: any) => item.to)).toEqual(['/code/download/']);
   });
 
-  it('uses a wordmark, not the SpecWithCode app icon', () => {
+  it('uses a wordmark, not the Persi app icon', () => {
     expect(themeConfig.navbar.title).toBe('SpecWeave');
     expect(themeConfig.navbar.logo).toBeUndefined();
   });

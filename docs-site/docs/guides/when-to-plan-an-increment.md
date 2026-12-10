@@ -1,7 +1,7 @@
 ---
 title: "When to plan an increment, measured on 1,476 pull requests"
 sidebar_label: When to plan an increment
-description: "Four weeks of our own work: 1,476 merged pull requests, 1,142 SpecWithCode threads and 1,445 Claude Code sessions. Under 300 changed lines, increment-backed and direct work looked about the same; above 1,000, threads that shipped exactly one pull request took about twice the messages with an increment. The rule SpecWeave follows now."
+description: "Four weeks of our own work: 1,476 merged pull requests, 1,142 Persi threads and 1,445 Claude Code sessions. Under 300 changed lines, increment-backed and direct work looked about the same; above 1,000, threads that shipped exactly one pull request took about twice the messages with an increment. The rule SpecWeave follows now."
 keywords: [spec-driven development, when to write a spec, AI coding agents, Claude Code, Codex, increment, small fix, measured]
 ---
 
@@ -9,7 +9,7 @@ keywords: [spec-driven development, when to write a spec, AI coding agents, Clau
 
 **Skip the increment for one pull request under about 300 changed lines, a follow-up fix, a UI tweak or an investigation. Plan one for multi-day work, cross-platform changes, auth, payments, migrations, and anything another tool or machine will pick up. A reason to plan wins over a small size.**
 
-That rule comes from looking at our own work. We build SpecWeave, SpecWithCode and Verified Skill with SpecWeave, so we compared four weeks of work tied to an increment (a `spec.md` with acceptance criteria and tasks) with work done directly. This is an observational look at one team's history, not a controlled experiment.
+That rule comes from looking at our own work. We build SpecWeave, Persi and Verified Skill with SpecWeave, so we compared four weeks of work tied to an increment (a `spec.md` with acceptance criteria and tasks) with work done directly. This is an observational look at one team's history, not a controlled experiment.
 
 ## What we measured
 
@@ -18,15 +18,15 @@ From 6 October to 3 November 2026, across the five repositories behind these pro
 | Source | Count |
 | --- | --- |
 | Merged pull requests by the maintainer, releases excluded | 1,476 |
-| SpecWithCode threads that ran work | 1,142 |
-| Claude Code sessions (desktop app and SpecWithCode) | 1,445 |
+| Persi threads that ran work | 1,142 |
+| Claude Code sessions (desktop app and Persi) | 1,445 |
 | Increments opened | 310 |
 
 A pull request counts as increment-backed when an increment links it, its title or branch carries the increment number, or the session that opened it created an increment, edited its `spec.md` or recorded its tasks. That last signal can include tasks recorded after the work (see below). Changed lines leave out `.specweave/` files, lockfiles and generated code.
 
 ## How much work was increment-backed
 
-About a third. 515 of 1,476 merged pull requests (35%) were tied to an increment, 356 of them by a direct link in the increment, title or branch. So were 18% of SpecWithCode threads and 11% of Claude desktop sessions.
+About a third. 515 of 1,476 merged pull requests (35%) were tied to an increment, 356 of them by a direct link in the increment, title or branch. So were 18% of Persi threads and 11% of Claude desktop sessions.
 
 ## By size
 
@@ -48,8 +48,8 @@ Among threads that shipped a pull request (medians):
 
 | Where | Increment-backed | Direct |
 | --- | --- | --- |
-| SpecWithCode on Claude: user messages / output tokens | 16 / 197k | 9 / 105k |
-| SpecWithCode on Codex: user messages / output tokens | 33 / 294k | 14 / 86k |
+| Persi on Claude: user messages / output tokens | 16 / 197k | 9 / 105k |
+| Persi on Codex: user messages / output tokens | 33 / 294k | 14 / 86k |
 | Claude desktop: turns / output tokens | 15 / 307k | 9 / 170k |
 
 That is 1.7 to 2.3 times the messages and 1.8 to 3.4 times the output tokens, depending on the tool. Differences in work size may explain part of the gap. Among threads that shipped exactly one pull request, those under 300 lines spent similar median active time (0.81 against 0.83 hours) and similar output tokens (73k against 71k), though with more messages (12.5 against 7.5). Those over 1,000 lines took 14 against 8 messages and 222k against 109k output tokens. These single-PR groups are small: 11 to 26 threads each. Harder work may be what gets an increment, so the gap is an association, not a measured cost.
@@ -77,7 +77,7 @@ The SpecWeave instructions every agent reads (`AGENTS.md`, the sw-increment skil
 ## Caveats
 
 - One maintainer and solo repositories: no review requested changes, so review outcomes cannot show a quality difference.
-- Codex CLI sessions outside SpecWithCode, other machines and direct pushes to the main branch are not counted.
+- Codex CLI sessions outside Persi, other machines and direct pushes to the main branch are not counted.
 - An increment that never names its pull requests leaves them labelled direct, so some direct work is mislabelled. We did not measure how much.
 - Claude and Codex count cached input differently, so token figures are compared within one tool.
 

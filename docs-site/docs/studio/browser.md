@@ -1,25 +1,25 @@
 ---
-title: "Browsers for agents in SpecWithCode: the in-app browser and the SpecWithCode Browser extension"
-sidebar_label: SpecWithCode Browser
-description: "Agents in SpecWithCode can use a browser beside each thread, with separate profiles per account, or your real Chrome through the SpecWithCode Browser extension, in a visible tab group, on this computer only."
+title: "Browsers for agents in Persi: the in-app browser and the Persi Browser extension"
+sidebar_label: Persi Browser
+description: "Agents in Persi can use a browser beside each thread, with separate profiles per account, or your real Chrome through the Persi Browser extension, in a visible tab group, on this computer only."
 ---
 
 import TutorialEmbed from '@site/src/components/TutorialVideo/TutorialEmbed';
 
 # Browsers for agents
 
-Agents often need the web: a dashboard to read, a form to fill, a page to check after a deploy. SpecWithCode gives them two ways in, and you can watch and take over in both.
+Agents often need the web: a dashboard to read, a form to fill, a page to check after a deploy. Persi gives them two ways in, and you can watch and take over in both.
 
-| | In-app browser | SpecWithCode Browser extension |
+| | In-app browser | Persi Browser extension |
 |---|---|---|
-| Where it runs | Inside SpecWithCode, beside the thread | In your own Chrome profile |
+| Where it runs | Inside Persi, beside the thread | In your own Chrome profile |
 | Signed in as | An in-app profile: imported cookies or a fresh login | You, with that Chrome profile's logins |
 | Agents of | Every provider | Every provider |
 | Turn it on | **Settings > Integrations > Agent browser access**, for every project, with a per-project override | **Settings > Chrome**, per machine |
 
 ## Watch it
 
-A real Codex worker in SpecWithCode 1.0.47 opens a sample app in the in-app browser beside its thread and fills in a form; then you take over, type, hand back, and the agent's screenshot lands in the chat.
+A real Codex worker in Persi 1.0.47 opens a sample app in the in-app browser beside its thread and fills in a form; then you take over, type, hand back, and the agent's screenshot lands in the chat.
 
 <TutorialEmbed slug="agents-use-a-browser" />
 
@@ -27,7 +27,7 @@ A real Codex worker in SpecWithCode 1.0.47 opens a sample app in the in-app brow
 
 Every thread has a browser beside it that you and the agent share: you watch and steer, the agent clicks and types. It has tabs, an address bar, DevTools, screenshots and screen recordings, element picking to send part of a page to the chat, a device toolbar for fixed viewports, and a list of the web servers running on the machine.
 
-With agent browser access on, agents get the `preview_*` tools from SpecWithCode's MCP server (`preview_open`, `preview_navigate`, `preview_snapshot`, `preview_click`, `preview_type` and more). The tab an agent opens shows up beside its thread.
+With agent browser access on, agents get the `preview_*` tools from Persi's MCP server (`preview_open`, `preview_navigate`, `preview_snapshot`, `preview_click`, `preview_type` and more). The tab an agent opens shows up beside its thread.
 
 ### One profile per account
 
@@ -39,26 +39,26 @@ Each browser profile keeps its own cookies and storage. Agent tabs use isolated 
 
 Cookie import works for Chrome, Edge, Brave, Vivaldi, Opera, Arc, Helium, Firefox and Safari on macOS.
 
-## The SpecWithCode Browser extension
+## The Persi Browser extension
 
-The extension lets agents use one of your real Chrome profiles: your tabs, your logins, on this computer only. Agents of every provider can use it. It is the way SpecWithCode recommends for agents to work in Chrome.
+The extension lets agents use one of your real Chrome profiles: your tabs, your logins, on this computer only. Agents of every provider can use it. It is the way Persi recommends for agents to work in Chrome.
 
 1. Open **Settings > Chrome** and pick the machine; each machine has its own Chrome.
-2. Install [SpecWithCode Browser from the Chrome Web Store](https://chromewebstore.google.com/detail/specwithcode-browser/okoinngelinfjfkmkcnbgndapeiofgbb) in the Chrome profile agents should use: choose **Add to Chrome** in SpecWithCode, or open the link in that profile, then **Add extension**. Chrome keeps it up to date.
+2. Install [Persi Browser from the Chrome Web Store](https://chromewebstore.google.com/detail/specwithcode-browser/okoinngelinfjfkmkcnbgndapeiofgbb) in the Chrome profile agents should use: choose **Add to Chrome** in Persi, or open the link in that profile, then **Add extension**. Chrome keeps it up to date.
 3. Choose **Show pairing code** and copy it.
-4. Click the SpecWithCode icon in Chrome's toolbar, paste the code, name the profile (for example Work or Marketing) and click **Pair**.
+4. Click the Persi icon in Chrome's toolbar, paste the code, name the profile (for example Work or Marketing) and click **Pair**.
 
 From then on:
 
-- Every tab an agent opens or works in sits in a visible "SpecWithCode" tab group with the profile's name.
+- Every tab an agent opens or works in sits in a visible "Persi" tab group with the profile's name.
 - Drag a tab out of the group and it is yours again; the agent lets go of it.
 - **Pause** in the extension stops all agent access at once. **Unpair** forgets the pairing.
 - Chrome's own pages (`chrome://`, extension pages, DevTools) cannot be controlled.
 
-The extension talks only to SpecWithCode on the same computer, over a loopback connection. A pairing code that points anywhere else is refused, so a pasted code cannot connect your browser to another machine. It has no server of its own, no analytics and no remote code. Details: [SpecWithCode Browser privacy policy](/specwithcode/chrome-extension-privacy).
+The extension talks only to Persi on the same computer, over a loopback connection. A pairing code that points anywhere else is refused, so a pasted code cannot connect your browser to another machine. It has no server of its own, no analytics and no remote code. Details: [Persi Browser privacy policy](/specwithcode/chrome-extension-privacy).
 
 ## Why agents cannot drive your default Chrome profile directly
 
-Since Chrome 136, Chrome refuses remote debugging on its default user-data folder, where your everyday profiles live, because malware used it to steal cookies. SpecWithCode does not work around that protection. Use the extension for a real profile, or import its cookies into an in-app profile.
+Since Chrome 136, Chrome refuses remote debugging on its default user-data folder, where your everyday profiles live, because malware used it to steal cookies. Persi does not work around that protection. Use the extension for a real profile, or import its cookies into an in-app profile.
 
 For websites only; to work in native apps on the Mac, agents use [computer use](/docs/studio/computer-use).

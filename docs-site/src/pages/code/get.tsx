@@ -17,11 +17,11 @@ const SITE = 'https://spec-weave.com';
 const OG_IMAGE = `${SITE}/img/studio/og-specwithcode.jpg?v=icon-20261115`;
 
 function pageTitle(): string {
-  return translate({id: 'code.get.meta.title', message: 'Get SpecWithCode for iPhone and Android', description: 'Title of the page that sends a phone to its app store. Keep product names in English'});
+  return translate({id: 'code.get.meta.title', message: 'Get Persi for iPhone and Android', description: 'Title of the page that sends a phone to its app store. Keep product names in English'});
 }
 
 function pageDescription(): string {
-  return translate({id: 'code.get.meta.description', message: 'Get the SpecWithCode app for your iPhone or Android phone. Open this page on the phone and it takes you to the App Store or Google Play.', description: 'Meta description of the page that sends a phone to its app store. Keep product and store names in English'});
+  return translate({id: 'code.get.meta.description', message: 'Get the Persi app for your iPhone or Android phone. Open this page on the phone and it takes you to the App Store or Google Play.', description: 'Meta description of the page that sends a phone to its app store. Keep product and store names in English'});
 }
 
 export default function CodeGet() {
@@ -40,7 +40,7 @@ export default function CodeGet() {
       <title>{TITLE}</title>
       <meta property="og:title" content={TITLE} />
       <meta name="twitter:title" content={TITLE} />
-      <meta property="og:site_name" content="SpecWithCode" />
+      <meta property="og:site_name" content="Persi" />
       <meta property="og:image" content={OG_IMAGE} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
@@ -53,9 +53,9 @@ export default function CodeGet() {
         <div className={styles.heroCopy}>
           <p className={styles.product}>
             <img src="/img/studio/specwithcode-icon.png" alt="" width="28" height="28" />
-            <span className={styles.productName}><Link to="/code/">SpecWithCode</Link></span>
+            <span className={styles.productName}><Link to="/code/">Persi</Link></span>
           </p>
-          <h1><Translate id="code.get.title" description="Headline of the page that sends a phone to its app store. Keep product names in English">Get SpecWithCode on your phone</Translate></h1>
+          <h1><Translate id="code.get.title" description="Headline of the page that sends a phone to its app store. Keep product names in English">Get Persi on your phone</Translate></h1>
           {/* Only the short "Opening" line is announced; the lead is read as ordinary text. */}
           {opening === null
             ? <p className={styles.lead}><Translate id="code.get.lead" description="Lead of the page that sends a phone to its app store">Open this page on your iPhone or Android phone and it takes you to the right store. Then sign in with the same account as on your computer, and your computer shows up by itself.</Translate></p>
@@ -69,7 +69,7 @@ export default function CodeGet() {
             <Translate
               id="code.get.desktop"
               description="Line under the store cards for someone on a computer; {link} is a link to the desktop download page"
-              values={{link: <Link to="/code/download/"><Translate id="code.get.desktop.link" description="Link text to the desktop download page. Keep product names in English">Download SpecWithCode for Mac, Windows and Linux</Translate></Link>}}>
+              values={{link: <Link to="/code/download/"><Translate id="code.get.desktop.link" description="Link text to the desktop download page. Keep product names in English">Download Persi for Mac, Windows and Linux</Translate></Link>}}>
               {'On a computer? {link}.'}
             </Translate>
           </p>

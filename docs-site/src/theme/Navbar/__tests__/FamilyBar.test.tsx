@@ -8,7 +8,7 @@ vi.mock('@docusaurus/Link', () => ({
 import FamilyBar, {currentProduct} from '../FamilyBar';
 
 describe('Weave family bar', () => {
-  it('marks SpecWithCode current only on /code', () => {
+  it('marks Persi current only on /code', () => {
     expect(currentProduct('/code/')).toBe('specwithcode');
     expect(currentProduct('/code')).toBe('specwithcode');
     expect(currentProduct('/codex-guide/')).toBe('specweave');
@@ -20,14 +20,14 @@ describe('Weave family bar', () => {
     const specweave = screen.getByRole('link', {name: /SpecWeave/});
     expect(specweave).toHaveAttribute('href', '/');
     expect(specweave).toHaveAttribute('aria-current', 'true');
-    expect(screen.getByRole('link', {name: /SpecWithCode/})).toHaveAttribute('href', '/code/');
-    expect(screen.getByRole('link', {name: /SpecWithCode/})).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', {name: /Persi/})).toHaveAttribute('href', '/code/');
+    expect(screen.getByRole('link', {name: /Persi/})).not.toHaveAttribute('aria-current');
     expect(screen.getByRole('link', {name: /Verified Skill/})).toHaveAttribute('href', 'https://verified-skill.com');
   });
 
-  it('marks SpecWithCode current on /code', () => {
+  it('marks Persi current on /code', () => {
     render(<FamilyBar pathname="/code/" />);
-    expect(screen.getByRole('link', {name: /SpecWithCode/})).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('link', {name: /Persi/})).toHaveAttribute('aria-current', 'true');
     expect(screen.getByRole('link', {name: /SpecWeave/})).not.toHaveAttribute('aria-current');
   });
 });

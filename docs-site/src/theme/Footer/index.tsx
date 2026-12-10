@@ -15,15 +15,15 @@ type FooterColumn = {title: string; links: FooterLink[]};
 function productColumn(product: FamilyProduct): FooterColumn {
   if (product === 'specwithcode') {
     return {
-      title: 'SpecWithCode',
+      title: 'Persi',
       links: [
-        {label: translate({id: 'footer.link.app.overview', message: 'SpecWithCode overview', description: 'Footer link label. Keep product names in English'}), to: '/docs/overview/studio'},
-        {label: translate({id: 'footer.link.project.downloadSpecwithcode', message: 'Download SpecWithCode', description: 'Footer link label. Keep product names in English'}), to: '/code/download/'},
+        {label: translate({id: 'footer.link.app.overview', message: 'Persi overview', description: 'Footer link label. Keep product names in English'}), to: '/docs/overview/studio'},
+        {label: translate({id: 'footer.link.project.downloadSpecwithcode', message: 'Download Persi', description: 'Footer link label. Keep product names in English'}), to: '/code/download/'},
         {label: translate({id: 'footer.link.app.harnesses', message: 'Harnesses and models', description: 'Footer link label'}), to: '/docs/studio/harnesses/'},
-        {label: 'SpecWithCode Browser', to: '/docs/studio/browser'},
+        {label: 'Persi Browser', to: '/docs/studio/browser'},
         {label: translate({id: 'footer.link.start.tutorials', message: 'Tutorials', description: 'Footer link label'}), to: '/tutorials'},
         {label: translate({id: 'footer.link.project.pricing', message: 'Pricing', description: 'Footer link label'}), to: '/pricing'},
-        {label: translate({id: 'footer.link.project.sendFeedback', message: 'Send feedback', description: 'Footer link to the SpecWithCode GitHub issue forms'}), href: 'https://github.com/anton-abyzov/specwithcode/issues/new/choose'},
+        {label: translate({id: 'footer.link.project.sendFeedback', message: 'Send feedback', description: 'Footer link to the Persi GitHub issue forms'}), href: 'https://github.com/anton-abyzov/specwithcode/issues/new/choose'},
       ],
     };
   }
@@ -48,7 +48,7 @@ function getColumns(product: FamilyProduct): FooterColumn[] {
       title: translate({id: 'footer.column.products', message: 'Products', description: 'Footer column title: the three products of the family'}),
       links: [
         {label: 'SpecWeave', to: '/'},
-        {label: 'SpecWithCode', to: '/code/'},
+        {label: 'Persi', to: '/code/'},
         {label: 'Verified Skill', href: 'https://verified-skill.com'},
       ],
     },
@@ -71,7 +71,7 @@ function getColumns(product: FamilyProduct): FooterColumn[] {
     {
       title: translate({id: 'footer.column.project', message: 'Project', description: 'Footer column title'}),
       links: [
-        {label: 'SpecWithCode GitHub', href: 'https://github.com/anton-abyzov/specwithcode'},
+        {label: 'Persi GitHub', href: 'https://github.com/anton-abyzov/specwithcode'},
         {label: 'SpecWeave GitHub', href: 'https://github.com/anton-abyzov/specweave'},
         {label: 'npm', href: 'https://www.npmjs.com/package/specweave'},
         {label: translate({id: 'footer.link.project.blog', message: 'Blog', description: 'Footer link label'}), to: '/blog'},
@@ -146,7 +146,7 @@ function Footer(): ReactNode {
           <Link to={brand.home} className="wv-nav__brand">{brand.name}</Link>
           <p>
             {product === 'specwithcode' ? (
-              <Translate id="footer.brand.specwithcode" description="One line under the SpecWithCode name in the footer. Keep product names in English">One chat for your coding agents, on every machine and every plan.</Translate>
+              <Translate id="footer.brand.specwithcode" description="One line under the Persi name in the footer. Keep product names in English">One chat for your coding agents, on every machine and every plan.</Translate>
             ) : (
               <Translate id="footer.brand.specweave" description="One line under the SpecWeave name in the footer">The plan and every finished task live in git, so any agent can pick up the work.</Translate>
             )}
@@ -175,7 +175,7 @@ function Footer(): ReactNode {
             id="footer.copyright"
             description="Footer copyright line; {year} is the current year. Keep product names in English"
             values={{year: new Date().getFullYear()}}>
-            {'© {year} SpecWeave. SpecWeave CLI: MIT licensed. SpecWithCode: free, MIT licensed.'}
+            {'© {year} SpecWeave. SpecWeave CLI: MIT licensed. Persi: free, MIT licensed.'}
           </Translate>
         </span>
         <span className={styles.socialIcons}>

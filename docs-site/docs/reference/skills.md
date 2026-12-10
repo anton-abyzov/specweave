@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: SpecWeave CLI skills reference
-description: The seven core and four optional SpecWeave skills, how to turn optional ones on, how to run each skill in Claude Code, Codex, the SpecWithCode app and other tools, the plain words that trigger them, and the standards their files follow.
+description: The seven core and four optional SpecWeave skills, how to turn optional ones on, how to run each skill in Claude Code, Codex, the Persi app and other tools, the plain words that trigger them, and the standards their files follow.
 ---
 
 # Skills reference
@@ -78,7 +78,7 @@ Checked on October 27, 2026, except the rows marked documented.
 |------|---------------------|---------|
 | Claude Code | `/sw:do 0042` for the plugin skill. A project copy in `.claude/skills/` also answers to `/sw-do`. | claude 2.1.302 |
 | Codex (CLI, desktop, cloud) | `$sw:do 0042` for the plugin skill. A project copy in `.agents/skills/` answers to `$sw-do`. | codex-cli 0.162.1 |
-| SpecWithCode app | Pick the skill from the `/` or `$` menu, which inserts `$sw:do`, or type `$sw:do 0042` anywhere in a message. From the release after 1.0.99, a message that starts with `/sw:do 0042` is sent as `$sw:do 0042` too. | Headless check of the app's menu and send code |
+| Persi app | Pick the skill from the `/` or `$` menu, which inserts `$sw:do`, or type `$sw:do 0042` anywhere in a message. From the release after 1.0.99, a message that starts with `/sw:do 0042` is sent as `$sw:do 0042` too. | Headless check of the app's menu and send code |
 | Cursor, GitHub Copilot (CLI, VS Code) | `/sw-do` from the project copies in `.agents/skills/` or `.claude/skills/`. | Documented, not checked here |
 | Gemini CLI, OpenCode | No documented explicit form. The model activates a skill from its description: Gemini asks for your consent first, OpenCode loads it through its `skill` tool. | Documented |
 

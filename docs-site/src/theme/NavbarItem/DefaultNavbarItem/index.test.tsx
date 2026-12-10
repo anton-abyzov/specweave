@@ -6,10 +6,10 @@ import {location} from '../../../__mocks__/unprefixed-pathname';
 import NavbarItem from './index';
 
 describe('product GitHub navbar destination', () => {
-  it.each(['/code', '/code/', '/code/download/'])('links %s to SpecWithCode', (pathname) => {
+  it.each(['/code', '/code/', '/code/download/'])('links %s to Persi', (pathname) => {
     location.pathname = pathname;
     render(<NavbarItem className="header-github-link" href="https://github.com/anton-abyzov/specweave" aria-label="SpecWeave on GitHub" />);
-    expect(screen.getByLabelText('SpecWithCode on GitHub')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specwithcode');
+    expect(screen.getByLabelText('Persi on GitHub')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specwithcode');
   });
 
   it.each(['/', '/docs/getting-started/', '/codex-guide/'])('preserves the CLI link on %s', (pathname) => {

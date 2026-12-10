@@ -1,19 +1,19 @@
 ---
-title: "SpecWithCode vs BridgeMind"
-description: "SpecWithCode and BridgeMind compared: price, how each runs coding agents on your machines, platforms, and where the record of the work is kept."
+title: "Persi vs BridgeMind"
+description: "Persi and BridgeMind compared: price, how each runs coding agents on your machines, platforms, and where the record of the work is kept."
 slug: /compare/specwithcode-vs-bridgemind
 keywords: [bridgemind alternative, bridgemind pricing, free agent workspace, claude code and codex together, specwithcode]
 ---
 
-# SpecWithCode vs BridgeMind
+# Persi vs BridgeMind
 
 Both are desktop apps that run terminal coding agents such as Claude Code, Codex and Grok Build on your own machine, billed through your own provider subscriptions. They differ in price, in how work is split between agents, and in where the record of that work lives.
 
-This page describes BridgeMind as [its own site](https://www.bridgemind.ai) and [pricing page](https://www.bridgemind.ai/pricing) present it, checked on 12 October 2026. Both products change quickly, so check BridgeMind's site for the current state. SpecWithCode is our product, so read this page with that in mind.
+This page describes BridgeMind as [its own site](https://www.bridgemind.ai) and [pricing page](https://www.bridgemind.ai/pricing) present it, checked on 12 October 2026. Both products change quickly, so check BridgeMind's site for the current state. Persi is our product, so read this page with that in mind.
 
 ## At a glance
 
-| | BridgeMind | SpecWithCode |
+| | BridgeMind | Persi |
 |---|---|---|
 | **Price** | $20, $50 or $100 a month (Basic, Pro, Ultra), 20 percent off yearly; an active plan is required to use the app | Free for every developer and team; no seat, agent or hour fees, no markup, no token resale; Connect relay included for 3 machines ([pricing](/pricing)) |
 | **AI usage** | Your own Claude, ChatGPT/Codex or SuperGrok subscription or API key; BridgeMind also sells monthly credits for its own metered features | Your own subscriptions; we run no inference and sell no credits |
@@ -27,8 +27,8 @@ This page describes BridgeMind as [its own site](https://www.bridgemind.ai) and 
 
 when you want voice-first work (dictation and a voice teammate), a 3D view of your agents, or need Windows or Linux today, and a monthly plan is fine.
 
-## Pick SpecWithCode
+## Pick Persi
 
 when you or your team want one coordinator to split work across Claude Code, Codex, Grok and Cursor threads on your own machines, keep the spec and evidence in git so the work survives a usage limit or a tool switch, and pay nothing for the workspace.
 
-[Download SpecWithCode](/code/) or read [how projects work](/docs/studio/projects).
+[Download Persi](/code/) or read [how projects work](/docs/studio/projects).

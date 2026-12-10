@@ -5,7 +5,7 @@ import Translate, {translate} from '@docusaurus/Translate';
 
 export type FamilyProduct = 'specweave' | 'specwithcode';
 
-/** /code and /code/... belong to SpecWithCode; every other page here is SpecWeave. */
+/** /code and /code/... belong to Persi; every other page here is SpecWeave. */
 export function currentProduct(pathname: string): FamilyProduct {
   return /^\/code(\/|$)/.test(pathname) ? 'specwithcode' : 'specweave';
 }
@@ -13,7 +13,7 @@ export function currentProduct(pathname: string): FamilyProduct {
 /** Name and home of the product a page belongs to; the navbar brand slot shows it. */
 export const PRODUCTS: Record<FamilyProduct, {name: string; home: string}> = {
   specweave: {name: 'SpecWeave', home: '/'},
-  specwithcode: {name: 'SpecWithCode', home: '/code/'},
+  specwithcode: {name: 'Persi', home: '/code/'},
 };
 
 export default function FamilyBar({pathname}: {pathname: string}): ReactNode {
@@ -25,7 +25,7 @@ export default function FamilyBar({pathname}: {pathname: string}): ReactNode {
           SpecWeave <span className="wv-family__what"><Translate id="navbar.family.specweave.what" description="Short description shown after the product name SpecWeave in the family bar">spec and handoff CLI</Translate></span>
         </Link>
         <Link to="/code/" aria-current={current === 'specwithcode' ? 'true' : undefined}>
-          SpecWithCode <span className="wv-family__what"><Translate id="navbar.family.specwithcode.what" description="Short description shown after the product name SpecWithCode in the family bar">desktop workspace</Translate></span>
+          Persi <span className="wv-family__what"><Translate id="navbar.family.specwithcode.what" description="Short description shown after the product name Persi in the family bar">desktop workspace</Translate></span>
         </Link>
         <a href="https://verified-skill.com">
           Verified Skill <span className="wv-family__what"><Translate id="navbar.family.verifiedSkill.what" description="Short description shown after the product name Verified Skill in the family bar">skill registry</Translate></span>

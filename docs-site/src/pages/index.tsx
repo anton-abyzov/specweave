@@ -19,7 +19,7 @@ import MeasuredPlanning from '../components/home/MeasuredPlanning';
 import { useSpecWithCodeRelease } from '../data/specwithcodeLiveRelease';
 
 /*
-  spec-weave.com home: one story for the family (SpecWeave CLI, SpecWithCode, Verified Skill),
+  spec-weave.com home: one story for the family (SpecWeave CLI, Persi, Verified Skill),
   then the handoff layers, the proof, the app and tutorials.
   Motion: layered hero (components/home/HomeHero), four self-running stages in #how
   (components/home/story), and scroll-driven reveals elsewhere. The resting state is the
@@ -29,7 +29,7 @@ import { useSpecWithCodeRelease } from '../data/specwithcodeLiveRelease';
   Facts checked on 18 October 2026: specweave 3.1.0 (package.json, CHANGELOG 17 October 2026);
   `review` exit 0 ship / 3 fix first and the opt-in skills are 3.1.0; `complete` refuses without
   reports/verify.json (src/core/tasks/closure-gate.ts); `specwithcode fleet invite` and
-  Settings > Connections > Add a machine are in the SpecWithCode 1.0.43 release notes; Invite this machine and install.sh are in 1.0.44.
+  Settings > Connections > Add a machine are in the Persi 1.0.43 release notes; Invite this machine and install.sh are in 1.0.44.
 */
 
 const CLI_VERSION = '3.1.0';
@@ -70,7 +70,7 @@ function machines(): string[] {
 
 function built(): Array<{ name: string; href: string; body: string }> {
   return [
-    { name: 'SpecWithCode', href: '/code/#built-with-itself', body: translate({ id: 'home.builtWith.specwithcode', message: 'The app itself, planned in 632 SpecWeave increments, with 2,635 pull requests merged from 9 October to 6 December 2026.', description: 'Description of SpecWithCode in the Built with SpecWeave list. Keep product names in English' }) },
+    { name: 'Persi', href: '/code/#built-with-itself', body: translate({ id: 'home.builtWith.specwithcode', message: 'The app itself, planned in 632 SpecWeave increments, with 2,635 pull requests merged from 9 October to 6 December 2026.', description: 'Description of Persi in the Built with SpecWeave list. Keep product names in English' }) },
     { name: 'EasyChamp', href: 'https://easychamp.com', body: translate({ id: 'home.builtWith.easychamp', message: 'League and club tools, built across Claude Code threads, two subscriptions and Codex.', description: 'Description of EasyChamp in the Built with SpecWeave list. Keep product names in English' }) },
     { name: 'JobWeave', href: '/docs/overview/dogfooding/', body: translate({ id: 'home.builtWith.jobweave', message: 'Job search, tailored resumes and interview preparation.', description: 'Description of JobWeave in the Built with SpecWeave list' }) },
     { name: 'Verified Skill', href: 'https://verified-skill.com', body: translate({ id: 'home.builtWith.verifiedSkill', message: 'Skill discovery, source inspection and local evaluations.', description: 'Description of Verified Skill in the Built with SpecWeave list' }) },
@@ -87,12 +87,12 @@ function featuredTutorials(): Tutorial[] {
   return picked.slice(0, 3);
 }
 
-/** Product name for a guide; tutorials without a product field are SpecWithCode recordings. */
+/** Product name for a guide; tutorials without a product field are Persi recordings. */
 function productOf(t: Tutorial): string {
   const p = String((t as Tutorial & { product?: string }).product ?? '').toLowerCase();
   if (p.includes('cli') || p === 'specweave') return 'SpecWeave CLI';
   if (p.includes('skill') || p.includes('registry') || p.includes('studio-skill')) return 'Verified Skill';
-  return 'SpecWithCode';
+  return 'Persi';
 }
 
 function lengthOf(seconds: number | null): string | null {
@@ -134,7 +134,7 @@ export default function Home() {
   const MACHINES = machines();
   const BUILT = built();
   const { release } = useSpecWithCodeRelease();
-  const downloadLabel = translate({ id: 'home.download.ariaLabel', message: 'Download SpecWithCode {version} for macOS, Apple silicon, {size}', description: 'Accessible label of the Download for Mac button; {version} is the app version, {size} the file size. Keep product names in English' }, { version: release.version, size: release.size });
+  const downloadLabel = translate({ id: 'home.download.ariaLabel', message: 'Download Persi {version} for macOS, Apple silicon, {size}', description: 'Accessible label of the Download for Mac button; {version} is the app version, {size} the file size. Keep product names in English' }, { version: release.version, size: release.size });
   const downloadText = <Translate id="home.download.button" description="Primary button that downloads the Mac app">Download for Mac</Translate>;
   return <Layout
     title={translate({ id: 'home.meta.title', message: 'Spec-driven handoff for Claude Code, Codex and Cursor', description: 'Home page <title>. Keep product names in English' })}
@@ -152,7 +152,7 @@ export default function Home() {
         <div className={h.head}>
           <HomeIcon name="braid" className={h.headIcon} />
           <h2 id="family-title"><Translate id="home.family.title" description="Heading of the product family section">One record in git, three ways to work with it</Translate></h2>
-          <p><Translate id="home.family.lead" description="Lead of the product family section. Keep product names in English">SpecWeave keeps the plan and the evidence in your repository. SpecWithCode runs agents against that record on your machines. Verified Skill gives those agents skills you can check first.</Translate></p>
+          <p><Translate id="home.family.lead" description="Lead of the product family section. Keep product names in English">SpecWeave keeps the plan and the evidence in your repository. Persi runs agents against that record on your machines. Verified Skill gives those agents skills you can check first.</Translate></p>
         </div>
         <FamilyCards cliVersion={CLI_VERSION} cliDate={CLI_DATE} />
         <nav className={h.guideLinks} aria-label={translate({ id: 'home.guides.ariaLabel', message: 'Guides', description: 'Accessible label of the guide links navigation' })}>
@@ -198,28 +198,28 @@ export default function Home() {
         <div className={h.head}>
           <HomeIcon name="machines" className={h.headIcon} />
           <h2 id="app-title"><Translate id="home.app.title" description="Heading of the desktop app section">Run the same work from a desktop app</Translate></h2>
-          <p><Translate id="home.app.lead" description="Lead of the desktop app section. Keep SpecWithCode in English">SpecWithCode runs these increments as threads on your own machines and subscriptions, with one coordinator per project and workers on any provider you are signed in to.</Translate></p>
+          <p><Translate id="home.app.lead" description="Lead of the desktop app section. Keep Persi in English">Persi runs these increments as threads on your own machines and subscriptions, with one coordinator per project and workers on any provider you are signed in to.</Translate></p>
         </div>
         <div className={h.appGrid}>
           <div className={h.appShots}>
             <figure className={clsx('wv-window', h.appShot, h.reveal)}>
-              <div className="wv-window__bar"><span>SpecWithCode</span><span><Translate id="home.app.usage.window" description="Window title bar label: the app's Usage and limits screen">Usage and limits</Translate></span></div>
+              <div className="wv-window__bar"><span>Persi</span><span><Translate id="home.app.usage.window" description="Window title bar label: the app's Usage and limits screen">Usage and limits</Translate></span></div>
               <a href="/img/studio/flow-usage-limits.webp" aria-label={translate({ id: 'home.app.usage.open.ariaLabel', message: 'Open the full-size Usage and limits screenshot', description: 'Accessible label of the screenshot link' })}>
-                <img src="/img/studio/flow-usage-limits.webp" width={1040} height={520} loading="lazy" decoding="async" alt={translate({ id: 'home.app.usage.alt', message: 'SpecWithCode Usage and limits screen: Codex weekly 10% left; Claude session 2%, weekly 54% and weekly Fable 84% left, each with its reset time', description: 'Alt text of the usage screenshot. Keep product and model names in English' })} />
+                <img src="/img/studio/flow-usage-limits.webp" width={1040} height={520} loading="lazy" decoding="async" alt={translate({ id: 'home.app.usage.alt', message: 'Persi Usage and limits screen: Codex weekly 10% left; Claude session 2%, weekly 54% and weekly Fable 84% left, each with its reset time', description: 'Alt text of the usage screenshot. Keep product and model names in English' })} />
               </a>
-              <figcaption><Translate id="home.app.usage.caption" description="Caption of the usage screenshot. Keep SpecWithCode in English">Every signed-in account’s session and weekly windows on one screen. From the SpecWithCode recording of 10 October 2026.</Translate> <a className={clsx('wv-link', h.fullSize)} href="/img/studio/flow-usage-limits.webp"><Translate id="studioWindow.viewFullSize" description="Link that opens the full-size screenshot">View full size</Translate></a></figcaption>
+              <figcaption><Translate id="home.app.usage.caption" description="Caption of the usage screenshot. Keep Persi in English">Every signed-in account’s session and weekly windows on one screen. From the Persi recording of 10 October 2026.</Translate> <a className={clsx('wv-link', h.fullSize)} href="/img/studio/flow-usage-limits.webp"><Translate id="studioWindow.viewFullSize" description="Link that opens the full-size screenshot">View full size</Translate></a></figcaption>
             </figure>
             <figure className={clsx('wv-window', h.appShot, h.reveal)}>
-              <div className="wv-window__bar"><span>SpecWithCode</span><span><Translate id="home.app.approval.window" description="Window title bar label. Keep Codex in English">Codex worker</Translate></span></div>
+              <div className="wv-window__bar"><span>Persi</span><span><Translate id="home.app.approval.window" description="Window title bar label. Keep Codex in English">Codex worker</Translate></span></div>
               <Crop spec={APPROVAL} />
-              <figcaption><Translate id="home.app.approval.caption" description="Caption of the approval screenshot. Keep product names in English">A Codex worker asks before it runs a command, with the provider’s own approval. Cropped from the SpecWithCode recording of 15 October 2026.</Translate></figcaption>
+              <figcaption><Translate id="home.app.approval.caption" description="Caption of the approval screenshot. Keep product names in English">A Codex worker asks before it runs a command, with the provider’s own approval. Cropped from the Persi recording of 15 October 2026.</Translate></figcaption>
             </figure>
           </div>
           <div className={clsx(h.machines, h.reveal)}>
             <h3><Translate id="home.app.machines.title" description="Heading of the machines list">Your machines, not a cloud container</Translate></h3>
             <ul className={h.list}>
               {MACHINES.map((l) => <li key={l}>{l}</li>)}
-              <li><Translate id="home.app.machines.add" description="How to add a machine; {command} is a shell command, keep it. 'Join a main machine', 'Add a machine' and 'Settings, Machines' are app UI labels. Keep product names in English" values={{ command: <code>specwithcode fleet invite</code> }}>{'Add a Mac mini or a Linux machine over SpecWithCode Connect: link Connect on it with your account, choose Join a main machine in its Settings or run {command} there, then paste the line into Add a machine under Settings, Machines on your main Mac.'}</Translate></li>
+              <li><Translate id="home.app.machines.add" description="How to add a machine; {command} is a shell command, keep it. 'Join a main machine', 'Add a machine' and 'Settings, Machines' are app UI labels. Keep product names in English" values={{ command: <code>specwithcode fleet invite</code> }}>{'Add a Mac mini or a Linux machine over Persi Connect: link Connect on it with your account, choose Join a main machine in its Settings or run {command} there, then paste the line into Add a machine under Settings, Machines on your main Mac.'}</Translate></li>
             </ul>
             <div className={clsx('wv-note', h.boundary)}>
               <MonitorIcon />
@@ -227,7 +227,7 @@ export default function Home() {
             </div>
             <div className={h.appActions}>
               <a className={base.primary} href={release.dmgUrl} aria-label={downloadLabel}>{downloadText}</a>
-              <Link className={base.textLink} to="/code/"><Translate id="home.app.link" description="Link to the SpecWithCode page. Keep SpecWithCode in English">See everything SpecWithCode does</Translate></Link>
+              <Link className={base.textLink} to="/code/"><Translate id="home.app.link" description="Link to the Persi page. Keep Persi in English">See everything Persi does</Translate></Link>
             </div>
           </div>
         </div>
@@ -274,7 +274,7 @@ export default function Home() {
           <Link className={base.secondary} to="/pricing"><Translate id="home.pricing.link" description="Button linking to the pricing page">See pricing</Translate></Link>
         </div>
         <dl className={h.facts}>
-          <div><dt><Translate id="home.pricing.fact.app" description="Pricing fact term. Keep SpecWithCode in English">SpecWithCode app</Translate></dt><dd><Translate id="home.pricing.fact.app.value" description="Price of the SpecWithCode app">Free</Translate></dd></div>
+          <div><dt><Translate id="home.pricing.fact.app" description="Pricing fact term. Keep Persi in English">Persi app</Translate></dt><dd><Translate id="home.pricing.fact.app.value" description="Price of the Persi app">Free</Translate></dd></div>
           <div><dt><Translate id="home.pricing.fact.cli" description="Pricing fact term. Keep SpecWeave CLI in English">SpecWeave CLI</Translate></dt><dd><Translate id="home.pricing.fact.cli.value" description="Price and license of the CLI; keep MIT">Free, MIT licensed</Translate></dd></div>
           <div><dt><Translate id="home.pricing.fact.seat" description="Pricing fact term: per-seat fee">Seat fee</Translate></dt><dd><Translate id="home.pricing.fact.seat.value" description="Value for Seat fee: there is none">None</Translate></dd></div>
           <div><dt><Translate id="home.pricing.fact.connect" description="Pricing fact term. Connect is a product name; keep it in English">Connect machines</Translate></dt><dd><Translate id="home.pricing.fact.connect.value2" description="How many Connect machines each plan includes. Pro is a plan name; keep it in English">3 free, 10 for the first 300 founders and on Pro. Phones and local network routes do not count; need more, ask and we raise it</Translate></dd></div>
