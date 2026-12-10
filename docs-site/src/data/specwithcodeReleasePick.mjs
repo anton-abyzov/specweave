@@ -29,9 +29,9 @@ export const DESKTOP_ASSETS = [
 export const DESKTOP_LATEST_ASSETS = [
   'SpecWithCode-x64.exe',
   'SpecWithCode-arm64.exe',
-  'Persi-x86_64.AppImage',
+  'SpecWithCode-x86_64.AppImage',
   'SpecWithCode-arm64.AppImage',
-  'Persi-amd64.deb',
+  'SpecWithCode-amd64.deb',
   'SpecWithCode-arm64.deb',
 ];
 
