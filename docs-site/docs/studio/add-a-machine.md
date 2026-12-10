@@ -136,7 +136,7 @@ A line works for a year unless you revoke it (`fleet invite --ttl` changes that)
 | A banner says a machine "isn't on Persi Connect" | On that machine, open **Settings > Machines > Persi Connect** and link it. It then connects on its own. |
 | The invite asks for Tailscale | Connect is not linked on this machine yet. Link it (step 1) and choose **Make a join line** again. |
 | "Tailscale is not installed", "no Tailscale name" or "could not publish on HTTPS port 443" | Only for the optional Tailscale route: install and sign in to Tailscale, turn on MagicDNS and HTTPS Certificates. Or skip Tailscale and use Connect. |
-| "No running Persi server found." | Open the desktop app, or start `specwithcode serve`, then run `fleet invite` again. |
+| "No running SpecWithCode server found." | Open the desktop app, or start `specwithcode serve`, then run `fleet invite` again. |
 | "This is not a machine invitation." | Part of the line is missing. Make a new one and copy all of it. |
 | "This machine is unavailable. Check its private connection and retry." | The worker is off, asleep or not running Persi, or its Connect link is offline. See [when a machine shows as offline](/docs/studio/connect#when-a-machine-shows-as-offline). |
 
