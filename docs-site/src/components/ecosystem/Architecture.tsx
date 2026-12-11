@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import styles from './ecosystem.module.css';
 import pm from './ProductMap.module.css';
 import {Cloud, Monitor, Network} from 'lucide-react';
@@ -8,7 +9,7 @@ const icon = {size: 20, strokeWidth: 1.5, 'aria-hidden': true} as const;
 
 export function ProductMap() {
   return <ul className={pm.products}>
-    <li><h3>Persi</h3><p className={pm.role}>The workspace</p><p>Projects with a coordinator and workers, each on the provider and model you pick, running on your own machines with approvals you can see.</p><Link to="/code/">See Persi</Link></li>
+    <li><h3>Persi</h3><p className={pm.role}>The workspace</p><p>Projects with a coordinator and workers, each on the provider and model you pick, running on your own machines with approvals you can see.</p><PersiLink to="/code/">See Persi</PersiLink></li>
     <li><h3>SpecWeave CLI</h3><p className={pm.role}>The record</p><p>The spec, task claims, test evidence and handoff live in your repository, so any agent or account can continue. Open source.</p><Link to="/docs/getting-started">Start the open-source workflow</Link></li>
     <li><h3>Verified Skill</h3><p className={pm.role}>The skill registry</p><p>Agent skills, each with its source, security scan and evaluation shown. The vskill CLI installs them into every agent.</p><a href="https://verified-skill.com">Explore skills and evaluations</a></li>
   </ul>;

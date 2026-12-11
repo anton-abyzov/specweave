@@ -1,6 +1,7 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import Translate, {translate} from '@docusaurus/Translate';
 import styles from './continuity.module.css';
 import p from './pricing.module.css';
@@ -145,7 +146,7 @@ function useFaq(): Array<{q: string; a: React.ReactNode}> {
 
 function Cta({cta, className}: {cta: Plan['cta']; className: string}) {
   return cta.to
-    ? <Link className={className} to={cta.to}>{cta.label}</Link>
+    ? <PersiLink className={className} to={cta.to}>{cta.label}</PersiLink>
     : <a className={className} href={cta.href}>{cta.label}</a>;
 }
 
@@ -222,7 +223,7 @@ export default function Pricing() {
           <h1 style={{['--i' as string]: 1}}><Translate id="pricing.hero.title" description="Pricing hero headline">Every coding agent in one workspace, free for everyone.</Translate></h1>
           <p className={p.sub} style={{['--i' as string]: 2}}><Translate id="pricing.hero.sub" description="Pricing hero subheading. Keep product names in English">Persi runs Claude Code, Codex, Cursor and more side by side, and hands the task to the next one when a usage limit hits. You keep your own subscriptions.</Translate></p>
           <div className={p.heroActions} style={{['--i' as string]: 3}}>
-            <Link className={styles.primary} to="/code/"><Translate id="pricing.hero.cta.download" description="Hero download button. Keep product names in English">Download Persi</Translate></Link>
+            <PersiLink className={styles.primary} to="/code/"><Translate id="pricing.hero.cta.download" description="Hero download button. Keep product names in English">Download Persi</Translate></PersiLink>
             <a className={styles.textLink} href="#plans"><Translate id="pricing.hero.cta.plans" description="Hero link that jumps to the plans">See plans</Translate></a>
           </div>
           <p className={p.runsOn} style={{['--i' as string]: 4}}>
@@ -314,7 +315,7 @@ export default function Pricing() {
 
       <section className={`${styles.finalCta} ${p.final}`}>
         <h2><Translate id="pricing.final.title" description="Final call-to-action heading">Free for everyone, with help when your team needs it</Translate></h2>
-        <Link className={styles.primary} to="/code/"><Translate id="pricing.final.cta.download" description="Final download button. Keep product names in English">Download Persi</Translate></Link>
+        <PersiLink className={styles.primary} to="/code/"><Translate id="pricing.final.cta.download" description="Final download button. Keep product names in English">Download Persi</Translate></PersiLink>
         <a className={styles.textLink} href={ENTERPRISE_MAILTO}><Translate id="pricing.final.cta.team" description="Final link that opens an email about team plans">Talk to us about your team</Translate></a>
       </section>
     </main>

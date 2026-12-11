@@ -8,7 +8,7 @@ sidebar_position: 4
 
 **Skill Studio is vskill's local workspace for writing, testing and releasing skills.** You edit a skill, write test cases for it, run them with and without the skill, compare the results and publish a new version. It runs on your machine and opens in your browser.
 
-Skill Studio is a separate app from [Persi](/code/). Persi manages the skills your agents load under **Settings > Skills** and can open Skill Studio for you. See [Skill Studio and Persi](#skill-studio-and-persi) below and the [ecosystem architecture](/docs/overview/studio-architecture) for how the products fit together.
+Skill Studio is a separate app from [Persi](https://persi.dev/). Persi manages the skills your agents load under **Settings > Skills** and can open Skill Studio for you. See [Skill Studio and Persi](#skill-studio-and-persi) below and the [ecosystem architecture](/docs/overview/studio-architecture) for how the products fit together.
 
 ## Start Skill Studio
 

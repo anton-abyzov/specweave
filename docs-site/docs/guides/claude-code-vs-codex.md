@@ -69,7 +69,7 @@ specweave init
 Switching isn't only for emergencies. Some teams let one tool implement and the other review, or run a Claude Code Projects thread and a Codex cloud task on separate increments at the same time. The ledger records which tool claimed and finished each task (`claude@laptop`, `codex@cloud`), so you can see afterwards who did what.
 
 :::tip Prefer a desktop app?
-[Persi](/code/) is a free, open-source (MIT) desktop app that runs Claude Code and Codex side by side. When one subscription hits its limit, the thread continues on another signed-in provider by default. Watch [Keep working when a provider runs out](/tutorials/provider-runs-out/).
+[Persi](https://persi.dev/) is a free, open-source (MIT) desktop app that runs Claude Code and Codex side by side. When one subscription hits its limit, the thread continues on another signed-in provider by default. Watch [Keep working when a provider runs out](/tutorials/provider-runs-out/).
 :::
 
 ## Common questions
@@ -88,4 +88,4 @@ Switching isn't only for emergencies. Some teams let one tool implement and the 
 - [Claude Code Projects and threads](/docs/guides/claude-code-projects)
 - [Codex, Grok Build, Cursor and Gemini CLI](/docs/integrations/generic-ai-tools)
 - [SpecWeave vs OpenSpec, Spec Kit, BMAD and Kiro](/docs/compare/spec-driven-development-tools)
-- [Persi](/code/): run several coding agents on your own machines
+- [Persi](https://persi.dev/): run several coding agents on your own machines

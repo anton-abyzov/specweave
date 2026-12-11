@@ -20,11 +20,11 @@ description: "Persi beside T3 Code, Orca, bb, Claude Code desktop, the Codex app
 
 ## Compare
 
-- [Persi vs T3 Code](/code/compare/t3-code/)
-- [Persi vs Orca](/code/compare/orca/)
-- [Persi vs bb](/code/compare/bb/)
-- [Persi vs Claude Code desktop](/code/compare/claude-code-desktop/)
-- [Persi vs the Codex app](/code/compare/codex-app/)
+- [Persi vs T3 Code](https://persi.dev/compare/t3-code/)
+- [Persi vs Orca](https://persi.dev/compare/orca/)
+- [Persi vs bb](https://persi.dev/compare/bb/)
+- [Persi vs Claude Code desktop](https://persi.dev/compare/claude-code-desktop/)
+- [Persi vs the Codex app](https://persi.dev/compare/codex-app/)
 - [Persi vs Conductor](/code/compare/conductor/)
 
 ## What "finishes the job" means
@@ -50,4 +50,4 @@ On an Apple silicon Mac:
 curl -fsSL https://specwithcode.com/install.sh | bash
 ```
 
-For Windows and Linux, use the [download page](/code/download/). The source is at [github.com/anton-abyzov/specwithcode](https://github.com/anton-abyzov/specwithcode).
+For Windows and Linux, use the [download page](https://persi.dev/download/). The source is at [github.com/anton-abyzov/specwithcode](https://github.com/anton-abyzov/specwithcode).

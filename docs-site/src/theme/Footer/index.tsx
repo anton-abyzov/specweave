@@ -3,7 +3,7 @@
    structure as verified-skill.com. Only the second column changes with the product.
    On upgrade, compare themeConfig.footer schema for breaking changes and port manually. */
 import React, {type ReactNode} from 'react';
-import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import Translate, {translate} from '@docusaurus/Translate';
 import useUnprefixedPathname from '@site/src/hooks/useUnprefixedPathname';
 import {currentProduct, PRODUCTS, type FamilyProduct} from '../Navbar/FamilyBar';
@@ -144,7 +144,7 @@ function Footer(): ReactNode {
     <footer className="wv-footer">
       <div className="wv-footer__inner wv-shell__inner">
         <div className="wv-footer__brand">
-          <Link to={brand.home} className="wv-nav__brand">{brand.name}</Link>
+          <PersiLink to={brand.home} className="wv-nav__brand">{brand.name}</PersiLink>
           <p>
             {product === 'specwithcode' ? (
               <Translate id="footer.brand.specwithcode" description="One line under the Persi name in the footer. Keep product names in English">One chat for your coding agents, on every machine and every plan.</Translate>
@@ -160,7 +160,7 @@ function Footer(): ReactNode {
               {col.links.map((link) => (
                 <li key={link.label}>
                   {link.to ? (
-                    <Link to={link.to}>{link.label}</Link>
+                    <PersiLink to={link.to}>{link.label}</PersiLink>
                   ) : (
                     <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
                   )}

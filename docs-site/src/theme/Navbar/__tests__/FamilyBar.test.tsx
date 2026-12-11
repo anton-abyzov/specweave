@@ -20,7 +20,7 @@ describe('Weave family bar', () => {
     const specweave = screen.getByRole('link', {name: /SpecWeave/});
     expect(specweave).toHaveAttribute('href', '/');
     expect(specweave).toHaveAttribute('aria-current', 'true');
-    expect(screen.getByRole('link', {name: /Persi/})).toHaveAttribute('href', '/code/');
+    expect(screen.getByRole('link', {name: /Persi/})).toHaveAttribute('href', 'https://persi.dev/');
     expect(screen.getByRole('link', {name: /Persi/})).not.toHaveAttribute('aria-current');
     expect(screen.getByRole('link', {name: /Verified Skill/})).toHaveAttribute('href', 'https://verified-skill.com');
   });

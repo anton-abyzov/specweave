@@ -56,7 +56,7 @@ The CLI appends ledger events; it does not rewrite prior events. The ledger is a
 
 ## Three products, distinct responsibilities
 
-SpecWeave owns the project workflow. vskill and Skill Studio provide skill installation and evaluation. The separate **Persi** app, free and in early access, provides a native coding workspace across machines. Read the [shared architecture](/docs/overview/studio-architecture) for connection options, per-host pairing, account boundaries and the current verification scope. [See Persi](/code/) before planning a rollout around it.
+SpecWeave owns the project workflow. vskill and Skill Studio provide skill installation and evaluation. The separate **Persi** app, free and in early access, provides a native coding workspace across machines. Read the [shared architecture](/docs/overview/studio-architecture) for connection options, per-host pairing, account boundaries and the current verification scope. [See Persi](https://persi.dev/) before planning a rollout around it.
 
 ## Brownfield work
 

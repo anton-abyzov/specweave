@@ -27,6 +27,7 @@ export default defineConfig({
       '@docusaurus/Link': path.resolve(__dirname, 'src/__mocks__/docusaurus-link.tsx'),
       '@docusaurus/Translate': path.resolve(__dirname, 'src/__mocks__/docusaurus-Translate.tsx'),
       '@docusaurus/useBaseUrl': path.resolve(__dirname, 'src/__mocks__/docusaurus-useBaseUrl.ts'),
+      '@docusaurus/useDocusaurusContext': path.resolve(__dirname, 'src/__mocks__/docusaurus-useDocusaurusContext.ts'),
       '@docusaurus/useBrokenLinks': path.resolve(__dirname, 'src/__mocks__/docusaurus-useBrokenLinks.ts'),
     },
   },

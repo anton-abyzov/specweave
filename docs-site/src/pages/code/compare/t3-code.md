@@ -82,7 +82,7 @@ On an Apple silicon Mac:
 curl -fsSL https://specwithcode.com/install.sh | bash
 ```
 
-For Windows and Linux, use the [download page](/code/download/). The source is at [github.com/anton-abyzov/specwithcode](https://github.com/anton-abyzov/specwithcode).
+For Windows and Linux, use the [download page](https://persi.dev/download/). The source is at [github.com/anton-abyzov/specwithcode](https://github.com/anton-abyzov/specwithcode).
 
 ## Sources
 

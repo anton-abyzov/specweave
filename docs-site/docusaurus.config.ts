@@ -2,6 +2,7 @@ import type {PrismTheme} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {englishOnlySitemapPatterns} from './src/data/englishOnlyPaths';
+import {PERSI_URL, REDIRECTED_CODE_PATHS} from './src/lib/persiUrl';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 
@@ -249,6 +250,9 @@ const config: Config = {
             '/search', '/search/**', '/docs/tags/**', '/blog/tags/**', '/blog/archive/**', '/blog/authors/**',
             // The page that sends a phone to its app store is noindex, in every language.
             '/code/get/', '/*/code/get/',
+            // English Persi pages that Cloudflare 301-redirects to persi.dev (src/lib/persiUrl.ts).
+            // Translated /<locale>/code/ copies and /code/compare/conductor/ still serve and stay listed.
+            ...REDIRECTED_CODE_PATHS,
             // The Persi changelog is unlisted (noindex) until its public launch: changelog/README.md.
             '/code/changelog/', '/code/changelog/**',
             // Untranslated sections (docs, blog, legal, tutorial guides) canonicalize to English.
@@ -285,14 +289,15 @@ const config: Config = {
       {
         // Pages removed or merged over time, pointed at the page that replaced them.
         redirects: [
-          {from: ['/studio'], to: '/code'},
+          // spec-weave.com/code/ and /code/download/ redirect to persi.dev at Cloudflare, so go there directly.
+          {from: ['/studio'], to: PERSI_URL + '/'},
           // specwithcode.com/<path> forwards to /code/<path>; pricing lives at the site root.
           {from: ['/code/pricing'], to: '/pricing'},
           // Guides renamed from the app's earlier name to Persi (tutorials.json `renamed`), 11 December 2026.
           ...Object.entries(TUTORIAL_RENAMES).map(([from, to]) => ({from: [`/tutorials/${from}`], to: `/tutorials/${to}`})),
           // Per-agent first-task videos taken down for re-recording, 28 October 2026.
           {from: ['/tutorials/specwithcode-claude-code', '/tutorials/specwithcode-codex', '/tutorials/specwithcode-opencode', '/tutorials/specwithcode-grok', '/tutorials/specwithcode-antigravity'], to: '/tutorials'},
-          {from: ['/download', '/code/downloads', '/specwithcode/download', '/studio/download'], to: '/code/download'},
+          {from: ['/download', '/code/downloads', '/specwithcode/download', '/studio/download'], to: PERSI_URL + '/download/'},
           {from: ['/docs/guides/specweave-vs-speckit'], to: '/docs/compare/specweave-vs-github-spec-kit'},
           {from: ['/docs', '/docs/overview'], to: '/docs/overview/introduction'},
           {from: ['/docs/intro', '/docs/quick-start', '/docs/features', '/docs/overview/features', '/docs/guides/life-automation', '/docs/guides/meta-capability'], to: '/docs/overview/introduction'},

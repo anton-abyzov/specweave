@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import clsx from 'clsx';
 import Layout from '@theme/Layout';
-import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import Head from '@docusaurus/Head';
 import Translate, {translate} from '@docusaurus/Translate';
 import MobileStores from '../../components/code/MobileStores';
@@ -53,7 +53,7 @@ export default function CodeGet() {
         <div className={styles.heroCopy}>
           <p className={styles.product}>
             <img src="/img/studio/persi-icon.png" alt="" width="28" height="28" />
-            <span className={styles.productName}><Link to="/code/">Persi</Link></span>
+            <span className={styles.productName}><PersiLink to="/code/">Persi</PersiLink></span>
           </p>
           <h1><Translate id="code.get.title" description="Headline of the page that sends a phone to its app store. Keep product names in English">Get Persi on your phone</Translate></h1>
           {/* Only the short "Opening" line is announced; the lead is read as ordinary text. */}
@@ -69,7 +69,7 @@ export default function CodeGet() {
             <Translate
               id="code.get.desktop"
               description="Line under the store cards for someone on a computer; {link} is a link to the desktop download page"
-              values={{link: <Link to="/code/download/"><Translate id="code.get.desktop.link" description="Link text to the desktop download page. Keep product names in English">Download Persi for Mac, Windows and Linux</Translate></Link>}}>
+              values={{link: <PersiLink to="/code/download/"><Translate id="code.get.desktop.link" description="Link text to the desktop download page. Keep product names in English">Download Persi for Mac, Windows and Linux</Translate></PersiLink>}}>
               {'On a computer? {link}.'}
             </Translate>
           </p>

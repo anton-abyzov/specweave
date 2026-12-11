@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import clsx from 'clsx';
 import Translate, { translate } from '@docusaurus/Translate';
 import base from '../../pages/continuity.module.css';
@@ -78,7 +79,7 @@ export default function FamilyCards({ cliVersion, cliDate }: { cliVersion: strin
         <p className={s.extra}><Translate id="home.family.app.chrome" description="App card extra line; {link} is a link to the Chrome extension labelled 'Persi Browser for Chrome'. 'Settings, Chrome' names the app's settings section. Keep product names in English" values={{ link: <a className={s.inline} href={CHROME_EXTENSION_URL} rel="noopener"><Translate id="home.family.app.chrome.link" description="Link text to the Chrome Web Store extension. Keep product names in English">Persi Browser for Chrome</Translate></a> }}>{'Agents can also open, read, click and screenshot pages in your own Chrome profile, in a tab group you can close: {link}, paired in Settings, Chrome.'}</Translate></p>
         <div className={s.actions}>
           <a className={base.primary} href={release.dmgUrl} aria-label={downloadLabel}><Translate id="home.download.button" description="Primary button that downloads the Mac app">Download for Mac</Translate></a>
-          <Link className={base.textLink} to="/code/"><Translate id="home.family.app.link" description="Link from the app card to the Persi page. Keep product names in English">See Persi</Translate></Link>
+          <PersiLink className={base.textLink} to="/code/"><Translate id="home.family.app.link" description="Link from the app card to the Persi page. Keep product names in English">See Persi</Translate></PersiLink>
         </div>
       </div>
     </li>

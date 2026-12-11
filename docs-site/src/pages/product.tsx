@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import Translate, {translate} from '@docusaurus/Translate';
 import ContinuityBoard from '../components/sections/ContinuityBoard';
 import HowItWorks from '../components/code/HowItWorks';
@@ -320,7 +321,7 @@ export default function Product() {
         </ul>
         <div className={`wv-note ${s.note}`}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
-          <p><Translate id="product.limits.note" description="Note; {link} is a link labelled Persi" values={{link: <Link className={s.inlineLink} to="/code/">Persi</Link>}}>{'Running agents in {link}? Use one machine per provider subscription: keep each machine signed in to one account per provider for good, and add a machine when you need more capacity instead of switching subscriptions by hand.'}</Translate></p>
+          <p><Translate id="product.limits.note" description="Note; {link} is a link labelled Persi" values={{link: <PersiLink className={s.inlineLink} to="/code/">Persi</PersiLink>}}>{'Running agents in {link}? Use one machine per provider subscription: keep each machine signed in to one account per provider for good, and add a machine when you need more capacity instead of switching subscriptions by hand.'}</Translate></p>
         </div>
         <Link className={styles.textLink} to="/docs/guides/auto-handoff"><Translate id="product.limits.guideLink" description="Link to the auto-handoff guide">Auto-handoff guide</Translate></Link>
       </section>
@@ -378,7 +379,7 @@ export default function Product() {
         <div className={m.reveal}>
           <h2><Translate id="product.specwithcode.heading" description="Section heading">Run the same increments in a desktop app</Translate></h2>
           <p><Translate id="product.specwithcode.body" description="Section body; keep Persi in English">{"A Persi worker thread works on one branch and opens one pull request, which is exactly an increment's shape. Its checklist is the increment's task list, and its ledger writes are the commands on this page. Threads leave each other notes in the ledger instead of editing each other's files."}</Translate></p>
-          <Link className={styles.textLink} to="/code/"><Translate id="product.specwithcode.link" description="Link to the Persi page; keep Persi in English">See Persi</Translate></Link>
+          <PersiLink className={styles.textLink} to="/code/"><Translate id="product.specwithcode.link" description="Link to the Persi page; keep Persi in English">See Persi</Translate></PersiLink>
         </div>
         <HowItWorks showLink={false} className={`${s.window} ${m.unveil}`} />
       </section>

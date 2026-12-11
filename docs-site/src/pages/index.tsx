@@ -1,6 +1,7 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import clsx from 'clsx';
 import { FileText, Folder } from 'lucide-react';
 import Translate, { translate } from '@docusaurus/Translate';
@@ -227,7 +228,7 @@ export default function Home() {
             </div>
             <div className={h.appActions}>
               <a className={base.primary} href={release.dmgUrl} aria-label={downloadLabel}>{downloadText}</a>
-              <Link className={base.textLink} to="/code/"><Translate id="home.app.link" description="Link to the Persi page. Keep Persi in English">See everything Persi does</Translate></Link>
+              <PersiLink className={base.textLink} to="/code/"><Translate id="home.app.link" description="Link to the Persi page. Keep Persi in English">See everything Persi does</Translate></PersiLink>
             </div>
           </div>
         </div>
@@ -288,7 +289,7 @@ export default function Home() {
           <h2 id="built-with-title"><Translate id="home.builtWith.title" description="Heading of the list of products built with SpecWeave. Keep SpecWeave in English">Built with SpecWeave</Translate></h2>
         </div>
         <ul className={h.built}>
-          {BUILT.map((b) => <li key={b.name} className={h.reveal}>{b.href.startsWith('/') ? <Link className={base.textLink} to={b.href}>{b.name}</Link> : <a className={base.textLink} href={b.href}>{b.name}</a>}<span>{b.body}</span></li>)}
+          {BUILT.map((b) => <li key={b.name} className={h.reveal}>{b.href.startsWith('/') ? <PersiLink className={base.textLink} to={b.href}>{b.name}</PersiLink> : <a className={base.textLink} href={b.href}>{b.name}</a>}<span>{b.body}</span></li>)}
         </ul>
       </section>
 

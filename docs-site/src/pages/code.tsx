@@ -2,6 +2,7 @@ import React from 'react';
 import clsx from 'clsx';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import Head from '@docusaurus/Head';
 import Translate, {translate} from '@docusaurus/Translate';
 import {ArrowRight, ArrowUpRight, ChevronDown, GitMerge, Info, Layers, Star} from 'lucide-react';
@@ -78,7 +79,7 @@ function Downloads({placement}: {placement: string}) {
       </li>)}
     </ul>
     {unsupported && <p className={styles.downloadsMore} role="note">{UNSUPPORTED[unsupported]}</p>}
-    <p className={styles.downloadsMore}><Translate id="code.downloads.more" description="Line under the download buttons; {link} links to the download page" values={{link: <Link className="wv-link" to="/code/download/"><Translate id="code.downloads.more.link" description="Link to the download page with Arm builds, .deb packages and install steps">Arm builds, .deb and install steps</Translate></Link>}}>{'Free and open source (MIT). {link}'}</Translate></p>
+    <p className={styles.downloadsMore}><Translate id="code.downloads.more" description="Line under the download buttons; {link} links to the download page" values={{link: <PersiLink className="wv-link" to="/code/download/"><Translate id="code.downloads.more.link" description="Link to the download page with Arm builds, .deb packages and install steps">Arm builds, .deb and install steps</Translate></PersiLink>}}>{'Free and open source (MIT). {link}'}</Translate></p>
   </div>;
 }
 
