@@ -33,6 +33,7 @@ LINKERS = (
     "docs-site/static/site.webmanifest",
     "contrib/subscription-switch/public/index.html",
     "README.md",
+    "docs-site/static/connect/return/index.html",
 )
 ICON_LINK = re.compile(
     r"(favicon\.ico|favicon-\d+x\d+\.png|apple-touch-icon\.png|site\.webmanifest|img/logo(?:-dark)?\.svg|/mark\.png)(\?v=[0-9A-Za-z-]+)?"
