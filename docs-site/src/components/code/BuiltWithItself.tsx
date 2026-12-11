@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {GitMerge} from 'lucide-react';
@@ -85,6 +85,6 @@ export default function BuiltWithItself({id = 'built-with-itself', more = true}:
         {'From the thread records: each pull request was opened and linked by the worker thread named beside it. They land in our development repository; the public {link} gets regular snapshots.'}
       </Translate></p>
     </div>
-    {more && <p className={styles.more}><Link className={clsx('wv-link', styles.link)} to="/code/#built-with-itself"><Translate id="builtWithItself.more" description="Link to the Persi page section. Keep product names in English">See how Persi builds itself</Translate></Link></p>}
+    {more && <p className={styles.more}><PersiLink className={clsx('wv-link', styles.link)} to="/code/#built-with-itself"><Translate id="builtWithItself.more" description="Link to the Persi page section. Keep product names in English">See how Persi builds itself</Translate></PersiLink></p>}
   </section>;
 }

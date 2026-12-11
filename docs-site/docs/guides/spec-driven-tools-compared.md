@@ -80,4 +80,4 @@ These tools are not mutually exclusive. OpenSpec's living specs and Spec Kit's o
 - [Claude Code vs Codex: use both](/docs/guides/claude-code-vs-codex)
 - [Switch from Claude Code to Codex without losing your place](/docs/guides/switch-claude-code-to-codex/)
 - [AGENTS.md vs CLAUDE.md](/docs/guides/agents-md-vs-claude-md)
-- [Persi](/code/): run several coding agents on your own machines
+- [Persi](https://persi.dev/): run several coding agents on your own machines

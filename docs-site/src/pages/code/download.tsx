@@ -2,6 +2,7 @@ import React from 'react';
 import clsx from 'clsx';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import Head from '@docusaurus/Head';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, {translate} from '@docusaurus/Translate';
@@ -309,7 +310,7 @@ export default function CodeDownload() {
         <div className={styles.heroCopy}>
           <p className={styles.product}>
             <img src="/img/studio/persi-icon.png" alt="" width="28" height="28" />
-            <span className={styles.productName}><Link to="/code/">Persi</Link></span>
+            <span className={styles.productName}><PersiLink to="/code/">Persi</PersiLink></span>
             <span className={styles.productNote}><Translate id="code.download.hero.productNote" description="Short note next to the product name">Free and open source (MIT)</Translate></span>
           </p>
           <h1><Translate id="code.download.hero.title" description="Download page headline. Keep product names in English">Download Persi</Translate></h1>

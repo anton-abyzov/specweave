@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, {translate} from '@docusaurus/Translate';
 import {ArrowUp, Check, CircleCheck, FileCode2, FileText, GitMerge, GitPullRequest, LoaderCircle, Pause, Play} from 'lucide-react';
@@ -244,7 +244,7 @@ export default function HowItWorks({showLink = true, className}: {showLink?: boo
     <figcaption className={styles.caption}>
       <span>
       <Translate id="code.howItWorks.caption" description="Caption under the how it works animation; {version} is an app version. Keep Persi in English" values={{version: CAPTURE_VERSION}}>{'Illustration built from Persi {version} captures, November 8, 2026.'}</Translate>
-      {showLink && <>{' '}<Link className="wv-link" to="/code/"><Translate id="code.howItWorks.captionLink" description="Link from the how it works caption to the Persi page">See everything it does</Translate></Link></>}
+      {showLink && <>{' '}<PersiLink className="wv-link" to="/code/"><Translate id="code.howItWorks.captionLink" description="Link from the how it works caption to the Persi page">See everything it does</Translate></PersiLink></>}
       </span>
       <button type="button" className={styles.toggle} onClick={toggle}>
         {userPaused ? <Play size={12} strokeWidth={2.25} aria-hidden="true" /> : <Pause size={12} strokeWidth={2.25} aria-hidden="true" />}

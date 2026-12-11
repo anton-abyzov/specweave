@@ -132,8 +132,8 @@ describe('Persi landing page', () => {
     expect(copy).not.toMatch(/\bfork(ed)? of\b/i);
   });
 
-  it('redirects /studio to the canonical /code page', () => {
-    expect(read('../docusaurus.config.ts')).toMatch(/\{from: \['\/studio'\], to: '\/code'\}/);
+  it('redirects /studio to Persi on persi.dev, where spec-weave.com/code/ now redirects', () => {
+    expect(read('../docusaurus.config.ts')).toMatch(/\{from: \['\/studio'\], to: PERSI_URL \+ '\/'\}/);
   });
 
   it('shows the verified 30-day Built with itself numbers and links the specs', () => {

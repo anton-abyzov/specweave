@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import clsx from 'clsx';
 import Translate, { translate } from '@docusaurus/Translate';
 import base from '../../pages/continuity.module.css';
@@ -67,12 +68,12 @@ export default function HomeHero() {
         <span><Translate id="home.hero.pill.text" description="Announcement pill above the hero headline. Keep product names in English">Persi Browser: let Claude Code, Codex, GitHub Copilot or Grok use your own Chrome</Translate></span>
       </a>
       <h1><Translate id="home.hero.title" description="Home page main headline">Switch AI tools without losing your place.</Translate></h1>
-      <p className={s.lead}><Translate id="home.hero.lead" description="Hero lead paragraph; {specwithcode} is a link with the product name Persi. Keep product names in English" values={{ specwithcode: <Link className={s.inline} to="/code/">Persi</Link> }}>{'SpecWeave writes the plan and every finished task into git, so Claude Code, Codex or any other agent can pick up the same work. {specwithcode} is one interface over those agents’ own native harnesses, on your machines and subscriptions.'}</Translate></p>
+      <p className={s.lead}><Translate id="home.hero.lead" description="Hero lead paragraph; {specwithcode} is a link with the product name Persi. Keep product names in English" values={{ specwithcode: <PersiLink className={s.inline} to="/code/">Persi</PersiLink> }}>{'SpecWeave writes the plan and every finished task into git, so Claude Code, Codex or any other agent can pick up the same work. {specwithcode} is one interface over those agents’ own native harnesses, on your machines and subscriptions.'}</Translate></p>
       <div className={s.actions}>
         <a className={base.primary} href={release.dmgUrl} aria-label={downloadLabel}><Translate id="home.download.button" description="Primary button that downloads the Mac app">Download for Mac</Translate></a>
         <Link className={base.secondary} to="/product"><Translate id="home.hero.getCli" description="Secondary hero button linking to the CLI page">Get the CLI</Translate></Link>
       </div>
-      <p className={s.requirements}><Translate id="home.hero.requirements" description="System requirements line; {link} is a link labelled 'download Persi'. Keep product and OS names in English" values={{ link: <Link className={s.inline} to="/code/download/"><Translate id="home.hero.requirements.link" description="Link text to the download page. Keep product names in English">download Persi</Translate></Link> }}>{'Both free. The app runs on Apple silicon Macs with macOS 13 or later, Windows 10 and 11, and Linux: {link}.'}</Translate></p>
+      <p className={s.requirements}><Translate id="home.hero.requirements" description="System requirements line; {link} is a link labelled 'download Persi'. Keep product and OS names in English" values={{ link: <PersiLink className={s.inline} to="/code/download/"><Translate id="home.hero.requirements.link" description="Link text to the download page. Keep product names in English">download Persi</Translate></PersiLink> }}>{'Both free. The app runs on Apple silicon Macs with macOS 13 or later, Windows 10 and 11, and Linux: {link}.'}</Translate></p>
       <InstallCommand hint={translate({ id: 'home.hero.install.hint', message: 'The open-source CLI: MIT licensed, local first, no account.', description: 'Hint under the npm install command in the hero' })} />
     </div>
 

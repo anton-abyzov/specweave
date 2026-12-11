@@ -90,7 +90,7 @@ Cloud sessions (Claude Code on the web, Projects threads, Codex cloud tasks) hav
 - **Start a fresh session per task.** A long transcript makes every later step more expensive. With the task state in the repository, a new session needs one `specweave pickup` to catch up.
 
 :::tip Prefer a desktop app?
-[Persi](/code/) is a free, open-source (MIT) desktop app that runs Claude Code and Codex side by side. When one subscription hits its limit, the thread continues on another signed-in provider by default. Watch [Keep working when a provider runs out](/tutorials/provider-runs-out/).
+[Persi](https://persi.dev/) is a free, open-source (MIT) desktop app that runs Claude Code and Codex side by side. When one subscription hits its limit, the thread continues on another signed-in provider by default. Watch [Keep working when a provider runs out](/tutorials/provider-runs-out/).
 :::
 
 ## Common questions
@@ -113,4 +113,4 @@ Cloud sessions (Claude Code on the web, Projects threads, Codex cloud tasks) hav
 - [Claude Code vs Codex: use both](/docs/guides/claude-code-vs-codex/)
 - [Spec-driven development tools compared](/docs/compare/spec-driven-development-tools/): OpenSpec, Spec Kit, BMAD, Kiro and SpecWeave
 - [Claude Code Projects and threads](/docs/guides/claude-code-projects/)
-- [Persi](/code/): run several coding agents on your own machines
+- [Persi](https://persi.dev/): run several coding agents on your own machines

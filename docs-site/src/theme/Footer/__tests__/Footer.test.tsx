@@ -21,7 +21,7 @@ describe('Footer', () => {
   it('links the three products first', () => {
     const {container} = render(<Footer />);
     const products = container.querySelector('footer.wv-footer ul')!;
-    expect(Array.from(products.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual(['/', '/code/', 'https://verified-skill.com']);
+    expect(Array.from(products.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual(['/', 'https://persi.dev/', 'https://verified-skill.com']);
   });
 
   it('renders social icon links', () => {
@@ -78,7 +78,7 @@ describe('Footer', () => {
       render(<Footer />);
       expect(screen.getByLabelText('GitHub')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specwithcode');
       expect(screen.getByLabelText('GitHub Issues')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specwithcode/issues');
-      expect(screen.getByText('Download Persi')).toHaveAttribute('href', '/code/download/');
+      expect(screen.getByText('Download Persi')).toHaveAttribute('href', 'https://persi.dev/download/');
     } finally {
       location.pathname = '/';
     }

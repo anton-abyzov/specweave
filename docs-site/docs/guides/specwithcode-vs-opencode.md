@@ -38,7 +38,7 @@ Cloud agents here means:
 
 Claude Max costs $100 and Claude Ultra $200 a month, and both include Claude Code ([Anthropic](https://claude.com/pricing)). ChatGPT Pro costs $100, $200 or $500 a month and includes Codex ([OpenAI](https://learn.chatgpt.com/docs/pricing)). Both have weekly limits; verified Claude Ultra accounts have no five-hour session limit.
 
-API billing charges for every input and output token ([Anthropic API pricing](https://platform.claude.com/docs/en/about-claude/pricing), [OpenAI API pricing](https://developers.openai.com/api/docs/pricing)). A coding agent resends its growing context on every turn, so a working day of several agents produces far more tokens than a chat. For that kind of sustained use, a flat plan can cost less than the same work at API rates. For light use, API billing can be cheaper. Compare against your own bills with the calculator on the [Persi page](/code/); we do not promise a saving.
+API billing charges for every input and output token ([Anthropic API pricing](https://platform.claude.com/docs/en/about-claude/pricing), [OpenAI API pricing](https://developers.openai.com/api/docs/pricing)). A coding agent resends its growing context on every turn, so a working day of several agents produces far more tokens than a chat. For that kind of sustained use, a flat plan can cost less than the same work at API rates. For light use, API billing can be cheaper. Compare against your own bills with the calculator on the [Persi page](https://persi.dev/); we do not promise a saving.
 
 Persi helps you use those plans fully:
 
@@ -68,4 +68,4 @@ when work should keep running with your laptop closed and your repository alread
 
 when you or your team want one coordinator to split work across several agents on your own computers, watch every subscription's limits in one place, let agents use your Chrome through the Persi Browser extension, and keep your code off anyone else's servers.
 
-[Download Persi](/code/) or compare it with [BridgeMind](/docs/compare/specwithcode-vs-bridgemind).
+[Download Persi](https://persi.dev/) or compare it with [BridgeMind](/docs/compare/specwithcode-vs-bridgemind).

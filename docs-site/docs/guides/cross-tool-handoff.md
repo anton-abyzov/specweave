@@ -187,7 +187,7 @@ Codex then claimed T-02, finished it with `specweave task done T-02 --run "npm t
 - [What goes in handoff.md](/docs/guides/handoff-md/): the fields, a template, and handoff.md vs AGENTS.md.
 - [Switch from Claude Code to OpenCode](/docs/guides/switch-claude-code-to-opencode/) and [to Cursor](/docs/guides/switch-claude-code-to-cursor/): what each tool reads.
 - [Compare AI coding tools and spec frameworks](/docs/compare/): every comparison page.
-- [Persi](/code/): run Claude Code, Codex and other agents side by side on your own machines.
+- [Persi](https://persi.dev/): run Claude Code, Codex and other agents side by side on your own machines.
 
 <!-- SEO long-tail keywords (one phrase per line for exact-match indexing):
 switch from Claude Code to Codex mid-task

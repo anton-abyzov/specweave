@@ -76,7 +76,7 @@ describe('the get page', () => {
     expect(screen.getByText(/Open this page on your iPhone or Android phone/)).toBeInTheDocument();
     expect(screen.getByRole('link', {name: /App Store/})).toHaveAttribute('href', SPECWITHCODE_MOBILE.ios.url);
     expect(screen.getByRole('link', {name: /Google Play/})).toHaveAttribute('href', SPECWITHCODE_MOBILE.android.url);
-    expect(screen.getByRole('link', {name: 'Download Persi for Mac, Windows and Linux'})).toHaveAttribute('href', '/code/download/');
+    expect(screen.getByRole('link', {name: 'Download Persi for Mac, Windows and Linux'})).toHaveAttribute('href', 'https://persi.dev/download/');
   });
 
   it('keeps both store cards on a phone, for when the store does not open', () => {

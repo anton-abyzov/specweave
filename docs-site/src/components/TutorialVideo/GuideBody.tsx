@@ -1,6 +1,7 @@
 import React, {Fragment, type ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import {translate} from '@docusaurus/Translate';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {Info} from 'lucide-react';
@@ -189,7 +190,7 @@ export function GuideBody({tutorial: t, transcript = [], captures = [], startAt}
           <p className={styles.outcome}>{t.outcome}</p>
           <ul className={styles.facts} aria-label="About this guide">
             {/* Every Persi guide links the product page, whatever its action points at. */}
-            <li>{t.product === 'specwithcode' ? <Link to="/code/">{productLabel(t.product)}</Link> : productLabel(t.product)}</li>
+            <li>{t.product === 'specwithcode' ? <PersiLink to="/code/">{productLabel(t.product)}</PersiLink> : productLabel(t.product)}</li>
             <li>{formatDuration(t.durationSeconds)}</li>
             <li>{agentLabel(t)}</li>
             <li>{audio}</li>
@@ -251,8 +252,8 @@ export function GuideBody({tutorial: t, transcript = [], captures = [], startAt}
 
         {(t.action || t.guide) && (
           <section className={styles.actions} aria-label="Next">
-            {t.action && <Link className="wv-btn wv-btn--primary wv-btn--lg" to={t.action.to}>{t.action.label}</Link>}
-            {t.guide && t.guide !== t.action?.to && <Link className="wv-btn wv-btn--secondary wv-btn--lg" to={t.guide}>Read the reference</Link>}
+            {t.action && <PersiLink className="wv-btn wv-btn--primary wv-btn--lg" to={t.action.to}>{t.action.label}</PersiLink>}
+            {t.guide && t.guide !== t.action?.to && <PersiLink className="wv-btn wv-btn--secondary wv-btn--lg" to={t.guide}>Read the reference</PersiLink>}
           </section>
         )}
 

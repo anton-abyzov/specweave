@@ -4,6 +4,7 @@ import styles from './studio.module.css';
 import { SPECWITHCODE_RELEASE as release } from '../../data/specwithcodeRelease';
 import { useSpecWithCodeRelease } from '../../data/specwithcodeLiveRelease';
 import { providerNames } from '../../data/tools';
+import {PERSI_URL} from '@site/src/lib/persiUrl';
 
 export const providers = providerNames;
 
@@ -115,7 +116,7 @@ export function StudioFaq() {
     </article>
     <article>
       <h3>Can I use it today?</h3>
-      <p>Yes. Persi is free for every developer and team, with no markup on your subscriptions, no token resale and no seat fee to run agents on your own machines. Free accounts reach 3 Connect machines; founders and Pro get 10, and if you need more, ask and we raise it. Phones and local network routes do not count. You pay only for Pro (10 Connect machines, private skills) or a team contract with setup and support (<a href="/pricing">pricing</a>). It is in early access: <a href="/code/download/">Download for macOS, Windows or Linux</a>, or see <a href={release.releasesUrl}>all releases on GitHub</a>. The SpecWeave CLI it builds on is open source and available with <code>npm install -g specweave</code>.</p>
+      <p>Yes. Persi is free for every developer and team, with no markup on your subscriptions, no token resale and no seat fee to run agents on your own machines. Free accounts reach 3 Connect machines; founders and Pro get 10, and if you need more, ask and we raise it. Phones and local network routes do not count. You pay only for Pro (10 Connect machines, private skills) or a team contract with setup and support (<a href="/pricing">pricing</a>). It is in early access: <a href={`${PERSI_URL}/download/`}>Download for macOS, Windows or Linux</a>, or see <a href={release.releasesUrl}>all releases on GitHub</a>. The SpecWeave CLI it builds on is open source and available with <code>npm install -g specweave</code>.</p>
     </article>
   </div>;
 }

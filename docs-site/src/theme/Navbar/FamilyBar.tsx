@@ -1,6 +1,7 @@
 // Weave family bar: the three products, the current one underlined by the thread. Rendered by ./index.tsx.
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import PersiLink from '@site/src/components/PersiLink';
 import Translate, {translate} from '@docusaurus/Translate';
 
 export type FamilyProduct = 'specweave' | 'specwithcode';
@@ -24,9 +25,9 @@ export default function FamilyBar({pathname}: {pathname: string}): ReactNode {
         <Link to="/" aria-current={current === 'specweave' ? 'true' : undefined}>
           SpecWeave <span className="wv-family__what"><Translate id="navbar.family.specweave.what" description="Short description shown after the product name SpecWeave in the family bar">spec and handoff CLI</Translate></span>
         </Link>
-        <Link to="/code/" aria-current={current === 'specwithcode' ? 'true' : undefined}>
+        <PersiLink to="/code/" aria-current={current === 'specwithcode' ? 'true' : undefined}>
           Persi <span className="wv-family__what"><Translate id="navbar.family.specwithcode.what" description="Short description shown after the product name Persi in the family bar">desktop workspace</Translate></span>
-        </Link>
+        </PersiLink>
         <a href="https://verified-skill.com">
           Verified Skill <span className="wv-family__what"><Translate id="navbar.family.verifiedSkill.what" description="Short description shown after the product name Verified Skill in the family bar">skill registry</Translate></span>
         </a>

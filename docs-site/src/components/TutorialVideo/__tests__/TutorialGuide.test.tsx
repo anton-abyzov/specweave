@@ -98,7 +98,7 @@ describe('GuideBody', () => {
 
   it('links the Persi product page from every Persi guide', () => {
     const {container} = render(<GuideBody tutorial={guide('agent-result-walkthrough')} />);
-    expect(container.querySelector('ul[aria-label="About this guide"] a')).toHaveAttribute('href', '/code/');
+    expect(container.querySelector('ul[aria-label="About this guide"] a')).toHaveAttribute('href', 'https://persi.dev/');
   });
 
   it('states the recorded version and the current Persi release', () => {
