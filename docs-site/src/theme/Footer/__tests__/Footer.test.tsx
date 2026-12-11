@@ -59,6 +59,13 @@ describe('Footer', () => {
     expect(screen.getByText('Support')).toHaveAttribute('href', '/support');
   });
 
+  it('links the Persi site from the Project column', () => {
+    render(<Footer />);
+    const link = screen.getByText('persi.dev');
+    expect(link).toHaveAttribute('href', 'https://persi.dev/');
+    expect(link.getAttribute('rel')).not.toContain('nofollow');
+  });
+
   it('labels both repositories separately', () => {
     render(<Footer />);
     expect(screen.getByText('Persi GitHub')).toHaveAttribute('href', 'https://github.com/anton-abyzov/specwithcode');
