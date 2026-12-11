@@ -8,10 +8,10 @@ description: "Persi 1.1.28 and Orca 1.4.290 compared: agents, orchestration, usa
   <meta property="og:title" content="Persi vs Orca" />
   <meta name="twitter:title" content="Persi vs Orca" />
   <meta property="og:site_name" content="Persi" />
-  <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta property="og:image" content="https://spec-weave.com/img/studio/og-persi.jpg?v=persi-20261211" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-persi.jpg?v=persi-20261211" />
 </head>
 
 # Persi vs Orca

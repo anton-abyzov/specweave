@@ -1,29 +1,32 @@
 #!/usr/bin/env python3
-"""Write every SpecWeave/SpecWithCode logo file from one master SVG.
+"""Write every Persi logo file on spec-weave.com from the persi.dev brand files.
 
-Masters: scripts/brand/specwithcode-logo.svg (the prompt-and-lines mark on its indigo
-gradient tile, the same file as assets/prod/logo.svg in the specwithcode repository) and
-specwithcode-logo-small.svg (the simplified one-line mark used at 32px and below, where the
-two lines merge). They are copies of assets/prod/logo.svg and assets/prod/logo-small.svg,
-which that repository's `vp run brand:rollout` writes; copy them here and rerun
-`python3 scripts/brand/export-icons.py`; do not edit the outputs by hand.
-Needs rsvg-convert and Pillow.
+Masters, copied byte for byte from the persi-site repository (origin/main):
+  persi-app-icon-512.png       <- public/icons/icon-512.png (the Persi app icon)
+  persi-app-icon-256.png       <- public/brand/app-icon-256.png
+  persi-mark-header-light.svg  <- public/brand/mark-header-light.svg (the mark persi.dev shows in its header)
+  persi-mark-header-dark.svg   <- public/brand/mark-header-dark.svg
+To change the logo, copy the new files from persi-site over these four and rerun
+`python3 scripts/brand/export-icons.py`. Do not edit the outputs by hand.
+Needs Pillow. The share card (og-persi.jpg) is rendered separately: see the header
+comment in docs-site/marketing/og-persi.html.
 """
+import base64
 import hashlib
 import io
 import re
 import shutil
-import subprocess
-import urllib.parse
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
-MASTER = ROOT / "scripts/brand/specwithcode-logo.svg"
-MASTER_SMALL = ROOT / "scripts/brand/specwithcode-logo-small.svg"
-SMALL_MAX_PX = 32
-OG_SOURCE = ROOT / "docs-site/marketing/og-specwithcode.html"
+BRAND = ROOT / "scripts/brand"
+ICON_512 = BRAND / "persi-app-icon-512.png"
+ICON_256 = BRAND / "persi-app-icon-256.png"
+MARK_LIGHT = BRAND / "persi-mark-header-light.svg"
+MARK_DARK = BRAND / "persi-mark-header-dark.svg"
+MASTERS = (ICON_512, ICON_256, MARK_LIGHT, MARK_DARK)
 # Files that link the outputs; each link gets ?v=<master hash> so browsers drop cached icons.
 LINKERS = (
     "docs-site/docusaurus.config.ts",
@@ -32,20 +35,35 @@ LINKERS = (
     "README.md",
 )
 ICON_LINK = re.compile(
-    r"(favicon\.ico|favicon-\d+x\d+\.png|apple-touch-icon\.png|site\.webmanifest|img/logo(?:-dark)?\.svg|/mark\.svg)(\?v=[0-9a-f]+)?"
+    r"(favicon\.ico|favicon-\d+x\d+\.png|apple-touch-icon\.png|site\.webmanifest|img/logo(?:-dark)?\.svg|/mark\.png)(\?v=[0-9A-Za-z-]+)?"
 )
 
 
-def render(size: int, full_bleed: bool = False) -> Image.Image:
-    svg = (MASTER_SMALL if size <= SMALL_MAX_PX else MASTER).read_text()
-    if full_bleed:
-        # Apple and Android mask touch icons themselves, so fill the tile's corners.
-        svg = re.sub(r'rx="[^"]*"', 'rx="0"', svg, count=1)
-    png = subprocess.run(
-        ["rsvg-convert", "-w", str(size), "-h", str(size)],
-        input=svg.encode(), capture_output=True, check=True,
-    ).stdout
-    return Image.open(io.BytesIO(png)).convert("RGBA")
+def tile() -> Image.Image:
+    """The app icon's rounded tile without the transparent margin and drop shadow around it."""
+    icon = Image.open(ICON_512).convert("RGBA")
+    box = icon.getchannel("A").point(lambda v: 255 if v > 250 else 0).getbbox()
+    side = max(box[2] - box[0], box[3] - box[1])
+    return icon.crop((box[0], box[1], box[0] + side, box[1] + side))
+
+
+def full_bleed(image: Image.Image) -> Image.Image:
+    """Fill the tile's transparent corners with its own blurred edge colors.
+
+    Apple and Android mask touch icons themselves, and iOS paints transparent pixels black.
+    """
+    side = image.width
+    grown = image.resize((int(side * 1.4),) * 2, Image.LANCZOS)
+    inset = (grown.width - side) // 2
+    under = grown.crop((inset, inset, inset + side, inset + side)).filter(ImageFilter.GaussianBlur(side / 24))
+    ground = Image.new("RGBA", image.size, (40, 16, 106, 255))  # #28106A, the tile's darkest stop
+    ground.alpha_composite(under)
+    ground.alpha_composite(image)
+    return ground
+
+
+def sized(image: Image.Image, size: int) -> Image.Image:
+    return image.resize((size, size), Image.LANCZOS)
 
 
 def save_png(image: Image.Image, rel: str) -> None:
@@ -56,46 +74,41 @@ def save_png(image: Image.Image, rel: str) -> None:
 
 def main() -> None:
     site = "docs-site/static"
-    for rel in (f"{site}/img/logo.svg", f"{site}/img/logo-dark.svg", "contrib/subscription-switch/public/mark.svg"):
-        shutil.copyfile(MASTER, ROOT / rel)
+    shutil.copyfile(MARK_LIGHT, ROOT / f"{site}/img/logo.svg")
+    shutil.copyfile(MARK_DARK, ROOT / f"{site}/img/logo-dark.svg")
+    shutil.copyfile(ICON_256, ROOT / f"{site}/img/studio/persi-icon.png")
 
+    square = tile()
     for size in (16, 32, 48):
-        save_png(render(size), f"{site}/favicon-{size}x{size}.png")
+        save_png(sized(square, size), f"{site}/favicon-{size}x{size}.png")
     ico_sizes = [(16, 16), (32, 32), (48, 48)]
-    frames = [render(size) for size, _ in ico_sizes]
+    frames = [sized(square, size) for size, _ in ico_sizes]
     frames[-1].save(ROOT / f"{site}/favicon.ico", sizes=ico_sizes, append_images=frames[:-1])
-    save_png(render(180, full_bleed=True), f"{site}/apple-touch-icon.png")
-    save_png(render(192, full_bleed=True), f"{site}/img/favicon-192x192.png")
-    save_png(render(512, full_bleed=True), f"{site}/img/favicon-512x512.png")
-    save_png(render(256), f"{site}/img/studio/specwithcode-icon.png")
+    bleed = full_bleed(square)
+    save_png(sized(bleed, 180).convert("RGB"), f"{site}/apple-touch-icon.png")
+    save_png(sized(bleed, 192), f"{site}/img/favicon-192x192.png")
+    save_png(sized(bleed, 512), f"{site}/img/favicon-512x512.png")
 
-    # The local dashboard has no public dir; its favicon is the master inlined in index.html.
+    # The Switch page shows its mark in a header with a light and a dark theme: the tile works on both.
+    save_png(sized(square, 64), "contrib/subscription-switch/public/mark.png")
+
+    # The local dashboard has no public dir; its favicon is a 64 px tile inlined in index.html.
+    buffer = io.BytesIO()
+    sized(square, 64).save(buffer, format="PNG", optimize=True)
+    data_uri = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
     dashboard = ROOT / "src/dashboard/client/index.html"
-    data_uri = "data:image/svg+xml," + urllib.parse.quote(MASTER.read_text().strip().replace('"', "'"), safe=" =:/'")
     html = re.sub(
         r'<link rel="icon"[^\n]*',
-        lambda _: f'<link rel="icon" type="image/svg+xml" href="{data_uri}" />',
+        lambda _: f'<link rel="icon" type="image/png" href="{data_uri}" />',
         dashboard.read_text(), count=1,
     )
     dashboard.write_text(html)
 
-    # The share card's tile and mark; render the JPEG from it as its header comment says.
-    master = MASTER.read_text()
-    mark = re.search(r'<path fill="#FFFFFF" d="([^"]+)"', master).group(1)
-    stops = re.findall(r'stop-color="(#[0-9A-Fa-f]{6})"', master)
-    og = OG_SOURCE.read_text()
-    og = re.sub(r"(\.mark\{[^}]*background:)[^;]+;", lambda m: f"{m.group(1)}linear-gradient(180deg,{stops[0]},{stops[1]});", og, count=1)
-    og = re.sub(
-        r'(<div class="mark">)<svg.*?</svg>',
-        lambda m: m.group(1) + f'<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="{mark}"/></svg>',
-        og, count=1, flags=re.S,
-    )
-    OG_SOURCE.write_text(og)
-
-    version = hashlib.sha256(MASTER.read_bytes() + MASTER_SMALL.read_bytes()).hexdigest()[:8]
+    version = hashlib.sha256(b"".join(path.read_bytes() for path in MASTERS)).hexdigest()[:8]
     for rel in LINKERS:
         path = ROOT / rel
         path.write_text(ICON_LINK.sub(lambda m: f"{m.group(1)}?v={version}", path.read_text()))
+    print(f"Wrote the Persi icons, cache key {version}")
 
 
 if __name__ == "__main__":

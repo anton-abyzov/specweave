@@ -1,4 +1,4 @@
-<p align="center"><img src="https://spec-weave.com/img/logo.svg?v=b76c9289" width="96" height="96" alt="SpecWeave logo" /></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://spec-weave.com/img/logo-dark.svg?v=8e026b3c"><img src="https://spec-weave.com/img/logo.svg?v=8e026b3c" width="140" height="96" alt="Persi mark" /></picture></p>
 
 <h1 align="center">SpecWeave</h1>
 
