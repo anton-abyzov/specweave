@@ -30,6 +30,8 @@ specweave init .
 
 [SpecWithCode](https://github.com/anton-abyzov/specwithcode) is an open-source (MIT) desktop app that keeps its specs in SpecWeave format. Describe the work once and a coordinator splits it across Claude Code, Codex or Grok Build workers on your own machines, with the spec, evidence and handoff in git. It is free for every developer and team: no markup, no token resale, no seat fee to run agents on your own machines. Early access, for Apple silicon Macs, Windows 10 and 11, and Linux. [Download SpecWithCode](https://specwithcode.com) · [Source on GitHub](https://github.com/anton-abyzov/specwithcode) · [Pricing](https://spec-weave.com/pricing)
 
+The app is now called Persi. Its home is [persi.dev](https://persi.dev/).
+
 ## Keep your repositories where they are
 
 An existing workspace can register nested, sibling or external checkouts without moving files or initializing a second planning root:
