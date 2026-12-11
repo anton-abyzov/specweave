@@ -13,7 +13,8 @@ const EXTRAS = 'src/data/tutorial-extras.json';
 const CAPTURE_ROOT = 'video/tutorials';
 const CAPTURE_LINES = 20;
 const COMPONENT = '@site/src/components/TutorialVideo/TutorialGuide.tsx';
-const currentName = text => text.replace(/\bSpecWithCode\b/g, 'Persi');
+const currentName = text =>
+  text.replace(/\bSpecWithCode\b/g, 'Persi').replace(/\bspecwithcode\.com\b/gi, 'persi.dev');
 
 module.exports = function tutorialPages(context) {
   const dataFile = path.join(context.siteDir, DATA);

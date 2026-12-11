@@ -315,7 +315,7 @@ export function parseStart(search: string, hash: string): number | undefined {
 /** Old hub deep links (`/tutorials/?v=<slug>&t=<s>`) now open the guide page, under its current slug. */
 export function legacyRedirect(search: string): string | null {
   const raw = new URLSearchParams(search).get('v');
-  const slug = raw ? RENAMED_SLUGS[raw] ?? raw : null;
+  const slug = raw ? (Object.hasOwn(RENAMED_SLUGS, raw) ? RENAMED_SLUGS[raw] : raw) : null;
   if (!slug || !getTutorial(slug)) return null;
   const t = parseStart(search, '');
   return `${guidePath(slug)}${t ? `#t=${Math.floor(t)}` : ''}`;
