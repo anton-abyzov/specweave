@@ -18,7 +18,7 @@ import s from './HomeHero.module.css';
     front  three readable crops of real captures, floating at different depths
     text   the headline, which does not move
   Every picture is a real capture; crops are CSS only. Sources:
-    window and its crops   code-window-20261027-{light,dark}.webp, Persi 1.0.103, 27 October 2026
+    window and its crops   code-window-20261211-{light,dark}.webp, Persi 1.1.75, December 11, 2026
     worker list            flow-dispatch-20261015.webp, recording of 15 October 2026
     usage limits           flow-usage-limits.webp, recording of 10 October 2026
 */
@@ -26,14 +26,14 @@ import s from './HomeHero.module.css';
 /** Crop specs with alt text in the active locale; called during render. */
 function crops(): Record<'MAIN' | 'TESTS' | 'THREADS' | 'DISPATCH' | 'USAGE', CropSpec> {
   return {
-    MAIN: { ...WINDOW, x: 470, y: 0, cw: 1930, ch: 1290, alt: STUDIO_WINDOW.alt },
+    MAIN: { ...WINDOW, x: 400, y: 0, cw: 2000, ch: 1337, alt: STUDIO_WINDOW.alt },
     TESTS: {
-      ...WINDOW, x: 528, y: 418, cw: 340, ch: 50,
-      alt: translate({ id: 'home.hero.crop.tests.alt', message: 'Crop of the coordinator report: tests, 23 passed in 0.09s', description: 'Alt text of a screenshot crop' }),
+      ...WINDOW, x: 490, y: 905, cw: 400, ch: 60,
+      alt: translate({ id: 'home.hero.crop.tests.alt', message: 'Crop of a coordinator message: the split.py --people option worker, Done', description: 'Alt text of a screenshot crop' }),
     },
     THREADS: {
-      ...WINDOW, x: 1728, y: 250, cw: 660, ch: 232,
-      alt: translate({ id: 'home.hero.crop.threads.alt', message: 'Crop of the Threads pane: Working 2, README docs for --json and --people on Claude Code Opus 5.5, and split.py --people option on Codex GPT-6.1-Sol', description: 'Alt text of a screenshot crop. Keep product, model and file names and command flags in English' }),
+      ...WINDOW, x: 1728, y: 238, cw: 660, ch: 232,
+      alt: translate({ id: 'home.hero.crop.threads.alt', message: 'Crop of the Threads pane: Working 2, Verify split.py round 3 on Codex GPT-6.2-Sol, and Minimal transfers in split.py on Codex GPT-6.2-Astra', description: 'Alt text of a screenshot crop. Keep product, model and file names and command flags in English' }),
     },
     DISPATCH: {
       src: '/img/studio/flow-dispatch-20261015.webp', w: 1064, h: 680, x: 20, y: 478, cw: 600, ch: 160,
@@ -91,7 +91,7 @@ export default function HomeHero() {
         <div className={clsx(s.float, s.fThreads)}>
           <div className={clsx('wv-window', s.card)}>
             <Crop spec={THREADS} />
-            <span className={s.tag}><Translate id="home.hero.tag.threads" description="Small tag on a floating screenshot crop">Threads pane · 27 Oct 2026</Translate></span>
+            <span className={s.tag}><Translate id="home.hero.tag.threads" description="Small tag on a floating screenshot crop">Threads pane · 11 Dec 2026</Translate></span>
           </div>
         </div>
         <div className={clsx(s.float, s.fDispatch)}>

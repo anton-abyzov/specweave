@@ -14,7 +14,7 @@ import s from './FamilyCards.module.css';
 /*
   #family: three product cards, each with one visual.
     SpecWeave CLI   real `specweave pickup` output (the same run quoted on /product, lines copied verbatim)
-    Persi    real crop of the Threads pane, Persi 1.0.103, 27 October 2026
+    Persi    real crop of the Threads pane, Persi 1.1.75, December 11, 2026
     Verified Skill  an illustration of what every skill page shows (labelled as one)
 */
 
@@ -30,8 +30,8 @@ const PICKUP: Array<[string, boolean?]> = [
 
 function threadsCrop(): CropSpec {
   return {
-    ...WINDOW, x: 1728, y: 56, cw: 604, ch: 470,
-    alt: translate({ id: 'home.family.app.crop.alt', message: 'Crop of the Persi Threads pane: nothing is waiting on you, 2 working: README docs for --json and --people on Claude Code, and split.py --people option on Codex', description: 'Alt text of a screenshot crop. Keep product and file names and command flags in English' }),
+    ...WINDOW, x: 1730, y: 56, cw: 670, ch: 424,
+    alt: translate({ id: 'home.family.app.crop.alt', message: 'Crop of the Persi Threads pane: nothing needs you, 2 working: Verify split.py round 3 and Minimal transfers in split.py, both on Codex', description: 'Alt text of a screenshot crop. Keep product and file names and command flags in English' }),
   };
 }
 
@@ -69,7 +69,7 @@ export default function FamilyCards({ cliVersion, cliDate }: { cliVersion: strin
     <li className={clsx(s.card, s.featured)} data-glow>
       <figure className={clsx(s.visual, s.shot)}>
         <Crop spec={THREADS} />
-        <figcaption className={s.source}><Translate id="home.family.app.source" description="Caption of the app screenshot crop. Keep product names and the version in English">Real capture · Persi 1.0.103, 27 Oct 2026</Translate></figcaption>
+        <figcaption className={s.source}><Translate id="home.family.app.source" description="Caption of the app screenshot crop. Keep product names and the version in English">Real capture · Persi 1.1.75, 11 Dec 2026</Translate></figcaption>
       </figure>
       <div className={s.body}>
         <h3 className={s.name}><img className={s.appIcon} src="/img/studio/specwithcode-icon.png" alt="" width={36} height={36} loading="lazy" decoding="async" />Persi</h3>

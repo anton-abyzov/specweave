@@ -1244,11 +1244,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "Das Thread-Panel von Persi: ein Claude-Code-Thread und ein Codex-Thread arbeiten nebeneinander",
+    "message": "Das Thread-Panel von Persi: zwei Codex-Threads arbeiten nebeneinander",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "Echte Aufnahme · Persi-App-Fenster, 27. Oktober 2026",
+    "message": "Echte Aufnahme · Persi-App-Fenster, 11. Dezember 2026",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -2340,7 +2340,7 @@
     "description": "Status line after the install command was copied to the clipboard"
   },
   "home.family.app.crop.alt": {
-    "message": "Ausschnitt des Persi-Thread-Panels: nichts wartet auf dich, 2 laufen: README-Docs für --json und --people auf Claude Code und split.py-Option --people auf Codex",
+    "message": "Ausschnitt des Persi-Thread-Panels: nichts braucht dich, 2 laufen: Verify split.py round 3 und Minimal transfers in split.py, beide auf Codex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2392,7 +2392,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "Echte Aufnahme · Persi 1.0.103, 27. Okt. 2026",
+    "message": "Echte Aufnahme · Persi 1.1.75, 11. Dez. 2026",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -2468,11 +2468,11 @@
     "description": "Link to verified-skill.com; keep the domain"
   },
   "home.hero.crop.tests.alt": {
-    "message": "Ausschnitt des Koordinator-Berichts: Tests, 23 bestanden in 0,09 s",
+    "message": "Ausschnitt einer Koordinator-Nachricht: der Worker split.py --people option, Done",
     "description": "Alt text of a screenshot crop"
   },
   "home.hero.crop.threads.alt": {
-    "message": "Ausschnitt des Thread-Panels: 2 laufen, README-Docs für --json und --people auf Claude Code Opus 5.5 und split.py-Option --people auf Codex GPT-6.1-Sol",
+    "message": "Ausschnitt des Thread-Panels: 2 laufen, Verify split.py round 3 auf Codex GPT-6.2-Sol und Minimal transfers in split.py auf Codex GPT-6.2-Astra",
     "description": "Alt text of a screenshot crop. Keep product, model and file names and command flags in English"
   },
   "home.hero.crop.dispatch.alt": {
@@ -2516,7 +2516,7 @@
     "description": "Hint under the npm install command in the hero"
   },
   "home.hero.tag.threads": {
-    "message": "Thread-Panel · 27. Okt. 2026",
+    "message": "Thread-Panel · 11. Dez. 2026",
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.tag.dispatch": {
@@ -2608,11 +2608,11 @@
     "description": "Link to the guide with the full measurement"
   },
   "studioWindow.alt": {
-    "message": "Das gesamte Persi-Fenster: das Projekt trip-budget in der Seitenleiste, der Claude-Code-Koordinator meldet, dass beide Änderungen erledigt sind und alle 23 Tests bestehen, und das Thread-Panel mit einem laufenden Claude-Code-Worker und Codex-Worker sowie sieben abgeschlossenen Threads",
+    "message": "Das gesamte Persi-Fenster: das Projekt trip-budget in der Seitenleiste, der Claude-Code-Koordinator berichtet über seine Worker, und das Thread-Panel mit zwei laufenden Codex-Workern und acht abgeschlossenen Threads",
     "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "Ein Claude-Code-Koordinator meldet sich zurück, während ein Claude-Code-Worker und ein Codex-Worker im Thread-Panel laufen. Persi 1.0.103, 27. Oktober 2026.",
+    "message": "Ein Claude-Code-Koordinator meldet sich zurück, während zwei Codex-Worker im Thread-Panel laufen. Persi 1.1.75, 11. Dezember 2026.",
     "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {

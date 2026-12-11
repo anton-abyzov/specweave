@@ -18,6 +18,16 @@ The run: the coordinator (Claude Code, Opus 5.5, Supervised mode) started a Code
 
 - `code-hero-worker-20261015.webp` (added 18 October 2026): the right pane of `code-hero-20261015.webp`, cropped to the Codex worker thread's final report and its 2 changed files. Same capture, cropped only.
 
+## Full-window capture, December 11, 2026
+
+`code-window-20261211-light.webp` and `code-window-20261211-dark.webp` (home page hero and its crops, the Persi docs page and the pricing page) replace the 27 October 2026 capture, which showed the old app icon and name. They come from the released Persi 1.1.75 server (`studio-1.1.75-d2af5e1d2d4f.tar.gz` from the v1.1.75 GitHub release, SHA-256 `90f110483fc198b0f00a47fa6254ae09fc825619dd1ae1e93184fb4e88b4cd2b`, matched against the release's `SHA256SUMS`), recorded on December 11, 2026 at 12:44 AM EST. The server ran on its own port with a fresh data folder and browser profile, never the installed app's data. Its web client ran in headless Chromium (Playwright, 1600x1000 viewport, 2x scale); the PNGs were scaled to 2400x1500 with Lanczos and encoded as WebP at quality 82. Light and dark come from the same page state, taken under a second apart by switching the emulated color scheme. Nothing else was edited.
+
+The demo project is a fresh Git repository, `trip-budget`, holding only a README and a four-row `expenses.csv`. The computer shows as "Demo Mac" through a `scutil` shim and a `hostname` override. A Claude Code coordinator (Opus 5.5, Auto mode) ran several rounds with Codex (GPT-6.2-Sol) and Claude Code (Opus 5.5) workers: Codex wrote `split.py`, Claude Code wrote tests and a README, Codex added `--json`, Claude Code added a GitHub Actions workflow, and Codex workers verified each round. The capture is from the last round: "Verify split.py round 3" and "Minimal transfers in split.py" (both Codex) are running, and eight finished threads are listed. Nothing was committed or pushed.
+
+Two details of the frame. A provider update toast ("Update Available: Codex") was closed with its own close button before the capture. The account button at the bottom left reads "Demo Mac" because the page was captured about 4 seconds after it loaded, while Persi Connect sign-in was still loading; this local build cannot load sign-in, so after 15 seconds the same button reads "Sign-in did not load". No account was signed in.
+
+Crops in `src/components/home/HomeHero.tsx` and `FamilyCards.tsx` were re-derived on this image: the coordinator and Threads pane (`MAIN`), the "split.py --people option, Done" worker card (`TESTS`), the Working 2 group (`THREADS`) and the Threads pane header with the Working group (Family card).
+
 ## Full-window capture, 27 October 2026
 
 `code-window-20261027-light.webp` and `code-window-20261027-dark.webp` (home page hero and the Persi docs page) come from the released Persi 1.0.103 server (`studio-1.0.103-3e761f3f1e30.tar.gz`, checksum matched against the release's `SHA256SUMS`), recorded on 27 October 2026 around 9:58 AM EDT. Its web client ran in headless Chromium (Playwright, 1600x1000 viewport, 2x scale) with a fresh data folder and browser profile, then the PNGs were scaled to 2400x1500 and encoded as WebP. The light and dark captures were taken under a second apart by switching the emulated color scheme; nothing else was edited.

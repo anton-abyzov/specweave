@@ -1244,11 +1244,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "Панель тредов Persi: тред Claude Code и тред Codex работают бок о бок",
+    "message": "Панель тредов Persi: два треда Codex работают бок о бок",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "Настоящий снимок · окно приложения Persi, 27 октября 2026",
+    "message": "Настоящий снимок · окно приложения Persi, 11 декабря 2026",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -1972,11 +1972,11 @@
     "description": "Standard card body; keep spec-weave.com in English"
   },
   "studioWindow.alt": {
-    "message": "Окно Persi целиком: проект trip-budget на боковой панели, координатор Claude Code сообщает, что оба изменения готовы и все 23 теста проходят, и панель Threads с работающими воркерами Claude Code и Codex и семью завершёнными тредами",
+    "message": "Окно Persi целиком: проект trip-budget на боковой панели, координатор Claude Code отчитывается о своих воркерах, и панель Threads с двумя работающими воркерами Codex и восемью завершёнными тредами",
     "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "Координатор Claude Code отчитывается, пока воркеры Claude Code и Codex работают в панели Threads. Persi 1.0.103, 27 октября 2026.",
+    "message": "Координатор Claude Code отчитывается, пока два воркера Codex работают в панели Threads. Persi 1.1.75, 11 декабря 2026.",
     "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {
@@ -1984,7 +1984,7 @@
     "description": "Accessible label of the link that opens the full-size app screenshot"
   },
   "home.family.app.crop.alt": {
-    "message": "Фрагмент панели Threads в Persi: от вас ничего не ждут, в работе 2: README docs for --json and --people в Claude Code и split.py --people option в Codex",
+    "message": "Фрагмент панели Threads в Persi: от вас ничего не нужно, в работе 2: Verify split.py round 3 и Minimal transfers in split.py, оба в Codex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2036,7 +2036,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "Настоящий снимок · Persi 1.0.103, 27 окт 2026",
+    "message": "Настоящий снимок · Persi 1.1.75, 11 дек 2026",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -2112,11 +2112,11 @@
     "description": "Link to verified-skill.com; keep the domain"
   },
   "home.hero.crop.tests.alt": {
-    "message": "Фрагмент отчёта координатора: тесты, 23 пройдено за 0.09 с",
+    "message": "Фрагмент сообщения координатора: воркер split.py --people option, Done",
     "description": "Alt text of a screenshot crop"
   },
   "home.hero.crop.threads.alt": {
-    "message": "Фрагмент панели Threads: в работе 2, README docs for --json and --people в Claude Code Opus 5.5 и split.py --people option в Codex GPT-6.1-Sol",
+    "message": "Фрагмент панели Threads: в работе 2, Verify split.py round 3 в Codex GPT-6.2-Sol и Minimal transfers in split.py в Codex GPT-6.2-Astra",
     "description": "Alt text of a screenshot crop. Keep product, model and file names and command flags in English"
   },
   "home.hero.crop.dispatch.alt": {
@@ -2160,7 +2160,7 @@
     "description": "Hint under the npm install command in the hero"
   },
   "home.hero.tag.threads": {
-    "message": "Панель тредов · 27 окт 2026",
+    "message": "Панель тредов · 11 дек 2026",
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.tag.dispatch": {

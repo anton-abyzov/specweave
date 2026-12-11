@@ -1244,11 +1244,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "Le panneau Threads de Persi : un thread Claude Code et un thread Codex qui travaillent côte à côte",
+    "message": "Le panneau Threads de Persi : deux threads Codex qui travaillent côte à côte",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "Capture réelle · fenêtre de l’app Persi, 27 octobre 2026",
+    "message": "Capture réelle · fenêtre de l’app Persi, 11 décembre 2026",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -2340,7 +2340,7 @@
     "description": "Status line after the install command was copied to the clipboard"
   },
   "home.family.app.crop.alt": {
-    "message": "Extrait du panneau Threads de Persi : rien n’attend votre action, 2 en cours : README docs pour --json et --people sur Claude Code, et option --people de split.py sur Codex",
+    "message": "Extrait du panneau Threads de Persi : rien n’a besoin de vous, 2 en cours : Verify split.py round 3 et Minimal transfers in split.py, tous deux sur Codex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2392,7 +2392,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "Capture réelle · Persi 1.0.103, 27 oct. 2026",
+    "message": "Capture réelle · Persi 1.1.75, 11 déc. 2026",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -2468,11 +2468,11 @@
     "description": "Link to verified-skill.com; keep the domain"
   },
   "home.hero.crop.tests.alt": {
-    "message": "Extrait du rapport du coordinateur : tests, 23 réussis en 0,09 s",
+    "message": "Extrait d’un message du coordinateur : le worker split.py --people option, Done",
     "description": "Alt text of a screenshot crop"
   },
   "home.hero.crop.threads.alt": {
-    "message": "Extrait du panneau Threads : en cours 2, README docs pour --json et --people sur Claude Code Opus 5.5, et option --people de split.py sur Codex GPT-6.1-Sol",
+    "message": "Extrait du panneau Threads : en cours 2, Verify split.py round 3 sur Codex GPT-6.2-Sol, et Minimal transfers in split.py sur Codex GPT-6.2-Astra",
     "description": "Alt text of a screenshot crop. Keep product, model and file names and command flags in English"
   },
   "home.hero.crop.dispatch.alt": {
@@ -2516,7 +2516,7 @@
     "description": "Hint under the npm install command in the hero"
   },
   "home.hero.tag.threads": {
-    "message": "Panneau Threads · 27 oct. 2026",
+    "message": "Panneau Threads · 11 déc. 2026",
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.tag.dispatch": {
@@ -2608,11 +2608,11 @@
     "description": "Link to the guide with the full measurement"
   },
   "studioWindow.alt": {
-    "message": "Toute la fenêtre Persi : le projet trip-budget dans la barre latérale, le coordinateur Claude Code annonçant que les deux changements sont terminés et que les 23 tests passent, et le panneau Threads avec un worker Claude Code et un worker Codex en cours et sept threads terminés",
+    "message": "Toute la fenêtre Persi : le projet trip-budget dans la barre latérale, le coordinateur Claude Code qui rend compte de ses workers, et le panneau Threads avec deux workers Codex en cours et huit threads terminés",
     "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "Un coordinateur Claude Code rend compte pendant qu’un worker Claude Code et un worker Codex tournent dans le panneau Threads. Persi 1.0.103, 27 octobre 2026.",
+    "message": "Un coordinateur Claude Code rend compte pendant que deux workers Codex tournent dans le panneau Threads. Persi 1.1.75, 11 décembre 2026.",
     "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {

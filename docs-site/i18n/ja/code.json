@@ -1244,11 +1244,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "Persiのスレッドパネル:Claude CodeスレッドとCodexスレッドが並んで作業中",
+    "message": "Persiのスレッドパネル:Codexスレッド2つが並んで作業中",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "実際のキャプチャ・Persiアプリのウィンドウ、2026年10月27日",
+    "message": "実際のキャプチャ・Persiアプリのウィンドウ、2026年12月11日",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -2860,11 +2860,11 @@
     "description": "Caption under the hero diagram; {threshold} is the default handoff percentage"
   },
   "studioWindow.alt": {
-    "message": "Persiのウィンドウ全体:サイドバーにtrip-budgetプロジェクト、2件の変更が完了し23件のテストがすべて合格したと報告するClaude Codeコーディネーター、Claude CodeワーカーとCodexワーカーが稼働中で7つのスレッドが完了済みのスレッドペイン",
+    "message": "Persiのウィンドウ全体:サイドバーにtrip-budgetプロジェクト、ワーカーの状況を報告するClaude Codeコーディネーター、Codexワーカー2つが稼働中で8つのスレッドが完了済みのスレッドペイン",
     "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "スレッドペインでClaude CodeワーカーとCodexワーカーが稼働する中、Claude Codeコーディネーターが報告。Persi 1.0.103、2026年10月27日。",
+    "message": "スレッドペインでCodexワーカー2つが稼働する中、Claude Codeコーディネーターが報告。Persi 1.1.75、2026年12月11日。",
     "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {
@@ -2872,7 +2872,7 @@
     "description": "Accessible label of the link that opens the full-size app screenshot"
   },
   "home.family.app.crop.alt": {
-    "message": "Persiのスレッドペインの切り抜き:待機中のものはなし、稼働中は2件。Claude Codeで--jsonと--people用のREADME、Codexでsplit.pyの--peopleオプション",
+    "message": "Persiのスレッドペインの切り抜き:対応待ちはなし、稼働中は2件。Verify split.py round 3とMinimal transfers in split.py、どちらもCodex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2924,7 +2924,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "実際のキャプチャ・Persi 1.0.103、2026年10月27日",
+    "message": "実際のキャプチャ・Persi 1.1.75、2026年12月11日",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -3000,11 +3000,11 @@
     "description": "Link to verified-skill.com; keep the domain"
   },
   "home.hero.crop.tests.alt": {
-    "message": "コーディネーターのレポートの切り抜き:テスト、0.09秒で23件合格",
+    "message": "コーディネーターのメッセージの切り抜き:ワーカー split.py --people option、Done",
     "description": "Alt text of a screenshot crop"
   },
   "home.hero.crop.threads.alt": {
-    "message": "スレッドペインの切り抜き:稼働中は2件。Claude Code Opus 5.5で--jsonと--people用のREADME、Codex GPT-6.1-Solでsplit.pyの--peopleオプション",
+    "message": "スレッドペインの切り抜き:稼働中は2件。Codex GPT-6.2-SolでVerify split.py round 3、Codex GPT-6.2-AstraでMinimal transfers in split.py",
     "description": "Alt text of a screenshot crop. Keep product, model and file names and command flags in English"
   },
   "home.hero.crop.dispatch.alt": {
@@ -3048,7 +3048,7 @@
     "description": "Hint under the npm install command in the hero"
   },
   "home.hero.tag.threads": {
-    "message": "スレッドペイン・2026年10月27日",
+    "message": "スレッドペイン・2026年12月11日",
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.tag.dispatch": {
