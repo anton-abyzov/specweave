@@ -36,10 +36,10 @@ export default function Crop({ spec, eager = false, className }: { spec: CropSpe
   </span>;
 }
 
-/** The current app window (Persi 1.0.103, 27 October 2026), light and dark taken a second apart. */
+/** The current app window (Persi 1.1.75, December 11, 2026), light and dark taken a second apart. */
 export const WINDOW = {
-  src: '/img/studio/code-window-20261027-light.webp',
-  dark: '/img/studio/code-window-20261027-dark.webp',
+  src: '/img/studio/code-window-20261211-light.webp',
+  dark: '/img/studio/code-window-20261211-dark.webp',
   w: 2400,
   h: 1500,
 };

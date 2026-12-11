@@ -1196,11 +1196,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "Persi 스레드 패널: Claude Code 스레드와 Codex 스레드가 나란히 작업 중",
+    "message": "Persi 스레드 패널: Codex 스레드 두 개가 나란히 작업 중",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "실제 캡처 · Persi 앱 창, 2026년 10월 27일",
+    "message": "실제 캡처 · Persi 앱 창, 2026년 12월 11일",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -2340,7 +2340,7 @@
     "description": "Status line after the install command was copied to the clipboard"
   },
   "home.family.app.crop.alt": {
-    "message": "Persi 스레드 창의 일부: 기다리는 항목 없음, 작업 중 2개: Claude Code의 --json 및 --people용 README 문서, Codex의 split.py --people 옵션",
+    "message": "Persi 스레드 창의 일부: 작업 중 2개, Verify split.py round 3와 Minimal transfers in split.py, 둘 다 Codex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2392,7 +2392,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "실제 캡처 · Persi 1.0.103, 2026년 10월 27일",
+    "message": "실제 캡처 · Persi 1.1.75, 2026년 12월 11일",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -2468,11 +2468,11 @@
     "description": "Link to verified-skill.com; keep the domain"
   },
   "home.hero.crop.tests.alt": {
-    "message": "코디네이터 보고서의 일부: 테스트, 0.09초 만에 23개 통과",
+    "message": "코디네이터 메시지의 일부: split.py --people option 워커, Done",
     "description": "Alt text of a screenshot crop"
   },
   "home.hero.crop.threads.alt": {
-    "message": "스레드 창의 일부: 작업 중 2개, Claude Code Opus 5.5의 --json 및 --people용 README 문서, Codex GPT-6.1-Sol의 split.py --people 옵션",
+    "message": "스레드 창의 일부: 작업 중 2개, Codex GPT-6.2-Sol의 Verify split.py round 3, Codex GPT-6.2-Astra의 Minimal transfers in split.py",
     "description": "Alt text of a screenshot crop. Keep product, model and file names and command flags in English"
   },
   "home.hero.crop.dispatch.alt": {
@@ -2516,7 +2516,7 @@
     "description": "Hint under the npm install command in the hero"
   },
   "home.hero.tag.threads": {
-    "message": "스레드 창 · 2026년 10월 27일",
+    "message": "스레드 창 · 2026년 12월 11일",
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.tag.dispatch": {
@@ -2608,11 +2608,11 @@
     "description": "Link to the guide with the full measurement"
   },
   "studioWindow.alt": {
-    "message": "Persi 창 전체: 사이드바의 trip-budget 프로젝트, 두 변경이 모두 완료되고 테스트 23개가 전부 통과했다고 보고하는 Claude Code 코디네이터, Claude Code 워커와 Codex 워커가 실행 중이고 완료된 스레드 7개가 있는 스레드 창",
+    "message": "Persi 창 전체: 사이드바의 trip-budget 프로젝트, 워커 진행 상황을 보고하는 Claude Code 코디네이터, Codex 워커 두 개가 실행 중이고 완료된 스레드 8개가 있는 스레드 창",
     "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "Claude Code 코디네이터가 보고하는 동안 스레드 창에서는 Claude Code 워커와 Codex 워커가 실행 중이에요. Persi 1.0.103, 2026년 10월 27일.",
+    "message": "Claude Code 코디네이터가 보고하는 동안 스레드 창에서는 Codex 워커 두 개가 실행 중이에요. Persi 1.1.75, 2026년 12월 11일.",
     "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {

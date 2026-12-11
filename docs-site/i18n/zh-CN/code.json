@@ -1244,11 +1244,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "Persi 线程面板：一个 Claude Code 线程和一个 Codex 线程并排工作",
+    "message": "Persi 线程面板：两个 Codex 线程并排工作",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "真实截图 · Persi 应用窗口，2026 年 10 月 27 日",
+    "message": "真实截图 · Persi 应用窗口，2026 年 12 月 11 日",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -1972,7 +1972,7 @@
     "description": "Standard card body; keep spec-weave.com in English"
   },
   "home.family.app.crop.alt": {
-    "message": "Persi“线程”面板的截图局部：没有等待你处理的事项，2 个进行中：Claude Code 上的 README docs for --json and --people，以及 Codex 上的 split.py --people option",
+    "message": "Persi“线程”面板的截图局部：进行中 2 个，Verify split.py round 3 和 Minimal transfers in split.py，都在 Codex 上",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2024,7 +2024,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "真实截图 · Persi 1.0.103，2026 年 10 月 27 日",
+    "message": "真实截图 · Persi 1.1.75，2026 年 12 月 11 日",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -2100,11 +2100,11 @@
     "description": "Link to verified-skill.com; keep the domain"
   },
   "home.hero.crop.tests.alt": {
-    "message": "协调器报告的截图局部：测试，23 项通过，用时 0.09 秒",
+    "message": "协调器消息的截图局部：工作线程 split.py --people option，Done",
     "description": "Alt text of a screenshot crop"
   },
   "home.hero.crop.threads.alt": {
-    "message": "“线程”面板的截图局部：进行中 2 个，Claude Code Opus 5.5 上的 README docs for --json and --people，以及 Codex GPT-6.1-Sol 上的 split.py --people option",
+    "message": "“线程”面板的截图局部：进行中 2 个，Codex GPT-6.2-Sol 上的 Verify split.py round 3，以及 Codex GPT-6.2-Astra 上的 Minimal transfers in split.py",
     "description": "Alt text of a screenshot crop. Keep product, model and file names and command flags in English"
   },
   "home.hero.crop.dispatch.alt": {
@@ -2148,7 +2148,7 @@
     "description": "Hint under the npm install command in the hero"
   },
   "home.hero.tag.threads": {
-    "message": "线程面板 · 2026 年 10 月 27 日",
+    "message": "线程面板 · 2026 年 12 月 11 日",
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.tag.dispatch": {
@@ -2240,11 +2240,11 @@
     "description": "Link to the guide with the full measurement"
   },
   "studioWindow.alt": {
-    "message": "完整的 Persi 窗口：侧边栏里的 trip-budget 项目，Claude Code 协调器汇报两项更改均已完成、23 项测试全部通过，“线程”面板中有一个 Claude Code 工作线程和一个 Codex 工作线程在运行，以及七个已完成的线程",
+    "message": "完整的 Persi 窗口：侧边栏里的 trip-budget 项目，Claude Code 协调器汇报各工作线程的进展，“线程”面板中有两个 Codex 工作线程在运行，以及八个已完成的线程",
     "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "Claude Code 协调器汇报进展，同时一个 Claude Code 工作线程和一个 Codex 工作线程在“线程”面板中运行。Persi 1.0.103，2026 年 10 月 27 日。",
+    "message": "Claude Code 协调器汇报进展，同时两个 Codex 工作线程在“线程”面板中运行。Persi 1.1.75，2026 年 12 月 11 日。",
     "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {

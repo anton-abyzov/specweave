@@ -234,11 +234,11 @@ export default function Pricing() {
           <div className={`${p.glow} ${m.planeBack}`} aria-hidden="true" />
           <div className={m.planeMid}>
             <Capture
-              src="/img/studio/code-window-20261027-light.webp"
-              srcDark="/img/studio/code-window-20261027-dark.webp"
-              alt={translate({id: 'pricing.hero.capture.alt', message: 'The Persi threads panel: a Claude Code thread and a Codex thread working side by side', description: 'Alt text for the hero screenshot. Keep product names in English'})}
+              src="/img/studio/code-window-20261211-light.webp"
+              srcDark="/img/studio/code-window-20261211-dark.webp"
+              alt={translate({id: 'pricing.hero.capture.alt', message: 'The Persi threads panel: two Codex threads working side by side', description: 'Alt text for the hero screenshot. Keep product names in English'})}
               width={2400} height={1500} ratio="16 / 11" focus="100% 0%" zoom={2.3} eager className={p.heroCapture}
-              label={translate({id: 'pricing.hero.capture.label', message: 'Real capture · Persi app window, 27 October 2026', description: 'Label on the hero screenshot. Keep product names in English'})}
+              label={translate({id: 'pricing.hero.capture.label', message: 'Real capture · Persi app window, December 11, 2026', description: 'Label on the hero screenshot. Keep product names in English'})}
             />
           </div>
           <div className={`${p.float} ${p.floatPrice} ${m.planeFront}`} aria-hidden="true">

@@ -1196,11 +1196,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "El panel de hilos de Persi: un hilo de Claude Code y un hilo de Codex trabajando en paralelo",
+    "message": "El panel de hilos de Persi: dos hilos de Codex trabajando en paralelo",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "Captura real · ventana de la app Persi, 27 de octubre de 2026",
+    "message": "Captura real · ventana de la app Persi, 11 de diciembre de 2026",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -2268,11 +2268,11 @@
     "description": "Caption under the hero diagram; {threshold} is the default handoff percentage"
   },
   "studioWindow.alt": {
-    "message": "Toda la ventana de Persi: el proyecto trip-budget en la barra lateral, el coordinador de Claude Code informando de que ambos cambios están hechos y los 23 tests pasan, y el panel Threads con un worker de Claude Code y uno de Codex en ejecución y siete hilos terminados",
+    "message": "Toda la ventana de Persi: el proyecto trip-budget en la barra lateral, el coordinador de Claude Code informando sobre sus workers, y el panel Threads con dos workers de Codex en ejecución y ocho hilos terminados",
     "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "Un coordinador de Claude Code informa mientras un worker de Claude Code y uno de Codex se ejecutan en el panel Threads. Persi 1.0.103, 27 de octubre de 2026.",
+    "message": "Un coordinador de Claude Code informa mientras dos workers de Codex se ejecutan en el panel Threads. Persi 1.1.75, 11 de diciembre de 2026.",
     "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {
@@ -2280,7 +2280,7 @@
     "description": "Accessible label of the link that opens the full-size app screenshot"
   },
   "home.family.app.crop.alt": {
-    "message": "Recorte del panel Threads de Persi: nada espera por ti, 2 en marcha: documentación README para --json y --people en Claude Code, y la opción --people de split.py en Codex",
+    "message": "Recorte del panel Threads de Persi: Working 2, Verify split.py round 3 y Minimal transfers in split.py, ambos en Codex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2332,7 +2332,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "Captura real · Persi 1.0.103, 27 oct 2026",
+    "message": "Captura real · Persi 1.1.75, 11 dic 2026",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -2408,11 +2408,11 @@
     "description": "Link to verified-skill.com; keep the domain"
   },
   "home.hero.crop.tests.alt": {
-    "message": "Recorte del informe del coordinador: tests, 23 pasaron en 0,09 s",
+    "message": "Recorte de un mensaje del coordinador: el worker split.py --people option, Done",
     "description": "Alt text of a screenshot crop"
   },
   "home.hero.crop.threads.alt": {
-    "message": "Recorte del panel Threads: Working 2, documentación README para --json y --people en Claude Code Opus 5.5, y la opción --people de split.py en Codex GPT-6.1-Sol",
+    "message": "Recorte del panel Threads: Working 2, Verify split.py round 3 en Codex GPT-6.2-Sol, y Minimal transfers in split.py en Codex GPT-6.2-Astra",
     "description": "Alt text of a screenshot crop. Keep product, model and file names and command flags in English"
   },
   "home.hero.crop.dispatch.alt": {
@@ -2456,7 +2456,7 @@
     "description": "Hint under the npm install command in the hero"
   },
   "home.hero.tag.threads": {
-    "message": "Panel Threads · 27 oct 2026",
+    "message": "Panel Threads · 11 dic 2026",
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.tag.dispatch": {

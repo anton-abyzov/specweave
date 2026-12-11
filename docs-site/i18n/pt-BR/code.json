@@ -1244,11 +1244,11 @@
     "description": "Text next to the agent logos"
   },
   "pricing.hero.capture.alt": {
-    "message": "O painel de threads do Persi: uma thread do Claude Code e uma do Codex trabalhando lado a lado",
+    "message": "O painel de threads do Persi: duas threads do Codex trabalhando lado a lado",
     "description": "Alt text for the hero screenshot. Keep product names in English"
   },
   "pricing.hero.capture.label": {
-    "message": "Captura real · janela do app Persi, 27 de outubro de 2026",
+    "message": "Captura real · janela do app Persi, 11 de dezembro de 2026",
     "description": "Label on the hero screenshot. Keep product names in English"
   },
   "pricing.hero.float.free": {
@@ -2268,11 +2268,11 @@
     "description": "Caption under the hero diagram; {threshold} is the default handoff percentage"
   },
   "studioWindow.alt": {
-    "message": "A janela inteira do Persi: o projeto trip-budget na barra lateral, o coordenador do Claude Code informando que as duas mudanças estão prontas e que todos os 23 testes passam, e o painel de Threads com um worker do Claude Code e um do Codex em execução e sete threads concluídas",
+    "message": "A janela inteira do Persi: o projeto trip-budget na barra lateral, o coordenador do Claude Code relatando o andamento dos workers, e o painel de Threads com dois workers do Codex em execução e oito threads concluídas",
     "description": "Alt text of the full Persi app screenshot. Keep product names and \"trip-budget\" in English"
   },
   "studioWindow.caption": {
-    "message": "Um coordenador do Claude Code relata o resultado enquanto um worker do Claude Code e um do Codex rodam no painel de Threads. Persi 1.0.103, 27 de outubro de 2026.",
+    "message": "Um coordenador do Claude Code relata o resultado enquanto dois workers do Codex rodam no painel de Threads. Persi 1.1.75, 11 de dezembro de 2026.",
     "description": "Caption of the full Persi app screenshot. Keep product names and the version in English"
   },
   "studioWindow.open.ariaLabel": {
@@ -2352,7 +2352,7 @@
     "description": "Status line after the install command was copied to the clipboard"
   },
   "home.family.app.crop.alt": {
-    "message": "Recorte do painel de Threads do Persi: nada aguardando você, 2 em andamento: README docs for --json and --people no Claude Code, e split.py --people option no Codex",
+    "message": "Recorte do painel de Threads do Persi: Working 2, Verify split.py round 3 e Minimal transfers in split.py, ambos no Codex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
@@ -2404,7 +2404,7 @@
     "description": "Link from the CLI card to the CLI page"
   },
   "home.family.app.source": {
-    "message": "Captura real · Persi 1.0.103, 27 de out. de 2026",
+    "message": "Captura real · Persi 1.1.75, 11 de dez. de 2026",
     "description": "Caption of the app screenshot crop. Keep product names and the version in English"
   },
   "home.family.app.kind": {
@@ -2480,11 +2480,11 @@
     "description": "Link to verified-skill.com; keep the domain"
   },
   "home.hero.crop.tests.alt": {
-    "message": "Recorte do relatório do coordenador: testes, 23 passaram em 0,09s",
+    "message": "Recorte de uma mensagem do coordenador: o worker split.py --people option, Done",
     "description": "Alt text of a screenshot crop"
   },
   "home.hero.crop.threads.alt": {
-    "message": "Recorte do painel de Threads: Working 2, README docs for --json and --people no Claude Code Opus 5.5, e split.py --people option no Codex GPT-6.1-Sol",
+    "message": "Recorte do painel de Threads: Working 2, Verify split.py round 3 no Codex GPT-6.2-Sol, e Minimal transfers in split.py no Codex GPT-6.2-Astra",
     "description": "Alt text of a screenshot crop. Keep product, model and file names and command flags in English"
   },
   "home.hero.crop.dispatch.alt": {
@@ -2528,7 +2528,7 @@
     "description": "Hint under the npm install command in the hero"
   },
   "home.hero.tag.threads": {
-    "message": "Painel de Threads · 27 de out. de 2026",
+    "message": "Painel de Threads · 11 de dez. de 2026",
     "description": "Small tag on a floating screenshot crop"
   },
   "home.hero.tag.dispatch": {
