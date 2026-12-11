@@ -11,7 +11,7 @@ const guide = (slug: string) => getTutorial(slug) as Tutorial;
 // A per-agent guide as its catalogue entry renders; the per-agent episodes are unpublished while they are re-recorded.
 const agentGuide: Tutorial = {
   ...guide('join-a-mac'),
-  slug: 'specwithcode-grok',
+  slug: 'persi-grok',
   title: 'Run your first task with Grok',
   agent: 'grok',
   testedOn: 'Persi 0.2.6',
@@ -46,11 +46,21 @@ describe('GuideBody', () => {
     }
   });
 
+  it('says above the video that a recording still shows the earlier app name, only on guides flagged for it', () => {
+    const {container} = render(<GuideBody tutorial={guide('start-persi')} />);
+    const note = screen.getByRole('complementary', {name: 'About the app name in this video'});
+    expect(note).toHaveTextContent("These videos show the app's earlier name, SpecWithCode. New Persi recordings are coming soon.");
+    expect(note.compareDocumentPosition(container.querySelector('video')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    render(<GuideBody tutorial={guide('install-and-plan')} />);
+    expect(screen.getAllByRole('complementary', {name: 'About the app name in this video'})).toHaveLength(1);
+  });
+
   it('places the guide in its learning path with the guides before and after it', () => {
     const {container} = render(<GuideBody tutorial={guide('projects-and-threads')} />);
     expect(container.textContent).toMatch(/Step 3 of \d+ in Run Persi/);
-    expect(screen.getByRole('link', {name: 'Run Persi'})).toHaveAttribute('href', '/tutorials/#path-run-specwithcode');
-    expect(container.querySelector('a[rel="prev"]')).toHaveAttribute('href', '/tutorials/start-specwithcode/');
+    expect(screen.getByRole('link', {name: 'Run Persi'})).toHaveAttribute('href', '/tutorials/#path-run-persi');
+    expect(container.querySelector('a[rel="prev"]')).toHaveAttribute('href', '/tutorials/start-persi/');
     expect(container.querySelector('a[rel="next"]')).toHaveAttribute('href', '/tutorials/plans-and-routines/');
     expect(container.querySelector('.wv-thread')).toBeNull();
   });
@@ -64,8 +74,8 @@ describe('GuideBody', () => {
     const heading = container.querySelector('#transcript-title')!;
     expect(heading.tagName).toBe('H2');
     expect(heading.closest('details')).toBeNull();
-    expect(container.querySelector('h3#t-22 a')).toHaveAttribute('href', '/tutorials/specwithcode-grok/?t=22#video');
-    expect(container.querySelector('h3#t-0 a')).toHaveAttribute('href', '/tutorials/specwithcode-grok/#video');
+    expect(container.querySelector('h3#t-22 a')).toHaveAttribute('href', '/tutorials/persi-grok/?t=22#video');
+    expect(container.querySelector('h3#t-0 a')).toHaveAttribute('href', '/tutorials/persi-grok/#video');
   });
 
   it('shows the agent notes and the recorded terminal runs of an agent guide', () => {
@@ -80,7 +90,7 @@ describe('GuideBody', () => {
 
   it('shows a chapter note under the chapter it corrects', () => {
     const sections = [{start: 44.1, title: 'Connect your machines', text: 'Old setup.'}];
-    const {container} = render(<GuideBody tutorial={guide('how-specwithcode-works')} transcript={sections} />);
+    const {container} = render(<GuideBody tutorial={guide('how-persi-works')} transcript={sections} />);
     const note = container.querySelector('#t-44')!.parentElement!.querySelector('aside');
     expect(note).toHaveTextContent('machines join over Persi Connect');
     expect(note!.querySelector('a')).toHaveAttribute('href', '/tutorials/connect-devices/');
@@ -116,6 +126,6 @@ describe('TutorialEmbed', () => {
 
   it('fails loudly for a slug that is not published', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(() => render(<TutorialEmbed slug="specwithcode-cursor" />)).toThrow(/no published tutorial/);
+    expect(() => render(<TutorialEmbed slug="persi-cursor" />)).toThrow(/no published tutorial/);
   });
 });

@@ -108,7 +108,7 @@ If another window changed the settings, reload the current version before saving
 
 ### Start with a coordinator and two workers
 
-<TutorialEmbed slug="start-specwithcode" />
+<TutorialEmbed slug="start-persi" />
 
 ### One project, independent threads
 

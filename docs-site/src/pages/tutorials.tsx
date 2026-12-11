@@ -113,7 +113,7 @@ const STANDARD_ICONS = [
 ];
 
 /** Hero mosaic: one guide from each product area, the app overview first. Missing slugs fall back to the newest guides. */
-const HERO_SLUGS = ['how-specwithcode-works', 'connect-devices', 'handoff-claude-to-codex'];
+const HERO_SLUGS = ['how-persi-works', 'connect-devices', 'handoff-claude-to-codex'];
 const HERO_GUIDES = [
   ...HERO_SLUGS.map(slug => ORDERED.find(t => t.slug === slug)).filter((t): t is Tutorial => Boolean(t)),
   ...ORDERED.filter(t => !HERO_SLUGS.includes(t.slug)),

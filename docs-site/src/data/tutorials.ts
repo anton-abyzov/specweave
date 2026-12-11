@@ -111,6 +111,8 @@ export interface TutorialEntry {
   agent: TutorialAgent;
   agentsShown: AgentId[];
   video: TutorialMedia;
+  /** The recording still shows the app's earlier name; the guide page says so above the video. */
+  legacyNameNote?: boolean;
   /** Full sentences; exact commands in backticks, exact UI labels as written in the app. */
   steps: string[];
   /** `captions`: the guide page prints a transcript built from the caption file. */
@@ -168,6 +170,8 @@ interface Catalogue {
   tutorials: TutorialEntry[];
   planned: PlannedTutorial[];
   paths: LearningPath[];
+  /** Old slug -> current slug, for guides renamed after publication. The site redirects the old URLs. */
+  renamed?: Record<string, string>;
 }
 
 const catalogue = data as unknown as Catalogue;
@@ -196,6 +200,12 @@ export const TUTORIALS: readonly Tutorial[] = catalogue.tutorials.map(toTutorial
 export const PLANNED: readonly PlannedTutorial[] = catalogue.planned;
 export const PATHS: readonly LearningPath[] = catalogue.paths;
 export const REQUIRED_AGENTS: readonly AgentId[] = catalogue.requiredAgents;
+export const RENAMED_SLUGS: Readonly<Record<string, string>> = catalogue.renamed ?? {};
+
+/** The slug a guide had when its media was cut; renamed guides keep their media file names. */
+export function recordedSlug(slug: string): string {
+  return Object.keys(RENAMED_SLUGS).find(from => RENAMED_SLUGS[from] === slug) ?? slug;
+}
 
 export function productLabel(product: CatalogueProduct): string {
   return PRODUCTS.find(p => p.id === product)?.label ?? product;
@@ -302,9 +312,10 @@ export function parseStart(search: string, hash: string): number | undefined {
   return Number.isFinite(t) && t > 0 ? t : undefined;
 }
 
-/** Old hub deep links (`/tutorials/?v=<slug>&t=<s>`) now open the guide page. */
+/** Old hub deep links (`/tutorials/?v=<slug>&t=<s>`) now open the guide page, under its current slug. */
 export function legacyRedirect(search: string): string | null {
-  const slug = new URLSearchParams(search).get('v');
+  const raw = new URLSearchParams(search).get('v');
+  const slug = raw ? RENAMED_SLUGS[raw] ?? raw : null;
   if (!slug || !getTutorial(slug)) return null;
   const t = parseStart(search, '');
   return `${guidePath(slug)}${t ? `#t=${Math.floor(t)}` : ''}`;

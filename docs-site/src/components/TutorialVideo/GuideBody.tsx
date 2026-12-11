@@ -1,6 +1,7 @@
 import React, {Fragment, type ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import {translate} from '@docusaurus/Translate';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {Info} from 'lucide-react';
 import TutorialVideo from './index';
@@ -203,6 +204,19 @@ export function GuideBody({tutorial: t, transcript = [], captures = [], startAt}
             </p>
           )}
         </header>
+
+        {t.legacyNameNote && (
+          <aside className={clsx('wv-note', styles.note)} aria-label="About the app name in this video">
+            <Info aria-hidden="true" strokeWidth={1.5} />
+            <p>
+              {translate({
+                id: 'tutorials.guide.legacyNameNote',
+                message: "These videos show the app's earlier name, SpecWithCode. New Persi recordings are coming soon.",
+                description: 'Notice above a tutorial video recorded before the app was renamed to Persi; keep both product names as written',
+              })}
+            </p>
+          </aside>
+        )}
 
         <TutorialVideo
           className={styles.player}

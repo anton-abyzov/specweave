@@ -3,7 +3,7 @@ import Link from '@docusaurus/Link';
 import TutorialVideo from '@site/src/components/TutorialVideo';
 import {getTutorial} from '@site/src/data/tutorials';
 
-const explainer = getTutorial('how-specwithcode-works')!;
+const explainer = getTutorial('how-persi-works')!;
 
 export default function ExplainerVideo({id, style}: {id?: string; style?: React.CSSProperties}) {
   return <TutorialVideo

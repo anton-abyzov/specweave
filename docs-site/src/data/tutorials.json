@@ -56,6 +56,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Open Settings and Account on your first computer, then sign in to Persi Connect so the machine registers and comes online automatically.",
         "On your second computer with the same Connect account, open Settings and Machines, go to Let another of your machines run work here, and pick your main machine.",
@@ -117,6 +118,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Open Settings and Machines and inspect both named lines on a machine card to see which direction is currently allowed.",
         "Enable the reverse direction only when you want agents on the other computer to launch workers back on this host.",
@@ -177,6 +179,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "If you dismissed a join code dialog with Later, open Settings and Machines and click Show code to view or issue a fresh six-character code.",
         "Remember that device approval is per machine, so approving your phone or laptop on one computer does not automatically approve another.",
@@ -265,7 +268,7 @@
       },
       "guide": "/docs/getting-started/first-increment",
       "related": [
-        "how-specwithcode-works",
+        "how-persi-works",
         "plans-and-routines"
       ]
     },
@@ -522,7 +525,7 @@
       "guide": "/docs/guides/switch-claude-code-to-codex",
       "related": [
         "specweave-workflow",
-        "how-specwithcode-works"
+        "how-persi-works"
       ]
     },
     {
@@ -613,7 +616,7 @@
       ]
     },
     {
-      "slug": "how-specwithcode-works",
+      "slug": "how-persi-works",
       "product": "specwithcode",
       "title": "See how Persi runs your agents",
       "seoTitle": "How Persi works: machines, limits and threads",
@@ -688,6 +691,7 @@
         ],
         "captionsBurnedIn": false
       },
+      "legacyNameNote": true,
       "steps": [
         "Sign each machine in with the official tools. Keep every machine signed in to one account per provider for good, for example Claude Code on one account and Codex on another, and add machines when you need more capacity instead of switching subscriptions by hand.",
         "If you have one subscription, run it on the machine with the most free memory and disk, because every session runs on that machine.",
@@ -705,11 +709,11 @@
       "guide": "/docs/studio/projects",
       "related": [
         "projects-and-threads",
-        "specwithcode-tour"
+        "persi-tour"
       ]
     },
     {
-      "slug": "start-specwithcode",
+      "slug": "start-persi",
       "product": "specwithcode",
       "title": "Start Persi with a coordinator and two workers",
       "seoTitle": "Start Persi: one coordinator, two workers",
@@ -769,6 +773,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Check your version in Settings, General, About.",
         "Click the plus next to Projects. New project starts one from a name; Local folder adopts a repo you already have. The project opens on its coordinator.",
@@ -853,6 +858,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Open the thread in the project's right panel. Here it runs on Claude Code and has finished `T-01` of increment 0001.",
         "Send the next request. When the provider stops on its usage limit, the thread shows a Usage limit reached banner with the reset time and what the project rule will do, for example Continuing with Codex by project rule.",
@@ -922,6 +928,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "On the new machine, sign in to Persi Connect at the bottom of the Settings sidebar and turn on Persi Connect under Settings, Machines. On a server, run `specwithcode connect`.",
         "On the new machine, open Settings, Machines, choose Join a main machine and then Make a join line. Paste your main machine's environment ID, give it a name and choose Make the line.",
@@ -938,7 +945,7 @@
       "guide": "/docs/studio/add-a-machine",
       "related": [
         "join-a-mac",
-        "start-specwithcode",
+        "start-persi",
         "provider-runs-out"
       ]
     },
@@ -1002,6 +1009,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "On the new Mac, open Persi. On How will you use this Mac, choose Connect to an existing one.",
         "Sign in to Persi Connect if it asks. Paste your main machine's environment ID, give this Mac the name your main machine will show, then choose Make the line.",
@@ -1020,7 +1028,7 @@
       "guide": "/docs/studio/add-a-machine",
       "related": [
         "add-a-machine",
-        "start-specwithcode"
+        "start-persi"
       ]
     },
     {
@@ -1081,6 +1089,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Start a worker thread from the project coordinator, for example: Start a thread titled \"Greet a team\" in a new worktree from main. The thread gets its own worktree and branch (here greet/greet-a-team, from the branch prefix greet/).",
         "Let the thread finish its work with a clean worktree and nothing queued. With the project's rule set to Open PR and auto-merge, Persi pushes the branch, opens a pull request into the default branch and turns on the host's auto-merge. The thread shows each step as a notice: Opened #2 into main, then Auto-merge on for #2; it merges into main when checks pass.",
@@ -1160,6 +1169,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Open Settings, Integrations and turn on Agent browser access. Projects can override it, and the change applies when an agent session next starts.",
         "Serve your page locally (greet-app's demo page runs on port 5173 in this video).",
@@ -1177,11 +1187,11 @@
       "guide": "/docs/studio/browser",
       "related": [
         "projects-and-threads",
-        "start-specwithcode"
+        "start-persi"
       ]
     },
     {
-      "slug": "specwithcode-browser",
+      "slug": "persi-browser",
       "product": "specwithcode",
       "title": "One Chrome extension for every agent",
       "seoTitle": "Persi Browser: one Chrome extension for every agent",
@@ -1237,6 +1247,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Open Settings, Chrome and click Add to Chrome: it opens Persi Browser in the Chrome Web Store, and Chrome keeps it up to date.",
         "Click Show pairing code and copy it.",
@@ -1254,7 +1265,7 @@
       "guide": "/docs/studio/browser",
       "related": [
         "agents-use-a-browser",
-        "start-specwithcode"
+        "start-persi"
       ]
     },
     {
@@ -1314,6 +1325,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Set the coordinator and worker defaults separately. Existing threads keep their own model choices.",
         "Talk to the coordinator. Its conversation stays in the project and keeps the routing history.",
@@ -1329,7 +1341,7 @@
       },
       "guide": "/docs/studio/projects",
       "related": [
-        "how-specwithcode-works",
+        "how-persi-works",
         "memory-and-usage",
         "personal-and-connections"
       ]
@@ -1388,6 +1400,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Add a plan when acceptance needs evidence: a short spec, one acceptance criterion and a task. Ordinary chat does not need one.",
         "Review the executable and its literal arguments before saving the verification command. Saving does not run it.",
@@ -1455,6 +1468,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Keep the project goal, instructions and durable facts together. Instructions guide future turns; they do not replace a provider’s own history.",
         "Give a lasting decision its own small Markdown file and save it. Persi checks the file revision before replacing it.",
@@ -1475,7 +1489,7 @@
       ]
     },
     {
-      "slug": "specwithcode-tour",
+      "slug": "persi-tour",
       "product": "specwithcode",
       "title": "Continue a thread on Codex at a usage limit",
       "seoTitle": "Persi tour: a coordinator and its workers",
@@ -1530,6 +1544,7 @@
         ],
         "captionsOn": true
       },
+      "legacyNameNote": true,
       "steps": [
         "Give the coordinator a goal. It starts a worker for each part and lists them with the threads.",
         "Each job gets the model that fits: in the recording, Codex writes tip.py while Claude writes the README.",
@@ -1544,7 +1559,7 @@
       },
       "guide": "/code",
       "related": [
-        "how-specwithcode-works",
+        "how-persi-works",
         "specweave-workflow",
         "agent-result-walkthrough"
       ]
@@ -1598,6 +1613,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Start a Personal project. It uses app-managed storage on its device and needs no Git repository.",
         "Add an existing folder and save its access grant. The folder is not moved.",
@@ -1664,6 +1680,7 @@
           }
         ]
       },
+      "legacyNameNote": true,
       "steps": [
         "Ask the agent for the result.",
         "Expand the recorded work to see the actual tool and its output. The recorded command returned exit code 0.",
@@ -1679,7 +1696,7 @@
       "guide": "/docs/overview/studio-architecture",
       "related": [
         "projects-and-threads",
-        "specwithcode-tour"
+        "persi-tour"
       ]
     }
   ],
@@ -1741,7 +1758,7 @@
       "targetSeconds": 80
     },
     {
-      "slug": "specwithcode-claude-code",
+      "slug": "persi-claude-code",
       "product": "specwithcode",
       "title": "Run your first task with Claude Code",
       "outcome": "You end with Claude Code having planned, built and tested one change in your repository, with the ledger line that records who finished it.",
@@ -1759,7 +1776,7 @@
       "agent": "claude-code"
     },
     {
-      "slug": "specwithcode-codex",
+      "slug": "persi-codex",
       "product": "specwithcode",
       "title": "Run your first task with Codex",
       "outcome": "You end with Codex having planned, built and tested one change in your repository, with the ledger line that records who finished it.",
@@ -1777,7 +1794,7 @@
       "agent": "codex"
     },
     {
-      "slug": "specwithcode-opencode",
+      "slug": "persi-opencode",
       "product": "specwithcode",
       "title": "Run your first task with OpenCode",
       "outcome": "You end with OpenCode having planned, built and tested one change in your repository, with the ledger line that records who finished it.",
@@ -1795,7 +1812,7 @@
       "agent": "opencode"
     },
     {
-      "slug": "specwithcode-grok",
+      "slug": "persi-grok",
       "product": "specwithcode",
       "title": "Run your first task with Grok",
       "outcome": "You end with Grok having planned, built and tested one change in your repository, with the ledger line that records who finished it.",
@@ -1813,7 +1830,7 @@
       "agent": "grok"
     },
     {
-      "slug": "specwithcode-antigravity",
+      "slug": "persi-antigravity",
       "product": "specwithcode",
       "title": "Run your first task with Antigravity and Gemini",
       "outcome": "You end with Antigravity having planned, built and tested one change in your repository, with the ledger line that records who finished it.",
@@ -1831,7 +1848,7 @@
       "agent": "antigravity"
     },
     {
-      "slug": "specwithcode-cursor",
+      "slug": "persi-cursor",
       "product": "specwithcode",
       "title": "Run your first task with Cursor",
       "outcome": "You end with Cursor having planned, built and tested one change in your repository.",
@@ -1870,23 +1887,23 @@
       ]
     },
     {
-      "id": "run-specwithcode",
+      "id": "run-persi",
       "product": "specwithcode",
       "title": "Run Persi",
       "summary": "Understand the setup, run a project through its coordinator, then add plans, memory and a second provider.",
       "steps": [
-        "how-specwithcode-works",
-        "start-specwithcode",
+        "how-persi-works",
+        "start-persi",
         "projects-and-threads",
         "plans-and-routines",
         "memory-and-usage",
-        "specwithcode-tour",
+        "persi-tour",
         "provider-runs-out",
         "add-a-machine",
         "join-a-mac",
         "finish-a-thread",
         "agents-use-a-browser",
-        "specwithcode-browser",
+        "persi-browser",
         "agents-use-your-mac-and-chrome"
       ]
     },
@@ -1902,5 +1919,11 @@
         "publish-a-skill"
       ]
     }
-  ]
+  ],
+  "renamed": {
+    "how-specwithcode-works": "how-persi-works",
+    "start-specwithcode": "start-persi",
+    "specwithcode-browser": "persi-browser",
+    "specwithcode-tour": "persi-tour"
+  }
 }

@@ -21,6 +21,7 @@ import {
   matchesQuery,
   parseStart,
   pathsFor,
+  recordedSlug,
   resolvePath,
   tutorialUrl,
 } from '../tutorials';
@@ -57,7 +58,7 @@ describe('tutorial catalogue v2', () => {
   it('gives every guide a 1280x720 thumbnail cut from its own recording', () => {
     const crops = JSON.parse(readFileSync(join(staticDir, '..', 'scripts', 'tutorial-thumbnails.crops.json'), 'utf8')).crops;
     for (const t of TUTORIALS) {
-      expect(t.thumbnail).toBe(`/video/tutorials/thumbs/${t.slug}.jpg`);
+      expect(t.thumbnail).toBe(`/video/tutorials/thumbs/${recordedSlug(t.slug)}.jpg`);
       expect(t.thumbnail).not.toBe(t.poster);
       const jpg = readFileSync(join(staticDir, t.thumbnail.slice(1)));
       // JPEG SOF0/SOF2 header: height then width, big-endian.
@@ -104,7 +105,7 @@ describe('tutorial catalogue v2', () => {
   });
 
   it('keeps the per-agent first-task episodes planned while they are re-recorded', () => {
-    const agents = PLANNED.filter(p => p.slug.startsWith('specwithcode-') && p.agent).map(p => p.agent);
+    const agents = PLANNED.filter(p => p.slug.startsWith('persi-') && p.agent).map(p => p.agent);
     expect(agents).toEqual(['claude-code', 'codex', 'opencode', 'grok', 'antigravity', 'cursor']);
   });
 
@@ -119,7 +120,7 @@ describe('tutorial catalogue v2', () => {
 
   it('pins every chapter note to a real chapter start', () => {
     const noted = TUTORIALS.filter(t => t.chapterNotes?.length);
-    expect(noted.map(t => t.slug)).toContain('how-specwithcode-works');
+    expect(noted.map(t => t.slug)).toContain('how-persi-works');
     for (const t of noted) {
       for (const note of t.chapterNotes!) expect(t.chapters.map(c => c.start)).toContain(note.start);
     }
@@ -134,7 +135,7 @@ describe('tutorial catalogue v2', () => {
     expect(matchesQuery(workflow, 'hand off')).toBe(true);
     expect(matchesQuery(workflow, 'HAND clone')).toBe(true);
     expect(matchesQuery(workflow, 'grok')).toBe(false);
-    expect(agentLabel(getTutorial('specwithcode-tour')!)).toBe('Claude Code and Codex');
+    expect(agentLabel(getTutorial('persi-tour')!)).toBe('Claude Code and Codex');
     expect(agentLabel(memory)).toBe('Any agent');
   });
 
@@ -150,13 +151,15 @@ describe('tutorial catalogue v2', () => {
 
 describe('guide URLs and old deep links', () => {
   it('gives each guide its own page and chapter URLs', () => {
-    expect(guidePath('specwithcode-tour')).toBe('/tutorials/specwithcode-tour/');
-    expect(tutorialUrl(origin, 'specwithcode-tour', 4.6)).toBe('https://spec-weave.com/tutorials/specwithcode-tour/?t=4');
+    expect(guidePath('persi-tour')).toBe('/tutorials/persi-tour/');
+    expect(tutorialUrl(origin, 'persi-tour', 4.6)).toBe('https://spec-weave.com/tutorials/persi-tour/?t=4');
   });
 
   it('redirects ?v=<slug>&t=<s> to the guide page, and ignores unknown slugs', () => {
-    expect(legacyRedirect('?v=specwithcode-tour&t=31')).toBe('/tutorials/specwithcode-tour/#t=31');
+    expect(legacyRedirect('?v=persi-tour&t=31')).toBe('/tutorials/persi-tour/#t=31');
     expect(legacyRedirect('?v=memory-and-usage')).toBe('/tutorials/memory-and-usage/');
+    expect(legacyRedirect('?v=specwithcode-tour&t=31')).toBe('/tutorials/persi-tour/#t=31');
+    expect(legacyRedirect('?v=start-specwithcode')).toBe('/tutorials/start-persi/');
     expect(legacyRedirect('?v=specwithcode-cursor')).toBeNull();
     expect(legacyRedirect('?product=cli')).toBeNull();
   });
@@ -173,13 +176,13 @@ describe('structured data', () => {
   it('emits a VideoObject with chapter clips for tutorials with a first public time', () => {
     const data = buildVideoJsonLd(TUTORIALS, origin);
     expect(data['@graph']).toHaveLength(TUTORIALS.filter(t => t.publishedAt).length);
-    const tour = data['@graph'].find(v => v.name === getTutorial('specwithcode-tour')!.title)!;
+    const tour = data['@graph'].find(v => v.name === getTutorial('persi-tour')!.title)!;
     expect(tour.contentUrl).toBe('https://media.spec-weave.com/video/studio-tutorial.mp4');
     expect(tour.thumbnailUrl).toEqual(['https://spec-weave.com/img/studio/poster-tour-20261015.jpg']);
     expect(tour.duration).toBe('PT1M1S');
     expect(tour).not.toHaveProperty('embedUrl');
-    expect(tour.description).toBe(getTutorial('specwithcode-tour')!.seoDescription);
-    expect(tour.hasPart[1]).toMatchObject({'@type': 'Clip', startOffset: 4, endOffset: 15, url: 'https://spec-weave.com/tutorials/specwithcode-tour/?t=4'});
+    expect(tour.description).toBe(getTutorial('persi-tour')!.seoDescription);
+    expect(tour.hasPart[1]).toMatchObject({'@type': 'Clip', startOffset: 4, endOffset: 15, url: 'https://spec-weave.com/tutorials/persi-tour/?t=4'});
     expect(tour.uploadDate).toBe('2026-10-10T05:08:31Z');
     for (const video of data['@graph']) {
       expect(video.uploadDate).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/);
@@ -187,7 +190,7 @@ describe('structured data', () => {
   });
 
   it('leaves a video out of the schema until it has a first public time', () => {
-    const tour = getTutorial('specwithcode-tour')!;
+    const tour = getTutorial('persi-tour')!;
     expect(buildVideoJsonLd([{...tour, publishedAt: null}], origin)['@graph']).toEqual([]);
     const guide = buildGuideJsonLd({...tour, publishedAt: null}, origin);
     expect(guide['@graph'][0]).not.toHaveProperty('video');
