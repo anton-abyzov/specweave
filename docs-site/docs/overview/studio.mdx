@@ -95,10 +95,75 @@ Moving work outside Persi is a [SpecWeave handoff](/docs/guides/cross-tool-hando
 - Let agents use your Mac with [computer use](/docs/studio/computer-use), and the web with the [in-app browser or the Persi Browser extension](/docs/studio/browser).
 - Talk to a coordinator with [voice calls](/docs/studio/voice-calls), with speech recognized on the Mac.
 
+## Persi and Skill Studio
+
+Persi does not include Skill Studio. They are two separate apps that work together. Persi manages the skills your agents load on each machine. [Skill Studio](/docs/skills/skill-studio/), from vskill, is where you test a skill with evals and release a new version. Persi hands a skill off to Skill Studio with one button.
+
+| | Persi, Settings > Skills | Skill Studio |
+|---|---|---|
+| What it is | A settings page inside the Persi app | A separate local web app from vskill, also packaged as a desktop app |
+| How you open it | **Settings > Skills** in Persi, or **Open Skills settings** in the chat composer's skills menu | `npx vskill@latest studio`, the Skill Studio desktop app, or **Release in Skill Studio** in Persi |
+| What it does with skills | Lists the skills each agent loads, finds problems and duplicate copies, writes and publishes new skills, changes versions and pushes a version to your other machines | Edits a skill, writes test cases, runs evals, compares runs, keeps history and publishes new versions |
+| Evals and benchmarks | No | Yes: benchmark, baseline, A/B comparison, model comparison and run history |
+| Where it runs | On every machine where Persi runs, for the selected project or for your user-level skills | On one machine, on `localhost`, for one folder at a time |
+
+### Manage skills in Persi
+
+1. Open **Settings > Skills**. Pick a project to see the skills its agents load in that folder, or no project to see each agent's user-level skills on the machine.
+2. Choose the view. **On &lt;machine&gt;** lists the skills on one machine. **Across machines** shows one row per skill and one column per machine, read-only.
+3. Narrow the list. Search by skill, agent or source, turn on **Only problems**, or filter by **Agent**, **Level** and **Tier**. The table shows each skill's providers, scope, version, tier, source and status. **Rescan** reads the folders again.
+4. Use a row's menu for one skill: **Open source**, **Open on verified-skill.com**, **Change version…**, **Push to machines…**, **Remove…** or **Copy path**.
+5. Open a skill to see its sheet. **Overview** shows the skill's details. **Compare** shows the differences between duplicate copies of the skill on disk, and **Replace these copies** makes them match. **Instructions** shows its `SKILL.md`. A copy you can write to also has **Edit and publish**.
+
+### Write and publish a new skill in Persi
+
+1. Select **New skill**, at the top of **Settings > Skills** or in the chat composer's skills menu.
+2. **Describe.** Describe what the skill should do, or paste an existing `SKILL.md`. To draft it with a model, choose a provider and model under **Generate with**, then select **Generate draft**.
+3. **Review & publish.** Check the name, the description, the instructions and the version (**Bump patch to …** sets the next version). Open **Review exact SKILL.md** to read the file that will be sent. Enter the GitHub repository, choose **Private** or **Public, anyone can read this skill**, confirm, and select **Publish for review**. The skill goes to that repository and to the verified-skill.com review queue. A private skill needs a private workspace and never becomes public on its own.
+4. **Apply.** Once the skill is published, choose the agents and the scope to install it for. Persi then says whether the next message can use it or a new session is needed.
+
+### Push a skill to your other machines
+
+In a skill's sheet, or in its row menu, select **Push to machines…**, pick the machines and confirm. Persi installs that exact version on each machine over [Persi Connect](/docs/studio/connect) or Tailscale and reports one result per machine. The machines must already be [added to this one](/docs/studio/add-a-machine). Push works for skills installed from the registry.
+
+### From the terminal
+
+```bash
+# Which skills each agent loads in a folder, with vskill versions and drift. Read-only.
+specwithcode skills ~/code/my-app
+specwithcode skills ~/code/my-app --json
+
+# On the main machine: install one skill version on another machine, or on all of them.
+specwithcode fleet skills laptop --skill owner/repo/skill --version 1.2.0
+specwithcode fleet skills --all --skill owner/repo/skill --version 1.2.0 --scope user
+```
+
+`fleet skills` pins the version it installs. Add `--no-pin` to let the machine keep taking updates, or `--scope project --project <id>` to install into one project on that machine.
+
+### Develop and evaluate a skill in Skill Studio
+
+Evals, benchmarks and comparisons live only in Skill Studio. Start it in the folder that holds your skills:
+
+```bash
+npx vskill@latest studio
+```
+
+It prints a `localhost` address to open in your browser. Write test cases, run the skill against a baseline without it, compare the outputs and publish a new version. The [Skill Studio guide](/docs/skills/skill-studio/) covers each step.
+
+### From Persi to Skill Studio
+
+In a skill's sheet in **Settings > Skills**, select **Release in Skill Studio** to bump, test and publish a new version of that skill:
+
+1. Persi looks for a Skill Studio that is already running and reuses it: one for the project folder, or, for a personal or plugin skill, any running Skill Studio.
+2. If none is running, Persi starts `vskill studio --root <project folder>` in the background on that machine. This needs vskill installed on the machine: run `npm i -g vskill` first. Persi does not fall back to `npx`. Without vskill, it shows "Skill Studio could not be started; is vskill installed?"
+3. Persi opens the skill's page in Skill Studio, at `http://localhost:<port>/#/skills/...`, in your default browser.
+
+Skill Studio keeps running after Persi opens it. `vskill studio --status` lists the running copies, and `vskill studio --replace` stops them all and starts a fresh one.
+
 ## Questions
 
 **Will my local skills work?** Yes, on the machine where the agent runs. Persi starts that harness there with its own configuration, so the skills, MCP servers and settings you set up for it apply. Skills belong to a harness: a Claude Code skill does not appear in Codex until you add it there too. A skill on another machine has to be installed on that machine too.
 
 **Is my code sent anywhere new?** No. Folders, sessions and project data stay on the machine. Telemetry is off by default, and Connect, the hosted relay, is used only after you sign in to it. The desktop app checks GitHub for new releases and installs them by default, which you can turn off in Settings. Model calls go to the providers you choose, as they would from your terminal.
 
-**Is Persi the same as Skill Studio?** No. `npx vskill studio` opens [Skill Studio](/docs/skills/skill-studio/), which develops and evaluates skills.
+**Is Skill Studio part of Persi?** No. Persi manages your skills under **Settings > Skills**. Skill Studio, which `npx vskill studio` opens, tests skills with evals and releases new versions. Persi can start it for you. See [Persi and Skill Studio](#persi-and-skill-studio).

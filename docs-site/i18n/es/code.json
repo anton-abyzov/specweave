@@ -136,11 +136,11 @@
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.brand.q": {
-    "message": "¿Persi es lo mismo que SpecWithCode?",
+    "message": "¿Persi es lo mismo que SpecWeave?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.brand.a": {
-    "message": "Sí. Persi se llamaba SpecWithCode hasta diciembre de 2026. Es una interfaz gratuita para los agentes de programación que ya usas. SpecWeave es la CLI independiente que guarda las especificaciones, la evidencia de las tareas y los traspasos en git.",
+    "message": "No. Persi es una interfaz gratuita para los agentes de programación que ya usas. SpecWeave es la CLI independiente que guarda las especificaciones, la evidencia de las tareas y los traspasos en git.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.harness.q": {

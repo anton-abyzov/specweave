@@ -14,7 +14,7 @@ import StudioOverviewVideo from '@site/src/components/ecosystem/StudioOverviewVi
 
 <ProductMap />
 
-Persi is not the app launched by `npx vskill studio`. That command opens **Skill Studio**, the skill development and evaluation workspace.
+Persi is not the app launched by `npx vskill studio`. That command opens **Skill Studio**, the skill development and evaluation workspace. Persi does not include Skill Studio: its **Settings > Skills** page lists, writes, publishes and pushes skills across your machines, and its **Release in Skill Studio** button starts or reuses a local Skill Studio for evals and releases. See [Persi and Skill Studio](/docs/overview/studio/#persi-and-skill-studio).
 
 ## The architecture
 
@@ -27,7 +27,7 @@ Persi is not the app launched by `npx vskill studio`. That command opens **Skill
 | Persi runtime | Track host-local threads, accounts, admission and recovery; the harness owns its native session | Pair each host separately; do not copy credentials between accounts |
 | Harness | Run the agent loop, execute tools and keep the native session, on its selected model and account | Harness availability and approval rules still apply |
 | Repository | Code, specs, task ledger and verification evidence | Git transports project changes; it is not a shared live session database |
-| vskill | Inspect/install skills and run evaluations | Source trust and evaluation results require independent assessment |
+| vskill and Skill Studio | Install skills, run evaluations and release skill versions | Source trust and evaluation results require independent assessment |
 
 ### Connecting other machines
 

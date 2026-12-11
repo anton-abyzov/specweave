@@ -15,7 +15,7 @@ const INDEX_COMPONENT = '@site/src/components/Changelog/ChangelogIndex.tsx';
 const ENTRY_COMPONENT = '@site/src/components/Changelog/ChangelogEntry.tsx';
 const FILTER_TAGS = 8;
 const FEED_TITLE = "What's new in Persi";
-const FEED_DESCRIPTION = 'Every change that reaches Persi (formerly SpecWithCode), in plain words, with the version that shipped it.';
+const FEED_DESCRIPTION = 'Every change that reaches Persi, in plain words, with the version that shipped it.';
 
 /** Monday of the entry's week, as YYYY-MM-DD (UTC). */
 function weekStart(date) {

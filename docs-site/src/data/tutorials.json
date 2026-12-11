@@ -1241,7 +1241,7 @@
         "Open Settings, Chrome and click Add to Chrome: it opens Persi Browser in the Chrome Web Store, and Chrome keeps it up to date.",
         "Click Show pairing code and copy it.",
         "In Chrome, click the Persi icon, paste the code, name the profile (Work in this video) and click Pair this profile.",
-        "Start a chat with any provider and ask it to use your Chrome. It opens its own tab in the blue SpecWithCode tab group, and each Chrome step shows in the chat.",
+        "Start a chat with any provider and ask it to use your Chrome. It opens its own tab in the blue Persi tab group, and each Chrome step shows in the chat.",
         "Other chats and providers use the same extension, each in tabs of its own.",
         "Drag a tab out of the group to take it back, or click Pause in the extension so no agent can use the profile."
       ],
@@ -1735,7 +1735,7 @@
         "Turn on computer use",
         "Screen Recording and Accessibility",
         "The agent acts",
-        "SpecWithCode tab group",
+        "Persi tab group",
         "Isolated tabs or a project profile"
       ],
       "targetSeconds": 80

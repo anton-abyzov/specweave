@@ -104,7 +104,7 @@ function getVerify(desktop: SpecWithCodeDesktopRelease): {name: string; detail: 
   return [
     {
       name: 'macOS',
-      detail: <Translate id="code.download.verify.mac" description="How to verify the Mac app; {command} is a terminal command. Keep product names in English" values={{command: <code>spctl -a -vv /Applications/SpecWithCode.app</code>}}>{'Signed with an Apple Developer ID and notarized. {command} prints "Notarized Developer ID".'}</Translate>,
+      detail: <Translate id="code.download.verify.mac" description="How to verify the Mac app; {command} is a terminal command. Keep product names in English" values={{command: <code>spctl -a -vv /Applications/Persi.app</code>}}>{'Signed with an Apple Developer ID and notarized. {command} prints "Notarized Developer ID".'}</Translate>,
     },
     {
       name: 'Windows',

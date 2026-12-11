@@ -184,11 +184,11 @@
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.brand.q": {
-    "message": "PersiとSpecWithCodeは同じですか?",
+    "message": "PersiとSpecWeaveは同じですか?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.brand.a": {
-    "message": "はい。Persiは2026年12月までSpecWithCodeという名前でした。すでにお使いのコーディング用エージェントのための無料のインターフェースです。SpecWeaveは別物のCLIで、仕様、タスクの証跡、ハンドオフをgitで管理します。",
+    "message": "いいえ。Persiは、すでにお使いのコーディング用エージェントのための無料のインターフェースです。SpecWeaveは別物のCLIで、仕様、タスクの証跡、ハンドオフをgitで管理します。",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.harness.q": {

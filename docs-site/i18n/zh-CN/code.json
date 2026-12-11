@@ -184,11 +184,11 @@
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.brand.q": {
-    "message": "Persi 和 SpecWithCode 是一回事吗？",
+    "message": "Persi 和 SpecWeave 是一回事吗？",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.brand.a": {
-    "message": "是的。Persi 在 2026 年 12 月之前名为 SpecWithCode。它是你已在用的编码智能体的免费统一界面。SpecWeave 则是另一个 CLI，负责把规格、任务证据和交接记录保存在 git 里。",
+    "message": "不是。Persi 是你已在用的编码智能体的免费统一界面。SpecWeave 则是另一个 CLI，负责把规格、任务证据和交接记录保存在 git 里。",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.harness.q": {
