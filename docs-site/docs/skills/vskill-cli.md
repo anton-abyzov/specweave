@@ -410,7 +410,7 @@ vskill eval [subcommand] [target] [options]
 |------|-------------|---------|
 | `--force` | Overwrite existing evals.json | — |
 | `--root <path>` | Root directory to scan for skills | Current directory |
-| `--port <number>` | Port for eval UI server | 3077 |
+| `--port <number>` | Port for eval UI server | A stable port from 3077 to 3177, picked from the project path |
 
 **Examples:**
 

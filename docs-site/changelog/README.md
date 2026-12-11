@@ -1,6 +1,6 @@
 # Persi changelog
 
-The changelog for Persi (formerly SpecWithCode) lives at `/code/changelog/` on spec-weave.com, with an RSS feed at `/code/changelog/rss.xml`. Each file in `entries/` is one entry. Only `status: approved` entries are built.
+The changelog for Persi lives at `/code/changelog/` on spec-weave.com, with an RSS feed at `/code/changelog/rss.xml`. Each file in `entries/` is one entry. Only `status: approved` entries are built.
 
 ## Launch gate: the pages are unlisted
 

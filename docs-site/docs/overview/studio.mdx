@@ -119,7 +119,7 @@ Persi does not include Skill Studio. They are two separate apps that work togeth
 
 1. Select **New skill**, at the top of **Settings > Skills** or in the chat composer's skills menu.
 2. **Describe.** Describe what the skill should do, or paste an existing `SKILL.md`. To draft it with a model, choose a provider and model under **Generate with**, then select **Generate draft**.
-3. **Review & publish.** Check the name, the description, the instructions and the version (**Bump patch to …** sets the next version). Open **Review exact SKILL.md** to read the file that will be sent. Enter the GitHub repository, choose **Private** or **Public**, confirm, and select **Publish for review**. The skill goes to that repository and to the verified-skill.com review queue. A private skill needs a private workspace and never becomes public on its own.
+3. **Review & publish.** Check the name, the description, the instructions and the version (**Bump patch to …** sets the next version). Open **Review exact SKILL.md** to read the file that will be sent. Enter the GitHub repository, choose **Private** or **Public, anyone can read this skill**, confirm, and select **Publish for review**. The skill goes to that repository and to the verified-skill.com review queue. A private skill needs a private workspace and never becomes public on its own.
 4. **Apply.** Once the skill is published, choose the agents and the scope to install it for. Persi then says whether the next message can use it or a new session is needed.
 
 ### Push a skill to your other machines
@@ -154,7 +154,7 @@ It prints a `localhost` address to open in your browser. Write test cases, run t
 
 In a skill's sheet in **Settings > Skills**, select **Release in Skill Studio** to bump, test and publish a new version of that skill:
 
-1. Persi looks for a Skill Studio that is already running for the project folder and reuses it.
+1. Persi looks for a Skill Studio that is already running and reuses it: one for the project folder, or, for a personal or plugin skill, any running Skill Studio.
 2. If none is running, Persi starts `vskill studio --root <project folder>` in the background on that machine. This needs vskill installed on the machine: run `npm i -g vskill` first. Persi does not fall back to `npx`. Without vskill, it shows "Skill Studio could not be started; is vskill installed?"
 3. Persi opens the skill's page in Skill Studio, at `http://localhost:<port>/#/skills/...`, in your default browser.
 

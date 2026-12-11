@@ -175,7 +175,7 @@ Store API keys with `vskill keys set <provider>` (they go to `~/.vskill/keys.env
 
 ## Publish a new version
 
-When the results are good, bump the version and publish. The **Publish** button commits the skill, pushes it to its GitHub repository and submits it to the verified-skill.com review queue, all inside the app. For an installed skill that Persi manages, **Push to all machines** installs that version on every machine saved in Persi. It appears only when the Persi CLI is on the machine.
+When the results are good, bump the version and publish. The **Publish** button commits the skill, pushes it to its GitHub repository and submits it to the verified-skill.com review queue, all inside the app. For an installed skill that Persi manages, **Push to all machines** installs that version on every machine saved in Persi. It appears only when the `specweave-studio` command is on the machine.
 
 ## A practical routine
 
