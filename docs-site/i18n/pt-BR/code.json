@@ -2352,7 +2352,7 @@
     "description": "Status line after the install command was copied to the clipboard"
   },
   "home.family.app.crop.alt": {
-    "message": "Recorte do painel de Threads do Persi: nada precisa de você, 2 em andamento: Verify split.py round 3 e Minimal transfers in split.py, ambos no Codex",
+    "message": "Recorte do painel de Threads do Persi: Working 2, Verify split.py round 3 e Minimal transfers in split.py, ambos no Codex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {

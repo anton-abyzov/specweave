@@ -2872,7 +2872,7 @@
     "description": "Accessible label of the link that opens the full-size app screenshot"
   },
   "home.family.app.crop.alt": {
-    "message": "Persiのスレッドペインの切り抜き:対応待ちはなし、稼働中は2件。Verify split.py round 3とMinimal transfers in split.py、どちらもCodex",
+    "message": "Persiのスレッドペインの切り抜き:稼働中は2件。Verify split.py round 3とMinimal transfers in split.py、どちらもCodex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {

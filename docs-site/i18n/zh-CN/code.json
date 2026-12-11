@@ -1972,7 +1972,7 @@
     "description": "Standard card body; keep spec-weave.com in English"
   },
   "home.family.app.crop.alt": {
-    "message": "Persi“线程”面板的截图局部：没有需要你处理的事项，2 个进行中：Verify split.py round 3 和 Minimal transfers in split.py，都在 Codex 上",
+    "message": "Persi“线程”面板的截图局部：进行中 2 个，Verify split.py round 3 和 Minimal transfers in split.py，都在 Codex 上",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {

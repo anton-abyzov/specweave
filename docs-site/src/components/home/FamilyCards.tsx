@@ -30,8 +30,8 @@ const PICKUP: Array<[string, boolean?]> = [
 
 function threadsCrop(): CropSpec {
   return {
-    ...WINDOW, x: 1730, y: 56, cw: 670, ch: 424,
-    alt: translate({ id: 'home.family.app.crop.alt', message: 'Crop of the Persi Threads pane: nothing needs you, 2 working: Verify split.py round 3 and Minimal transfers in split.py, both on Codex', description: 'Alt text of a screenshot crop. Keep product and file names and command flags in English' }),
+    ...WINDOW, x: 1730, y: 236, cw: 670, ch: 424,
+    alt: translate({ id: 'home.family.app.crop.alt', message: 'Crop of the Persi Threads pane: Working 2, Verify split.py round 3 and Minimal transfers in split.py, both on Codex', description: 'Alt text of a screenshot crop. Keep product and file names and command flags in English' }),
   };
 }
 

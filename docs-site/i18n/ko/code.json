@@ -2340,7 +2340,7 @@
     "description": "Status line after the install command was copied to the clipboard"
   },
   "home.family.app.crop.alt": {
-    "message": "Persi 스레드 창의 일부: 기다리는 항목 없음, 작업 중 2개: Verify split.py round 3와 Minimal transfers in split.py, 둘 다 Codex",
+    "message": "Persi 스레드 창의 일부: 작업 중 2개, Verify split.py round 3와 Minimal transfers in split.py, 둘 다 Codex",
     "description": "Alt text of a screenshot crop. Keep product and file names and command flags in English"
   },
   "home.family.skill.row.source": {
