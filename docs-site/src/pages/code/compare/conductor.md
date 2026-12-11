@@ -8,10 +8,10 @@ description: "Persi 1.1.63 and Conductor 0.104 compared: agents, usage limits, c
   <meta property="og:title" content="Persi vs Conductor" />
   <meta name="twitter:title" content="Persi vs Conductor" />
   <meta property="og:site_name" content="Persi" />
-  <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta property="og:image" content="https://spec-weave.com/img/studio/og-persi.jpg?v=persi-20261211" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-persi.jpg?v=persi-20261211" />
 </head>
 
 # Persi vs Conductor

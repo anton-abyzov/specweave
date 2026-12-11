@@ -71,6 +71,7 @@ function getColumns(product: FamilyProduct): FooterColumn[] {
     {
       title: translate({id: 'footer.column.project', message: 'Project', description: 'Footer column title'}),
       links: [
+        {label: 'persi.dev', href: 'https://persi.dev/'},
         {label: 'Persi GitHub', href: 'https://github.com/anton-abyzov/specwithcode'},
         {label: 'SpecWeave GitHub', href: 'https://github.com/anton-abyzov/specweave'},
         {label: 'npm', href: 'https://www.npmjs.com/package/specweave'},

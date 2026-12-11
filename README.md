@@ -1,4 +1,4 @@
-<p align="center"><img src="https://spec-weave.com/img/logo.svg?v=b76c9289" width="96" height="96" alt="SpecWeave logo" /></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://spec-weave.com/img/logo-dark.svg?v=8e026b3c"><img src="https://spec-weave.com/img/logo.svg?v=8e026b3c" width="140" height="96" alt="Persi mark" /></picture></p>
 
 <h1 align="center">SpecWeave</h1>
 
@@ -26,9 +26,9 @@ specweave init .
 
 `init` writes `AGENTS.md` (read by Codex, Grok, Cursor, Gemini and Copilot), a two-line `CLAUDE.md` that imports it, and the skills for Claude Code and Codex. Nothing else runs in the background.
 
-## SpecWithCode: a desktop app for your coding agents
+## Persi: a desktop app for your coding agents
 
-[SpecWithCode](https://github.com/anton-abyzov/specwithcode) is an open-source (MIT) desktop app that keeps its specs in SpecWeave format. Describe the work once and a coordinator splits it across Claude Code, Codex or Grok Build workers on your own machines, with the spec, evidence and handoff in git. It is free for every developer and team: no markup, no token resale, no seat fee to run agents on your own machines. Early access, for Apple silicon Macs, Windows 10 and 11, and Linux. [Download SpecWithCode](https://specwithcode.com) · [Source on GitHub](https://github.com/anton-abyzov/specwithcode) · [Pricing](https://spec-weave.com/pricing)
+[Persi](https://persi.dev/), from the makers of SpecWeave, is an open-source (MIT) desktop app that keeps its specs in SpecWeave format. Describe the work once and a coordinator splits it across Claude Code, Codex, GitHub Copilot or Gemini CLI workers on your own machines, with the spec, evidence and handoff in git. It is free for every developer and team: no markup, no token resale, no seat fee to run agents on your own machines. For Apple silicon Macs, Windows 10 and 11, and Linux, with iPhone and Android apps. [Download Persi](https://persi.dev/download/) · [Source on GitHub](https://github.com/anton-abyzov/specwithcode)
 
 ## Keep your repositories where they are
 

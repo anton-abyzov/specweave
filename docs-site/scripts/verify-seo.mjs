@@ -130,7 +130,7 @@ for (const path of ['/code/', '/code/download/']) {
   assert(doc.querySelector('meta[name="description"]').content.includes('Persi'), `Missing brand in description: ${path}`);
   assert(doc.querySelector('meta[name="description"]').content.length <= 160, `Long product description: ${path}`);
   for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
-    assert.equal(doc.querySelector(selector)?.content, `${origin}/img/studio/og-specwithcode.jpg?v=icon-20261115`, `Wrong product share image: ${path}`);
+    assert.equal(doc.querySelector(selector)?.content, `${origin}/img/studio/og-persi.jpg?v=persi-20261211`, `Wrong product share image: ${path}`);
   }
   const nodes = schemaNodes(doc);
   assert(nodes.some(node => node['@type'] === 'WebSite' && node['@id'] === `${origin}/#website`), `Unresolved site entity: ${path}`);

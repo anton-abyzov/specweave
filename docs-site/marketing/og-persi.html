@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Source of static/img/studio/og-specwithcode.jpg (1200x630). Render with headless Playwright at a 1200x630 viewport, screenshot to PNG, then convert to JPEG quality 88 (sips -s format jpeg -s formatOptions 88). -->
+<!-- Source of static/img/studio/og-persi.jpg (1200x630). The icon is static/img/studio/persi-icon.png, a copy of persi-site public/brand/app-icon-256.png. Render: open this file in headless Playwright at a 1200x630 viewport, wait for document.fonts.ready, screenshot to PNG, then convert to JPEG quality 88 (sips -s format jpeg -s formatOptions 88). Bump the ?v= on every og-persi.jpg link after a change. -->
 <html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
 <style>
@@ -9,8 +9,7 @@
   .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 85% 90% at 70% 40%,#000 30%,transparent 85%)}
   .glow{position:absolute;right:-180px;top:-220px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(91,108,255,.30),rgba(91,108,255,0) 65%)}
   .brand{position:relative;display:flex;align-items:center;gap:22px}
-  .mark{width:88px;height:88px;border-radius:22px;background:linear-gradient(180deg,#6E7DFF,#4A58E8);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(91,108,255,.35)}
-  .mark svg{width:88px;height:88px}
+  .mark{width:112px;height:112px;margin:-12px -12px -12px -12px;display:block}
   .name{font-size:42px;font-weight:700;letter-spacing:-.02em}
   h1{position:relative;margin:auto 0 0;font-size:70px;line-height:76px;font-weight:700;letter-spacing:-.035em;max-width:1000px}
   h1 span{color:#9AA5FF}
@@ -20,8 +19,8 @@
 <body><div class="card">
   <div class="grid"></div><div class="glow"></div>
   <div class="brand">
-    <div class="mark"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M318.38 331.459L484.38 477.459A46 46 0 0 1 484.38 546.541L318.38 692.541A46 46 0 0 1 257.62 623.459L384.348 512L257.62 400.541A46 46 0 0 1 318.38 331.459ZM544 506H756A42 42 0 0 1 756 590H544A42 42 0 0 1 544 506ZM544 630H692A42 42 0 0 1 692 714H544A42 42 0 0 1 544 630Z"/></svg></div>
-    <div class="name">SpecWithCode</div>
+    <img class="mark" src="../static/img/studio/persi-icon.png" alt="">
+    <div class="name">Persi</div>
   </div>
   <h1>Run <span>Claude Code</span> and <span>Codex</span> agents on your own computers</h1>
   <div class="foot"><div>macOS · Windows · Linux · Free</div></div>

@@ -38,7 +38,7 @@ const APP_STORE_URL = SPECWITHCODE_MOBILE.ios.url;
 const SITE = 'https://spec-weave.com';
 const pageTitle = () => translate({id: 'code.meta.title', message: 'Claude Code and Codex on your own computers, never stuck on a limit: Persi', description: 'Page title of the Persi landing page. Keep product names in English'});
 const pageDescription = () => translate({id: 'code.meta.description', message: 'Persi: Claude Code and Codex on macOS, Windows and Linux. Free mobile companion apps for iPhone and Android.', description: 'Meta description of the Persi landing page. Keep product names in English'});
-const OG_IMAGE = `${SITE}/img/studio/og-specwithcode.jpg?v=icon-20261115`;
+const OG_IMAGE = `${SITE}/img/studio/og-persi.jpg?v=persi-20261211`;
 
 const getDownloads = ({release, desktop}: SpecWithCodeDownloads): {os: Os; label: string; note: string; url: string}[] => [
   {os: 'mac', label: 'Mac', note: translate({id: 'code.downloads.mac.note', message: 'Apple silicon, macOS 13+', description: 'Requirements note under the Mac download button. Keep product names in English'}), url: release.dmgUrl},
@@ -199,7 +199,7 @@ const buildLd = (release: SpecWithCodeMacRelease, pageUrl: string, TITLE: string
 });
 
 export default function Code() {
-  const icon28 = useBaseUrl('/img/studio/specwithcode-icon.png');
+  const icon28 = useBaseUrl('/img/studio/persi-icon.png');
   const providerBase = useBaseUrl('/img/studio/providers/');
   const logo = (file: string) => `${providerBase}${file}.svg?v=2`;
   const marks = {claude: logo('claude'), openai: logo('openai'), deepseek: logo('deepseek'), copilot: logo('copilot'), gemini: logo('gemini'), cursor: logo('cursor'), opencode: logo('opencode')};
