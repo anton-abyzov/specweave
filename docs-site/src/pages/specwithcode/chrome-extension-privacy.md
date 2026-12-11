@@ -17,7 +17,7 @@ The extension connects one Chrome profile to the Persi desktop app running on th
 
 When you pair it with a code from Persi (Settings › Chrome), the extension opens a WebSocket to `ws://127.0.0.1:<port>/api/browser-relay` on your own computer. The pairing code is checked before use: it is rejected unless it points at a loopback address, so a pasted code can never connect your browser to another machine.
 
-While the profile is paired and not paused, the agents you run in Persi can ask the extension to open tabs, read pages, click, type, attach files to pages and take screenshots in this Chrome profile. Every tab an agent controls sits in a visible blue "SpecWithCode" tab group. Dragging a tab out of the group hands it back to you and the agent's access to it ends. Pause stops all agent access; Unpair deletes the pairing.
+While the profile is paired and not paused, the agents you run in Persi can ask the extension to open tabs, read pages, click, type, attach files to pages and take screenshots in this Chrome profile. Every tab an agent controls sits in a visible blue "Persi" tab group. Dragging a tab out of the group hands it back to you and the agent's access to it ends. Pause stops all agent access; Unpair deletes the pairing.
 
 ## Data the extension handles
 
@@ -25,7 +25,7 @@ While the profile is paired and not paused, the agents you run in Persi can ask 
 
 **Profile name and settings.** The name you give this Chrome profile (for example "Personal") and the paused/active setting are stored in `chrome.storage.local`. The name is shown in the tab group title and sent to Persi so you can tell profiles apart.
 
-**Website content.** When an agent works in a tab, that tab's content (text, page structure, screenshots) is passed to Persi on your computer through the Chrome debugger API. The extension does not keep a copy. Every tab an agent attaches to is moved into the SpecWithCode tab group, where you can see it; the content of tabs outside the group is not read.
+**Website content.** When an agent works in a tab, that tab's content (text, page structure, screenshots) is passed to Persi on your computer through the Chrome debugger API. The extension does not keep a copy. Every tab an agent attaches to is moved into the Persi tab group, where you can see it; the content of tabs outside the group is not read.
 
 **Files agents attach.** When an agent attaches a file to a page (for example, images for a post), Persi reads it on your computer and hands it to that tab through the Chrome debugger, as if you had chosen it yourself. The extension does not store it. The page can read the file from the moment its bytes start to arrive, and many sites start uploading it to their servers right away, under their own terms. This is the one case where the extension passes data on your computer to a website.
 
@@ -43,7 +43,7 @@ Apart from attached files, all of the above goes only to the Persi desktop app o
 - It does not send data to the developer, an analytics service or an advertiser.
 - It does not use data for advertising, credit decisions or any purpose unrelated to letting your own agents use the browser.
 - It does not load or run remote code.
-- It does not read the content of tabs outside the SpecWithCode tab group, and cannot debug Chrome's internal pages (chrome://, extension pages, DevTools).
+- It does not read the content of tabs outside the Persi tab group, and cannot debug Chrome's internal pages (chrome://, extension pages, DevTools).
 
 ## Retention and deletion
 

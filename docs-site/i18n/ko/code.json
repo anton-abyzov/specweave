@@ -136,11 +136,11 @@
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.brand.q": {
-    "message": "Persi는 SpecWithCode와 같은 건가요?",
+    "message": "Persi는 SpecWeave와 같은 건가요?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.brand.a": {
-    "message": "네. Persi는 2026년 12월까지 SpecWithCode라는 이름이었어요. 이미 쓰고 있는 코딩 에이전트를 위한 무료 인터페이스예요. SpecWeave는 스펙, 작업 증거, 핸드오프를 git에 보관하는 별도의 CLI예요.",
+    "message": "아니요. Persi는 이미 쓰고 있는 코딩 에이전트를 위한 무료 인터페이스예요. SpecWeave는 스펙, 작업 증거, 핸드오프를 git에 보관하는 별도의 CLI예요.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.harness.q": {

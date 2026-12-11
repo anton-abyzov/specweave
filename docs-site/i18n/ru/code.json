@@ -184,11 +184,11 @@
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.brand.q": {
-    "message": "Persi и SpecWithCode — это одно и то же?",
+    "message": "Persi и SpecWeave — это одно и то же?",
     "description": "FAQ question. Keep product names in English"
   },
   "code.faq.brand.a": {
-    "message": "Да. До декабря 2026 года Persi назывался SpecWithCode. Это бесплатный интерфейс для кодинг-агентов, которыми вы уже пользуетесь. SpecWeave — отдельный CLI, который хранит спецификации, подтверждения выполненных задач и передачи в git.",
+    "message": "Нет. Persi — бесплатный интерфейс для кодинг-агентов, которыми вы уже пользуетесь. SpecWeave — отдельный CLI, который хранит спецификации, подтверждения выполненных задач и передачи в git.",
     "description": "FAQ answer, also used in the FAQPage structured data. Keep product names in English"
   },
   "code.faq.harness.q": {

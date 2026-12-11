@@ -365,7 +365,12 @@ vskill studio [options]
 | Flag | Description | Default |
 |------|-------------|---------|
 | `--root <path>` | Root directory to scan for skills | Current directory |
-| `--port <number>` | Port for the Skill Studio server | 3077 |
+| `--port <number>` | Port for the Skill Studio server | A fixed port from 3077 to 3177, derived from the root folder |
+| `-f`, `--force` | Stop a vskill server already on the port and start fresh | |
+| `--status` | List the running Skill Studio copies and exit | |
+| `--replace` | Stop every running Skill Studio copy, then start fresh | |
+
+Skill Studio listens on `127.0.0.1`, prints its URL and a Studio token, and does not open a browser.
 
 **Example:**
 

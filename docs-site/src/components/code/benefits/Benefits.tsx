@@ -60,7 +60,7 @@ function rows(): Row[] {
         <Translate id="code.b.threads.point1" description="Benefit row on the Persi page: point. Keep product names in English">Threads sort by what needs you, what is working and what is resolved</Translate>,
         <Translate id="code.b.threads.point2" description="Benefit row on the Persi page: point. Keep product names in English">Workers report to the coordinator, and you review the result</Translate>,
       ],
-      link: {to: '/docs/overview/studio', label: translate({id: 'code.more.coordinator.link', message: 'How projects work', description: 'Card link to the projects docs'})},
+      link: {to: '/docs/studio/projects', label: translate({id: 'code.more.coordinator.link', message: 'How projects work', description: 'Card link to the projects docs'})},
       visual: <ProjectThreads />,
     },
     {
