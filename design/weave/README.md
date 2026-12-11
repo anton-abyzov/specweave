@@ -57,7 +57,7 @@ Real examples to copy the tone from:
 - In light theme gold text and markers use the deep `wv-accent`. The bright `wv-accent-fill` is only a ground under `wv-on-accent` text there, because it falls under 3:1 on light surfaces. In dark theme both are the same bright gold.
 - The UI gold is yellower than `wv-warn` (hue about 43 degrees against 35 to 39), so a gold marker never reads as a warning. The Persi mark keeps its own gold body (`#FFC24D`, deep `#9A6200`); UI uses the tokens, not the mark's colors.
 - Status is semantic and separate from iris and gold: `wv-pass`, `wv-warn`, `wv-fail` on their `-tint` grounds, always with a word, and the fail chip also changes shape. Never tell pass from fail by hue alone.
-- `wv-brand-tile` belongs to the SpecWithCode app icon. Do not use it in UI.
+- `wv-brand-tile` belongs to the Persi app icon. Do not use it in UI.
 - Dark theme is designed, not inverted: a deep violet-black ground, a lighter iris with dark text on fills.
 
 ## Type
@@ -104,7 +104,7 @@ Real examples to copy the tone from:
 
 ## Logos
 
-- SpecWithCode has a mark: a white prompt chevron whose cursor is two text lines, on an indigo tile with a vertical gradient (`#6E7DFF` to `#4A58E8`; `wv-brand-tile` is its midpoint) (see Assets, Logos). Use the shipped files; never redraw it.
+- Persi has a mark: a prompt chevron and cursor inside an orbit ring with a gold planet. The app icon sets it on a purple tile (`#8E72E6` to `#28106A`; `wv-brand-tile` is its middle stop `#5E3FB6`). The files come from persi.dev (persi-site `public/brand/` and `public/icons/`); `scripts/brand/export-icons.py` writes the spec-weave.com copies. Use the shipped files; never redraw it.
 - SpecWeave and Verified Skill have no mark yet. Set their names as wordmarks in Schibsted Grotesk 700 at `wv-h3` size, in `wv-ink`.
 
 ## Products in the system

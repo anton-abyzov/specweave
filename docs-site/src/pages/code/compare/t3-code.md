@@ -8,10 +8,10 @@ description: "Persi 1.1.28 and T3 Code 0.1.13 compared: agents, delegation, usag
   <meta property="og:title" content="Persi vs T3 Code" />
   <meta name="twitter:title" content="Persi vs T3 Code" />
   <meta property="og:site_name" content="Persi" />
-  <meta property="og:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta property="og:image" content="https://spec-weave.com/img/studio/og-persi.jpg?v=persi-20261211" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-specwithcode.jpg?v=icon-20261115" />
+  <meta name="twitter:image" content="https://spec-weave.com/img/studio/og-persi.jpg?v=persi-20261211" />
 </head>
 
 # Persi vs T3 Code

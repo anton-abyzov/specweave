@@ -14,7 +14,7 @@ import styles from '../code.module.css';
 */
 
 const SITE = 'https://spec-weave.com';
-const OG_IMAGE = `${SITE}/img/studio/og-specwithcode.jpg?v=icon-20261115`;
+const OG_IMAGE = `${SITE}/img/studio/og-persi.jpg?v=persi-20261211`;
 
 function pageTitle(): string {
   return translate({id: 'code.get.meta.title', message: 'Get Persi for iPhone and Android', description: 'Title of the page that sends a phone to its app store. Keep product names in English'});
@@ -52,7 +52,7 @@ export default function CodeGet() {
       <header className={clsx(styles.shell, styles.hero)}>
         <div className={styles.heroCopy}>
           <p className={styles.product}>
-            <img src="/img/studio/specwithcode-icon.png" alt="" width="28" height="28" />
+            <img src="/img/studio/persi-icon.png" alt="" width="28" height="28" />
             <span className={styles.productName}><Link to="/code/">Persi</Link></span>
           </p>
           <h1><Translate id="code.get.title" description="Headline of the page that sends a phone to its app store. Keep product names in English">Get Persi on your phone</Translate></h1>
