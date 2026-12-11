@@ -13,6 +13,8 @@ const EXTRAS = 'src/data/tutorial-extras.json';
 const CAPTURE_ROOT = 'video/tutorials';
 const CAPTURE_LINES = 20;
 const COMPONENT = '@site/src/components/TutorialVideo/TutorialGuide.tsx';
+const currentName = text =>
+  text.replace(/\bSpecWithCode\b/g, 'Persi').replace(/\bspecwithcode\.com\b/gi, 'persi.dev');
 
 module.exports = function tutorialPages(context) {
   const dataFile = path.join(context.siteDir, DATA);
@@ -66,8 +68,11 @@ module.exports = function tutorialPages(context) {
             throw new Error(`Tutorial ${tutorial.slug}: missing static file ${asset}`);
           }
         }
+        // The caption files match the recorded audio, which still says the app's earlier name;
+        // the printed transcript uses the current name. Lowercase `specwithcode` commands stay.
         const transcript = tutorial.transcript === 'captions'
           ? transcriptByChapter(fs.readFileSync(staticFile(video.captionsVtt), 'utf8'), video.chapters)
+            .map(section => ({...section, text: currentName(section.text)}))
           : [];
         const captures = (extra.captures ?? []).map(ref => loadCapture(tutorial.slug, ref));
         // Sitemap lastmod: the latest of first publication, the guide template change and the guide's own edit.

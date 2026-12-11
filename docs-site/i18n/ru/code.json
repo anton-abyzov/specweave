@@ -1859,6 +1859,10 @@
     "message": "Прежний интерфейс, добавлено {date}",
     "description": "Guide meta for older recordings; {date} is the date it was added"
   },
+  "tutorials.guide.legacyNameNote": {
+    "message": "В этих видео показано прежнее название приложения — SpecWithCode. Новые записи Persi скоро появятся.",
+    "description": "Notice above a tutorial video recorded before the app was renamed to Persi; keep both product names as written"
+  },
   "tutorials.meta.title": {
     "message": "Уроки: руководства по SpecWeave CLI и Persi",
     "description": "Page title of /tutorials; keep product names in English"

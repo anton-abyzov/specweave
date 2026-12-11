@@ -61,14 +61,14 @@
       "w": 1280,
       "h": 720
     },
-    "how-specwithcode-works": {
+    "how-persi-works": {
       "at": 98.88,
       "x": 760,
       "y": 0,
       "w": 1160,
       "h": 652
     },
-    "start-specwithcode": {
+    "start-persi": {
       "at": 95.58,
       "x": 340,
       "y": 90,
@@ -110,7 +110,7 @@
       "w": 1360,
       "h": 765
     },
-    "specwithcode-browser": {
+    "persi-browser": {
       "at": 48.95,
       "x": 300,
       "y": 100,
@@ -138,7 +138,7 @@
       "w": 960,
       "h": 540
     },
-    "specwithcode-tour": {
+    "persi-tour": {
       "at": 21.0,
       "x": 720,
       "y": 140,

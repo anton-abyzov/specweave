@@ -181,6 +181,11 @@ export function verifyCatalogue(siteRoot = defaultSiteRoot, {probe = true} = {})
       assert(path.steps.some(slug => published.has(slug)), `path ${path.id}: needs at least one published step on this site`);
     }
   }
+  // Renamed guides: the old slug is free, the new one is published, and the site redirects old to new.
+  for (const [from, to] of Object.entries(catalogue.renamed ?? {})) {
+    assert(SLUG.test(from) && !all.has(from), `renamed ${from}: the old slug is still in use`);
+    assert(published.has(to), `renamed ${from}: ${to} is not a published tutorial`);
+  }
   const extras = verifyExtras(siteRoot, catalogue);
 
   const descriptions = new Map();

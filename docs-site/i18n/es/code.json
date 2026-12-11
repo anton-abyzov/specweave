@@ -1811,6 +1811,10 @@
     "message": "Interfaz anterior, añadida el {date}",
     "description": "Guide meta for older recordings; {date} is the date it was added"
   },
+  "tutorials.guide.legacyNameNote": {
+    "message": "Estos vídeos muestran el nombre anterior de la app, SpecWithCode. Pronto habrá nuevas grabaciones de Persi.",
+    "description": "Notice above a tutorial video recorded before the app was renamed to Persi; keep both product names as written"
+  },
   "tutorials.meta.title": {
     "message": "Tutoriales: guías de la CLI de SpecWeave y de Persi",
     "description": "Page title of /tutorials; keep product names in English"

@@ -164,10 +164,10 @@ test('the /tutorials catalogue lists every verified tutorial with first-party me
 });
 test('upcoming agent tutorials cannot advertise media they do not have', () => {
   for (const [key, value] of [['src', '/video/studio-tutorial.mp4'], ['durationSeconds', 90], ['captionsVtt', '/video/studio-tutorial.vtt']]) {
-    galleryFixture(g => {bySlug(g, 'specwithcode-cursor')[key] = value;}, root =>
+    galleryFixture(g => {bySlug(g, 'persi-cursor')[key] = value;}, root =>
       assert.throws(() => verifyGallery(root, realManifest(), {probe: false}), /must not imply finished media/));
   }
-  galleryFixture(g => {bySlug(g, 'specwithcode-cursor').chapters = [{start: 0, title: 'Intro'}];}, root =>
+  galleryFixture(g => {bySlug(g, 'persi-cursor').chapters = [{start: 0, title: 'Intro'}];}, root =>
     assert.throws(() => verifyGallery(root, realManifest(), {probe: false}), /must not list chapters/));
 });
 test('every required agent keeps a planned or published tutorial', () => galleryFixture(
@@ -175,15 +175,15 @@ test('every required agent keeps a planned or published tutorial', () => gallery
   root => assert.throws(() => verifyGallery(root, realManifest(), {probe: false}), /missing the opencode tutorial/)));
 test('published gallery videos must be first-party, captioned and chaptered', () => {
   const cases = [
-    [g => {bySlug(g, 'specwithcode-tour').src = 'https://postiz.easychamp.com/uploads/x.mp4';}, /first-party site path/],
-    [g => {bySlug(g, 'specwithcode-tour').captionsVtt = null;}, /first-party site path/],
-    [g => {bySlug(g, 'specwithcode-tour').src = '/video/missing.mp4';}, /ENOENT|no such file|not published/],
-    [g => {bySlug(g, 'specwithcode-tour').chapters.reverse();}, /first chapter starts at 0|chapters must ascend/],
-    [g => {bySlug(g, 'specwithcode-tour').chapters.push({start: 500, title: 'Late'});}, /chapter beyond the video/],
+    [g => {bySlug(g, 'persi-tour').src = 'https://postiz.easychamp.com/uploads/x.mp4';}, /first-party site path/],
+    [g => {bySlug(g, 'persi-tour').captionsVtt = null;}, /first-party site path/],
+    [g => {bySlug(g, 'persi-tour').src = '/video/missing.mp4';}, /ENOENT|no such file|not published/],
+    [g => {bySlug(g, 'persi-tour').chapters.reverse();}, /first chapter starts at 0|chapters must ascend/],
+    [g => {bySlug(g, 'persi-tour').chapters.push({start: 500, title: 'Late'});}, /chapter beyond the video/],
     [g => {bySlug(g, 'memory-and-usage').agentsShown = ['codex'];}, /only a multi-agent tutorial/],
-    [g => {bySlug(g, 'specwithcode-tour').publishedAt = '2026-10-10';}, /first public time with a zone/],
-    [g => {bySlug(g, 'specwithcode-tour').publishedAt = '2026-10-10T05:08:31';}, /first public time with a zone/],
-    [g => {bySlug(g, 'specwithcode-tour').publishedAt = '2099-01-01T00:00:00Z';}, /first public time with a zone/],
+    [g => {bySlug(g, 'persi-tour').publishedAt = '2026-10-10';}, /first public time with a zone/],
+    [g => {bySlug(g, 'persi-tour').publishedAt = '2026-10-10T05:08:31';}, /first public time with a zone/],
+    [g => {bySlug(g, 'persi-tour').publishedAt = '2099-01-01T00:00:00Z';}, /first public time with a zone/],
   ];
   for (const [mutate, error] of cases) {
     galleryFixture(mutate, root => assert.throws(() => verifyGallery(root, realManifest(), {probe: false}), error));

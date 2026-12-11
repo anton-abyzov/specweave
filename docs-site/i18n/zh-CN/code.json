@@ -1859,6 +1859,10 @@
     "message": "旧版界面，添加于 {date}",
     "description": "Guide meta for older recordings; {date} is the date it was added"
   },
+  "tutorials.guide.legacyNameNote": {
+    "message": "这些视频显示的是应用的旧名称 SpecWithCode。新的 Persi 录制视频即将推出。",
+    "description": "Notice above a tutorial video recorded before the app was renamed to Persi; keep both product names as written"
+  },
   "tutorials.meta.title": {
     "message": "教程：SpecWeave CLI 和 Persi 指南",
     "description": "Page title of /tutorials; keep product names in English"

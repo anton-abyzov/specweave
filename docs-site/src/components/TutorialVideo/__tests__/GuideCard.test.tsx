@@ -2,7 +2,7 @@ import {describe, it, expect} from 'vitest';
 import React from 'react';
 import {render, screen} from '@testing-library/react';
 import GuideCard from '../GuideCard';
-import {TUTORIALS, formatDuration, getTutorial} from '@site/src/data/tutorials';
+import {TUTORIALS, formatDuration, getTutorial, recordedSlug} from '@site/src/data/tutorials';
 
 describe('GuideCard', () => {
   it('shows the recording frame, topic, length, title and chapter count, and links the guide', () => {
@@ -24,7 +24,7 @@ describe('GuideCard', () => {
   it('uses a recording frame for every published guide, never the title-slide poster', () => {
     for (const t of TUTORIALS) {
       const {container, unmount} = render(<GuideCard tutorial={t} />);
-      expect(container.querySelector('img')!.getAttribute('src')).toBe(`/video/tutorials/thumbs/${t.slug}.jpg`);
+      expect(container.querySelector('img')!.getAttribute('src')).toBe(`/video/tutorials/thumbs/${recordedSlug(t.slug)}.jpg`);
       unmount();
     }
   });

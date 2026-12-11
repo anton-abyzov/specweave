@@ -18,9 +18,9 @@ Install: `npm install -g specweave`, then `specweave init` in a repository.
 
 ## Persi
 
-- [How Persi works](https://spec-weave.com/tutorials/how-specwithcode-works/): machines, subscriptions, limits and threads
+- [How Persi works](https://spec-weave.com/tutorials/how-persi-works/): machines, subscriptions, limits and threads
 - [Keep working when a provider runs out](https://spec-weave.com/tutorials/provider-runs-out/): a thread at a Claude Code usage limit continues on Codex, when Codex is signed in and the project allows it
-- [Start Persi](https://spec-weave.com/tutorials/start-specwithcode/): add a project, ask the coordinator, watch two workers report back
+- [Start Persi](https://spec-weave.com/tutorials/start-persi/): add a project, ask the coordinator, watch two workers report back
 - [Persi vs BridgeMind](https://spec-weave.com/docs/compare/specwithcode-vs-bridgemind/)
 
 ## Switching tools and accounts
