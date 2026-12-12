@@ -18,7 +18,7 @@ env:
   PWDEBUG: '0'
   PLAYWRIGHT_HTML_OPEN: never
 
-# Every job opens with the same change gate (scripts/ci/release-bump-only.mjs).
+# Test jobs use the same change gate (scripts/ci/release-bump-only.mjs).
 # A patch or prerelease version bump (only version fields, the CHANGELOG and
 # the manifests) and a change confined to untested paths (docs-site/static,
 # docs-site/src, metrics/, video/ ...) skip the remaining steps, so the jobs
@@ -30,8 +30,30 @@ env:
 # and fetch-depth 2 gives the gate HEAD^1.
 
 jobs:
-  windows-commit-hints:
+  # Decide on Linux before allocating a Windows runner. Only an explicit
+  # skip from a successful classification can suppress the Windows tests.
+  windows-changes:
     if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.gate.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/ci/release-bump-only.mjs
+      - name: Change gate
+        id: gate
+        run: node scripts/ci/release-bump-only.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"
+
+  windows-commit-hints:
+    needs: windows-changes
+    if: >-
+      ${{ !cancelled() && github.event_name == 'pull_request' &&
+      (needs.windows-changes.result != 'success' || needs.windows-changes.outputs.skip != 'true') }}
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
@@ -43,18 +65,11 @@ jobs:
             /*
             !/docs-site/static/
             !/video/
-      - name: Change gate
-        id: gate
-        shell: bash
-        run: node scripts/ci/release-bump-only.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup-and-build
-        if: steps.gate.outputs.skip != 'true'
         with:
           skip-build: 'true'
-      - if: steps.gate.outputs.skip != 'true'
-        run: npx vitest run tests/unit/cli/complete-commit-hint.test.ts
+      - run: npx vitest run tests/unit/cli/complete-commit-hint.test.ts
       - name: Install the published SpecWeave package
-        if: steps.gate.outputs.skip != 'true'
         shell: pwsh
         run: |
           $install = Join-Path $env:RUNNER_TEMP 'specweave-published'
@@ -62,7 +77,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           (Join-Path $install 'node_modules/.bin') >> $env:GITHUB_PATH
       - name: Smoke test the published complete command in Windows shells
-        if: steps.gate.outputs.skip != 'true'
         run: node scripts/ci/windows-published-complete.mjs 3.1.20
 
   smoke:
