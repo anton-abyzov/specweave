@@ -34,10 +34,11 @@ export const BUILTIN_REVIEWERS: Record<string, ReviewerConfiguration> = {
 export const DEFAULT_TIMEOUT_MINUTES = 30;
 
 export function reviewersFrom(config: ReviewConfiguration | undefined): Reviewer[] {
-  const merged: Record<string, ReviewerConfiguration> = { ...BUILTIN_REVIEWERS };
+  const merged: Record<string, ReviewerConfiguration> = {};
   for (const [name, r] of Object.entries(config?.reviewers ?? {})) {
     if (r && typeof r.command === 'string' && r.command.trim()) merged[name] = { ...BUILTIN_REVIEWERS[name], ...r };
   }
+  for (const [name, r] of Object.entries(BUILTIN_REVIEWERS)) merged[name] ??= r;
   return Object.entries(merged).map(([name, r]) => ({ name, command: r.command, family: familyOfTool(r.family ?? name) }));
 }
 
@@ -75,8 +76,9 @@ export function pickReviewer(
     configured?: string;
     available?: (r: Reviewer) => boolean;
     policyFamily?: string;
-    /** A required cross-family policy also sets aside a configured reviewer of the author's family. */
-    policyRequired?: boolean;
+    /** After the default fails, keep the project's order instead of preferring a built-in. */
+    fallback?: boolean;
+    onSkip?: (reason: string) => void;
   } = {},
 ): ReviewerChoice {
   const available = opts.available ?? ((r: Reviewer) => onPath(commandBinary(r.command)));
@@ -85,7 +87,7 @@ export function pickReviewer(
   const family = opts.policyFamily && opts.policyFamily !== 'cross-family' ? opts.policyFamily : undefined;
   const offPolicy = (r: Reviewer): string | undefined => {
     if (family && r.family !== family) return `the review policy asks for ${family}, and ${r.name} is ${r.family}`;
-    if (!family && opts.policyFamily === 'cross-family' && opts.policyRequired && authorFamily && r.family === authorFamily) {
+    if (!family && authorFamily && r.family === authorFamily) {
       return `the review policy asks for another family than the author (${authorFamily}), and ${r.name} is ${r.family}`;
     }
     return undefined;
@@ -102,11 +104,17 @@ export function pickReviewer(
     if (!r) return { why: `no reviewer "${opts.configured}"; known: ${reviewers.map((x) => x.name).join(', ')}` };
     // review.reviewer is the older, project-wide choice: the increment's policy outranks it.
     const conflict = offPolicy(r);
-    if (!conflict) return { reviewer: r, why: 'review.reviewer' };
-    setAside = `review.reviewer "${r.name}" set aside: ${conflict}`;
+    if (!conflict && available(r)) return { reviewer: r, why: 'review.reviewer' };
+    setAside = `review.reviewer "${r.name}" set aside: ${conflict ?? 'unavailable'}`;
+    if (conflict) opts.onSkip?.(setAside);
   }
-  const order = [...reviewers].sort((a, b) => Number(b.name === 'codex') - Number(a.name === 'codex'));
+  const order = reviewers.filter((r) => !setAside || r.name !== opts.configured);
   const other = family ? order.filter((r) => r.family === family) : order.filter((r) => r.family !== authorFamily);
+  // Preserve the default for normal selection, then follow configured order.
+  if (!opts.fallback && !setAside) {
+    const preferred = authorFamily === 'openai' ? 'claude' : 'codex';
+    other.sort((a, b) => Number(b.name === preferred) - Number(a.name === preferred));
+  }
   const pick = other.find(available);
   const note = setAside ? `; ${setAside}` : '';
   if (pick) {

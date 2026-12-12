@@ -17,7 +17,9 @@ import { resolveIncrement, IncrementResolutionError } from '../../core/tasks/res
 import { appendEvent, getAgentId, ledgerPath, INCREMENT_EVENT_TASK } from '../../core/tasks/ledger.js';
 import { buildBrief, git, resolveBase } from '../../core/review/brief.js';
 import {
+  commandBinary,
   commandForPolicy,
+  onPath,
   DEFAULT_TIMEOUT_MINUTES,
   parseVerdict,
   pickReviewer,
@@ -94,23 +96,6 @@ export async function reviewCommand(incrementId?: string, opts: ReviewCommandOpt
   const repo = toProjectPath(projectRoot, repoRoot) || '.';
   if (opts.record !== undefined) return recordReview(opts, { inc, policy, author: brief.author.primary, base, head: brief.head, repo, cwd, out, err });
 
-  const choice = pickReviewer(reviewersFrom(config), brief.author.primary, {
-    explicit: opts.reviewer,
-    configured: config.reviewer,
-    available: opts.available,
-    policyFamily: policy.family,
-    policyRequired: policy.required,
-  });
-  if (!opts.json) out(`Review policy: ${describePolicy(policy, brief.author.primary)}${policy.required ? ', required to close' : ''} (from ${policy.sources.reviewer}).`);
-  if (!choice.reviewer) {
-    err(`No reviewer: ${choice.why}. Install Codex (codex login), pass --reviewer, or have a model of that family review \`specweave review --brief\` and record it with \`specweave review --record <file> --model <id>\`.`);
-    return 1;
-  }
-  const reviewer = choice.reviewer;
-  if (choice.conflict) err(`Warning: ${choice.conflict}.`);
-  // The policy's model only applies to a reviewer of that model's family.
-  const policyModel = policy.model && familyOfModel(policy.model) === reviewer.family ? policy.model : undefined;
-  const command = commandForPolicy(reviewer, { model: policyModel, depth: policy.depth });
   const minutes = opts.timeout !== undefined ? Number(opts.timeout) : config.timeoutMinutes ?? DEFAULT_TIMEOUT_MINUTES;
   if (!Number.isFinite(minutes) || minutes <= 0) {
     err(`--timeout must be a positive number of minutes, got "${opts.timeout}".`);
@@ -118,35 +103,76 @@ export async function reviewCommand(incrementId?: string, opts: ReviewCommandOpt
   }
 
   const reportsDir = path.join(inc.dir, 'reports');
-  const safeName = reviewer.name.replace(/[^A-Za-z0-9._-]/g, '-');
-  const reportPath = path.join(reportsDir, `review-${safeName}.md`);
-  const sameFamily = brief.author.primary !== undefined && reviewer.family === brief.author.primary;
-  if (!opts.json) {
-    out(`Reviewer: ${reviewer.name} (${reviewer.family}; ${choice.why}). Author: ${brief.author.primary ?? 'unknown'}.`);
-    if (sameFamily) out(`  ${reviewer.name} is the same family as the author; this is not a cross-model review.`);
-    out(`  ${brief.paths.length ? `${brief.paths.length} path(s)` : 'whole diff'} since ${base.slice(0, 12)} · timeout ${minutes} min`);
-  }
-
-  const run = await runReviewer(command, brief.text, {
-    cwd: repoRoot,
-    outFile: path.join(reportsDir, `.review-${reviewer.name}.out`),
-    timeoutMs: minutes * 60_000,
+  if (!opts.json) out(`Review policy: ${describePolicy(policy, brief.author.primary)}${policy.required ? ', required to close' : ''} (from ${policy.sources.reviewer}).`);
+  const commandFor = (r: Reviewer) => commandForPolicy(r, {
+    model: policy.model && familyOfModel(policy.model) === r.family ? policy.model : undefined,
+    depth: policy.depth,
   });
-  fs.rmSync(path.join(reportsDir, `.review-${reviewer.name}.out`), { force: true });
-  // A reviewer that failed or timed out never counts, whatever its output says.
-  if (run.timedOut || run.code !== 0) {
+  const available = opts.available ?? ((r: Reviewer) => onPath(commandBinary(r.command)));
+  const excluded = new Set<string>();
+  let candidates = reviewersFrom(config);
+  let reviewer: Reviewer;
+  let command: string;
+  let run: Awaited<ReturnType<typeof runReviewer>>;
+  while (true) {
+    const choice = pickReviewer(candidates, brief.author.primary, {
+      explicit: opts.reviewer,
+      configured: excluded.size ? undefined : config.reviewer,
+      fallback: excluded.size > 0,
+      policyFamily: policy.family,
+      onSkip: err,
+      available: (r) => {
+        const model = modelOfCommand(commandFor(r));
+        if (!policyAccepts(policy, { family: r.family, model, depth: policy.depth }, brief.author.primary)) {
+          err(`Skipping ${r.name}: family or model does not satisfy the review policy.`);
+        } else if (!available(r)) {
+          err(`Skipping ${r.name}: ${commandBinary(r.command)} is unavailable.`);
+        } else return true;
+        excluded.add(r.name);
+        return false;
+      },
+    });
+    if (!choice.reviewer) {
+      err(`No reviewer: ${choice.why}. Refusing to substitute an ineligible reviewer. Run \`specweave review --brief\` and record an eligible review with \`specweave review --record <file> --model <id>\`.`);
+      return 1;
+    }
+    reviewer = choice.reviewer;
+    if (choice.conflict) err(`Warning: ${choice.conflict}.`);
+    command = commandFor(reviewer);
+    const sameFamily = reviewer.family === brief.author.primary;
+    if (!opts.json) {
+      out(`Reviewer: ${reviewer.name} (${reviewer.family}; ${choice.why}). Author: ${brief.author.primary ?? 'unknown'}.`);
+      if (sameFamily) out(`  ${reviewer.name} is the same family as the author; this is not a cross-model review.`);
+      out(`  ${brief.paths.length ? `${brief.paths.length} path(s)` : 'whole diff'} since ${base.slice(0, 12)} · timeout ${minutes} min`);
+    }
+
+    run = await runReviewer(command, brief.text, {
+      cwd: repoRoot,
+      outFile: path.join(reportsDir, `.review-${reviewer.name}.out`),
+      timeoutMs: minutes * 60_000,
+    });
+    fs.rmSync(path.join(reportsDir, `.review-${reviewer.name}.out`), { force: true });
+    if (!run.timedOut && run.code === 0) break;
     err(run.timedOut ? `${reviewer.name} timed out after ${minutes} min.` : `${reviewer.name} exited ${run.code}.`);
     const tail = run.stderr || run.output;
     if (tail) err(tail.split('\n').slice(-15).join('\n'));
-    return 1;
+    if (opts.reviewer) return 1;
+
+    // Only execution failures advance to another family. A completed review,
+    // even without a verdict, is final. Never retry a rejected candidate.
+    excluded.add(reviewer.name);
+    candidates = candidates.filter((r) => !excluded.has(r.name) && r.family !== reviewer.family);
   }
 
+  const safeName = reviewer.name.replace(/[^A-Za-z0-9._-]/g, '-');
+  const reportPath = path.join(reportsDir, `review-${safeName}.md`);
+  const model = modelOfCommand(command);
   const verdict = parseVerdict(run.output);
   fs.mkdirSync(reportsDir, { recursive: true });
   const at = new Date().toISOString();
   const header = formatRecordHeader({
     reviewer: reviewer.name,
-    ...(modelOfCommand(command) ? { model: modelOfCommand(command) } : {}),
+    model,
     family: reviewer.family,
     author: brief.author.primary ?? 'unknown',
     depth: policy.depth,
@@ -167,12 +193,12 @@ export async function reviewCommand(incrementId?: string, opts: ReviewCommandOpt
     e: 'note',
     by: getAgentId(),
     at,
-    note: `review by ${reviewer.name} (${reviewer.family}): ${verdict ?? 'no verdict'} · ${rel}`,
+    note: `review by ${reviewer.name} (${reviewer.family}${model ? `, ${model}` : ''}): ${verdict ?? 'no verdict'} · ${rel}`,
   });
 
   const code = verdict === 'ship' ? 0 : 3;
   if (opts.json) {
-    out(JSON.stringify({ reviewer: reviewer.name, family: reviewer.family, author: brief.author.primary ?? null, verdict: verdict ?? null, report: reportPath, run: runPath, base, head: brief.head }, null, 2));
+    out(JSON.stringify({ reviewer: reviewer.name, model, family: reviewer.family, author: brief.author.primary ?? null, verdict: verdict ?? null, report: reportPath, run: runPath, base, head: brief.head }, null, 2));
   } else {
     const shown = path.relative(cwd, reportPath).split(path.sep).join('/');
     out(`${verdict ? `Verdict: ${verdict}` : 'No verdict line in the answer; read the report'} → ${shown}`);
