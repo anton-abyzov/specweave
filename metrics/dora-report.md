@@ -1,6 +1,6 @@
 # DORA Metrics Report
 
-**Generated**: Nov 10, 2026 at 6:01:53 PM
+**Generated**: Dec 12, 2026 at 6:04:25 AM
 **Period**: Last 30 days
 
 ---
@@ -10,7 +10,7 @@
 | Metric | Value | Tier | Status |
 |--------|-------|------|--------|
 | **Deployment Frequency** | 100 deploys/month | 🏆 Elite | ✅ |
-| **Lead Time for Changes** | 2.1 days | ⭐ High | ✅ |
+| **Lead Time for Changes** | 16.1 hours | ⭐ High | ✅ |
 | **Change Failure Rate** | 0% | 🏆 Elite | ✅ |
 | **Mean Time to Recovery** | 0 minutes | ⚪ N/A | ℹ️ |
 
@@ -37,8 +37,8 @@
 
 ## ⚡ Lead Time for Changes
 
-**Current**: 2.1 days (⭐ High)
-**Percentiles**: P50 = 31.5h, P90 = 138.6h
+**Current**: 16.1 hours (⭐ High)
+**Percentiles**: P50 = 5.1h, P90 = 50.1h
 
 **Industry Benchmarks**:
 - 🏆 Elite: Less than 1 hour
@@ -49,7 +49,7 @@
 ### Insights
 
 - ✅ **Strong Performance**: Lead time under 1 week is competitive
-- 📊 **Distribution**: 50% of changes deploy in 31.5h, 90% in 138.6h
+- 📊 **Distribution**: 50% of changes deploy in 5.1h, 90% in 50.1h
 - 📈 **Next Level**: Focus on reducing p90 to reach elite tier
 - 💡 **Tip**: Identify bottlenecks in slowest 10% of deployments
 
@@ -58,7 +58,7 @@
 ## ✅ Change Failure Rate
 
 **Current**: 0% (🏆 Elite)
-**Failed Releases**: 0 / 32
+**Failed Releases**: 0 / 16
 
 **Industry Benchmarks**:
 - 🏆 Elite: 0-15%
@@ -94,15 +94,15 @@
 
 ## 📈 Recent Activity
 
-### Recent Releases (32 in last 30 days)
+### Recent Releases (16 in last 30 days)
 
-- **[v3.1.22](https://github.com/anton-abyzov/specweave/releases/tag/v3.1.22)** - Nov 10, 2026
-- **[v3.1.21](https://github.com/anton-abyzov/specweave/releases/tag/v3.1.21)** - Nov 3, 2026
-- **[v3.1.20](https://github.com/anton-abyzov/specweave/releases/tag/v3.1.20)** - Nov 3, 2026
-- **[v3.1.19](https://github.com/anton-abyzov/specweave/releases/tag/v3.1.19)** - Nov 3, 2026
-- **[v3.1.18](https://github.com/anton-abyzov/specweave/releases/tag/v3.1.18)** - Nov 3, 2026
+- **[v3.2.10](https://github.com/anton-abyzov/specweave/releases/tag/v3.2.10)** - Dec 9, 2026
+- **[v3.2.9](https://github.com/anton-abyzov/specweave/releases/tag/v3.2.9)** - Dec 4, 2026
+- **[v3.2.8](https://github.com/anton-abyzov/specweave/releases/tag/v3.2.8)** - Dec 4, 2026
+- **[v3.2.7](https://github.com/anton-abyzov/specweave/releases/tag/v3.2.7)** - Dec 2, 2026
+- **[v3.2.6](https://github.com/anton-abyzov/specweave/releases/tag/v3.2.6)** - Nov 28, 2026
 
-_...and 27 more releases_
+_...and 11 more releases_
 
 ### Production Incidents
 
@@ -132,4 +132,4 @@ _...and 27 more releases_
 ---
 
 _This report was generated automatically by SpecWeave DORA Metrics Calculator_
-_Last updated: Nov 10, 2026_
+_Last updated: Dec 12, 2026_
