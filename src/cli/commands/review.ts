@@ -118,6 +118,7 @@ export async function reviewCommand(incrementId?: string, opts: ReviewCommandOpt
     const choice = pickReviewer(candidates, brief.author.primary, {
       explicit: opts.reviewer,
       configured: excluded.size ? undefined : config.reviewer,
+      fallback: excluded.size > 0,
       policyFamily: policy.family,
       onSkip: err,
       available: (r) => {

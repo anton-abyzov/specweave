@@ -34,10 +34,11 @@ export const BUILTIN_REVIEWERS: Record<string, ReviewerConfiguration> = {
 export const DEFAULT_TIMEOUT_MINUTES = 30;
 
 export function reviewersFrom(config: ReviewConfiguration | undefined): Reviewer[] {
-  const merged: Record<string, ReviewerConfiguration> = { ...BUILTIN_REVIEWERS };
+  const merged: Record<string, ReviewerConfiguration> = {};
   for (const [name, r] of Object.entries(config?.reviewers ?? {})) {
     if (r && typeof r.command === 'string' && r.command.trim()) merged[name] = { ...BUILTIN_REVIEWERS[name], ...r };
   }
+  for (const [name, r] of Object.entries(BUILTIN_REVIEWERS)) merged[name] ??= r;
   return Object.entries(merged).map(([name, r]) => ({ name, command: r.command, family: familyOfTool(r.family ?? name) }));
 }
 
@@ -75,6 +76,8 @@ export function pickReviewer(
     configured?: string;
     available?: (r: Reviewer) => boolean;
     policyFamily?: string;
+    /** After the default fails, keep the project's order instead of preferring a built-in. */
+    fallback?: boolean;
     onSkip?: (reason: string) => void;
   } = {},
 ): ReviewerChoice {
@@ -107,6 +110,11 @@ export function pickReviewer(
   }
   const order = reviewers.filter((r) => !setAside || r.name !== opts.configured);
   const other = family ? order.filter((r) => r.family === family) : order.filter((r) => r.family !== authorFamily);
+  // Preserve the default for normal selection, then follow configured order.
+  if (!opts.fallback && !setAside) {
+    const preferred = authorFamily === 'openai' ? 'claude' : 'codex';
+    other.sort((a, b) => Number(b.name === preferred) - Number(a.name === preferred));
+  }
   const pick = other.find(available);
   const note = setAside ? `; ${setAside}` : '';
   if (pick) {

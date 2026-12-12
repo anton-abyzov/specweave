@@ -247,6 +247,24 @@ describe('specweave review', () => {
     expect(ledgerLines().slice(2)).toMatchObject([{ note: 'review by backup (google, gemini-4-neon): fix first · reports/reviews/review-backup-1.md' }]);
   });
 
+  it('uses a successful default once and honors configured fallback order ahead of unused built-ins', async () => {
+    const reviewers = {
+      first: { command: fakeReviewer('Verdict: ship', { toFile: true }) + ' -m llama-4', family: 'meta' },
+      codex: { command: fakeReviewer('Verdict: ship', { toFile: true }) + ' -m gpt-6.1-sol' },
+      preferred: { command: fakeReviewer('offline', { exit: 1 }), family: 'google' },
+    };
+    configure({ reviewers });
+    expect(await reviewCommand(ID, { cwd: root, json: true })).toBe(0);
+    const normal = JSON.parse(out.join(''));
+    expect(normal).toMatchObject({ reviewer: 'codex', model: 'gpt-6.1-sol', family: 'openai' });
+    expect(fs.readFileSync(normal.report, 'utf8')).toContain('reviewer=codex model=gpt-6.1-sol family=openai');
+    expect(ledgerLines().at(-1).note).toContain('review by codex (openai, gpt-6.1-sol)');
+    out.length = 0;
+    configure({ reviewers, reviewer: 'preferred' });
+    expect(await reviewCommand(ID, { cwd: root, json: true })).toBe(0);
+    expect(JSON.parse(out.join(''))).toMatchObject({ reviewer: 'first', model: 'llama-4', family: 'meta' });
+  });
+
   it('refuses an exhausted cross-family list even with a same-family project default', async () => {
     configure({ reviewer: 'claude', reviewers: {
       claude: { command: fakeReviewer('Verdict: ship') },
