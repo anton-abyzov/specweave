@@ -219,6 +219,61 @@ describe('specweave review', () => {
     expect(out.join('')).toContain('not a cross-model review');
   });
 
+  it('retries a refused default in order and records only the actual reviewer and model', async () => {
+    const reason = "The 'gpt-6.1-sol' model is not supported when using Codex with a ChatGPT account.";
+    configure({ reviewers: {
+      codex: { command: fakeReviewer(reason, { exit: 1 }) },
+      author: { command: fakeReviewer('Verdict: ship'), family: 'anthropic' },
+      duplicate: { command: fakeReviewer('Verdict: ship'), family: 'openai' },
+      missing: { command: 'missing', family: 'meta' },
+      backup: { command: fakeReviewer('Verdict: fix first', { toFile: true }) + ' --model gemini-4-neon', family: 'google' },
+      later: { command: fakeReviewer('Verdict: ship'), family: 'xai' },
+    } });
+    const probes: string[] = [];
+    expect(await reviewCommand(ID, { cwd: root, json: true, available: (r) => {
+      probes.push(r.name);
+      return r.name !== 'missing';
+    } })).toBe(3);
+    expect(probes).toEqual(['codex', 'missing', 'backup']);
+    expect(err.join('')).toContain(reason);
+    expect(err.join('')).toContain('missing is unavailable');
+    const result = JSON.parse(out.join(''));
+    expect(result).toMatchObject({ reviewer: 'backup', model: 'gemini-4-neon', family: 'google', verdict: 'fix first' });
+    const report = fs.readFileSync(result.run, 'utf8');
+    expect(report).toContain('reviewer=backup model=gemini-4-neon family=google author=claude');
+    expect(report).toContain('saw-brief');
+    expect(fs.readFileSync(result.report, 'utf8')).toBe(report);
+    expect(fs.readdirSync(path.join(incDir, 'reports')).sort()).toEqual(['review-backup.md', 'reviews']);
+    expect(ledgerLines().slice(2)).toMatchObject([{ note: 'review by backup (google, gemini-4-neon): fix first · reports/reviews/review-backup-1.md' }]);
+  });
+
+  it('refuses an exhausted cross-family list even with a same-family project default', async () => {
+    configure({ reviewer: 'claude', reviewers: {
+      claude: { command: fakeReviewer('Verdict: ship') },
+      codex: { command: fakeReviewer('limit reached', { exit: 1 }) },
+    } });
+    expect(await reviewCommand(ID, { cwd: root })).toBe(1);
+    expect(err.join('')).toContain('set aside');
+    expect(err.join('')).toContain('limit reached');
+    expect(err.join('')).toContain('Refusing');
+    expect(ledgerLines()).toHaveLength(2);
+  });
+
+  it('keeps explicit and pinned choices and never retries a successful review without a verdict', async () => {
+    const reviewers = {
+      codex: { command: fakeReviewer('offline', { exit: 1 }) },
+      backup: { command: fakeReviewer('Verdict: ship'), family: 'google' },
+    };
+    configure({ reviewers });
+    expect(await reviewCommand(ID, { cwd: root, reviewer: 'codex' })).toBe(1);
+    configure({ reviewers, policy: { reviewer: 'openai', required: true } });
+    expect(await reviewCommand(ID, { cwd: root })).toBe(1);
+    expect(ledgerLines()).toHaveLength(2);
+    configure({ reviewers: { ...reviewers, codex: { command: fakeReviewer('No verdict') } } });
+    expect(await reviewCommand(ID, { cwd: root })).toBe(3);
+    expect(ledgerLines().at(-1).note).toContain('review by codex (openai): no verdict');
+  });
+
   it('exit 1 when the reviewer fails, times out or none is installed', async () => {
     configure({ reviewer: 'fake', reviewers: { fake: { command: fakeReviewer('', { exit: 2 }), family: 'openai' } } });
     expect(await reviewCommand(ID, { cwd: root })).toBe(1);
