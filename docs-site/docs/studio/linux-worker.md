@@ -16,7 +16,7 @@ A Linux worker signs its agents in exactly as a Mac or Windows worker does: each
 
 > **On a server you rent, we recommend API keys.** Providers can treat subscription sign-ins from datacenter addresses (Hetzner, AWS and the like), and one account active on several machines at once, as signs of reselling, and accounts have been locked for it. On a rented server, use an Anthropic Console key or an OpenAI API key, billed per token, as in [Give the agents API keys](#give-the-agents-api-keys). This is our advice, not a limit: Persi does not check it.
 
-Every release ships `studio-<version>-linux-x64-….tar.gz` and `studio-<version>-linux-arm64-….tar.gz` with a `SHA256SUMS` file ([latest release assets](https://github.com/anton-abyzov/specwithcode/releases/latest)).
+Every release ships `studio-<version>-linux-x64-….tar.gz` and `studio-<version>-linux-arm64-….tar.gz` with a `SHA256SUMS` file ([latest release assets](https://github.com/anton-abyzov/persi/releases/latest)).
 
 ## What you need
 
@@ -32,14 +32,14 @@ The server opens the Connect link outward, so the machine needs no open inbound 
 Since 1.0.44 the release also carries `install.sh`, which does the steps below in one line and starts the background service. Then link Connect and make the line, as below:
 
 ```bash
-curl -fsSL https://github.com/anton-abyzov/specwithcode/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/anton-abyzov/persi/releases/latest/download/install.sh | bash
 ```
 
 To install by hand instead, download the archive and its checksums, and verify them:
 
 ```bash
 ARCH=$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')
-BASE=https://github.com/anton-abyzov/specwithcode/releases/latest/download
+BASE=https://github.com/anton-abyzov/persi/releases/latest/download
 curl -fsSLO "$BASE/SHA256SUMS"
 ARCHIVE=$(grep -o "studio-[0-9.]*-linux-$ARCH-[0-9a-f]*\.tar\.gz" SHA256SUMS | head -n1)
 VERSION=$(echo "$ARCHIVE" | sed -E 's/^studio-([0-9.]+)-linux-.*/\1/')

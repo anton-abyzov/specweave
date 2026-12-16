@@ -10,7 +10,7 @@ import {
 } from '../specwithcodeLiveRelease';
 import {chooseInstaller, MAC_INSTALLER} from '../specwithcodeInstaller';
 
-const REPO = 'https://github.com/anton-abyzov/specwithcode';
+const REPO = 'https://github.com/anton-abyzov/persi';
 const BIG = 150_000_000;
 const desktopBytes = {
   EXE_X64_BYTES: BIG + 10,

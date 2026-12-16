@@ -70,7 +70,7 @@ On an Apple silicon Mac:
 curl -fsSL https://specwithcode.com/install.sh | bash
 ```
 
-For Windows and Linux, see [Download](https://persi.dev/download/). The source is at [github.com/anton-abyzov/specwithcode](https://github.com/anton-abyzov/specwithcode).
+For Windows and Linux, see [Download](https://persi.dev/download/). The source is at [github.com/anton-abyzov/persi](https://github.com/anton-abyzov/persi).
 
 ## Sources
 
@@ -90,4 +90,4 @@ All read on December 4, 2026. Every `developers.openai.com/codex/*` page now red
 - Automations: https://learn.chatgpt.com/docs/automations
 - Open source components: https://learn.chatgpt.com/docs/open-source
 - Codex CLI repository and stars (GitHub API): https://github.com/openai/codex
-- Persi 1.1.28 release: https://github.com/anton-abyzov/specwithcode/releases/tag/v1.1.28
+- Persi 1.1.28 release: https://github.com/anton-abyzov/persi/releases/tag/v1.1.28

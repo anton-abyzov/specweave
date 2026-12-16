@@ -17,7 +17,7 @@ import {buildDraft, bulletHash, firstPromoted, parseUnreleased, prFromSubject} f
 
 const siteDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const entriesDir = join(siteDir, 'changelog', 'entries');
-const APP_REPO = 'anton-abyzov/specwithcode';
+const APP_REPO = 'anton-abyzov/persi';
 
 const args = process.argv.slice(2);
 const flag = name => args.includes(`--${name}`);

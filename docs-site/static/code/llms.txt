@@ -2,7 +2,7 @@
 
 > Persi is a free, open-source desktop app under the MIT license for running AI coding agents such as Claude Code, Codex, Grok Build, Cursor, OpenCode and GitHub Copilot side by side. Each project has a coordinator and worker threads, each on its own agent and model, running on machines the user owns (Mac, Windows or Linux) and signed in with the user's own logins and subscriptions. Persi does not sell or resell model access. When a thread hits a provider's usage limit and another compatible provider is signed in, the thread can continue there if the project allows it. It is independently maintained.
 
-Product page: https://specwithcode.com (it serves https://spec-weave.com/code/). Source: https://github.com/anton-abyzov/specwithcode. The record of the work (specs, task ledger, handoff) comes from SpecWeave, the open-source CLI described at https://spec-weave.com/llms.txt; the app reads it optionally and read-only.
+Product page: https://specwithcode.com (it serves https://spec-weave.com/code/). Source: https://github.com/anton-abyzov/persi. The record of the work (specs, task ledger, handoff) comes from SpecWeave, the open-source CLI described at https://spec-weave.com/llms.txt; the app reads it optionally and read-only.
 
 ## Start here
 

@@ -4,7 +4,7 @@ name: SpecWithCode release watch
 # newest release from GitHub itself, so visitors get each release at once. What a build bakes
 # into the HTML (the version and size shown, and the Windows and Linux links a visitor without
 # JavaScript gets) still needs a build after each release. This asks for that build: it compares
-# the deployed page with the published releases of anton-abyzov/specwithcode and starts
+# the deployed page with the published releases of anton-abyzov/persi and starts
 # deploy-docs.yml when the page is behind. It needs nothing from the release tooling, so a
 # release cut anywhere, and the Windows and Linux installers attached to it about twenty minutes
 # later, reach the page. The SpecWithCode release script also starts deploy-docs.yml itself when

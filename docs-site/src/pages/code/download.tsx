@@ -28,7 +28,7 @@ const btnIcon = {size: 16, strokeWidth: 1.5, 'aria-hidden': true} as const;
 const SITE = 'https://spec-weave.com';
 const OG_IMAGE = `${SITE}/img/studio/og-persi.jpg?v=persi-20261211`;
 const VERIFY_ANCHOR = '#verify-title';
-const VERIFY_DOCS_URL = 'https://github.com/anton-abyzov/specwithcode/blob/main/docs/user/install.md#verify-a-download';
+const VERIFY_DOCS_URL = 'https://github.com/anton-abyzov/persi/blob/main/docs/user/install.md#verify-a-download';
 const RELEASE_KEY_FINGERPRINT = 'B10C BBD0 F489 3ACD 3FF6  F256 563A 3A09 8EE4 C0D7';
 const CHROME_URL = 'https://chromewebstore.google.com/detail/specwithcode-browser/okoinngelinfjfkmkcnbgndapeiofgbb';
 
@@ -117,7 +117,7 @@ function getVerify(desktop: SpecWithCodeDesktopRelease): {name: string; detail: 
     },
     {
       name: translate({id: 'code.download.verify.any.name', message: 'Any file', description: 'Label: verification that works for every downloaded file'}),
-      detail: <Translate id="code.download.verify.any" description="Checksums and provenance for any file; {sums} are file names, {command} a shell command, {link} links to the full steps. Keep product names in English" values={{sums: <code>SHA256SUMS</code>, command: <code>gh attestation verify FILE --repo anton-abyzov/specwithcode</code>, link: <a className="wv-link" href={VERIFY_DOCS_URL}><Translate id="code.download.verify.link" description="Link text to the full verification steps">Full steps</Translate></a>}}>{'Release notes and the {sums} files list every SHA-256. {command} checks that GitHub Actions built the file from the public source. {link}.'}</Translate>,
+      detail: <Translate id="code.download.verify.any" description="Checksums and provenance for any file; {sums} are file names, {command} a shell command, {link} links to the full steps. Keep product names in English" values={{sums: <code>SHA256SUMS</code>, command: <code>gh attestation verify FILE --repo anton-abyzov/persi</code>, link: <a className="wv-link" href={VERIFY_DOCS_URL}><Translate id="code.download.verify.link" description="Link text to the full verification steps">Full steps</Translate></a>}}>{'Release notes and the {sums} files list every SHA-256. {command} checks that GitHub Actions built the file from the public source. {link}.'}</Translate>,
     },
   ];
 }

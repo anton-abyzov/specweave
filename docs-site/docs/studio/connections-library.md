@@ -44,4 +44,4 @@ Codex project tables inherit fields they leave out from the user entry with the 
 
 Grants in Persi control the calls Persi itself manages. The library does not import the agents' own connections into those grants, and it does not enforce what a native agent may call.
 
-Reference: [Connections library](https://github.com/anton-abyzov/specwithcode/blob/main/docs/connections-library.md) in the Persi repository, which also describes plugin servers and other tools' columns added after 1.0.43.
+Reference: [Connections library](https://github.com/anton-abyzov/persi/blob/main/docs/connections-library.md) in the Persi repository, which also describes plugin servers and other tools' columns added after 1.0.43.

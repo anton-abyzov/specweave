@@ -66,7 +66,7 @@ The line is shown only once: copy it before you close the dialog, or make a new 
 One line installs Persi on an Apple silicon Mac or a Linux machine (x64 or arm64, with glibc and systemd) and starts it as a background service:
 
 ```bash
-curl -fsSL https://github.com/anton-abyzov/specwithcode/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/anton-abyzov/persi/releases/latest/download/install.sh | bash
 ```
 
 The installer checks the archive against `SHA256SUMS` and brings its own Node.js 22.20; `--node /path/to/node` uses yours instead (22.20 or a later 22.x). Add `--dry-run` (`bash -s -- --dry-run`) to see what it would do. On that machine, run `specwithcode connect` to link Connect, then `specwithcode fleet invite --coordinator '<main-machine-environment-id>' --via connect` to print a fresh line.
@@ -142,4 +142,4 @@ A line works for a year unless you revoke it (`fleet invite --ttl` changes that)
 
 A laptop that moves to another Wi-Fi keeps its Connect address, so nothing needs to change. While a machine is offline, its threads show "Host offline", and a chat whose machine dropped can continue on another machine.
 
-The full reference is in the Persi repository: [Add a machine](https://github.com/anton-abyzov/specwithcode/blob/main/docs/user/add-a-machine.md).
+The full reference is in the Persi repository: [Add a machine](https://github.com/anton-abyzov/persi/blob/main/docs/user/add-a-machine.md).
