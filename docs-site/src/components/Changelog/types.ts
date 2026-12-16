@@ -20,7 +20,7 @@ export type ChangelogWeek = {start: string; entries: ChangelogView[]};
 
 export const KIND_LABEL: Record<ChangelogView['kind'], string> = {new: 'New', improved: 'Improved', fix: 'Fix', rollup: 'Roundup'};
 export const PLATFORM_LABEL: Record<string, string> = {mac: 'Mac', windows: 'Windows', linux: 'Linux', ios: 'iPhone', android: 'Android', watch: 'Apple Watch', web: 'Web'};
-export const APP_REPO = 'https://github.com/anton-abyzov/specwithcode';
+export const APP_REPO = 'https://github.com/anton-abyzov/persi';
 /** Unlisted until the public launch: see changelog/README.md. */
 export const ROBOTS = 'noindex, follow';
 

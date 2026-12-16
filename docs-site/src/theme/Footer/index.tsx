@@ -23,7 +23,7 @@ function productColumn(product: FamilyProduct): FooterColumn {
         {label: 'Persi Browser', to: '/docs/studio/browser'},
         {label: translate({id: 'footer.link.start.tutorials', message: 'Tutorials', description: 'Footer link label'}), to: '/tutorials'},
         {label: translate({id: 'footer.link.project.pricing', message: 'Pricing', description: 'Footer link label'}), to: '/pricing'},
-        {label: translate({id: 'footer.link.project.sendFeedback', message: 'Send feedback', description: 'Footer link to the Persi GitHub issue forms'}), href: 'https://github.com/anton-abyzov/specwithcode/issues/new/choose'},
+        {label: translate({id: 'footer.link.project.sendFeedback', message: 'Send feedback', description: 'Footer link to the Persi GitHub issue forms'}), href: 'https://github.com/anton-abyzov/persi/issues/new/choose'},
       ],
     };
   }
@@ -72,7 +72,7 @@ function getColumns(product: FamilyProduct): FooterColumn[] {
       title: translate({id: 'footer.column.project', message: 'Project', description: 'Footer column title'}),
       links: [
         {label: 'persi.dev', href: 'https://persi.dev/'},
-        {label: 'Persi GitHub', href: 'https://github.com/anton-abyzov/specwithcode'},
+        {label: 'Persi GitHub', href: 'https://github.com/anton-abyzov/persi'},
         {label: 'SpecWeave GitHub', href: 'https://github.com/anton-abyzov/specweave'},
         {label: 'npm', href: 'https://www.npmjs.com/package/specweave'},
         {label: translate({id: 'footer.link.project.blog', message: 'Blog', description: 'Footer link label'}), to: '/blog'},
@@ -118,7 +118,7 @@ function YouTubeIcon() {
 }
 
 function getSocialLinks(app: boolean) {
-  const repo = app ? 'specwithcode' : 'specweave';
+  const repo = app ? 'persi' : 'specweave';
   return [
     {label: 'GitHub', href: `https://github.com/anton-abyzov/${repo}`, icon: GitHubIcon},
     {

@@ -17,7 +17,7 @@
 # docs-site/static/code/install.sh in https://github.com/anton-abyzov/specweave.
 set -eu
 
-repo="anton-abyzov/specwithcode"
+repo="anton-abyzov/persi"
 dmg_name="SpecWithCode-arm64.dmg"
 app_name="SpecWithCode.app"
 team_id="NMCB2JZ7QG"

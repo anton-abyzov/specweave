@@ -100,7 +100,7 @@ The plan and task record can travel in git. A provider switch carries selected m
 - Google: [Gemini CLI to Antigravity CLI notice](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli), [Antigravity terms](https://antigravity.google/terms).
 - Evidence for every line: [the evidence page](/docs/guides/keep-your-work-portable-evidence).
 - SpecWeave: [github.com/anton-abyzov/specweave](https://github.com/anton-abyzov/specweave) (MIT).
-- Persi: [specwithcode.com](https://specwithcode.com), [github.com/anton-abyzov/specwithcode](https://github.com/anton-abyzov/specwithcode) (MIT).
+- Persi: [specwithcode.com](https://specwithcode.com), [github.com/anton-abyzov/persi](https://github.com/anton-abyzov/persi) (MIT).
 - The question came from the video "Claude Apps Lock You In. Here's the Way Out" by Mark Kashef, November 29, 2026.
 
 Independent of Anthropic, OpenAI, Google and every other company named here. Not affiliated with or endorsed by them.

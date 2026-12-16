@@ -106,19 +106,19 @@ describe('Persi download sync', () => {
     // The Mac button has no version in it, so the page's schema.org softwareVersion says which release it shows.
     const page = (mac: string, desktop: string) =>
       `<script type="application/ld+json">{"@type":"SoftwareApplication","softwareVersion":"${mac}","fileSize":"163 MB"}</script>` +
-      `<a href="https://github.com/anton-abyzov/specwithcode/releases/latest/download/SpecWithCode-arm64.dmg">Mac</a>` +
-      `<a href="https://github.com/anton-abyzov/specwithcode/releases/download/v${desktop}/SpecWithCode-${desktop}-x64.exe">Windows</a>`;
+      `<a href="https://github.com/anton-abyzov/persi/releases/latest/download/SpecWithCode-arm64.dmg">Mac</a>` +
+      `<a href="https://github.com/anton-abyzov/persi/releases/download/v${desktop}/SpecWithCode-${desktop}-x64.exe">Windows</a>`;
     expect(linkedReleases(page('9.0.10', '9.0.8'))).toEqual({mac: '9.0.10', desktop: '9.0.8'});
     // A page built before the latest link still names the Mac release in the installer link.
     const pinnedPage =
-      '<a href="https://github.com/anton-abyzov/specwithcode/releases/download/v9.0.7/SpecWithCode-arm64.dmg">Mac</a>' +
-      '<a href="https://github.com/anton-abyzov/specwithcode/releases/download/v9.0.7/SpecWithCode-9.0.7-x64.exe">Windows</a>';
+      '<a href="https://github.com/anton-abyzov/persi/releases/download/v9.0.7/SpecWithCode-arm64.dmg">Mac</a>' +
+      '<a href="https://github.com/anton-abyzov/persi/releases/download/v9.0.7/SpecWithCode-9.0.7-x64.exe">Windows</a>';
     expect(linkedReleases(pinnedPage)).toEqual({mac: '9.0.7', desktop: '9.0.7'});
     // With version-free latest links the Windows and Linux section names its release.
     const latestPage =
       '<script type="application/ld+json">{"softwareVersion":"9.0.10"}</script>' +
       '<section aria-labelledby="windows-linux-title" data-desktop-version="9.0.9">' +
-      '<a href="https://github.com/anton-abyzov/specwithcode/releases/latest/download/SpecWithCode-x64.exe">Windows</a></section>';
+      '<a href="https://github.com/anton-abyzov/persi/releases/latest/download/SpecWithCode-x64.exe">Windows</a></section>';
     expect(linkedReleases(latestPage)).toEqual({mac: '9.0.10', desktop: '9.0.9'});
     const picked = pickReleases([
       release('9.0.10', macAssets.map((asset) => ({...asset, updated_at: '2026-11-12T06:20:00Z'})), {

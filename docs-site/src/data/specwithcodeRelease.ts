@@ -17,7 +17,7 @@ const VERSION = '1.0.248';
 const DMG_NAME = 'SpecWithCode-arm64.dmg';
 const DMG_BYTES = 163_324_953;
 
-const REPO = 'https://github.com/anton-abyzov/specwithcode';
+const REPO = 'https://github.com/anton-abyzov/persi';
 /** The public source repository; the same for every release. */
 export const SPECWITHCODE_REPO_URL = REPO;
 

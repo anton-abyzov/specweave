@@ -5,7 +5,7 @@
  * (specwithcodeLiveRelease.ts), so the page a visitor has open and the page
  * the next deploy builds agree. No imports: it runs in Node and in a browser.
  */
-export const SPECWITHCODE_REPO = 'anton-abyzov/specwithcode';
+export const SPECWITHCODE_REPO = 'anton-abyzov/persi';
 export const MIN_BYTES = 20_000_000;
 
 export const MAC_DMG = 'SpecWithCode-arm64.dmg';

@@ -70,7 +70,7 @@ On an Apple silicon Mac:
 curl -fsSL https://specwithcode.com/install.sh | bash
 ```
 
-For Windows and Linux, see [Download](https://persi.dev/download/). The source is at [github.com/anton-abyzov/specwithcode](https://github.com/anton-abyzov/specwithcode).
+For Windows and Linux, see [Download](https://persi.dev/download/). The source is at [github.com/anton-abyzov/persi](https://github.com/anton-abyzov/persi).
 
 ## Sources
 
@@ -89,4 +89,4 @@ All read on December 4, 2026.
 - Claude Code license: https://github.com/anthropics/claude-code/blob/main/LICENSE.md
 - Claude Code repository stars (GitHub API): https://github.com/anthropics/claude-code
 - Claude Code CLI version (npm): https://www.npmjs.com/package/@anthropic-ai/claude-code
-- Persi 1.1.28 release: https://github.com/anton-abyzov/specwithcode/releases/tag/v1.1.28
+- Persi 1.1.28 release: https://github.com/anton-abyzov/persi/releases/tag/v1.1.28

@@ -2,7 +2,7 @@ import {describe, it, expect} from 'vitest';
 import {SPECWITHCODE_RELEASE as release, SPECWITHCODE_WINDOWS_LINUX as desktop} from '../specwithcodeRelease';
 import {compareVersions} from '../specwithcodeReleasePick.mjs';
 
-const REPO = 'https://github.com/anton-abyzov/specwithcode';
+const REPO = 'https://github.com/anton-abyzov/persi';
 const ALL = [desktop.exe, desktop.exeArm64, desktop.appImage, desktop.appImageArm64, desktop.deb, desktop.debArm64];
 
 describe('Persi download constant', () => {

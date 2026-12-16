@@ -9,7 +9,7 @@ import styles from './BuiltWithItself.module.css';
 /*
   "Persi is built with Persi", shared by /code and the home page.
   Numbers cover 9 October to 6 December 2026. Up to 7 November they are the "Built with itself"
-  figures of the anton-abyzov/specwithcode README (PR #32), from the old development repository;
+  figures of the anton-abyzov/persi README (PR #32), from the old development repository;
   from 8 November they are recounted in the public repository. Specs are increments in the public
   planning repo; thread-linked pull requests come from the thread records on the maintainer's Macs.
   The 1,033 is a floor: pull requests from the Linux worker's threads, deleted threads, release
@@ -81,7 +81,7 @@ export default function BuiltWithItself({id = 'built-with-itself', more = true}:
       <p className={styles.source}><Translate
         id="builtWithItself.merged.source"
         description="Source note under the merged pull requests; {link} is a link labelled 'source repository'"
-        values={{link: <a className={clsx('wv-link', styles.link)} href="https://github.com/anton-abyzov/specwithcode"><Translate id="builtWithItself.merged.source.link" description="Link text to the public GitHub source repository">source repository</Translate></a>}}>
+        values={{link: <a className={clsx('wv-link', styles.link)} href="https://github.com/anton-abyzov/persi"><Translate id="builtWithItself.merged.source.link" description="Link text to the public GitHub source repository">source repository</Translate></a>}}>
         {'From the thread records: each pull request was opened and linked by the worker thread named beside it. They land in our development repository; the public {link} gets regular snapshots.'}
       </Translate></p>
     </div>

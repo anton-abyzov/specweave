@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Points the Persi downloads in src/data/specwithcodeRelease.ts at the
- * newest published release of anton-abyzov/specwithcode.
+ * newest published release of anton-abyzov/persi.
  *
  * deploy-docs.yml runs it before every build, and specwithcode-release-watch.yml
  * starts that workflow when the deployed page is behind, so the download page

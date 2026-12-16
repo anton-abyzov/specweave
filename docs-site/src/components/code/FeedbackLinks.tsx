@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import Translate from '@docusaurus/Translate';
 import styles from './FeedbackLinks.module.css';
 
-const REPO = 'https://github.com/anton-abyzov/specwithcode';
+const REPO = 'https://github.com/anton-abyzov/persi';
 
 /** The same issue forms the app's Send feedback menu opens. */
 export const FEEDBACK_URL = `${REPO}/issues/new/choose`;

@@ -38,7 +38,7 @@ describe('Persi landing page', () => {
 
   it('asks for a GitHub star once, in the closing section', () => {
     expect(copy.match(/Star on GitHub/g)).toHaveLength(1);
-    expect(copy).toContain('https://img.shields.io/github/stars/anton-abyzov/specwithcode?style=flat&label=Persi');
+    expect(copy).toContain('https://img.shields.io/github/stars/anton-abyzov/persi?style=flat&label=Persi');
     expect(copy).not.toContain('img.shields.io/github/stars/anton-abyzov/specweave?');
   });
 

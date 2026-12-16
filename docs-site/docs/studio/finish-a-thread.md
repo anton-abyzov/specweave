@@ -51,6 +51,6 @@ A thread can hold several pull requests; creating one from the thread's Git acti
 
 ## Before you connect a host
 
-Install Git and sign in on the machine that runs the thread. For GitHub, a token in **Settings > Source Control > GitHub**, `GH_TOKEN`, or the GitHub CLI 2.81.0 or newer signed in with `gh auth login` all work. Other hosts use their own CLI or token; see [Source control](https://github.com/anton-abyzov/specwithcode/blob/main/docs/user/source-control.md) in the Persi repository.
+Install Git and sign in on the machine that runs the thread. For GitHub, a token in **Settings > Source Control > GitHub**, `GH_TOKEN`, or the GitHub CLI 2.81.0 or newer signed in with `gh auth login` all work. Other hosts use their own CLI or token; see [Source control](https://github.com/anton-abyzov/persi/blob/main/docs/user/source-control.md) in the Persi repository.
 
 If you use SpecWeave, the thread's increment, ledger and evidence travel in the same branch, so the pull request carries the spec and the proof with the code. See [the daily loop](/docs/workflows/overview).

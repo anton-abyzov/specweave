@@ -13,7 +13,7 @@ export default function DefaultNavbarItemWrapper(props: Props): ReactNode {
   const appGitHub = props.className?.split(/\s+/).includes('header-github-link')
     && currentProduct(pathname) === 'specwithcode';
   return <DefaultNavbarItem {...props} {...(appGitHub ? {
-    href: 'https://github.com/anton-abyzov/specwithcode',
+    href: 'https://github.com/anton-abyzov/persi',
     'aria-label': 'Persi on GitHub',
   } : {})} {...(props.to && persiTo !== props.to ? {to: persiTo, target: '_self'} : {})} />;
 }

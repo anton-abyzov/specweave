@@ -36,4 +36,4 @@ Choose **ElevenLabs · Your own key**, enter your personal ElevenLabs API key an
 
 The key is encrypted with the operating system's secure storage on that Mac and never shown again; settings with it are never synced to other clients. If secure storage is unavailable, the app refuses to save the key. Remove the key to go back to the free on-device voice. A managed premium voice is labelled **Coming soon**; there is nothing to buy today.
 
-Reference: [Voice calls](https://github.com/anton-abyzov/specwithcode/blob/main/docs/voice-calls.md) in the Persi repository.
+Reference: [Voice calls](https://github.com/anton-abyzov/persi/blob/main/docs/voice-calls.md) in the Persi repository.

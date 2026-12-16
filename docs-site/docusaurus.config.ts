@@ -71,7 +71,7 @@ const config: Config = {
         sameAs: [
           'https://github.com/anton-abyzov/specweave',
           'https://www.npmjs.com/package/specweave',
-          'https://github.com/anton-abyzov/specwithcode',
+          'https://github.com/anton-abyzov/persi',
           'https://www.youtube.com/@antonabyzov',
           'https://x.com/aabyzov',
           'https://discord.gg/UYg4BGJ65V',
