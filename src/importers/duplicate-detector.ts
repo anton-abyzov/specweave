@@ -8,7 +8,7 @@
 import * as fs from '../utils/fs-native.js';
 import path from 'path';
 import matter from 'gray-matter';
-import { glob } from 'glob';
+import { glob } from '../utils/glob-native.js';
 
 /**
  * External ID reference found in living docs

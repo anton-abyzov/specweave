@@ -232,6 +232,20 @@ describe('inferFeatureIdFromIncrement behavior', () => {
 // ===========================================================================
 
 describe('archive with keepLast', () => {
+  it.skipIf(process.platform !== 'win32')('should find increments when glob patterns use native Windows paths', async () => {
+    createIncrement('0001-test', { status: 'completed' });
+    createIncrement('0010-latest', { status: 'completed' });
+
+    const archiver = createArchiver();
+    const result = await archiver.archive({
+      keepLast: 1,
+      archiveCompleted: true,
+      dryRun: true,
+    });
+
+    expect(result.archived).toContain('0001-test');
+  });
+
   it('should keep last N increments (default=5)', async () => {
     for (let i = 1; i <= 7; i++) {
       createIncrement(`${String(i).padStart(4, '0')}-inc-${i}`, { status: 'completed' });

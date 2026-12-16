@@ -8,7 +8,7 @@ import { matchesIncrementAlias } from '../../utils/increment-id-validator.js';
 
 import * as fs from '../../utils/fs-native.js';
 import * as path from 'path';
-import { glob } from 'glob';
+import { glob } from '../../utils/glob-native.js';
 import { ConfigManager } from '../config-manager.js';
 import { MetadataManager } from './metadata-manager.js';
 import { detectDuplicatesByNumber } from './duplicate-detector.js';
