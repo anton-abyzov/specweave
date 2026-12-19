@@ -1,3 +1,30 @@
+## [3.2.11] - 2026-12-19
+
+### Changed
+
+- Publish Persi changelog entries for skill evals, VS Code tests and MCP sign-in (#2389)
+- 1968: Document anonymous Persi website counts (#2388)
+- Publish 10 Persi changelog entries for v1.3.0 through v1.3.6 (#2387)
+- docs: link the Persi repository at anton-abyzov/persi (1898) (#2386)
+- Persi changelog draft: December 16, 2026 (#2385)
+- 1725: Persi changelog drafts for December 15 (#2384)
+- 1725: Persi changelog draft for December 14 (#2383)
+- Persi changelog drafts: December 12, 2026 (#2381)
+- 1418: retry failed CLI reviews with eligible model families (#2380)
+- Gate Windows runner allocation before starting PR tests (#2379)
+- 1725: Persi changelog drafts for December 11 (#2378)
+- docs-site: keep redirected /code/ pages out of the sitemap (#2377)
+- 1783: rename tutorial slugs to Persi and note the old name in the videos (#2376)
+- 1783: document Persi skills and Skill Studio, drop old app name (#2374)
+- 1783: recapture the Persi window from 1.1.75 (#2375)
+- docs-site: link persi.dev from the footer, Persi overview and README (#2373)
+- 1783: use the current Persi mark and app icon on spec-weave.com (#2372)
+- 1725: Persi changelog draft for December 10 (#2371)
+- docs-site: fix Connect return page CSP after Persi rename (#2370)
+- docs-site: rename SpecWithCode to Persi (#2369)
+- 1751: gold accent tokens in Weave (#2368)
+- docs-site: SpecWithCode vs Conductor compare page (#2367)
+
 ## [3.2.10] - 2026-12-09
 
 ### Changed
