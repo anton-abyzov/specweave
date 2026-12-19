@@ -5,9 +5,9 @@ description: How SpecWeave, Persi and spec-weave.com handle your information, in
 
 # Privacy Policy
 
-Effective 6 December 2026.
+Effective December 19, 2026.
 
-This policy covers the SpecWeave command-line tool, the Persi desktop app and service, the Persi iPhone and Android apps, and this website, spec-weave.com. They are made by Anton Abyzov ("we"). Questions go to [anton.abyzov@gmail.com](mailto:anton.abyzov@gmail.com).
+This policy covers the SpecWeave command-line tool, the Persi desktop app and service, the Persi iPhone and Android apps, and the websites spec-weave.com and persi.dev. They are made by Anton Abyzov ("we"). Questions go to [anton.abyzov@gmail.com](mailto:anton.abyzov@gmail.com).
 
 ## Where your data lives
 
@@ -77,7 +77,13 @@ The Persi Android app controls Persi on computers you own. It reaches them in on
 
 Either way, the app sends your messages only to your own computers, and replies come back only from them. Persi on the computer passes your messages to the coding agent or AI provider you set up there, as described above. The app keeps the list of computers you can reach, its sign-in tokens and your settings in its private storage on the phone. It has no analytics, no advertising and no tracking. The camera is used only to scan a pairing QR code. Notifications about your agents are created on the phone from what your computers report.
 
-## This website
+## Persi website
+
+On persi.dev we count page views, demo video plays and completions, and clicks on download, store, extension, contact and related project links. These counts measure actions, not completed installs. Each event includes a page category, language and a broad source such as search or newsletter. The site maps the referring domain or `utm_source` to a fixed list in memory. It sends no raw address, search text, email or visitor identifier in the event. It sets no analytics cookies and uses no browser storage for analytics.
+
+The site sends these events to persi.dev unless Do Not Track or Global Privacy Control is on. Our host Vercel processes requests and stores event counts as individual log entries. Standard hosting logs may include request information such as IP addresses.
+
+## SpecWeave website
 
 spec-weave.com is a static site served by GitHub Pages. GitHub may log standard request data such as IP addresses to operate and secure its service; see the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). The site sets no advertising cookies. Pages that offer the Persi download also ask GitHub (api.github.com) which release is the newest, at most once every five minutes, so the buttons lead to it; the answer is kept in your browser's session storage for that tab and holds nothing about you.
 
