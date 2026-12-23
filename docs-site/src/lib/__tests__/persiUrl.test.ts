@@ -13,7 +13,7 @@ describe('links to Persi pages', () => {
     expect(persiHref(to, 'en')).toBe(url);
   });
 
-  it.each(['/code/get/', '/code/changelog/', '/code/compare/conductor/', '/pricing', '/docs/overview/studio'])(
+  it.each(['/code/get/', '/code/changelog/', '/pricing', '/docs/overview/studio'])(
     'keeps %s, which still serves on spec-weave.com', (to) => {
       expect(persiUrlFor(to)).toBeNull();
       expect(persiHref(to, 'en')).toBe(to);

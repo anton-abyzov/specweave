@@ -25,7 +25,7 @@ description: "Persi beside T3 Code, Orca, bb, Claude Code desktop, the Codex app
 - [Persi vs bb](https://persi.dev/compare/bb/)
 - [Persi vs Claude Code desktop](https://persi.dev/compare/claude-code-desktop/)
 - [Persi vs the Codex app](https://persi.dev/compare/codex-app/)
-- [Persi vs Conductor](/code/compare/conductor/)
+- [Persi vs Conductor](https://persi.dev/compare/conductor/)
 
 ## What "finishes the job" means
 
