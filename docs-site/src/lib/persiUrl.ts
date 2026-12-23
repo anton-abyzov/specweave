@@ -3,7 +3,8 @@ export const PERSI_URL = 'https://persi.dev';
 
 /**
  * English spec-weave.com paths that Cloudflare 301-redirects to persi.dev. Translated copies
- * (/de/code/ ...) and /code/get/, /code/changelog/ and /code/compare/conductor/ still serve here.
+ * (/de/code/ ...) and /code/get/ and /code/changelog/ still serve here. /code/compare/conductor/ is a
+ * redirect page of this site (docusaurus.config.ts), not a Cloudflare rule.
  * Keep in step with the sitemap ignorePatterns in docusaurus.config.ts.
  */
 export const REDIRECTED_CODE_PATHS = [

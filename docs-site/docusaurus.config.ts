@@ -251,7 +251,7 @@ const config: Config = {
             // The page that sends a phone to its app store is noindex, in every language.
             '/code/get/', '/*/code/get/',
             // English Persi pages that Cloudflare 301-redirects to persi.dev (src/lib/persiUrl.ts).
-            // Translated /<locale>/code/ copies and /code/compare/conductor/ still serve and stay listed.
+            // Translated /<locale>/code/ copies still serve and stay listed.
             ...REDIRECTED_CODE_PATHS,
             // The Persi changelog is unlisted (noindex) until its public launch: changelog/README.md.
             '/code/changelog/', '/code/changelog/**',
@@ -291,6 +291,8 @@ const config: Config = {
         redirects: [
           // spec-weave.com/code/ and /code/download/ redirect to persi.dev at Cloudflare, so go there directly.
           {from: ['/studio'], to: PERSI_URL + '/'},
+          // The Conductor comparison moved to persi.dev, 23 December 2026.
+          {from: ['/code/compare/conductor'], to: PERSI_URL + '/compare/conductor/'},
           // specwithcode.com/<path> forwards to /code/<path>; pricing lives at the site root.
           {from: ['/code/pricing'], to: '/pricing'},
           // Guides renamed from the app's earlier name to Persi (tutorials.json `renamed`), 11 December 2026.

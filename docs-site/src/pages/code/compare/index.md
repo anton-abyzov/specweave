@@ -16,7 +16,7 @@ description: "Persi beside T3 Code, Orca, bb, Claude Code desktop, the Codex app
 
 # Persi: the app that finishes the job
 
-**Last verified: December 4, 2026, and December 9, 2026 for Conductor.** Several good apps put your coding agents in one window. Persi is built for the part after that: getting the work finished when you are not watching. Each page below compares Persi with one other product (1.1.28 on the first five pages, 1.1.63 on the Conductor page), links every statement about that product to its own docs or source, and says where it is the better pick. Persi is our product, so read these pages with that in mind.
+**Last verified: December 4, 2026, and December 23, 2026 for Conductor.** Several good apps put your coding agents in one window. Persi is built for the part after that: getting the work finished when you are not watching. Each page below compares Persi with one other product (1.1.28 on the first five pages, 1.3.27 on the Conductor page), links every statement about that product to its own docs or source, and says where it is the better pick. Persi is our product, so read these pages with that in mind.
 
 ## Compare
 
@@ -25,7 +25,7 @@ description: "Persi beside T3 Code, Orca, bb, Claude Code desktop, the Codex app
 - [Persi vs bb](https://persi.dev/compare/bb/)
 - [Persi vs Claude Code desktop](https://persi.dev/compare/claude-code-desktop/)
 - [Persi vs the Codex app](https://persi.dev/compare/codex-app/)
-- [Persi vs Conductor](/code/compare/conductor/)
+- [Persi vs Conductor](https://persi.dev/compare/conductor/)
 
 ## What "finishes the job" means
 
