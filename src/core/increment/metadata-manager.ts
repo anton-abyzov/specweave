@@ -43,10 +43,10 @@ export class MetadataError extends Error {
 
 /**
  * Result of validateMetadataSchema: corrected metadata + any warnings emitted.
+ * The corrections live in memory only; read() never writes them back.
  */
 interface SchemaValidationResult {
   metadata: IncrementMetadata;
-  corrected: boolean;
   warnings: string[];
 }
 
@@ -186,13 +186,13 @@ export class MetadataManager {
       const rawMetadata: any = JSON.parse(content);
 
       // Validate & auto-correct schema issues (T-012/T-013)
-      const { metadata, corrected, warnings } = this.validateMetadataSchema(
+      const { metadata, warnings } = this.validateMetadataSchema(
         rawMetadata,
         incrementId
       );
 
-      // Schema repairs are auto-applied AND persisted, so they are diagnostics,
-      // not user-actionable warnings — printing them mid-command corrupted the
+      // Schema repairs are applied automatically, so they are diagnostics, not
+      // user-actionable warnings — printing them mid-command corrupted the
       // output of `specweave status` (and anything parsing it). Behind
       // SPECWEAVE_DEBUG they are still available.
       if (warnings.length > 0 && isMetadataDebug()) {
@@ -204,11 +204,10 @@ export class MetadataManager {
       // Validate hard constraints (id, status enum, type enum, required fields)
       this.validate(metadata);
 
-      // Write corrected file back so the fix persists
-      if (corrected) {
-        this.write(incrementId, metadata, rootDir);
-      }
-
+      // Reading never writes. Read-only commands such as `specweave status`
+      // used to rewrite every metadata.json that lacked a default field, which
+      // left Git checkouts dirty forever. The repaired object reaches disk the
+      // next time a real change goes through write().
       return metadata;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
@@ -360,9 +359,10 @@ export class MetadataManager {
       // Validate before writing
       this.validate(metadata);
 
-      // Atomic write: temp file → rename
+      // Atomic write: temp file → rename. End with a newline like every other
+      // JSON file in a repository, so a write does not show up as a diff.
       const tempPath = `${metadataPath}.tmp`;
-      fs.writeFileSync(tempPath, JSON.stringify(metadata, null, 2), 'utf-8');
+      fs.writeFileSync(tempPath, `${JSON.stringify(metadata, null, 2)}\n`, 'utf-8');
       fs.renameSync(tempPath, metadataPath);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
@@ -837,21 +837,19 @@ export class MetadataManager {
    *  - externalLinks: ensured to exist (defaults to {})
    *  - status/priority: sensible defaults applied
    *
-   * @returns corrected metadata, whether any correction was made, and warnings
+   * @returns corrected metadata and warnings
    */
   private static validateMetadataSchema(
     raw: any,
     folderName?: string
   ): SchemaValidationResult {
     const warnings: string[] = [];
-    let corrected = false;
     const metadata = { ...raw };
 
     // --- id: expand short numeric-only IDs to full slug ---
     if (metadata.id && /^\d{3,}[A-Za-z]?$/.test(metadata.id) && folderName) {
       warnings.push(`Short ID '${metadata.id}' expanded to full slug '${folderName}'`);
       metadata.id = folderName;
-      corrected = true;
     }
 
     // --- type: map non-standard aliases ---
@@ -860,7 +858,6 @@ export class MetadataManager {
       if (alias) {
         warnings.push(`Non-standard type '${metadata.type}' mapped to '${alias}'`);
         metadata.type = alias;
-        corrected = true;
       } else if (!Object.values(IncrementType).includes(metadata.type as IncrementType)) {
         warnings.push(`Unknown type '${metadata.type}' — keeping as-is`);
       }
@@ -871,11 +868,9 @@ export class MetadataManager {
       metadata.created = metadata.createdAt;
       delete metadata.createdAt;
       warnings.push(`Renamed legacy field 'createdAt' to 'created'`);
-      corrected = true;
     } else if (metadata.createdAt) {
       // Both exist — drop the legacy one
       delete metadata.createdAt;
-      corrected = true;
     }
 
     // --- updatedAt → updated (bonus, same pattern already in read()) ---
@@ -884,7 +879,6 @@ export class MetadataManager {
         metadata.updated = metadata.updatedAt;
       }
       delete metadata.updatedAt;
-      corrected = true;
     }
 
     // --- externalLinks default (in-memory only; never dirty clean metadata.json on read) ---
@@ -917,7 +911,6 @@ export class MetadataManager {
           syncedAt: oldGithub.lastSync || new Date().toISOString(),
         };
         warnings.push('Copied legacy github data to externalLinks.github');
-        corrected = true;
       }
     }
 
@@ -927,7 +920,6 @@ export class MetadataManager {
       if (migration.changed) {
         Object.assign(metadata, migration.metadata);
         if (migration.note) warnings.push(migration.note);
-        corrected = true;
       } else if (
         typeof metadata.status === 'string' &&
         !(Object.values(IncrementStatus) as string[]).includes(metadata.status)
@@ -941,7 +933,6 @@ export class MetadataManager {
           ).join(', ')})`,
         );
         metadata.status = UNKNOWN_STATUS_FALLBACK;
-        corrected = true;
       }
     }
 
@@ -949,7 +940,6 @@ export class MetadataManager {
     if (!metadata.status) {
       metadata.status = IncrementStatus.PLANNED;
       warnings.push(`Missing 'status' — defaulted to '${IncrementStatus.PLANNED}'`);
-      corrected = true;
     }
 
     if (!metadata.priority) {
@@ -958,12 +948,10 @@ export class MetadataManager {
 
     if (!metadata.created) {
       metadata.created = new Date().toISOString();
-      corrected = true;
     }
 
     if (!metadata.lastActivity) {
       metadata.lastActivity = metadata.updated || metadata.created;
-      corrected = true;
     }
 
     // No testMode or coverageTarget default: test order and coverage are the
@@ -972,10 +960,9 @@ export class MetadataManager {
     if (!metadata.type) {
       metadata.type = IncrementType.FEATURE;
       warnings.push(`Missing 'type' — defaulted to '${IncrementType.FEATURE}'`);
-      corrected = true;
     }
 
-    return { metadata, corrected, warnings };
+    return { metadata, warnings };
   }
 
   /**
