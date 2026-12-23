@@ -176,10 +176,16 @@ function record(reason) {
     appendFileSync(path.join(dir, 'hook-health.jsonl'), JSON.stringify({at:new Date().toISOString(),event,reason,elapsedMs:Date.now()-started})+'\n', {mode:0o600});
   } catch {}
 }
+// Windows looks up a bare program name in the current folder (the project)
+// before PATH, so taskkill is started from System32 by its full path.
+function taskkillPath() {
+  const root = process.env.SystemRoot || process.env.windir;
+  return path.win32.join(root && path.win32.isAbsolute(root) ? root : 'C:\\Windows', 'System32', 'taskkill.exe');
+}
 function killWorker() {
   if (!child?.pid) return;
   if (process.platform === 'win32') {
-    spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], {timeout:1000, windowsHide:true, stdio:'ignore'});
+    spawnSync(taskkillPath(), ['/pid', String(child.pid), '/T', '/F'], {timeout:1000, windowsHide:true, stdio:'ignore'});
   } else {
     try { process.kill(-child.pid, 'SIGKILL'); } catch { try {child.kill('SIGKILL');} catch {} }
   }
