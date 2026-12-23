@@ -13,10 +13,13 @@
  *     which prints an additionalContext line telling the user the CLI is missing.
  *
  * CLI root resolution order:
- *   1. $SPECWEAVE_HOME
+ *   1. $SPECWEAVE_HOME (absolute paths only)
  *   2. <plugin root>/../..  (plugin shipped inside the npm package / repo checkout)
- *   3. require.resolve('specweave/package.json') from $CLAUDE_PROJECT_DIR / cwd
- *   4. `npm root -g` (result cached in a per-user private file under ~/.specweave)
+ *   3. the per-user private cache file under ~/.specweave
+ *   4. `npm root -g`, run without a shell from the home folder (result cached)
+ * The CLI loads only from locations the user installed or named. The opened
+ * project and the current directory are never searched, and a cached or global
+ * root that resolves inside either is refused.
  *
  * Fast path: PreToolUse for a file outside `.specweave/increments/` prints `{}`
  * without loading the CLI at all (the guards only concern increment files), and
@@ -25,9 +28,8 @@
  * increments reach the required-increment guard only under a
  * `.specweave/state/require-increment.enabled` marker.
  */
-import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -215,16 +217,53 @@ function isCliRoot(dir) {
   }
 }
 
+function absoluteOrNull(value) {
+  return typeof value === 'string' && value && path.isAbsolute(value) ? path.resolve(value) : null;
+}
+
 function pluginRoot() {
-  if (process.env.CLAUDE_PLUGIN_ROOT) return path.resolve(process.env.CLAUDE_PLUGIN_ROOT);
-  return path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  return absoluteOrNull(process.env.CLAUDE_PLUGIN_ROOT) ?? path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+}
+
+function realOrResolved(dir) {
+  try {
+    return realpathSync(dir);
+  } catch {
+    return path.resolve(dir);
+  }
+}
+
+function isWithin(parent, child) {
+  const rel = path.relative(parent, child);
+  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+}
+
+/**
+ * True when `dir` is the opened project, the current directory, or inside
+ * either. A project that is the home folder (or above it) is not counted, so
+ * opening Claude Code in `~` keeps a global install under `~/.nvm` working.
+ */
+function isInsideWorkspace(dir) {
+  const target = realOrResolved(dir);
+  const home = safeHomeDir() ? realOrResolved(safeHomeDir()) : null;
+  const roots = [process.env.CLAUDE_PROJECT_DIR, process.cwd()]
+    .map(absoluteOrNull)
+    .filter(Boolean)
+    .map(realOrResolved)
+    .filter((root) => !(home && isWithin(root, home)));
+  return roots.some((root) => isWithin(root, target));
+}
+
+/** A cached or discovered root: absolute, a CLI, and outside the opened project. */
+function trustedRoot(dir) {
+  const abs = absoluteOrNull(dir);
+  return abs && isCliRoot(abs) && !isInsideWorkspace(abs) ? abs : null;
 }
 
 function fromCache() {
   if (!CACHE_FILE || !isPrivateOwnedFile(CACHE_FILE)) return null;
   try {
-    const cached = readFileSync(CACHE_FILE, 'utf8').trim();
-    return isCliRoot(cached) ? cached : null;
+    return trustedRoot(readFileSync(CACHE_FILE, 'utf8').trim());
   } catch {
     return null;
   }
@@ -242,13 +281,34 @@ function writeCache(dir) {
   }
 }
 
+/**
+ * `npm root -g` as an argument array, never through a shell. It runs from the
+ * home folder so a project `.npmrc` cannot move the global root, and PATH keeps
+ * only absolute entries so no `npm` is picked up from the current directory.
+ * On Windows `npm` is a `.cmd` file, which Node will not start without a shell,
+ * so the npm that ships next to this Node binary is run directly.
+ */
+function npmRootGlobal() {
+  const home = safeHomeDir();
+  if (!home) return null;
+  const opts = { cwd: home, encoding: 'utf8', timeout: 4000, windowsHide: true, shell: false };
+  if (process.platform === 'win32') {
+    const npmCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
+    if (!existsSync(npmCli)) return null;
+    return spawnSync(process.execPath, [npmCli, 'root', '-g'], opts);
+  }
+  const absPath = (process.env.PATH || '').split(path.delimiter).filter((p) => p && path.isAbsolute(p)).join(path.delimiter);
+  if (!absPath) return null;
+  return spawnSync('npm', ['root', '-g'], { ...opts, env: { ...process.env, PATH: absPath } });
+}
+
 function fromNpmGlobal() {
   try {
-    const res = spawnSync('npm root -g', { shell: true, encoding: 'utf8', timeout: 4000 });
-    const root = (res.stdout || '').trim().split(/\r?\n/).pop();
+    const res = npmRootGlobal();
+    const root = ((res && res.stdout) || '').trim().split(/\r?\n/).pop();
     if (!root) return null;
-    const dir = path.join(root, 'specweave');
-    if (!isCliRoot(dir)) return null;
+    const dir = trustedRoot(path.join(root, 'specweave'));
+    if (!dir) return null;
     writeCache(dir);
     return dir;
   } catch {
@@ -258,12 +318,8 @@ function fromNpmGlobal() {
 
 function resolveCliRoot() {
   const candidates = [
-    () => process.env.SPECWEAVE_HOME,
+    () => absoluteOrNull(process.env.SPECWEAVE_HOME),
     () => path.resolve(pluginRoot(), '..', '..'),
-    ...[process.env.CLAUDE_PROJECT_DIR, process.cwd()].filter(Boolean).flatMap((dir) => [
-      () => path.dirname(createRequire(path.join(dir, 'package.json')).resolve('specweave/package.json')),
-      () => path.join(dir, 'node_modules', 'specweave'),
-    ]),
     fromCache,
     fromNpmGlobal,
   ];

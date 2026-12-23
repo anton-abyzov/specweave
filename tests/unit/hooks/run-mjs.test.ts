@@ -175,6 +175,7 @@ describe('run.mjs CLI-root cache is per-user and symlink-proof', () => {
     HOME: home,
     USERPROFILE: home,
     PATH: '',
+    npm_config_prefix: path.join(bare, 'empty-prefix'),
   });
 
   function launch(): { status: number | null; out: string } {
