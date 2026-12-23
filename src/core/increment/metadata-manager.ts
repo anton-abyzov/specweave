@@ -360,9 +360,10 @@ export class MetadataManager {
       // Validate before writing
       this.validate(metadata);
 
-      // Atomic write: temp file → rename
+      // Atomic write: temp file → rename. End with a newline like every other
+      // JSON file in a repository, so a write does not show up as a diff.
       const tempPath = `${metadataPath}.tmp`;
-      fs.writeFileSync(tempPath, JSON.stringify(metadata, null, 2), 'utf-8');
+      fs.writeFileSync(tempPath, `${JSON.stringify(metadata, null, 2)}\n`, 'utf-8');
       fs.renameSync(tempPath, metadataPath);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
