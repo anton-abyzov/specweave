@@ -13,8 +13,8 @@ describe('links to Persi pages', () => {
     expect(persiHref(to, 'en')).toBe(url);
   });
 
-  it.each(['/code/get/', '/code/changelog/', '/pricing', '/docs/overview/studio'])(
-    'keeps %s, which still serves on spec-weave.com', (to) => {
+  it.each(['/code/get/', '/code/changelog/', '/code/compare/not-listed/', '/pricing', '/docs/overview/studio'])(
+    'keeps %s, which Cloudflare does not redirect', (to) => {
       expect(persiUrlFor(to)).toBeNull();
       expect(persiHref(to, 'en')).toBe(to);
     });

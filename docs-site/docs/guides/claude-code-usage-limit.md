@@ -28,7 +28,7 @@ Anthropic adjusts the exact numbers from time to time, so check the [Claude help
 - **Settings > Usage** on claude.ai shows the same bars.
 - **A status line** can show the percentage all the time. `specweave statusline` does this, and it is what SpecWeave's automatic handoff reads (below).
 
-Claude Code also warns you when you are close to a limit. That warning is the moment to act, because once the limit is reached the session stops mid-step and anything it hasn't written down stays in Claude Code's own transcript files, which the next tool does not pick up and which are not there at all on another machine or account.
+Claude Code also warns you when you are close to a limit. That warning is the moment to act, because once the limit is reached the session stops mid-step and anything it hasn't written down stays in Claude Code's own transcript files, which the next tool does not pick up by itself and which are not there at all on another machine or account.
 
 ## Your options when the limit hits
 
@@ -46,7 +46,7 @@ Switching to a smaller model with `/model` can get you past a limit that applies
 
 ### 4. Hand the task to another tool or account
 
-If you also have Codex, Grok Build, Gemini CLI or a second Claude account, the fastest way to keep working is to continue there. The problem is that none of them can read Claude Code's session. Copying a summary by hand loses your uncommitted edits, the decisions you made, and which tasks were actually finished.
+If you also have Codex, Grok Build, Gemini CLI or a second Claude account, the fastest way to keep working is to continue there. The problem is that none of them picks up Claude Code's session by itself. Codex can [import a recent local chat](https://learn.chatgpt.com/docs/import) with `/import`, but only on the computer that holds the chat, and a chat is not a record of which tasks were actually finished. A summary copied by hand easily drops the decisions you made, and on another machine your uncommitted edits are missing too.
 
 [SpecWeave](/docs/overview/introduction/) fixes that by keeping the state of the work in git:
 
@@ -97,7 +97,7 @@ Cloud sessions (Claude Code on the web, Projects threads, Codex cloud tasks) hav
 
 **Does starting a new chat reset the Claude Code limit?** No. Both the five-hour window and the weekly limit count all your use, across Claude Code and Claude in the browser.
 
-**Can Codex continue my Claude Code session?** Not directly; Codex doesn't pick up Claude Code's transcript, which sits in Claude Code's own files. With SpecWeave, the spec, the task state, a handoff note and your uncommitted edits go through git, and `specweave pickup` in Codex continues from there.
+**Can Codex continue my Claude Code session?** Yes, but not by itself. On the same computer, `/import` in Codex brings in a recent Claude Code chat ([OpenAI's import guide](https://learn.chatgpt.com/docs/import)). It does not move uncommitted edits to another machine. With SpecWeave, the spec, the task state, a handoff note and your uncommitted edits go through git, and `specweave pickup` in Codex continues from there.
 
 **Does it work with a second Claude account instead of Codex?** Yes. Project memory in Claude Code stays with one account, so a second account starts cold without a handoff. `specweave pickup` gives it the same starting point Codex would get.
 
