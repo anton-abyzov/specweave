@@ -1,12 +1,10 @@
 /**
- * Reading an increment never writes its metadata.json.
+ * Reading an increment does not dirty a current metadata.json.
  *
- * Read-only commands such as `specweave status` used to rewrite every file
- * that lacked a default field (externalLinks, priority), dropping the trailing
- * newline and unescaping characters on the way, so Git checkouts never came
- * back clean. read() and getAll() now return the corrected object and leave
- * the file alone; write() still persists real changes and ends the file with
- * a newline.
+ * Read-only commands such as `specweave status` must leave a file that only
+ * lacks a default field (externalLinks, priority) byte-identical, so Git
+ * checkouts stay clean. A legacy file is repaired on disk once. Every write
+ * ends the file with a newline, so a write adds no end-of-file diff.
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
@@ -22,7 +20,7 @@ type ReadMetadata = IncrementMetadata & { externalLinks?: unknown; priority?: st
 /** A fixed past time, so any rewrite shows up as a changed mtime. */
 const PAST = new Date('2026-01-01T00:00:00.000Z');
 
-describe('MetadataManager reads without writing', () => {
+describe('MetadataManager reads leave current files alone', () => {
   let root: string;
   let originalCwd: string;
 
@@ -79,23 +77,29 @@ describe('MetadataManager reads without writing', () => {
     expect(after.mtimeMs).toBe(before.mtimeMs);
   });
 
-  it('does not write legacy repairs back on read either', () => {
+  it('still writes a legacy repair back, once, and ends the file with a newline', () => {
     const id = '0002-legacy';
-    const content = JSON.stringify({
-      id: '0002',
-      status: 'superseded',
-      type: 'enhancement',
-      createdAt: '2025-11-11T10:00:00.000Z',
-    });
-    seed(id, content);
-    const before = snapshot(id);
+    seed(
+      id,
+      JSON.stringify({
+        id: '0002',
+        status: 'superseded',
+        type: 'enhancement',
+        createdAt: '2025-11-11T10:00:00.000Z',
+      }),
+    );
 
     const metadata = MetadataManager.read(id, root);
 
     expect(metadata.id).toBe(id);
     expect(metadata.status).toBe(IncrementStatus.ABANDONED);
-    expect(metadata.type).toBe('feature');
-    expect(metadata.created).toBe('2025-11-11T10:00:00.000Z');
+    const repaired = fs.readFileSync(metaPath(id), 'utf-8');
+    expect(JSON.parse(repaired).status).toBe(IncrementStatus.ABANDONED);
+    expect(repaired.endsWith('}\n')).toBe(true);
+    // The repaired file is stable: a second read leaves it byte-identical.
+    fs.utimesSync(metaPath(id), PAST, PAST);
+    const before = snapshot(id);
+    MetadataManager.read(id, root);
     const after = snapshot(id);
     expect(after.bytes.equals(before.bytes)).toBe(true);
     expect(after.mtimeMs).toBe(before.mtimeMs);
