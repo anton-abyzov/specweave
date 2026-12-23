@@ -19,7 +19,9 @@
  *   4. `npm root -g`, run without a shell from the home folder (result cached)
  * The CLI loads only from locations the user installed or named. The opened
  * project and the current directory are never searched, and a cached or global
- * root that resolves inside either is refused.
+ * root that resolves inside either is refused. When no root resolves, one line
+ * on stderr says the hooks are inactive and how to enable them, at most once per
+ * session (the last notified session id is kept under ~/.specweave).
  *
  * Fast path: PreToolUse for a file outside `.specweave/increments/` prints `{}`
  * without loading the CLI at all (the guards only concern increment files), and
@@ -29,7 +31,7 @@
  * `.specweave/state/require-increment.enabled` marker.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync, writeSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -44,6 +46,9 @@ const ROUTER_REL = path.join('dist', 'src', 'core', 'hooks', 'handlers', 'hook-r
  */
 const CACHE_DIR = safeHomeDir() ? path.join(safeHomeDir(), '.specweave') : null;
 const CACHE_FILE = CACHE_DIR ? path.join(CACHE_DIR, 'hook-cli-root') : null;
+const NOTICE_FILE = CACHE_DIR ? path.join(CACHE_DIR, 'hooks-inactive-notice') : null;
+/** run.mjs forwards worker stderr lines that start with this prefix, and nothing else. */
+const INACTIVE_NOTICE_PREFIX = 'SpecWeave hooks inactive:';
 
 function safeHomeDir() {
   try {
@@ -254,10 +259,18 @@ function isInsideWorkspace(dir) {
   return roots.some((root) => isWithin(root, target));
 }
 
+/** Set when a CLI was found but not loaded because it sits inside the opened project. */
+let refusedInsideWorkspace = false;
+
 /** A cached or discovered root: absolute, a CLI, and outside the opened project. */
 function trustedRoot(dir) {
   const abs = absoluteOrNull(dir);
-  return abs && isCliRoot(abs) && !isInsideWorkspace(abs) ? abs : null;
+  if (!abs || !isCliRoot(abs)) return null;
+  if (isInsideWorkspace(abs)) {
+    refusedInsideWorkspace = true;
+    return null;
+  }
+  return abs;
 }
 
 function fromCache() {
@@ -334,6 +347,45 @@ function resolveCliRoot() {
   return null;
 }
 
+function inactiveNoticeText() {
+  const reason = refusedInsideWorkspace
+    ? 'a specweave CLI inside this project is not loaded.'
+    : 'no specweave CLI found outside this project.';
+  return `${INACTIVE_NOTICE_PREFIX} ${reason} Install it globally (npm i -g specweave) or set SPECWEAVE_HOME to an absolute path.`;
+}
+
+/**
+ * Prints the inactive notice to stderr once per session. The last notified
+ * session id lives in ~/.specweave/hooks-inactive-notice; without a usable
+ * session id the line is printed every time. Never throws.
+ */
+function noticeInactive(sessionId) {
+  try {
+    const session = /^[A-Za-z0-9._-]{1,128}$/.test(sessionId) ? sessionId : '';
+    if (session && NOTICE_FILE && isPrivateOwnedFile(NOTICE_FILE)) {
+      if (readFileSync(NOTICE_FILE, 'utf8').trim() === session) return;
+    }
+    // Synchronous, so the line is out before emit() exits the process.
+    writeSync(2, inactiveNoticeText() + '\n');
+    if (session && CACHE_DIR && NOTICE_FILE) {
+      mkdirSync(CACHE_DIR, { recursive: true, mode: 0o700 });
+      rmSync(NOTICE_FILE, { force: true });
+      writeFileSync(NOTICE_FILE, session, { flag: 'wx', mode: 0o600 });
+    }
+  } catch {
+    // the notice is best-effort
+  }
+}
+
+function sessionIdOf(raw) {
+  try {
+    const input = JSON.parse(raw);
+    return input && typeof input.session_id === 'string' ? input.session_id : '';
+  } catch {
+    return '';
+  }
+}
+
 async function main() {
   if (!EVENTS.has(event)) {
     await readStdin();
@@ -342,7 +394,10 @@ async function main() {
   const { raw, skip } = normalizeInput(await readStdin());
   if (skip) return emit({});
   const cliRoot = resolveCliRoot();
-  if (!cliRoot) return emit(inactiveOutput());
+  if (!cliRoot) {
+    noticeInactive(sessionIdOf(raw));
+    return emit(inactiveOutput());
+  }
   try {
     const mod = await import(pathToFileURL(path.join(cliRoot, ROUTER_REL)).href);
     const result = await mod.hookRouter(event, raw);

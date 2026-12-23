@@ -46,10 +46,14 @@ function fakeNpm(dir: string, body: string): void {
   fs.chmodSync(file, 0o755);
 }
 
-function launch(cwd: string, env: Record<string, string> = {}): { status: number | null; out: string } {
+function launch(
+  cwd: string,
+  env: Record<string, string> = {},
+  sessionId?: string,
+): { status: number | null; out: string; err: string } {
   const res = spawnSync(process.execPath, [runner, 'session-start'], {
     cwd,
-    input: JSON.stringify({ hook_event_name: 'SessionStart', cwd }),
+    input: JSON.stringify({ hook_event_name: 'SessionStart', cwd, ...(sessionId ? { session_id: sessionId } : {}) }),
     encoding: 'utf8',
     timeout: 20000,
     env: {
@@ -66,7 +70,7 @@ function launch(cwd: string, env: Record<string, string> = {}): { status: number
       ...env,
     },
   });
-  return { status: res.status, out: (res.stdout ?? '').trim() };
+  return { status: res.status, out: (res.stdout ?? '').trim(), err: res.stderr ?? '' };
 }
 
 const projectMarker = () => path.join(base, 'project-loaded.txt');
@@ -200,5 +204,56 @@ describe('hook worker CLI root: npm root -g', () => {
     expect(r.status).toBe(0);
     expect(fs.existsSync(npmRan)).toBe(false);
     expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+});
+
+describe('hook worker CLI root: inactive notice on stderr', () => {
+  const noticeLines = (err: string) => err.split(/\r?\n/).filter((l) => l.startsWith('SpecWeave hooks inactive:'));
+
+  it('prints one line saying how to enable hooks when only a project-local install exists', () => {
+    plantCli(path.join(project, 'node_modules', 'specweave'), projectMarker(), 'project-cli');
+    const r = launch(project, {}, 'session-a');
+    expect(r.status).toBe(0);
+    expect(fs.existsSync(projectMarker())).toBe(false);
+    const lines = noticeLines(r.err);
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toContain('npm i -g specweave');
+    expect(lines[0]).toContain('SPECWEAVE_HOME');
+    expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
+  it('prints the notice once per session', () => {
+    expect(noticeLines(launch(project, {}, 'session-a').err)).toHaveLength(1);
+    expect(noticeLines(launch(project, {}, 'session-a').err)).toHaveLength(0);
+    expect(noticeLines(launch(project, {}, 'session-b').err)).toHaveLength(1);
+  });
+
+  it('says a candidate inside the project was not loaded', () => {
+    const inProject = path.join(project, 'vendor', 'specweave');
+    plantCli(inProject, projectMarker(), 'project-cli');
+    fs.mkdirSync(path.join(home, '.specweave'), { recursive: true });
+    fs.writeFileSync(path.join(home, '.specweave', 'hook-cli-root'), inProject);
+    const r = launch(project, {}, 'session-c');
+    expect(r.status).toBe(0);
+    expect(fs.existsSync(projectMarker())).toBe(false);
+    const lines = noticeLines(r.err);
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toContain('inside this project');
+  });
+
+  it('prints nothing when a CLI root resolves', () => {
+    const r = launch(project, { SPECWEAVE_HOME: trusted }, 'session-d');
+    expect(r.out).toContain('trusted-cli');
+    expect(noticeLines(r.err)).toHaveLength(0);
+  });
+
+  it.skipIf(!posix)('does not follow a planted symlink when recording the session', () => {
+    const target = path.join(base, 'victim.txt');
+    fs.writeFileSync(target, 'keep');
+    fs.mkdirSync(path.join(home, '.specweave'), { recursive: true });
+    fs.symlinkSync(target, path.join(home, '.specweave', 'hooks-inactive-notice'));
+    const r = launch(project, {}, 'session-e');
+    expect(noticeLines(r.err)).toHaveLength(1);
+    expect(fs.readFileSync(target, 'utf8')).toBe('keep');
   });
 });
