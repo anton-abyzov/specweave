@@ -13,10 +13,17 @@
  *     which prints an additionalContext line telling the user the CLI is missing.
  *
  * CLI root resolution order:
- *   1. $SPECWEAVE_HOME
+ *   1. $SPECWEAVE_HOME (absolute paths only)
  *   2. <plugin root>/../..  (plugin shipped inside the npm package / repo checkout)
- *   3. require.resolve('specweave/package.json') from $CLAUDE_PROJECT_DIR / cwd
- *   4. `npm root -g` (result cached in a per-user private file under ~/.specweave)
+ *   3. the per-user private cache file under ~/.specweave
+ *   4. `npm root -g`, run without a shell from the home folder (result cached)
+ * The CLI loads only from locations the user installed or named. The opened
+ * project (CLAUDE_PROJECT_DIR, the hook input's cwd) and the current directory
+ * are never searched. A cached or global root, or a plugin package, that
+ * resolves inside one of them is refused (real paths compared), and so is an
+ * `npm` binary found there. When no root resolves, one line
+ * on stderr says the hooks are inactive and how to enable them, at most once per
+ * session (the last notified session id is kept under ~/.specweave).
  *
  * Fast path: PreToolUse for a file outside `.specweave/increments/` prints `{}`
  * without loading the CLI at all (the guards only concern increment files), and
@@ -25,9 +32,8 @@
  * increments reach the required-increment guard only under a
  * `.specweave/state/require-increment.enabled` marker.
  */
-import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { accessSync, constants as fsConstants, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync, writeSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -42,6 +48,9 @@ const ROUTER_REL = path.join('dist', 'src', 'core', 'hooks', 'handlers', 'hook-r
  */
 const CACHE_DIR = safeHomeDir() ? path.join(safeHomeDir(), '.specweave') : null;
 const CACHE_FILE = CACHE_DIR ? path.join(CACHE_DIR, 'hook-cli-root') : null;
+const NOTICE_FILE = CACHE_DIR ? path.join(CACHE_DIR, 'hooks-inactive-notice') : null;
+/** run.mjs forwards worker stderr lines that start with this prefix, and nothing else. */
+const INACTIVE_NOTICE_PREFIX = 'SpecWeave hooks inactive:';
 
 function safeHomeDir() {
   try {
@@ -177,7 +186,7 @@ function readStdin() {
   });
 }
 
-/** Returns { raw, skip } — `skip` when the event cannot possibly need the CLI. */
+/** Returns { raw, skip, cwd } — `skip` when the event cannot possibly need the CLI; `cwd` from the hook input. */
 function normalizeInput(raw) {
   try {
     const input = JSON.parse(raw);
@@ -196,12 +205,13 @@ function normalizeInput(raw) {
           ? !hasJevGuardMarker(input)
           : !filePath.includes('.specweave/increments/') &&
             !(EDIT_TOOLS.has(tool) && hasMarker(input, REQUIRE_INCREMENT_MARKER)));
-      return { raw: JSON.stringify(input), skip };
+      const cwd = typeof input.cwd === 'string' ? input.cwd : null;
+      return { raw: JSON.stringify(input), skip, cwd };
     }
   } catch {
     // fall through — the router tolerates a non-JSON payload
   }
-  return { raw, skip: false };
+  return { raw, skip: false, cwd: null };
 }
 
 function isCliRoot(dir) {
@@ -215,16 +225,70 @@ function isCliRoot(dir) {
   }
 }
 
+function absoluteOrNull(value) {
+  return typeof value === 'string' && value && path.isAbsolute(value) ? path.resolve(value) : null;
+}
+
 function pluginRoot() {
-  if (process.env.CLAUDE_PLUGIN_ROOT) return path.resolve(process.env.CLAUDE_PLUGIN_ROOT);
-  return path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  return absoluteOrNull(process.env.CLAUDE_PLUGIN_ROOT) ?? path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+}
+
+function realOrResolved(dir) {
+  try {
+    return realpathSync(dir);
+  } catch {
+    return path.resolve(dir);
+  }
+}
+
+/**
+ * True when `child` is `parent` or below it. Only a first segment that is
+ * exactly `..` leaves `parent`; a folder named `..vendor` is inside. Either
+ * separator counts, so on POSIX a name like `..\x` is treated as outside.
+ */
+function isWithin(parent, child) {
+  const rel = path.relative(parent, child);
+  return rel === '' || (rel !== '..' && !/^\.\.[\\/]/.test(rel) && !path.isAbsolute(rel));
+}
+
+/** The hook input's cwd (stdin JSON), set by main() before any lookup. */
+let inputCwd = null;
+
+/**
+ * True when `dir` is the opened project (CLAUDE_PROJECT_DIR or the hook
+ * input's cwd), the current directory, or inside one of them, comparing real
+ * paths. A project that is the home folder (or above it) is not counted, so
+ * opening Claude Code in `~` keeps a global install under `~/.nvm` working.
+ */
+function isInsideWorkspace(dir) {
+  const target = realOrResolved(dir);
+  const home = safeHomeDir() ? realOrResolved(safeHomeDir()) : null;
+  const roots = [process.env.CLAUDE_PROJECT_DIR, inputCwd, process.cwd()]
+    .map(absoluteOrNull)
+    .filter(Boolean)
+    .map(realOrResolved)
+    .filter((root) => !(home && isWithin(root, home)));
+  return roots.some((root) => isWithin(root, target));
+}
+
+/** Set when a CLI was found but not loaded because it sits inside the opened project. */
+let refusedInsideWorkspace = false;
+
+/** A cached or discovered root: absolute, a CLI, and outside the opened project. */
+function trustedRoot(dir) {
+  const abs = absoluteOrNull(dir);
+  if (!abs || !isCliRoot(abs)) return null;
+  if (isInsideWorkspace(abs) || isInsideWorkspace(path.join(abs, ROUTER_REL))) {
+    refusedInsideWorkspace = true;
+    return null;
+  }
+  return abs;
 }
 
 function fromCache() {
   if (!CACHE_FILE || !isPrivateOwnedFile(CACHE_FILE)) return null;
   try {
-    const cached = readFileSync(CACHE_FILE, 'utf8').trim();
-    return isCliRoot(cached) ? cached : null;
+    return trustedRoot(readFileSync(CACHE_FILE, 'utf8').trim());
   } catch {
     return null;
   }
@@ -242,13 +306,94 @@ function writeCache(dir) {
   }
 }
 
+/** Environment keys that would move `npm root -g` or load extra code into npm. */
+const NPM_ENV_DROP = new Set(['npm_config_prefix', 'npm_config_userconfig', 'npm_config_globalconfig', 'prefix', 'node_path', 'node_options']);
+
+/**
+ * The environment for `npm root -g`: the inherited one without prefix and
+ * config overrides (any letter case), with PATH replaced by `pathValue`, and
+ * npm's update check off so the hook stays offline.
+ */
+function npmEnv(pathValue) {
+  const env = {};
+  for (const [key, value] of Object.entries(process.env)) {
+    const lower = key.toLowerCase();
+    if (NPM_ENV_DROP.has(lower) || lower === 'path') continue;
+    env[key] = value;
+  }
+  env.PATH = pathValue;
+  env.npm_config_update_notifier = 'false';
+  return env;
+}
+
+function isExecutableFile(file) {
+  try {
+    if (!statSync(file).isFile()) return false;
+    accessSync(file, fsConstants.X_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Absolute PATH entries whose real path lies outside the opened project. */
+function pathOutsideWorkspace() {
+  return (process.env.PATH || '')
+    .split(path.delimiter)
+    .filter((p) => p && path.isAbsolute(p) && !isInsideWorkspace(p));
+}
+
+/**
+ * The real path of the `npm` to run: the one beside this Node first, then the
+ * first one on the filtered PATH. A binary whose folder or real path lies
+ * inside the opened project is skipped.
+ */
+function npmBinary(dirs) {
+  for (const dir of dirs) {
+    const bin = path.join(dir, 'npm');
+    if (!isExecutableFile(bin)) continue;
+    const real = realOrResolved(bin);
+    if (isInsideWorkspace(dir) || isInsideWorkspace(real)) continue;
+    return real;
+  }
+  return null;
+}
+
+/**
+ * `npm root -g` as an argument array, never through a shell. It runs from the
+ * home folder so a project `.npmrc` cannot move the global root, with npm
+ * prefix and config overrides removed from the environment, so only the
+ * user's own npm configuration decides the prefix. The npm that ships next to
+ * this Node binary is preferred; otherwise the first `npm` on PATH, skipping
+ * relative entries and anything inside the opened project. npm's own
+ * `#!/usr/bin/env node` line finds this Node first on the PATH it is given.
+ * On Windows `npm` is a `.cmd` file, which Node will not start without a
+ * shell, so the npm that ships next to this Node binary is run directly.
+ */
+function npmRootGlobal() {
+  const home = safeHomeDir();
+  if (!home || isInsideWorkspace(home)) return null;
+  const nodeDir = path.dirname(process.execPath);
+  if (isInsideWorkspace(nodeDir)) return null;
+  const outside = pathOutsideWorkspace();
+  const opts = { cwd: home, encoding: 'utf8', timeout: 4000, windowsHide: true, shell: false, env: npmEnv([nodeDir, ...outside].join(path.delimiter)) };
+  if (process.platform === 'win32') {
+    const npmCli = path.join(nodeDir, 'node_modules', 'npm', 'bin', 'npm-cli.js');
+    if (!existsSync(npmCli) || isInsideWorkspace(npmCli)) return null;
+    return spawnSync(process.execPath, [npmCli, 'root', '-g'], opts);
+  }
+  const bin = npmBinary([nodeDir, ...outside]);
+  if (!bin) return null;
+  return spawnSync(bin, ['root', '-g'], opts);
+}
+
 function fromNpmGlobal() {
   try {
-    const res = spawnSync('npm root -g', { shell: true, encoding: 'utf8', timeout: 4000 });
-    const root = (res.stdout || '').trim().split(/\r?\n/).pop();
+    const res = npmRootGlobal();
+    const root = ((res && res.stdout) || '').trim().split(/\r?\n/).pop();
     if (!root) return null;
-    const dir = path.join(root, 'specweave');
-    if (!isCliRoot(dir)) return null;
+    const dir = trustedRoot(path.join(root, 'specweave'));
+    if (!dir) return null;
     writeCache(dir);
     return dir;
   } catch {
@@ -256,14 +401,24 @@ function fromNpmGlobal() {
   }
 }
 
+/**
+ * The package that ships the plugin. Refused when it sits inside the opened
+ * project while this launcher does not (a CLAUDE_PLUGIN_ROOT pointing into the
+ * project); a checkout of SpecWeave opened as the project still loads itself.
+ */
+function fromPluginPackage() {
+  const dir = path.resolve(pluginRoot(), '..', '..');
+  if (isInsideWorkspace(dir) && !isInsideWorkspace(fileURLToPath(import.meta.url))) {
+    if (isCliRoot(dir)) refusedInsideWorkspace = true;
+    return null;
+  }
+  return dir;
+}
+
 function resolveCliRoot() {
   const candidates = [
-    () => process.env.SPECWEAVE_HOME,
-    () => path.resolve(pluginRoot(), '..', '..'),
-    ...[process.env.CLAUDE_PROJECT_DIR, process.cwd()].filter(Boolean).flatMap((dir) => [
-      () => path.dirname(createRequire(path.join(dir, 'package.json')).resolve('specweave/package.json')),
-      () => path.join(dir, 'node_modules', 'specweave'),
-    ]),
+    () => absoluteOrNull(process.env.SPECWEAVE_HOME),
+    fromPluginPackage,
     fromCache,
     fromNpmGlobal,
   ];
@@ -278,15 +433,58 @@ function resolveCliRoot() {
   return null;
 }
 
+function inactiveNoticeText() {
+  const reason = refusedInsideWorkspace
+    ? 'a specweave CLI inside this project is not loaded.'
+    : 'no specweave CLI found outside this project.';
+  return `${INACTIVE_NOTICE_PREFIX} ${reason} Install it globally (npm i -g specweave) or set SPECWEAVE_HOME to an absolute path.`;
+}
+
+/**
+ * Prints the inactive notice to stderr once per session. The last notified
+ * session id lives in ~/.specweave/hooks-inactive-notice; without a usable
+ * session id the line is printed every time. Never throws.
+ */
+function noticeInactive(sessionId) {
+  try {
+    const session = /^[A-Za-z0-9._-]{1,128}$/.test(sessionId) ? sessionId : '';
+    if (session && NOTICE_FILE && isPrivateOwnedFile(NOTICE_FILE)) {
+      if (readFileSync(NOTICE_FILE, 'utf8').trim() === session) return;
+    }
+    // Synchronous, so the line is out before emit() exits the process.
+    writeSync(2, inactiveNoticeText() + '\n');
+    if (session && CACHE_DIR && NOTICE_FILE) {
+      mkdirSync(CACHE_DIR, { recursive: true, mode: 0o700 });
+      rmSync(NOTICE_FILE, { force: true });
+      writeFileSync(NOTICE_FILE, session, { flag: 'wx', mode: 0o600 });
+    }
+  } catch {
+    // the notice is best-effort
+  }
+}
+
+function sessionIdOf(raw) {
+  try {
+    const input = JSON.parse(raw);
+    return input && typeof input.session_id === 'string' ? input.session_id : '';
+  } catch {
+    return '';
+  }
+}
+
 async function main() {
   if (!EVENTS.has(event)) {
     await readStdin();
     return emit({});
   }
-  const { raw, skip } = normalizeInput(await readStdin());
+  const { raw, skip, cwd } = normalizeInput(await readStdin());
   if (skip) return emit({});
+  inputCwd = cwd;
   const cliRoot = resolveCliRoot();
-  if (!cliRoot) return emit(inactiveOutput());
+  if (!cliRoot) {
+    noticeInactive(sessionIdOf(raw));
+    return emit(inactiveOutput());
+  }
   try {
     const mod = await import(pathToFileURL(path.join(cliRoot, ROUTER_REL)).href);
     const result = await mod.hookRouter(event, raw);

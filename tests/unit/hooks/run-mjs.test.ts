@@ -121,6 +121,8 @@ describe.skipIf(!built)('plugins/specweave/hooks/run.mjs (requires npm run build
 
   it('prints the inactive notice on SessionStart when no CLI can be found', () => {
     const bare = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-nocli-'));
+    // The worker asks the npm beside this Node for its global root; point that at an empty prefix.
+    fs.writeFileSync(path.join(bare, '.npmrc'), `prefix=${path.join(bare, 'empty-prefix')}\n`);
     try {
       const r = run(
         'session-start',
@@ -192,6 +194,8 @@ describe('run.mjs CLI-root cache is per-user and symlink-proof', () => {
     home = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-home-'));
     bare = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-bare-'));
     fakeCli = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-fakecli-'));
+    // The worker ignores npm_config_* from the environment; the user's ~/.npmrc keeps npm off a real global install.
+    fs.writeFileSync(path.join(home, '.npmrc'), `prefix=${path.join(bare, 'empty-prefix')}\n`);
     marker = path.join(fakeCli, 'marker.txt');
     fs.writeFileSync(path.join(fakeCli, 'package.json'), JSON.stringify({ name: 'specweave' }));
     const routerDir = path.join(fakeCli, 'dist', 'src', 'core', 'hooks', 'handlers');

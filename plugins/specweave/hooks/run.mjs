@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // SpecWeave hook supervisor: parent deadline remains live while the worker blocks in Git.
 import { spawn, spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const event = process.argv[2];
 const worker = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run-worker.mjs');
 const budget = event === 'stop' ? 25000 : 7500;
-let child, finished = false, input = '', output = '', size = 0;
+let child, finished = false, input = '', output = '', size = 0, errText = '';
+// The worker's stderr is dropped except its one-line inactive notice, which is
+// passed on so a session without a usable CLI shows why hooks do nothing.
+const NOTICE_PREFIX = 'SpecWeave hooks inactive:';
 const started = Date.now();
 // Ordinary turns should not resolve npm, import the CLI, or start a second Node
 // process. Auto mode is explicit and its small local marker is authoritative.
@@ -173,10 +176,16 @@ function record(reason) {
     appendFileSync(path.join(dir, 'hook-health.jsonl'), JSON.stringify({at:new Date().toISOString(),event,reason,elapsedMs:Date.now()-started})+'\n', {mode:0o600});
   } catch {}
 }
+// Windows looks up a bare program name in the current folder (the project)
+// before PATH, so taskkill is started from System32 by its full path.
+function taskkillPath() {
+  const root = process.env.SystemRoot || process.env.windir;
+  return path.win32.join(root && path.win32.isAbsolute(root) ? root : 'C:\\Windows', 'System32', 'taskkill.exe');
+}
 function killWorker() {
   if (!child?.pid) return;
   if (process.platform === 'win32') {
-    spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], {timeout:1000, windowsHide:true, stdio:'ignore'});
+    spawnSync(taskkillPath(), ['/pid', String(child.pid), '/T', '/F'], {timeout:1000, windowsHide:true, stdio:'ignore'});
   } else {
     try { process.kill(-child.pid, 'SIGKILL'); } catch { try {child.kill('SIGKILL');} catch {} }
   }
@@ -187,6 +196,10 @@ function finish(result = {}, reason) {
   clearTimeout(deadline);
   killWorker();
   if (reason) record(reason);
+  try {
+    const notice = errText.split(/\r?\n/).find((line) => line.startsWith(NOTICE_PREFIX));
+    if (notice) writeSync(2, notice.slice(0, 400) + '\n');
+  } catch {}
   process.stdout.write(JSON.stringify(result)+'\n',()=>process.exit(0));
 }
 const deadline = setTimeout(()=>finish({},'deadline_exceeded'),budget);
@@ -215,7 +228,8 @@ process.stdin.on('end',()=>{
     output+=chunk;
     if(output.length>1024*1024)finish({},'output_limit');
   });
-  child.stderr.resume();
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data',chunk=>{ if(errText.length<8192) errText+=chunk; });
   child.stdin.on('error',()=>{});
   child.on('error',()=>finish({},'worker_spawn_failed'));
   child.on('close',code=>{

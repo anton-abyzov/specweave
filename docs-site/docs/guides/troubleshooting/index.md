@@ -74,6 +74,16 @@ Then restart the Claude Code session. Never edit `~/.claude/plugins/installed_pl
 
 SpecWeave installs two Claude Code hooks: SessionStart, which prints a short pickup, and Stop, which only acts while an auto session is running. The Jev Bash guard adds a PreToolUse hook only if you turn it on.
 
+### Hooks are inactive
+
+The hook worker resolves the CLI from the plugin, the cache or the global install, in that order after `SPECWEAVE_HOME`. It never loads a `specweave` copy from the opened project or the current directory. When no CLI resolves, the hooks do nothing and print one line to stderr, once per session, that starts with `SpecWeave hooks inactive:`. To turn them on, install the CLI globally or point `SPECWEAVE_HOME` at an absolute path:
+
+```bash
+npm i -g specweave
+# or
+export SPECWEAVE_HOME=/absolute/path/to/specweave
+```
+
 ### A hook printed an error or blocked something
 
 Warnings, errors and blocks go to `.specweave/logs/hooks.jsonl`. Read them with:
