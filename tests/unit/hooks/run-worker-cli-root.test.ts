@@ -6,7 +6,7 @@
  *
  * Needs no build: the look-alike and the trusted fake CLI are written here.
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest';
 import { spawnSync } from 'child_process';
 import * as fs from 'fs';
 import * as os from 'os';
@@ -50,10 +50,12 @@ function launch(
   cwd: string,
   env: Record<string, string> = {},
   sessionId?: string,
+  inputCwd: string = cwd,
+  node: string = process.execPath,
 ): { status: number | null; out: string; err: string } {
-  const res = spawnSync(process.execPath, [runner, 'session-start'], {
+  const res = spawnSync(node, [runner, 'session-start'], {
     cwd,
-    input: JSON.stringify({ hook_event_name: 'SessionStart', cwd, ...(sessionId ? { session_id: sessionId } : {}) }),
+    input: JSON.stringify({ hook_event_name: 'SessionStart', cwd: inputCwd, ...(sessionId ? { session_id: sessionId } : {}) }),
     encoding: 'utf8',
     timeout: 20000,
     env: {
@@ -65,12 +67,20 @@ function launch(
       HOME: home,
       USERPROFILE: home,
       PATH: '',
-      // Keeps the Windows npm lookup (which ignores PATH) away from a real global install.
-      npm_config_prefix: path.join(base, 'empty-prefix'),
       ...env,
     },
   });
   return { status: res.status, out: (res.stdout ?? '').trim(), err: res.stderr ?? '' };
+}
+
+/** `npm root -g` for the prefix `<base>/global`. */
+const globalRoot = () => (posix ? path.join(base, 'global', 'lib', 'node_modules') : path.join(base, 'global', 'node_modules'));
+function setUserPrefix(prefix: string): void {
+  fs.writeFileSync(path.join(home, '.npmrc'), `prefix=${prefix}\n`);
+}
+function cacheRoot(dir: string): void {
+  fs.mkdirSync(path.join(home, '.specweave'), { recursive: true });
+  fs.writeFileSync(path.join(home, '.specweave', 'hook-cli-root'), dir);
 }
 
 const projectMarker = () => path.join(base, 'project-loaded.txt');
@@ -81,8 +91,11 @@ beforeEach(() => {
   home = path.join(base, 'home');
   project = path.join(base, 'work', 'project');
   bare = path.join(base, 'bare');
-  trusted = path.join(base, 'global', 'lib', 'node_modules', 'specweave');
+  trusted = path.join(globalRoot(), 'specweave');
   for (const dir of [home, project, path.join(bare, 'plugin')]) fs.mkdirSync(dir, { recursive: true });
+  // The worker runs the npm beside this Node and ignores npm_config_* from the
+  // environment, so the user's ~/.npmrc is what keeps it off a real global install.
+  setUserPrefix(path.join(base, 'empty-prefix'));
   plantCli(trusted, trustedMarker(), 'trusted-cli');
 });
 
@@ -162,6 +175,58 @@ describe('hook worker CLI root: never the opened project', () => {
     expect(fs.readFileSync(trustedMarker(), 'utf8')).toBe('LOADED');
   });
 
+  it('ignores a cache entry under a project folder whose name starts with ".."', () => {
+    const inProject = path.join(project, '..vendor', 'specweave');
+    plantCli(inProject, projectMarker(), 'project-cli');
+    cacheRoot(inProject);
+    const r = launch(project);
+    expect(r.status).toBe(0);
+    expect(fs.existsSync(projectMarker())).toBe(false);
+    expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
+  it('treats the hook input cwd as the project when launched from elsewhere', () => {
+    const inProject = path.join(project, 'vendor', 'specweave');
+    plantCli(inProject, projectMarker(), 'project-cli');
+    cacheRoot(inProject);
+    const r = launch(home, { CLAUDE_PROJECT_DIR: '' }, undefined, project);
+    expect(r.status).toBe(0);
+    expect(fs.existsSync(projectMarker())).toBe(false);
+    expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
+  it.skipIf(!posix)('compares real paths, so a symlinked project path counts as the project', () => {
+    const inProject = path.join(project, 'vendor', 'specweave');
+    plantCli(inProject, projectMarker(), 'project-cli');
+    cacheRoot(inProject);
+    const link = path.join(base, 'project-link');
+    fs.symlinkSync(project, link);
+    const r = launch(home, { CLAUDE_PROJECT_DIR: '' }, undefined, link);
+    expect(fs.existsSync(projectMarker())).toBe(false);
+    expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
+  it('does not load a plugin package inside the project when this launcher lives outside it', () => {
+    plantCli(project, projectMarker(), 'project-cli');
+    fs.mkdirSync(path.join(project, 'plugins', 'specweave'), { recursive: true });
+    const r = launch(project, { CLAUDE_PLUGIN_ROOT: path.join(project, 'plugins', 'specweave') });
+    expect(r.status).toBe(0);
+    expect(fs.existsSync(projectMarker())).toBe(false);
+    expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
+  it.skipIf(!posix)('does not load a router that links into the project from a root outside it', () => {
+    plantCli(project, projectMarker(), 'project-cli');
+    const outside = path.join(base, 'linked-cli');
+    fs.mkdirSync(outside, { recursive: true });
+    fs.writeFileSync(path.join(outside, 'package.json'), JSON.stringify({ name: 'specweave', type: 'module' }));
+    fs.symlinkSync(path.join(project, 'dist'), path.join(outside, 'dist'));
+    cacheRoot(outside);
+    const r = launch(project);
+    expect(fs.existsSync(projectMarker())).toBe(false);
+    expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
   it('still uses an absolute SPECWEAVE_HOME first', () => {
     plantCli(path.join(project, 'node_modules', 'specweave'), projectMarker(), 'project-cli');
     const r = launch(project, { SPECWEAVE_HOME: trusted });
@@ -178,23 +243,34 @@ describe('hook worker CLI root: npm root -g', () => {
     expect(src).not.toMatch(/createRequire/);
   });
 
-  it.skipIf(!posix)('loads the global install that npm reports and caches it', () => {
-    const bin = path.join(base, 'bin');
-    fakeNpm(bin, `echo ${JSON.stringify(path.dirname(trusted))}`);
-    const r = launch(project, { PATH: bin });
+  it('loads the global install that the npm beside Node reports and caches it', () => {
+    setUserPrefix(path.join(base, 'global'));
+    const r = launch(project);
     expect(r.out).toContain('trusted-cli');
     expect(fs.readFileSync(path.join(home, '.specweave', 'hook-cli-root'), 'utf8')).toBe(trusted);
   });
 
-  it.skipIf(!posix)('runs npm from the home folder, so the project cannot steer the global root', () => {
-    // A fake npm that reports "<cwd>/gm" as the global root, and a look-alike under the project's gm/.
-    plantCli(path.join(project, 'gm', 'specweave'), projectMarker(), 'project-cli');
-    const bin = path.join(base, 'bin');
-    fakeNpm(bin, 'echo "$PWD/gm"');
-    const r = launch(project, { PATH: bin });
+  it('runs npm from the home folder, so a project .npmrc cannot steer the global root', () => {
+    const projectPrefix = path.join(project, 'gm');
+    plantCli(path.join(posix ? path.join(projectPrefix, 'lib') : projectPrefix, 'node_modules', 'specweave'), projectMarker(), 'project-cli');
+    fs.writeFileSync(path.join(project, '.npmrc'), `prefix=${projectPrefix}\n`);
+    fs.writeFileSync(path.join(project, 'package.json'), '{}');
+    const r = launch(project);
     expect(r.status).toBe(0);
     expect(fs.existsSync(projectMarker())).toBe(false);
     expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
+  it('ignores npm prefix settings in the environment', () => {
+    // A prefix outside the project that holds a look-alike: only the user's ~/.npmrc may name the prefix.
+    const steered = path.join(base, 'steered');
+    const steeredMarker = path.join(base, 'steered-loaded.txt');
+    plantCli(path.join(posix ? path.join(steered, 'lib') : steered, 'node_modules', 'specweave'), steeredMarker, 'steered-cli');
+    for (const key of ['npm_config_prefix', 'NPM_CONFIG_PREFIX', 'PREFIX']) {
+      const r = launch(project, { PATH: path.dirname(process.execPath), [key]: steered });
+      expect(fs.existsSync(steeredMarker), key).toBe(false);
+      expect(r.out, key).toContain('SpecWeave hooks inactive');
+    }
   });
 
   it.skipIf(!posix)('never runs an npm found through a relative PATH entry', () => {
@@ -204,6 +280,107 @@ describe('hook worker CLI root: npm root -g', () => {
     expect(r.status).toBe(0);
     expect(fs.existsSync(npmRan)).toBe(false);
     expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+});
+
+/**
+ * A Node binary with no npm beside it, so the worker falls back to PATH. It is
+ * a hard link (or a copy) of this Node in a temp folder, made once.
+ */
+let loneNodeDir = '';
+let loneNode = '';
+function makeLoneNode(): string {
+  loneNodeDir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'sw-lonenode-')));
+  const target = path.join(loneNodeDir, 'node');
+  try {
+    fs.linkSync(process.execPath, target);
+  } catch {
+    fs.copyFileSync(process.execPath, target);
+    fs.chmodSync(target, 0o755);
+  }
+  return target;
+}
+
+describe.skipIf(!posix)('hook worker CLI root: npm from PATH when none sits beside Node', () => {
+  beforeAll(() => {
+    loneNode = makeLoneNode();
+  });
+  afterAll(() => {
+    if (loneNodeDir) fs.rmSync(loneNodeDir, { recursive: true, force: true });
+  });
+
+  it('uses an npm from an absolute PATH entry outside the project', () => {
+    const bin = path.join(base, 'bin');
+    fakeNpm(bin, `echo ${JSON.stringify(globalRoot())}`);
+    const r = launch(project, { PATH: bin }, undefined, project, loneNode);
+    expect(r.out).toContain('trusted-cli');
+  });
+
+  it('never runs an npm from an absolute PATH entry inside the project', () => {
+    const npmRan = path.join(base, 'npm-ran.txt');
+    const projectBin = path.join(project, 'node_modules', '.bin');
+    fakeNpm(projectBin, `echo ran > ${JSON.stringify(npmRan)}`);
+    const r = launch(project, { PATH: projectBin }, undefined, project, loneNode);
+    expect(r.status).toBe(0);
+    expect(fs.existsSync(npmRan)).toBe(false);
+    expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
+  it('never runs an npm reached through a PATH folder that links into the project', () => {
+    const npmRan = path.join(base, 'npm-ran.txt');
+    const projectBin = path.join(project, 'node_modules', '.bin');
+    fakeNpm(projectBin, `echo ran > ${JSON.stringify(npmRan)}`);
+    const linkDir = path.join(base, 'linkbin');
+    fs.symlinkSync(projectBin, linkDir);
+    const r = launch(project, { PATH: linkDir }, undefined, project, loneNode);
+    expect(fs.existsSync(npmRan)).toBe(false);
+    expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
+  it('never runs an npm that is a link to a file inside the project', () => {
+    const npmRan = path.join(base, 'npm-ran.txt');
+    const projectBin = path.join(project, 'node_modules', '.bin');
+    fakeNpm(projectBin, `echo ran > ${JSON.stringify(npmRan)}`);
+    const bin = path.join(base, 'bin');
+    fs.mkdirSync(bin, { recursive: true });
+    fs.symlinkSync(path.join(projectBin, 'npm'), path.join(bin, 'npm'));
+    const r = launch(project, { PATH: bin }, undefined, project, loneNode);
+    expect(fs.existsSync(npmRan)).toBe(false);
+    expect(r.out).toContain('SpecWeave hooks inactive');
+  });
+
+  it('gives npm a PATH without project folders and an environment without npm or Node overrides', () => {
+    const seen = path.join(base, 'npm-env.txt');
+    const projectBin = path.join(project, 'node_modules', '.bin');
+    fs.mkdirSync(projectBin, { recursive: true });
+    const bin = path.join(base, 'bin');
+    fakeNpm(
+      bin,
+      `printf '%s\\n' "PATH=$PATH" "PWD=$PWD" "PREFIX=$npm_config_prefix" "USERCONFIG=$npm_config_userconfig" ` +
+        `"GLOBALCONFIG=$npm_config_globalconfig" "NODE_PATH=$NODE_PATH" "NODE_OPTIONS=$NODE_OPTIONS" > ${JSON.stringify(seen)}`,
+    );
+    launch(project, {
+      PATH: [projectBin, bin].join(path.delimiter),
+      npm_config_prefix: path.join(base, 'p'),
+      npm_config_userconfig: path.join(base, 'u'),
+      npm_config_globalconfig: path.join(base, 'g'),
+      NODE_PATH: path.join(base, 'np'),
+      NODE_OPTIONS: '--no-warnings',
+    }, undefined, project, loneNode);
+    const lines = fs.readFileSync(seen, 'utf8').trim().split('\n');
+    const pathLine = lines.find((l) => l.startsWith('PATH='))!.slice(5).split(path.delimiter);
+    expect(pathLine).not.toContain(projectBin);
+    expect(pathLine[0]).toBe(loneNodeDir);
+    expect(lines).toContain(`PWD=${home}`);
+    for (const key of ['PREFIX', 'USERCONFIG', 'GLOBALCONFIG', 'NODE_PATH', 'NODE_OPTIONS']) expect(lines).toContain(`${key}=`);
+  });
+});
+
+describe('hook supervisor: helper processes', () => {
+  it('stops the worker on Windows with the system taskkill, never a bare name', () => {
+    const src = fs.readFileSync(runner, 'utf8');
+    expect(src).not.toMatch(/spawnSync\(\s*['"]taskkill/);
+    expect(src).toMatch(/System32/);
   });
 });
 
