@@ -42,7 +42,7 @@ import * as path from 'path';
 import { runShell, isShellCommand } from '../../core/tasks/run-shell.js';
 import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
 import { closeChain, currentSessionId, markClosePending } from '../../core/increment/close-pending.js';
-import { appendEvent, clampCardLine, recordSessionOnce, getAgentId, ledgerPath, describeState, DEFAULT_LEASE_HOURS, type LedgerEvent, type LedgerEventType } from '../../core/tasks/ledger.js';
+import { appendEvent, clampCardLine, recordSessionOnce, getAgentId, holdRelation, ledgerPath, describeState, DEFAULT_LEASE_HOURS, type LedgerEvent, type LedgerEventType } from '../../core/tasks/ledger.js';
 import {
   loadTaskBoard,
   nextTask,
@@ -280,7 +280,7 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
         if (!current) { err(`Task "${taskId}" not found`); return { ok: false, code: 1 }; }
         if (current.state.status === 'done' || current.state.status === 'skipped') { err(`${taskId} is already ${current.state.status}`); return { ok: false, code: 1 }; }
         if (isTemplateTask(current)) { err(templateRefusal(current, inc.id)); return { ok: false, code: EXIT_TEMPLATE_TASK }; }
-        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours)); return { ok: false, code: EXIT_LOST_RACE }; }
+        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours, agent)); return { ok: false, code: EXIT_LOST_RACE }; }
         const conflict = claimConflict(current);
         if (conflict) return { ok: false, code: conflict };
         // Claiming a task starts the increment (planned → active) atomically with
@@ -310,7 +310,7 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
         return 1;
       }
       if (isTemplateTask(task)) { err(templateRefusal(task, inc.id)); return EXIT_TEMPLATE_TASK; }
-      if (heldByOther(task) && !opts.force) { err(refusal(task, taskId, leaseHours)); return EXIT_LOST_RACE; }
+      if (heldByOther(task) && !opts.force) { err(refusal(task, taskId, leaseHours, agent)); return EXIT_LOST_RACE; }
 
       if (!heldByMe(task)) {
         const conflict = claimConflict(task);
@@ -350,7 +350,7 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
         if (!current) { err(`${taskId} was removed while the Test was running`); return 1; }
         if (current.state.status === 'done') { out(`${taskId} already done by ${current.state.by}`); return 0; }
         if (current.state.status === 'skipped') { err(`${taskId} was skipped while the Test was running`); return 1; }
-        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours)); return EXIT_LOST_RACE; }
+        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours, agent)); return EXIT_LOST_RACE; }
         if (!heldByMe(current)) {
           const conflict = claimConflict(current);
           if (conflict) return conflict;
@@ -385,9 +385,19 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
         board = load();
         const current = board.tasks.find((candidate) => candidate.id === taskId);
         if (!current) { err(`Task "${taskId}" not found`); return 1; }
-        if (current.state.by !== agent && !opts.force) { err(`${taskId} is not yours (${describeState(current.state)})`); return 1; }
+        const holder = current.state.by;
+        const relation = holdRelation(holder, agent);
+        if (relation === 'other' && !opts.force) { err(`${taskId} is not yours (${describeState(current.state)})${holder ? `; ${asHolderHint(holder, taskId)}` : ''}`); return 1; }
         if (current.state.status === 'open' || current.state.status === 'done' || current.state.status === 'skipped') { out(`${taskId} is ${current.state.status}; nothing to release`); return 0; }
-        append('release', taskId, note ? { note } : {});
+        // The fold accepts a release only from the exact holder, in every
+        // SpecWeave version. A scoped agent releases its own unscoped hold by
+        // writing under that name; --force cannot release anyone else's.
+        if (relation === 'other') { err(`${taskId} was NOT released: the ledger takes a release only from its holder (${describeState(current.state)}); ${current.state.status === 'stale' ? `the lease has expired, so claim it directly: specweave task claim ${taskId}` : `${asHolderHint(holder!, taskId)}, or wait for the lease to expire`}`); return 1; }
+        if (relation === 'legacy') appendEvent(ledger, { t: taskId, e: 'release', by: holder!, at: now(), note: note ?? `released by ${agent}` });
+        else appendEvent(ledger, { t: taskId, e: 'release', by: agent, at: now(), ...(note ? { note } : {}) });
+        board = load();
+        const releasedState = stateOf(taskId);
+        if (releasedState.status !== 'open') { err(`${taskId} was NOT released — ${describeState(releasedState)}`); return EXIT_LOST_RACE; }
         return -1;
       });
       if (releaseResult !== -1) return releaseResult;
@@ -403,7 +413,7 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
         board = load();
         const current = board.tasks.find((candidate) => candidate.id === taskId);
         if (!current) { err(`Task "${taskId}" not found`); return 1; }
-        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours)); return EXIT_LOST_RACE; }
+        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours, agent)); return EXIT_LOST_RACE; }
         const started = ensureIncrementStarted(inc.dir);
         if (started && !opts.json) out(started);
         append('block', taskId, { note: reason, ...card });
@@ -423,7 +433,7 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
         const current = board.tasks.find((candidate) => candidate.id === taskId);
         if (!current) { err(`Task "${taskId}" not found`); return { ok: false, code: 1 }; }
         if (current.state.status === 'done') { err(`${taskId} is already done by ${current.state.by} — skip is for work that will not happen`); return { ok: false, code: 1 }; }
-        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours)); return { ok: false, code: EXIT_LOST_RACE }; }
+        if (heldByOther(current) && !opts.force) { err(refusal(current, taskId, leaseHours, agent)); return { ok: false, code: EXIT_LOST_RACE }; }
         const wasSkipped = current.state.status === 'skipped';
         const started = ensureIncrementStarted(inc.dir);
         if (started && !opts.json) out(started);
@@ -455,8 +465,17 @@ function closeNext(id: string): string {
 }
 
 /** Refusal text that reads as an instruction, not a status code. */
-function refusal(task: BoardTask, taskId: string, leaseHours: number): string {
-  return `refused: ${taskId} is claimed by ${task.state.by} since ${task.state.since}; run \`specweave task release ${taskId}\` as that agent, wait for the ${leaseHours}h lease to expire, or pass --force`;
+function refusal(task: BoardTask, taskId: string, leaseHours: number, agent: string): string {
+  const holder = task.state.by ?? '';
+  if (holdRelation(holder, agent) === 'legacy') {
+    return `refused: ${taskId} is held by ${holder} since ${task.state.since}, this machine's name without a thread part (an older session or SpecWeave). If it is this thread's, run \`specweave task release ${taskId}\`, then try again; otherwise wait for the ${leaseHours}h lease to expire`;
+  }
+  return `refused: ${taskId} is claimed by ${holder} since ${task.state.since}; ${asHolderHint(holder, taskId)}, wait for the ${leaseHours}h lease to expire, or pass --force`;
+}
+
+/** The release that works in every SpecWeave version: written under the holder's exact name. */
+function asHolderHint(holder: string, taskId: string): string {
+  return `if that agent is gone, release it with \`SPECWEAVE_AGENT='${holder}' specweave task release ${taskId}\``;
 }
 
 /**
