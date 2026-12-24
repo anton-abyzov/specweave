@@ -57,6 +57,7 @@ it('ships once, stays discoverable, then closes on proof without repeating passi
     expect(resolveIncrement(root).id).toBe(id);
     expect(pendingListings(root)[0]).toContain('(0d): AC-01');
     expect(buildPickup(root).text).toContain('T-PROOF-AC-01');
+    expect(buildPickup(root).text).toContain('specweave ac prove 0001-live AC-01');
     const board = loadTaskBoard(dir);
     expect(board.tasks).toHaveLength(1);
     expect(nextTask(board)?.id).toBe('T-PROOF-AC-01');

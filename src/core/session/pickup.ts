@@ -154,7 +154,9 @@ function describeFocus(projectRoot: string, dir: string, id: string, agent: stri
       const byId = new Map(acs.map((a) => [a.id, a]));
       for (const acId of next.acs ?? []) L.push(`  ${acId}: ${byId.get(acId)?.text || '(text not found in spec.md)'}`);
       L.push(`  Files: ${(next.filesAffected ?? []).join(', ') || '-'} | Test: ${next.test ?? '-'}`);
-      L.push(`  claim: specweave task claim ${next.id} ${id}`);
+      L.push(next.id.startsWith('T-PROOF-')
+        ? `  record observation: specweave ac prove ${id} ${next.id.slice(8)}`
+        : `  claim: specweave task claim ${next.id} ${id}`);
     } else if (!next && counts && counts.total > 0 && counts.done + counts.skipped === counts.total && !isClosedStatus(status)) {
       L.push(`All tasks done. Next, without asking: ${closeChain(id)}`);
     }

@@ -531,7 +531,9 @@ function describeTask(t: BoardTask, incId: string, acs: AcEntry[] = []): string 
     ...(criteria.length ? criteria.map((a) => `  ${a.id}: ${a.text || '(text not found in spec.md)'}`) : ['  AC: -']),
     `  Files: ${(t.filesAffected ?? []).join(', ') || '-'} | Test: ${t.test ?? '-'}`,
     `  state: ${describeState(t.state)}`,
-    `  when done: specweave task done ${t.id} ${incId}${isShellCommand(t.test) && !isPlaceholderTest(t.test) ? '' : ' --run "<command that checks the AC>"'}`,
+    t.id.startsWith('T-PROOF-')
+      ? `  record observation: specweave ac prove ${incId} ${t.id.slice(8)} --observed-by <person> --observed-at <ISO-time> --devices <names> --evidence <file> --words "<quote>"`
+      : `  when done: specweave task done ${t.id} ${incId}${isShellCommand(t.test) && !isPlaceholderTest(t.test) ? '' : ' --run "<command that checks the AC>"'}`,
   ].join('\n');
 }
 
