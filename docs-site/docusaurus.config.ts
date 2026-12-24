@@ -2,7 +2,7 @@ import type {PrismTheme} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {englishOnlySitemapPatterns} from './src/data/englishOnlyPaths';
-import {PERSI_URL, REDIRECTED_CODE_PATHS} from './src/lib/persiUrl';
+import {PERSI_URL, redirectedCodeSitemapPatterns} from './src/lib/persiUrl';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 
@@ -250,9 +250,9 @@ const config: Config = {
             '/search', '/search/**', '/docs/tags/**', '/blog/tags/**', '/blog/archive/**', '/blog/authors/**',
             // The page that sends a phone to its app store is noindex, in every language.
             '/code/get/', '/*/code/get/',
-            // English Persi pages that Cloudflare 301-redirects to persi.dev (src/lib/persiUrl.ts).
-            // Translated /<locale>/code/ copies still serve and stay listed.
-            ...REDIRECTED_CODE_PATHS,
+            // Persi pages that Cloudflare 301-redirects to persi.dev (src/lib/persiUrl.ts): the English
+            // ones and, since 24 December 2026, their /<locale>/code/ copies.
+            ...redirectedCodeSitemapPatterns(TRANSLATED_LOCALES),
             // The Persi changelog is unlisted (noindex) until its public launch: changelog/README.md.
             '/code/changelog/', '/code/changelog/**',
             // Untranslated sections (docs, blog, legal, tutorial guides) canonicalize to English.
