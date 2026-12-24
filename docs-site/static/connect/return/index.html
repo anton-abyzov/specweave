@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-efzckIS84RzbQz7pRi7p/m4ziqusWaqqgI//5m7ydxY='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-/tgLEvfe6dpP47iAn7fiASB6SaJDdxF/jjFq/gySW+o='; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Persi sign-in</title>
 <link rel="icon" href="/favicon.ico?v=8e026b3c">
 <style>
@@ -34,12 +34,34 @@
 </main>
 <script>(function () {
   var query = window.location.search;
-  // A bare load, or a refresh after the query was removed, forwards nothing:
-  // an empty link could complete a sign-in that is waiting in the app.
-  if (!query || query === "?") return;
   var title = document.getElementById("title");
   var lead = document.getElementById("lead");
   var open = document.getElementById("open");
+  if (!query || query === "?") {
+    // Clerk adds __clerk_status only to a custom-scheme redirect, never to this
+    // https page, so a Google or Apple account that is new to Persi, or a
+    // cancelled sign-in, arrives here with no query. The app needs no more than
+    // the bare link: it reads the attempt again from Clerk and finishes it, and
+    // ignores the link when no sign-in is waiting.
+    // Forwarded by itself only on a first arrival in this tab. A refresh, Back
+    // or a restored tab keeps the button and opens nothing.
+    var entry = performance.getEntriesByType("navigation")[0];
+    var first = !!entry && entry.type === "navigate";
+    try {
+      if (sessionStorage.getItem("persi-return")) first = false;
+      sessionStorage.setItem("persi-return", "1");
+    } catch (e) {}
+    title.textContent = "Return to Persi";
+    lead.textContent = first
+      ? "Persi opens now to finish signing in. If it does not, press Open Persi. You can close this tab."
+      : "If you started signing in from the Persi app, press Open Persi. You can close this tab.";
+    open.href = "studio://app/";
+    open.hidden = false;
+    if (first) window.location.href = "studio://app/";
+    return;
+  }
+  // The same tab, refreshed once the query is gone, must not forward again.
+  try { sessionStorage.setItem("persi-return", "1"); } catch (e) {}
   var params = new URLSearchParams(query);
   // Fixed target: only the scheme, host and path of the Persi app.
   // Every callback query is forwarded, so one that carries no Clerk field
