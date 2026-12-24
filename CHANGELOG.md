@@ -1,3 +1,9 @@
+## [3.2.12] - 2026-12-24
+
+### Security
+
+- Plugin hooks no longer run a `specweave` CLI, `npm` or package files found inside the opened project. The hook runner resolves the CLI only from the plugin package or a global install outside the workspace, with path checks that hold on Windows and POSIX.
+
 ## [3.2.11] - 2026-12-19
 
 ### Changed
