@@ -1,3 +1,9 @@
+## [3.2.14] - 2026-12-24
+
+### Changed
+
+- Per-thread claim names with SPECWEAVE_AGENT_SCOPE (#2402)
+
 ## [3.2.13] - 2026-12-24
 
 ### Added
