@@ -106,9 +106,13 @@ Files that change and in what order, decisions, rejected alternatives, risks.
 ```
 
 - ACs are product-only and observable (aim for at most 8 verifiable product outcomes):
-  "p95 of /search under 300 ms with 10k rows", not "faster". Keep PR merge, release,
-  deploy, screenshots and owner sign-off out of `## Acceptance Criteria` — those live
-  in the standard closure gate.
+  "p95 of /search under 300 ms with 10k rows", not "faster". Restate the owner's goal in their own words in at least one AC.
+   Tag outcomes only a person on real devices can observe with `[live]`,
+   for example `- [ ] AC-01 [live]: I can unlock my Mac from my phone.`
+   A checkbox cannot prove this. Use `specweave complete <id> --ship-pending-proof`
+   to keep shipped work active. Record a device receipt (screenshot or audit entry,
+   never prose) with `specweave ac prove <id> AC-01 --observed-by <person> --observed-at <ISO-time> --devices <names> --evidence <file-in-increment> --words "<their exact words>"`.
+   Then run verify and complete.
 - Every AC is covered by at least one task; every task names its `Files` and a `Test`
   command a machine can run.
 - A `Test` checks the AC from the outside: the CLI, HTTP route, UI or public API a user

@@ -24,8 +24,13 @@ Closing is verify, review, complete. The one hard gate is a passing
    `verify` accepts green GitHub CI on the owning repo's clean `HEAD` SHA or a
    `specweave-studio checks run` receipt (`--checks-receipt <path>`); pass
    `--no-ci-proof` to force local execution. Red: fix and re-run. Do not tick
-   AC boxes; they are derived. PR merge, release, deploy, screenshots and owner
-   sign-off are handled here in the closure gate rather than as product ACs.
+   AC boxes; they are derived. Restate the owner's goal in their own words in at least one AC.
+   Tag outcomes only a person on real devices can observe with `[live]`,
+   for example `- [ ] AC-01 [live]: I can unlock my Mac from my phone.`
+   A checkbox cannot prove this. Use `specweave complete <id> --ship-pending-proof`
+   to keep shipped work active. Record a device receipt (screenshot or audit entry,
+   never prose) with `specweave ac prove <id> AC-01 --observed-by <person> --observed-at <ISO-time> --devices <names> --evidence <file-in-increment> --words "<their exact words>"`.
+   Then run verify and complete.
 3. **Review.** For anything that ships, run sw-review in a fresh context. When spec.md
    has a `## Review` section with `Required: yes` (or `review.crossModel` /
    `review.policy.required` is on), the named family must review: `specweave review`

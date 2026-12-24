@@ -36,6 +36,8 @@ export interface VerifyReport {
    * criterion in spec.md is met or skipped-accepted. Consulted by the closure gate.
    */
   ok: boolean;
+  /** Commands and all other criteria passed. Recheck proof against the current ledger at close. */
+  onlyMissingProof?: boolean;
   ranAt: string;
   increment: string;
   commands: Array<{ cmd: string; exit: number; cwd?: string; source?: string; proof?: ExternalCheckProof }>;
@@ -82,6 +84,7 @@ export interface VerifyAcItem {
 }
 
 export interface AcEntry {
+  proof?: 'live';
   id: string;
   done: boolean;
   text: string;
@@ -127,6 +130,10 @@ export function deriveAcStatus(acs: AcEntry[], board: TaskBoard): AcEntry[] {
   return acs.map((a) => {
     const covering = board.tasks.filter((t) => (t.acs ?? []).includes(a.id));
     const tasks = covering.map((t) => ({ id: t.id, status: t.state.status }));
+    if (a.proof === 'live') {
+      const done = board.fold.liveProofs?.some(p => p.t.toUpperCase() === a.id.toUpperCase()) ?? false;
+      return { ...a, done, via: done ? 'ledger' as const : undefined, tasks };
+    }
     if (a.done) return { ...a, via: 'checkbox', tasks };
     const terminal = covering.every((t) => t.state.status === 'done' || t.state.status === 'skipped');
     const anyDone = covering.some((t) => t.state.status === 'done');
@@ -137,10 +144,11 @@ export function deriveAcStatus(acs: AcEntry[], board: TaskBoard): AcEntry[] {
 /** Parse checkbox and legacy plain-bullet criteria from spec.md. */
 export function parseSpecAcs(specContent: string): AcEntry[] {
   const acs: AcEntry[] = [];
-  const re = /^\s*[-*]\s+(?:\[([ xX])\]\s+)?\*{0,2}(AC-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\*{0,2}(?::|\s+[—–-])?\s*(.*)$/;
+  const re = /^\s*[-*]\s+(?:\[([ xX])\]\s+)?\*{0,2}(AC-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\*{0,2}(?:\s+(\[live\]))?(?::|\s+[—–-])?\s*(.*)$/;
   for (const line of specContent.split(/\r?\n/)) {
     const m = line.match(re);
-    if (m) acs.push({ id: m[2], done: m[1]?.toLowerCase() === 'x', text: m[3].trim() });
+    if (m) acs.push({ id: m[2], done: !m[3] && m[1]?.toLowerCase() === 'x', text: m[4].trim(),
+      ...(m[3] ? { proof: 'live' as const } : {}) });
   }
   return acs;
 }
@@ -286,9 +294,13 @@ export async function runVerify(projectRoot: string, incrementId: string, increm
     owners.errors.push('Strict verification requires project or owning product checks configured in the project');
   }
   const acCapExceeded = acs.length > MAX_RECOMMENDED_ACS;
-  const acsOk = (acs.length === 0 || acs.every(acCloses)) && !acCapExceeded;
+  const lintOk = !acWarnings.some(w => w.code === 'deferred-proof-ac');
+  const onlyMissingProof = commandsOk && lintOk && !owners?.errors.length && !acCapExceeded &&
+    acs.some(a => a.acceptance === 'awaiting-proof') && acs.every(a => acCloses(a) || a.acceptance === 'awaiting-proof');
+  const acsOk = lintOk && (acs.length === 0 || acs.every(acCloses)) && !acCapExceeded;
 
   const report: VerifyReport = {
+    ...(onlyMissingProof ? { onlyMissingProof } : {}),
     ok: commandsOk && acsOk && !owners?.errors.length,
     ...(owners ? { strictClose: { errors: owners.errors } } : {}),
     ...(acWarnings.length ? { acWarnings } : {}),

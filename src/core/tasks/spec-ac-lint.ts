@@ -35,12 +35,12 @@ const DELIVERY_CEREMONY_PATTERNS: Array<{ label: string; pattern: RegExp }> = [
 ];
 
 export interface AcLintWarning {
-  code: 'too-many-acs' | 'process-ceremony-ac';
+  code: 'deferred-proof-ac' | 'too-many-acs' | 'process-ceremony-ac';
   acId?: string;
   message: string;
 }
 
-export function lintSpecAcs(acs: ReadonlyArray<Pick<AcEntry, 'id' | 'text'>>): AcLintWarning[] {
+export function lintSpecAcs(acs: ReadonlyArray<Pick<AcEntry, 'id' | 'text' | 'proof'>>): AcLintWarning[] {
   const warnings: AcLintWarning[] = [];
   if (acs.length > MAX_RECOMMENDED_ACS) {
     warnings.push({
@@ -49,6 +49,9 @@ export function lintSpecAcs(acs: ReadonlyArray<Pick<AcEntry, 'id' | 'text'>>): A
     });
   }
   for (const ac of acs) {
+    if (!ac.proof && /\b(proof limit|until then|remains open|not demonstrated|unverified)\b/i.test(ac.text)) {
+      warnings.push({ code: 'deferred-proof-ac', acId: ac.id, message: ac.id + ' defers proof. Tag it [live] and record the observation.' });
+    }
     const matched = DELIVERY_CEREMONY_PATTERNS.find((rule) => rule.pattern.test(ac.text));
     if (matched) {
       warnings.push({

@@ -15,7 +15,7 @@
  */
 
 /** Task-id grammar as a regex source fragment (no anchors, no groups). */
-export const TASK_ID_PATTERN = 'T-\\d{2,}[A-Za-z]?';
+export const TASK_ID_PATTERN = 'T-(?:\\d{2,}[A-Za-z]?|PROOF-AC-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)';
 
 /** A whole task id, anchored. */
 export const TASK_ID_RE = new RegExp(`^${TASK_ID_PATTERN}$`);

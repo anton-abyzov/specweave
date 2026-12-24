@@ -426,6 +426,7 @@ export class MetadataManager {
 
     // Update status
     metadata.status = newStatus;
+    if (newStatus === IncrementStatus.COMPLETED) delete metadata.pendingProof;
     metadata.lastActivity = new Date().toISOString();
     // 2.0 metadata shape uses `updated`; `lastActivity` is kept as the legacy
     // alias so the 261 increments already on disk keep working.

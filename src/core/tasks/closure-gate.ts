@@ -69,6 +69,22 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
   const reason = strict ? undefined : opts.reason?.trim();
   if (strict && opts.reason?.trim()) errors.push('testing.strictClose does not allow --reason to bypass closure checks');
 
+  // A receipt may have arrived after verify. Reuse passing checks only when
+  // live evidence was the sole failure and every current criterion now closes.
+  const spec = readSpecAcs(incrementDir);
+  if (spec.some(a => a.proof)) {
+    const board = loadTaskBoard(incrementDir);
+    const current = deriveAcAcceptance(deriveAcStatus(spec, board), board);
+    const pending = current.filter(a => a.acceptance === 'awaiting-proof');
+    if (pending.length) errors.push('Awaiting live proof: ' + pending.map(a => a.id).join(', '));
+    if (verify?.onlyMissingProof && verify.increment === incrementId && current.every(acCloses) &&
+        verify.commands.every(c => c.exit === 0) && !verify.strictClose?.errors.length &&
+        verify.acs.items?.filter(a => a.acceptance === 'awaiting-proof').every(old =>
+          current.some(a => a.proof && a.id === old.id && a.done))) {
+      verify.ok = true;
+      verify.acs.done = current.filter(a => a.done).length;
+    }
+  }
   if (!verify) {
     if (!reason) {
       errors.push(`reports/verify.json missing — run \`specweave verify ${incrementId}\` first${strict ? '' : ', or pass --reason "<why closing without it>"'}`);

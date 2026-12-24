@@ -29,6 +29,7 @@ export enum IncrementStatus {
 
   /** Currently being worked on — what `task`/`verify`/`handoff` resolve to */
   ACTIVE = 'active',
+  SHIPPED_AWAITING_PROOF = 'shipped_awaiting_proof',
 
   /** @deprecated 1.x only. Planned but not ready to start yet. */
   BACKLOG = 'backlog',
@@ -80,6 +81,7 @@ export enum IncrementType {
  * Stored in .specweave/increments/{id}/metadata.json
  */
 export interface IncrementMetadata {
+  pendingProof?: { since: string; acs: string[] };
   /** Increment ID (e.g., "0007-smart-increment-discipline") */
   id: string;
 
@@ -311,7 +313,11 @@ export const VALID_TRANSITIONS: Record<IncrementStatus, IncrementStatus[]> = {
     IncrementStatus.BACKLOG,    // Move to backlog if deprioritized
     IncrementStatus.ABANDONED   // Cancel planning
   ],
+  [IncrementStatus.SHIPPED_AWAITING_PROOF]: [
+    IncrementStatus.READY_FOR_REVIEW, IncrementStatus.ACTIVE, IncrementStatus.ABANDONED
+  ],
   [IncrementStatus.ACTIVE]: [
+    IncrementStatus.SHIPPED_AWAITING_PROOF,
     IncrementStatus.PLANNED,
     IncrementStatus.BACKLOG,
     IncrementStatus.PAUSED,
@@ -331,6 +337,7 @@ export const VALID_TRANSITIONS: Record<IncrementStatus, IncrementStatus[]> = {
     IncrementStatus.ABANDONED
   ],
   [IncrementStatus.READY_FOR_REVIEW]: [
+    IncrementStatus.SHIPPED_AWAITING_PROOF,
     IncrementStatus.COMPLETED,  // ONLY via explicit sw:done with user approval
     IncrementStatus.ACTIVE,     // Reopen if more work needed
     IncrementStatus.ABANDONED   // Cancel if requirements changed
@@ -469,6 +476,7 @@ export function shouldAutoAbandon(metadata: IncrementMetadata): boolean {
  * COMPLETED, ABANDONED.
  */
 export const WIP_COUNTED_STATUSES: IncrementStatus[] = [
+  IncrementStatus.SHIPPED_AWAITING_PROOF,
   IncrementStatus.ACTIVE,
   IncrementStatus.READY_FOR_REVIEW
 ];
