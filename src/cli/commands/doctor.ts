@@ -5,6 +5,7 @@
  * Runs diagnostic checks without modifying anything.
  */
 
+import { pendingListings } from '../../core/tasks/live-proof.js';
 import { Command } from 'commander';
 import { runDoctor, formatDoctorReport } from '../../core/doctor/doctor.js';
 import type { DoctorOptions, DoctorReport } from '../../core/doctor/types.js';
@@ -27,6 +28,8 @@ export async function doctor(
   }
 
   const report = await runDoctor(projectRoot, options);
+  const pending = pendingListings(projectRoot);
+  if (pending.length) Object.assign(report, { pendingProof: pending });
 
   // 0796 / T-001 — `--quiet` suppresses all stdout but preserves exit code.
   // Useful for hook-based callers that consume the returned `report` and
@@ -36,6 +39,7 @@ export async function doctor(
       console.log(JSON.stringify(report, null, 2));
     } else {
       console.log(formatDoctorReport(report, options.verbose));
+      for (const line of pending) console.log(line);
     }
   }
 

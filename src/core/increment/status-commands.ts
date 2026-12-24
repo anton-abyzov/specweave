@@ -10,7 +10,7 @@ import * as fs from 'fs';
 import * as nodePath from 'path';
 import chalk from 'chalk';
 import { MetadataManager } from './metadata-manager.js';
-import { IncrementStatus, IncrementType, computeTransitionPath, countsTowardWipLimit } from '../types/increment-metadata.js';
+import { IncrementStatus, IncrementType, computeTransitionPath, countsTowardWipLimit, isValidTransition } from '../types/increment-metadata.js';
 import { DisciplineChecker, buildWipNote } from './discipline-checker.js';
 import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
 import { readStrictClose } from '../tasks/strict-close.js';
@@ -347,6 +347,8 @@ export async function abandonIncrement(options: AbandonOptions): Promise<void> {
 export interface CompleteOptions {
   incrementId: string;
   silent?: boolean;  // For auto mode - suppress output
+  shipPendingProof?: boolean;
+  onPending?: () => void;
   skipValidation?: boolean;  // DANGEROUS: Skip quality gates
   /** Close despite a missing/failing reports/verify.json (stored as metadata.closeReason). */
   reason?: string;
@@ -405,6 +407,36 @@ async function runCompleteIncrement(options: CompleteOptions): Promise<boolean> 
       if (metadata.status === IncrementStatus.COMPLETED) {
         log(chalk.yellow(`⚠️  Increment ${incrementId} is already completed`));
         return true;  // Not an error - already complete
+      }
+
+      const { pendingCriteria, appendProofTasks } = await import('../tasks/live-proof.js');
+      const pending = pendingCriteria(incrementDir);
+      if (pending.length) {
+        const ids = pending.map(a => a.id);
+        if (!options.shipPendingProof) {
+          console.error('Awaiting live proof: ' + ids.join(', ') + '. Run specweave ac prove or use --ship-pending-proof.');
+          return false;
+        }
+        const shipped = IncrementStatus.SHIPPED_AWAITING_PROOF;
+        if (metadata.status !== shipped && !isValidTransition(metadata.status, shipped)) {
+          console.error(`Cannot ship ${incrementId} from ${metadata.status}. Start or resume it first.`);
+          return false;
+        }
+        if (!skipValidation || readStrictClose(effectiveRoot)) {
+          const { IncrementCompletionValidator } = await import('./completion-validator.js');
+          const validation = await IncrementCompletionValidator.validateCompletion(incrementId, { shipPendingProof: true });
+          if (!validation.isValid) {
+            console.error(validation.errors.join('\n'));
+            return false;
+          }
+        }
+        const steps = appendProofTasks(incrementDir, incrementId, pending);
+        const updated = metadata.status === shipped ? metadata : MetadataManager.updateStatus(incrementId, shipped);
+        updated.pendingProof = { since: metadata.pendingProof?.since ?? new Date().toISOString(), acs: ids };
+        MetadataManager.write(incrementId, updated);
+        options.onPending?.();
+        console.log(incrementId + ' shipped_awaiting_proof\n' + steps);
+        return true;
       }
 
       // Compute transition path to COMPLETED (auto-walk intermediate states)

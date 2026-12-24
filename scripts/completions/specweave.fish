@@ -19,7 +19,7 @@ complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a reopen -
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a abandon -d "Abandon an increment"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a complete -d "Complete one or more increments (triggers GitHub/JIRA/ADO sync)"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a task -d "Task ledger: list | next | claim | done | release | block | skip | render | repos | whoami"
-complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a ac -d "Acceptance criteria: accept-skip <AC-id> [inc] (a person accepted skipping one named check; never verification) | list [inc]"
+complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a ac -d "Acceptance criteria: prove <increment> <AC-id> | accept-skip <AC-id> [inc] (a person accepted skipping one named check; never verification) | list [inc]"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a card -d "Cards: add \"<text>\" | start <id> | done <id> | wait <id> | list. T-NN ids alias `task`; C-NN cards live in .specweave/cards/<branch>.jsonl"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a cards -d "Print the card checklist: a header, a blank line, then one ✓ / ✱ / ○ line per card with its link"
 complete -c specweave -n "not __fish_seen_subcommand_from $commands" -a verify -d ""
@@ -97,6 +97,7 @@ complete -c specweave -n "__fish_seen_subcommand_from abandon" -l workspace -d "
 # complete
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l silent -s s -d "Silent mode (for auto mode stop hook)"
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l yes -s y -d "Assume yes (silent confirmation)"
+complete -c specweave -n "__fish_seen_subcommand_from complete" -l ship-pending-proof -d "Keep shipped work active until live observations arrive"
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l skip-validation -d "Skip quality gate validation (DANGEROUS)"
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l skip-sync -d "Keep closure local only (skip external GitHub/JIRA/ADO closure hooks)"
 complete -c specweave -n "__fish_seen_subcommand_from complete" -l reason -s r -d "Close without a passing reports/verify.json (stored as metadata.closeReason)"
@@ -119,6 +120,11 @@ complete -c specweave -n "__fish_seen_subcommand_from task" -l json -d "Machine-
 complete -c specweave -n "__fish_seen_subcommand_from task" -l workspace -d "Select the planning workspace explicitly"
 
 # ac
+complete -c specweave -n "__fish_seen_subcommand_from ac" -l observed-by -d "Observer of the live outcome"
+complete -c specweave -n "__fish_seen_subcommand_from ac" -l observed-at -d "ISO observation timestamp"
+complete -c specweave -n "__fish_seen_subcommand_from ac" -l devices -d "Devices used for the observation"
+complete -c specweave -n "__fish_seen_subcommand_from ac" -l evidence -d "Device receipt inside the increment"
+complete -c specweave -n "__fish_seen_subcommand_from ac" -l words -d "Observer’s own words"
 complete -c specweave -n "__fish_seen_subcommand_from ac" -l check -d "With accept-skip: the named check of the AC that is skipped (required)"
 complete -c specweave -n "__fish_seen_subcommand_from ac" -l reason -d "With accept-skip: why the check cannot be run, e.g. no license (required)"
 complete -c specweave -n "__fish_seen_subcommand_from ac" -l accepted-by -d "With accept-skip: the person who accepted the skip (required)"

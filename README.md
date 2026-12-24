@@ -62,12 +62,18 @@ Running out mid-task? `specweave auto-handoff on`, once per machine, makes it au
 | 2 | `/sw:increment` · `specweave create-increment "<title>"` | One `spec.md`: Problem, Scope, Acceptance Criteria, Approach and the Tasks. |
 | 3 | `/sw:do` · `specweave task claim T-01` → `task done T-01 --run "<test>"` | Work a task. `done` refuses a failing test and stores the evidence in the ledger. |
 | 4 | `specweave verify` · `/sw:review` · `specweave review` | Runs your test, lint and build; a fresh-context review cites `path:line`, and `specweave review` hands the diff to another model family. |
-| 5 | `/sw:done` · `specweave complete <id>` | Closes on a green verify. Acceptance criteria are met when their tasks are done; nobody ticks boxes. |
+| 5 | `/sw:done` · `specweave complete <id>` | Closes on a green verify. Completed tasks satisfy ordinary criteria. Live criteria also require an observation. |
 | 6 | "hand off" · `specweave handoff` | Stop anywhere; the next tool picks up. |
 
 An increment is one folder, `.specweave/increments/NNNN-slug/`, with one file you read (`spec.md`) and one the CLI appends to (`ledger.jsonl`). Increments from 2.x with a `tasks.md` keep working unchanged.
 
 Set `"git": { "autoCommitIncrement": true }` in `.specweave/config.json` and `task claim|done|skip|block|release`, `create-increment` and `handoff` commit that increment's `spec.md`, `ledger.jsonl` and `metadata.json` as `NNNN: done T-02` and the like, through a pathspec, so the plan and its claims reach your other machines. Evidence and reports are never staged. `autoPushIncrement` also pushes, fast-forward only, when nothing but those commits is unpushed; `--no-commit` skips one command. See [configuration](https://spec-weave.com/docs/reference/configuration#git).
+
+### Record a live observation
+
+Restate the owner’s goal in their own words in at least one criterion. Tag outcomes that only a person on real devices can observe, for example `- [ ] AC-01 [live]: I can unlock my Mac from my phone.`
+
+After the other checks pass, `specweave complete <id> --ship-pending-proof` keeps the increment active and adds a proof task. Save a device receipt inside the increment, then run `specweave ac prove <id> AC-01 --observed-by <person> --observed-at <ISO-time> --devices <names> --evidence reports/unlock.json --words "<exact quote>"`. Run `specweave complete <id>` to close. A checked box or accepted skip cannot replace the observation.
 
 ## Works the way Claude Code Projects work
 

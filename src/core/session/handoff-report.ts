@@ -146,6 +146,7 @@ function label(e: LedgerEvent): string {
     case 'handoff': return 'handed off';
     case 'pickup': return 'picked up';
     case 'wait': return 'waits on';
+    case 'live-proof': return 'recorded live proof';
     case 'accept-skip': return 'recorded an accepted skip';
     case 'status': return e.status ? `set status to ${e.status}` : 'updated status';
   }
