@@ -2,7 +2,7 @@
 description: Work a SpecWeave increment task by task - claim, implement inside its Files, test, commit, done with evidence - alone, unattended or in lanes, then close. Use for "implement", "next task".
 argument-hint: "[increment-id] [--auto] [--lanes]"
 metadata:
-  version: "3.1.1"
+  version: "3.1.2"
 ---
 
 # sw-do: work an increment to done

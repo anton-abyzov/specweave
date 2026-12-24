@@ -2,7 +2,7 @@
 description: Plan work as a SpecWeave increment - one spec.md with Problem, Scope, numbered ACs, Approach and Tasks - before writing code. Use for "plan a feature", "new increment", "let's build X".
 argument-hint: "\"<title>\" [--supersedes NNNN]"
 metadata:
-  version: "3.1.2"
+  version: "3.1.3"
 ---
 
 # sw-increment: plan the unit of work

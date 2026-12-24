@@ -3,7 +3,7 @@ description: Run a SpecWeave increment unattended until every task is done, then
 argument-hint: "[increment-ids...] [--dry-run|--reset]"
 disable-model-invocation: true
 metadata:
-  version: "3.1.0"
+  version: "3.1.1"
 ---
 
 # sw-auto: run until done

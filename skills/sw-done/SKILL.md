@@ -2,7 +2,7 @@
 description: Close a SpecWeave increment - every task done or skipped, specweave verify green, a fresh-context review, then specweave complete. Use for "close it", "we are done", "finish up".
 argument-hint: "[increment-id] [--reason \"...\"]"
 metadata:
-  version: "3.1.1"
+  version: "3.1.2"
 ---
 
 # sw-done: close an increment
