@@ -121,7 +121,8 @@ PowerShell never uses `>>` here: it writes UTF-16 and every other tool fails to 
 Events: `claim`, `done` (needs `evidence`), `release`, `block` and `skip` (both need
 `note`); any of them may carry `"line"` (card text) and `"link"`, for example
 `{"t":"T-02","e":"skip","by":"codex@mbp","at":"2026-09-02T12:00:00Z","note":"covered by T-01"}`.
-`by` is `SPECWEAVE_AGENT` if set, else `<tool>@<host>`. Unattended or in lanes, follow
+`by` is `SPECWEAVE_AGENT` if set, else `<tool>@<host>`, plus `#<scope>` when the app sets
+`SPECWEAVE_AGENT_SCOPE` per thread. Unattended or in lanes, follow
 the same steps by hand: there is no hook and no session file.
 
 ## Rules

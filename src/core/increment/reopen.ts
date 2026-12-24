@@ -42,7 +42,7 @@ import {
 } from '../types/increment-metadata.js';
 import { canonicalPath, isWithin } from '../workspace/context.js';
 import { resolveIncrementId } from '../../utils/resolve-increment-id.js';
-import { foldLedgerFile, getAgentId, ledgerPath, type TaskLedgerStatus } from '../tasks/ledger.js';
+import { foldLedgerFile, getAgentId, holdRelation, ledgerPath, type TaskLedgerStatus } from '../tasks/ledger.js';
 import { loadTaskBoard } from '../tasks/task-board.js';
 
 export type ReopenRefusal =
@@ -317,7 +317,9 @@ export function reopenIncrement(opts: ReopenOptions): ReopenResult {
     const by = getAgentId(env);
     const ledgerBefore = readOr(ledgerFile, '');
     const unfinished = unfinishedTasks(dir);
-    const foreign = unfinished.filter((t) => HELD.has(t.status) && t.by && t.by !== by);
+    // A hold under this machine's unscoped name (from before threads had a
+    // scope) is not foreign: reopening the same agent's work stays allowed.
+    const foreign = unfinished.filter((t) => HELD.has(t.status) && t.by && holdRelation(t.by, by) === 'other');
     if (foreign.length) {
       throw new ReopenRefused(
         'foreign-owner',

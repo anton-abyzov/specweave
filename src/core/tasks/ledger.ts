@@ -186,11 +186,39 @@ export function ledgerPath(incrementDir: string): string {
  * is inferred from the host AI tool's environment and the host is the short
  * hostname, or `cloud` inside a cloud session (whose hostname is random per
  * session, which would make every cloud session a stranger to its own claims).
+ * With `SPECWEAVE_AGENT_SCOPE` set (one value per thread, set by the app that
+ * starts the agent) the name is `<tool>@<host>#<scope>`, so two threads of one
+ * tool on one machine cannot both hold a task. `split('@')[0]` stays the tool.
  */
 export function getAgentId(env: NodeJS.ProcessEnv = process.env): string {
   const explicit = env.SPECWEAVE_AGENT?.trim();
   if (explicit) return explicit;
-  return `${detectTool(env)}@${detectHost(env)}`;
+  const base = `${detectTool(env)}@${detectHost(env)}`;
+  const scope = detectAgentScope(env);
+  return scope ? `${base}#${scope}` : base;
+}
+
+/** `SPECWEAVE_AGENT_SCOPE`, reduced to `[A-Za-z0-9._-]` and 64 characters. */
+export function detectAgentScope(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  const scope = env.SPECWEAVE_AGENT_SCOPE?.trim().replace(/[^A-Za-z0-9._-]/g, '').slice(0, 64);
+  return scope || undefined;
+}
+
+/** The name without its `#<scope>` part. */
+export function agentBase(id: string): string {
+  return id.split('#')[0];
+}
+
+/**
+ * How a hold relates to this agent. `legacy`: this agent is scoped and the
+ * hold is its own unscoped machine name, written by an older session or an
+ * older SpecWeave. The fold still treats it as someone else's; it can be
+ * released by writing the release under the holder's exact name.
+ */
+export function holdRelation(holder: string | undefined, me: string): 'self' | 'legacy' | 'other' {
+  if (!holder) return 'other';
+  if (holder === me) return 'self';
+  return !holder.includes('#') && me.includes('#') && agentBase(me) === holder ? 'legacy' : 'other';
 }
 
 /**

@@ -16,7 +16,7 @@ import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { foldLedgerFile, getAgentId, ledgerPath, readIncrementEvents, readLedger, type LedgerEvent } from '../tasks/ledger.js';
+import { foldLedgerFile, getAgentId, holdRelation, ledgerPath, readIncrementEvents, readLedger, type LedgerEvent } from '../tasks/ledger.js';
 import { loadTaskBoard, nextTask, type TaskBoard } from '../tasks/task-board.js';
 import { hasTasksFile } from '../tasks/tasks-source.js';
 import { incrementsDir, listActiveIncrementIds, listStartableIncrementIds, readLeaseHours } from '../tasks/resolve-increment.js';
@@ -160,8 +160,15 @@ function describeFocus(projectRoot: string, dir: string, id: string, agent: stri
     } else if (!next && counts && counts.total > 0 && counts.done + counts.skipped === counts.total && !isClosedStatus(status)) {
       L.push(`All tasks done. Next, without asking: ${closeChain(id)}`);
     }
-    const others = board.tasks.filter((t) =>
-      (t.state.status === 'claimed' || t.state.status === 'blocked' || t.state.status === 'stale') && t.state.by !== agent);
+    // This machine's unscoped name, held from before this thread had a scope:
+    // maybe this thread's own work, maybe another session's. Name it apart.
+    const held = (t: (typeof board.tasks)[number]) => t.state.status === 'claimed' || t.state.status === 'blocked' || t.state.status === 'stale';
+    const legacy = board.tasks.filter((t) => held(t) && holdRelation(t.state.by, agent) === 'legacy');
+    if (legacy.length) {
+      L.push(`Held by ${legacy[0].state.by} (this machine, no thread part; if it is this thread's, \`specweave task release <T-id>\` frees it):`);
+      for (const t of legacy) L.push(`  ${t.id} ${t.state.status} ${age(t.state.since)}`);
+    }
+    const others = board.tasks.filter((t) => held(t) && holdRelation(t.state.by, agent) === 'other');
     if (others.length) {
       L.push('Held by others:');
       for (const t of others) {

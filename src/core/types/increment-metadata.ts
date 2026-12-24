@@ -182,7 +182,7 @@ export interface ReopenRecord {
   from: IncrementStatus.COMPLETED;
   to: IncrementStatus.PLANNED;
   at: string;
-  /** Agent id that ran the command (`SPECWEAVE_AGENT`, else `<tool>@<host>`). */
+  /** Agent id that ran the command (`SPECWEAVE_AGENT`, else `<tool>@<host>[#<scope>]`). */
   by: string;
   reason: string;
   approvedAt?: string;
