@@ -15,7 +15,7 @@
  */
 
 import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
-import { appendEvent, getAgentId, ledgerPath } from '../../core/tasks/ledger.js';
+import { LIVE_PROOF_FIELDS, receiptPath, appendEvent, getAgentId, ledgerPath } from '../../core/tasks/ledger.js';
 import { loadTaskBoard } from '../../core/tasks/task-board.js';
 import { resolveIncrement, readLeaseHours, IncrementResolutionError } from '../../core/tasks/resolve-increment.js';
 import { deriveAcStatus, readSpecAcs } from '../../core/tasks/verify-runner.js';
@@ -23,6 +23,11 @@ import { acJson, deriveAcAcceptance } from '../../core/tasks/accepted-skip.js';
 import { autoCommitIncrement, describeAutoCommit } from '../../core/increment/auto-commit.js';
 
 export interface AcCommandOptions {
+  observedBy?: string;
+  observedAt?: string;
+  devices?: string;
+  evidence?: string;
+  words?: string;
   check?: string;
   reason?: string;
   acceptedBy?: string;
@@ -39,7 +44,7 @@ export interface AcCommandOptions {
   agent?: string;
 }
 
-const ACTIONS = ['accept-skip', 'list'] as const;
+const ACTIONS = ['accept-skip', 'prove', 'list'] as const;
 /** Longest free text kept per field; ledger appends are atomic only for short lines. */
 export const ACCEPT_SKIP_LIMITS = { check: 100, reason: 1000, authorization: 2000, acceptedBy: 100 } as const;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
@@ -81,6 +86,30 @@ export async function acCommand(action: string, a?: string, b?: string, opts: Ac
       for (const w of c.waivers) out(`    accepted skip ${w.check}: ${w.reason} (accepted by ${w.acceptedBy} ${w.acceptedAt}; not verified)`);
     }
     if (!acs.length) out('(spec.md declares no acceptance criteria)');
+    return 0;
+  }
+
+  if (action === 'prove') {
+    const ac = readSpecAcs(inc.dir).find(c => c.id.toUpperCase() === b?.toUpperCase());
+    if (!a || !ac?.proof) { err('Usage: specweave ac prove <increment> <live AC-id>'); return 2; }
+    for (const key of LIVE_PROOF_FIELDS) {
+      if (!opts[key]?.trim()) {
+        err('Missing --' + key.replace(/[A-Z]/g, c => '-' + c.toLowerCase()));
+        return 1;
+      }
+    }
+    const observedAt = opts.observedAt!.trim();
+    if (!ISO_DATE.test(observedAt) || !Number.isFinite(Date.parse(observedAt))) {
+      err('--observed-at requires an ISO date or timestamp');
+      return 1;
+    }
+    const evidence = receiptPath(inc.dir, opts.evidence!.trim());
+    if (!evidence) { err('--evidence requires a device receipt file inside the increment'); return 1; }
+    appendEvent(ledgerPath(inc.dir), {
+      t: ac.id, e: 'live-proof', at: new Date().toISOString(), by: opts.agent ?? getAgentId(),
+      observedBy: opts.observedBy, observedAt, devices: opts.devices, evidence, words: opts.words,
+    });
+    out(opts.json ? JSON.stringify({ increment: inc.id, proved: ac.id, evidence }) : 'Recorded live proof for ' + ac.id);
     return 0;
   }
 

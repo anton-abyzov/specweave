@@ -18,7 +18,7 @@ commands=(
     'abandon:Abandon an increment'
     'complete:Complete one or more increments (triggers GitHub/JIRA/ADO sync)'
     'task:Task ledger\: list | next | claim | done | release | block | skip | render | repos | whoami'
-    'ac:Acceptance criteria\: accept-skip <AC-id> [inc] (a person accepted skipping one named check; never verification) | list [inc]'
+    'ac:Acceptance criteria\: prove <increment> <AC-id> | accept-skip <AC-id> [inc] (a person accepted skipping one named check; never verification) | list [inc]'
     'card:Cards\: add "<text>" | start <id> | done <id> | wait <id> | list. T-NN ids alias `task`; C-NN cards live in .specweave/cards/<branch>.jsonl'
     'cards:Print the card checklist\: a header, a blank line, then one ✓ / ✱ / ○ line per card with its link'
     'verify:'
@@ -125,6 +125,7 @@ _specweave() {
                     _arguments \
                         '--silent[Silent mode (for auto mode stop hook)]' \
                         '--yes[Assume yes (silent confirmation)]' \
+                        '--ship-pending-proof[Keep shipped work active until live observations arrive]' \
                         '--skip-validation[Skip quality gate validation (DANGEROUS)]' \
                         '--skip-sync[Keep closure local only (skip external GitHub/JIRA/ADO closure hooks)]' \
                         '--reason[Close without a passing reports/verify.json (stored as metadata.closeReason)]' \
@@ -151,6 +152,11 @@ _specweave() {
                     ;;
                 ac)
                     _arguments \
+                        '--observed-by[Observer of the live outcome]' \
+                        '--observed-at[ISO observation timestamp]' \
+                        '--devices[Devices used for the observation]' \
+                        '--evidence[Device receipt inside the increment]' \
+                        '--words[Observer’s own words]' \
                         '--check[With accept-skip\: the named check of the AC that is skipped (required)]' \
                         '--reason[With accept-skip\: why the check cannot be run, e.g. no license (required)]' \
                         '--accepted-by[With accept-skip\: the person who accepted the skip (required)]' \

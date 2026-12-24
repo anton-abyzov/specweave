@@ -26,9 +26,10 @@ describe('PLANNED Status - Enum Definition', () => {
     expect(IncrementStatus.PLANNED).toBe('planned');
   });
 
-  it('should keep the 2.0 vocabulary plus the two deprecated 1.x states', () => {
+  it('includes pending live proof alongside the existing states', () => {
     const statuses = Object.values(IncrementStatus);
-    expect(statuses).toHaveLength(7);
+    expect(statuses).toHaveLength(8);
+    expect(statuses).toContain('shipped_awaiting_proof');
     expect(statuses).toContain('planned');
     expect(statuses).toContain('active');
     expect(statuses).toContain('backlog');
@@ -139,8 +140,9 @@ describe('PLANNED Status - WIP Limit Behavior', () => {
     expect(countsTowardWipLimit(IncrementStatus.ABANDONED)).toBe(false);
   });
 
-  it('should count exactly ACTIVE and READY_FOR_REVIEW toward WIP', () => {
-    expect(WIP_COUNTED_STATUSES).toHaveLength(2);
+  it('counts active, review and pending live proof toward WIP', () => {
+    expect(WIP_COUNTED_STATUSES).toHaveLength(3);
+    expect(WIP_COUNTED_STATUSES).toContain(IncrementStatus.SHIPPED_AWAITING_PROOF);
     expect(WIP_COUNTED_STATUSES).toContain(IncrementStatus.ACTIVE);
     expect(WIP_COUNTED_STATUSES).toContain(IncrementStatus.READY_FOR_REVIEW);
   });

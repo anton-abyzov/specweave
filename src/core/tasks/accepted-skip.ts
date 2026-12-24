@@ -27,7 +27,7 @@ import type { AcceptedSkip } from './ledger.js';
 import type { TaskBoard } from './task-board.js';
 import type { AcEntry } from './verify-runner.js';
 
-export type AcAcceptance = 'met' | 'mixed' | 'skipped-accepted' | 'open';
+export type AcAcceptance = 'met' | 'mixed' | 'skipped-accepted' | 'open' | 'awaiting-proof';
 
 /** One accepted skip as the JSON outputs show it (the AC is the parent). */
 export type AcWaiver = Omit<AcceptedSkip, 'ac'>;
@@ -55,7 +55,7 @@ export function deriveAcAcceptance(acs: AcEntry[], board: TaskBoard | null, skip
       .filter((s) => s.ac === a.id.toUpperCase())
       .map(({ ac: _ac, ...w }) => w);
     const unresolved = (a.tasks ?? []).some((t) => !TERMINAL.has(t.status));
-    const acceptance: AcAcceptance = a.done
+    const acceptance: AcAcceptance = a.proof === 'live' && !a.done ? 'awaiting-proof' : a.done
       ? waivers.length ? 'mixed' : 'met'
       : waivers.length && !unresolved ? 'skipped-accepted' : 'open';
     const uncovered = acceptance === 'skipped-accepted' && !(a.tasks ?? []).length;
@@ -65,7 +65,7 @@ export function deriveAcAcceptance(acs: AcEntry[], board: TaskBoard | null, skip
 
 /** Whether an AC lets the increment close: met (alone or mixed) or skipped-accepted. */
 export function acCloses(a: { done: boolean; acceptance?: AcAcceptance }): boolean {
-  return a.done || a.acceptance === 'skipped-accepted';
+  return a.acceptance !== 'awaiting-proof' && (a.done || a.acceptance === 'skipped-accepted');
 }
 
 /** ACs that still keep the increment from closing: neither met nor skipped-accepted. */

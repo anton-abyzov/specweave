@@ -54,7 +54,7 @@ _specweave_completions() {
             return 0
             ;;
         complete)
-            COMPREPLY=( $(compgen -W "-s --silent -y --yes --skip-validation --skip-sync -r --reason --all --workspace --help" -- "${cur}") )
+            COMPREPLY=( $(compgen -W "-s --silent -y --yes --ship-pending-proof --skip-validation --skip-sync -r --reason --all --workspace --help" -- "${cur}") )
             return 0
             ;;
         task)
@@ -62,7 +62,7 @@ _specweave_completions() {
             return 0
             ;;
         ac)
-            COMPREPLY=( $(compgen -W "--check --reason --accepted-by --authorization --accepted-at --uncovered --no-commit --json --workspace --help" -- "${cur}") )
+            COMPREPLY=( $(compgen -W "--observed-by --observed-at --devices --evidence --words --check --reason --accepted-by --authorization --accepted-at --uncovered --no-commit --json --workspace --help" -- "${cur}") )
             return 0
             ;;
         card)

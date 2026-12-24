@@ -49,7 +49,7 @@ import { recordIncrementWork } from './work-session.js';
 export type TaskEventType = 'claim' | 'done' | 'release' | 'block' | 'skip';
 export type IncrementEventType = 'note' | 'session' | 'handoff' | 'pickup' | 'wait' | 'status';
 /** An AC-level event: a person accepted skipping one named check of an AC. */
-export type AcEventType = 'accept-skip';
+export type AcEventType = 'accept-skip' | 'live-proof';
 export type LedgerEventType = TaskEventType | IncrementEventType | AcEventType;
 
 /** Task id used by increment-level events (notes, sessions, handoffs). */
@@ -78,6 +78,10 @@ export interface LedgerEvent {
   model?: string;
   /** `accept-skip`: the named check of the AC that is skipped. */
   check?: string;
+  observedBy?: string;
+  observedAt?: string;
+  devices?: string;
+  words?: string;
   /** `accept-skip`: why the check cannot be run (no license, no installation, …). */
   reason?: string;
   /** `accept-skip`: the person who accepted the skip. */
@@ -102,7 +106,22 @@ export interface AcceptedSkip {
   at: string;
 }
 
-/** Fields an `accept-skip` must carry, in ledger key order. */
+/** Fields a `live-proof` must carry, in ledger key order. */
+export const LIVE_PROOF_FIELDS = ['observedBy', 'observedAt', 'devices', 'evidence', 'words'] as const;
+
+export function receiptPath(dir: string, file: string): string | undefined {
+  try {
+    const real = fs.realpathSync(path.resolve(dir, file.replace(/\\/g, '/')));
+    const rel = path.relative(fs.realpathSync(dir), real);
+    if (rel.startsWith('..' + path.sep) || path.isAbsolute(rel) || rel === '..') return;
+    const stat = fs.statSync(real);
+    if (!stat.isFile() || !stat.size || /\.(md|markdown|txt|rst)$/i.test(real)) return;
+    if (['metadata.json', 'ledger.jsonl', 'reports/verify.json'].includes(rel.split(path.sep).join('/'))) return;
+    return rel.split(path.sep).join('/');
+  } catch { return; }
+}
+
+/** Required accepted skip fields in ledger order. */
 export const ACCEPT_SKIP_FIELDS = ['check', 'reason', 'acceptedBy', 'acceptedAt', 'authorization'] as const;
 
 /** Longest card line kept in the ledger; longer text is truncated with `…`. */
@@ -147,14 +166,15 @@ export interface LedgerFold {
    * (AC, check). They never change `tasks`; see core/tasks/accepted-skip.ts.
    */
   acceptedSkips: AcceptedSkip[];
+  liveProofs?: LedgerEvent[];
 }
 
 export const LEDGER_FILE = 'ledger.jsonl';
 export const DEFAULT_LEASE_HOURS = 2;
 
-const VALID_EVENTS: ReadonlySet<string> = new Set(['claim', 'done', 'release', 'block', 'skip', 'note', 'session', 'handoff', 'pickup', 'wait', 'status', 'accept-skip']);
+const VALID_EVENTS: ReadonlySet<string> = new Set(['claim', 'done', 'release', 'block', 'skip', 'note', 'session', 'handoff', 'pickup', 'wait', 'status', 'accept-skip', 'live-proof']);
 const INCREMENT_EVENTS: ReadonlySet<string> = new Set(['note', 'session', 'handoff', 'pickup', 'wait', 'status']);
-const TASK_WORK_EVENTS: ReadonlySet<string> = new Set(['claim', 'done', 'release', 'block', 'skip', 'accept-skip']);
+const TASK_WORK_EVENTS: ReadonlySet<string> = new Set(['claim', 'done', 'release', 'block', 'skip', 'accept-skip', 'live-proof']);
 
 /** Resolve the ledger path for an increment directory. */
 export function ledgerPath(incrementDir: string): string {
@@ -260,8 +280,8 @@ export function formatLedgerLine(event: LedgerEvent): string {
   }
   if (event.link?.trim()) ordered.link = event.link.trim();
   if (event.model?.trim()) ordered.model = event.model.trim();
-  if (event.e === 'accept-skip') {
-    for (const k of ACCEPT_SKIP_FIELDS) {
+  if (event.e === 'accept-skip' || event.e === 'live-proof') {
+    for (const k of event.e === 'live-proof' ? LIVE_PROOF_FIELDS : ACCEPT_SKIP_FIELDS) {
       const v = event[k]?.trim();
       if (v) ordered[k] = v;
     }
@@ -317,7 +337,7 @@ export function parseLedger(content: string): { events: LedgerEvent[]; malformed
           ...(typeof obj.line === 'string' && obj.line.trim() ? { line: clampCardLine(obj.line).line } : {}),
           ...(typeof obj.link === 'string' && obj.link.trim() ? { link: obj.link.trim() } : {}),
           ...(typeof obj.model === 'string' && obj.model.trim() ? { model: obj.model.trim() } : {}),
-          ...(obj.e === 'accept-skip' ? acceptSkipFields(obj) : {}),
+          ...(obj.e === 'accept-skip' || obj.e === 'live-proof' ? acFields(obj) : {}),
         });
       } else {
         malformed++;
@@ -330,9 +350,9 @@ export function parseLedger(content: string): { events: LedgerEvent[]; malformed
 }
 
 /** The `accept-skip` identity fields of a parsed line that are non-empty strings. */
-function acceptSkipFields(obj: Partial<LedgerEvent>): Partial<LedgerEvent> {
+function acFields(obj: Partial<LedgerEvent>): Partial<LedgerEvent> {
   const out: Partial<LedgerEvent> = {};
-  for (const k of ACCEPT_SKIP_FIELDS) {
+  for (const k of obj.e === 'live-proof' ? LIVE_PROOF_FIELDS : ACCEPT_SKIP_FIELDS) {
     const v = obj[k];
     if (typeof v === 'string' && v.trim()) out[k] = v.trim();
   }
@@ -393,6 +413,7 @@ export function foldLedger(events: LedgerEvent[], opts: FoldOptions = {}): Ledge
   const ignored: LedgerFold['ignored'] = [];
   const cards: LedgerFold['cards'] = new Map();
   const acceptedSkips: AcceptedSkip[] = [];
+  const liveProofs: LedgerEvent[] = [];
   const recordCard = (ev: LedgerEvent) => {
     if (ev.t === INCREMENT_EVENT_TASK) return;
     const card = cards.get(ev.t) ?? {};
@@ -409,6 +430,14 @@ export function foldLedger(events: LedgerEvent[], opts: FoldOptions = {}): Ledge
     // A note on a card id (`C-01`) still declares the card and carries its line.
     if (INCREMENT_EVENTS.has(ev.e)) {
       if (ev.e === 'note') recordCard(ev);
+      continue;
+    }
+    if (ev.e === 'live-proof') {
+      if (!/^AC-/i.test(ev.t) || LIVE_PROOF_FIELDS.some(k => !ev[k]?.trim()) || !Number.isFinite(Date.parse(ev.observedAt!))) {
+        ignored.push({ event: ev, reason: 'Invalid live-proof' });
+      } else {
+        liveProofs.push(ev);
+      }
       continue;
     }
     if (ev.e === 'accept-skip') {
@@ -474,13 +503,21 @@ export function foldLedger(events: LedgerEvent[], opts: FoldOptions = {}): Ledge
     }
   }
 
-  return { tasks, malformed: 0, ignored, cards, acceptedSkips };
+  return { tasks, malformed: 0, ignored, cards, acceptedSkips, ...(liveProofs.length ? { liveProofs } : {}) };
 }
 
 /** Read + fold a ledger file in one call. */
 export function foldLedgerFile(ledgerFile: string, opts: FoldOptions = {}): LedgerFold {
   const { events, malformed } = readLedger(ledgerFile);
-  const fold = foldLedger(events, opts);
+  const dir = path.dirname(ledgerFile);
+  const fold = foldLedger(events.filter(e => e.e !== 'live-proof' || (e.evidence && receiptPath(dir, e.evidence))), opts);
+  // Only a valid observation can retire a generated task, even after task skip/done.
+  for (const id of fold.tasks.keys()) {
+    if (id.startsWith('T-PROOF-') && ['done', 'skipped'].includes(fold.tasks.get(id)!.status)) fold.tasks.delete(id);
+  }
+  for (const proof of fold.liveProofs ?? []) {
+    fold.tasks.set('T-PROOF-' + proof.t, { status: 'done', by: proof.observedBy, evidence: proof.evidence });
+  }
   return { ...fold, malformed };
 }
 

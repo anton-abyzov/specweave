@@ -32,7 +32,7 @@ export class IncrementResolutionError extends Error {
 }
 
 /** Statuses that count as "work in flight" for id resolution. */
-const ACTIVE_STATUSES = new Set(['active', 'in-progress', 'ready_for_review', 'ready-for-review']);
+const ACTIVE_STATUSES = new Set(['shipped_awaiting_proof', 'active', 'in-progress', 'ready_for_review', 'ready-for-review']);
 
 /**
  * Statuses that are "not started yet". These resolve only when NOTHING is in

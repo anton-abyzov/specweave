@@ -1,3 +1,5 @@
+import { pendingListings } from '../../core/tasks/live-proof.js';
+import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
 import { showStatus, StatusOptions } from '../../core/increment/status-commands.js';
 import { IncrementType } from '../../core/types/increment-metadata.js';
 
@@ -28,4 +30,5 @@ export async function statusCommand(options: StatusCommandOptions = {}): Promise
   }
 
   await showStatus(statusOptions);
+  for (const line of pendingListings(resolveEffectiveRoot(), options.type)) console.log(line);
 }

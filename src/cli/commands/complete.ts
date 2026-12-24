@@ -10,6 +10,7 @@ import { listTaskCompleteIncrementIds, readLeaseHours } from '../../core/tasks/r
 
 interface CompleteCommandOptions {
   silent?: boolean;
+  shipPendingProof?: boolean;
   skipValidation?: boolean;
   skipSync?: boolean;
   yes?: boolean;
@@ -88,9 +89,11 @@ export async function completeCommand(
 
     // Complete the resolved increment (try/catch for batch error isolation)
     let success = false;
+    let pending = false;
     try {
       success = await completeIncrement({
         incrementId: resolved,
+        ...(options.shipPendingProof ? { shipPendingProof: true, onPending: () => { pending = true; } } : {}),
         silent: options.silent || options.yes,
         skipValidation: options.skipValidation,
         skipSync: options.skipSync,
@@ -100,7 +103,7 @@ export async function completeCommand(
       console.error(`Error completing "${resolved}": ${err instanceof Error ? err.message : String(err)}`);
     }
 
-    if (success) {
+    if (success && !pending) {
       recordIncrementWork(path.join(projectRoot, '.specweave', 'increments', resolved), { e: 'complete' }, { sessionId: detectSessionId() });
       const hint = options.silent || options.yes ? undefined : commitHint(projectRoot, resolved, process.cwd());
       if (hint) console.log(hint);

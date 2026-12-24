@@ -62,7 +62,7 @@ export class IncrementCompletionValidator {
    */
   static async validateCompletion(
     incrementId: string,
-    options: { logger?: Logger; blockOnP0Orphans?: boolean; reason?: string } = {}
+    options: { logger?: Logger; blockOnP0Orphans?: boolean; reason?: string; shipPendingProof?: boolean } = {}
   ): Promise<ValidationResult> {
     const logger = options.logger ?? consoleLogger;
     const blockOnP0Orphans = options.blockOnP0Orphans ?? true; // Default: block for P0 orphans
@@ -100,16 +100,13 @@ export class IncrementCompletionValidator {
     // ledger.jsonl; `specweave verify` checks both and the closure gate below
     // reads its result. The checks up to the gate read a legacy tasks.md.
     if (tasksExists) {
-      // Count open acceptance criteria
-      const openACs = await this.countOpenACs(incrementId);
-      if (openACs > 0) {
-        blocking(`${openACs} acceptance criteria still open`);
-      }
-
-      // Count pending tasks
-      const pendingTasks = await this.countPendingTasks(incrementId);
-      if (pendingTasks > 0) {
-        blocking(`${pendingTasks} tasks still pending`);
+      // Pending shipment uses the gate's board checks, which distinguish
+      // remaining implementation work from generated proof tasks.
+      if (!options.shipPendingProof) {
+        const openACs = await this.countOpenACs(incrementId);
+        if (openACs > 0) blocking(`${openACs} acceptance criteria still open`);
+        const pendingTasks = await this.countPendingTasks(incrementId);
+        if (pendingTasks > 0) blocking(`${pendingTasks} tasks still pending`);
       }
 
       // NEW (v0.23.0): Validate AC coverage
@@ -190,13 +187,13 @@ export class IncrementCompletionValidator {
     // current task state, owning product verification and review evidence.
     try {
       const { checkClosureGate } = await import('../tasks/closure-gate.js');
-      const gate = checkClosureGate(incrementPath, incrementId, { reason: options.reason });
+      const gate = checkClosureGate(incrementPath, incrementId, { reason: options.reason, shipPendingProof: options.shipPendingProof });
       errors.push(...gate.errors);
       warnings.push(...gate.notices);
       info.push(...gate.info);
     } catch (error) {
       logger.warn(`Closure gate check failed: ${error instanceof Error ? error.message : String(error)}`);
-      if (strict) errors.push('Unable to read strict closure evidence');
+      if (strict || options.shipPendingProof) errors.push('Unable to read strict closure evidence');
       else warnings.push('Closure gate check skipped due to error');
     }
 
@@ -530,7 +527,7 @@ export class IncrementCompletionValidator {
       return acsLeftToClose(deriveAcStatus(specAcs, board), board).length;
     }
 
-    const accepted = new Set(deriveAcAcceptance(specAcs, board).filter((a) => a.acceptance === 'skipped-accepted').map((a) => a.id));
+    const accepted = new Set(deriveAcAcceptance(deriveAcStatus(specAcs, board), board).filter((a) => a.acceptance === 'skipped-accepted' || (a.proof && a.done)).map((a) => a.id));
     const content = await fs.readFile(path.join(incrementPath, 'spec.md'), 'utf-8');
     return [...content.matchAll(/^- \[ \] \*\*(AC-[A-Za-z0-9-]+)/gm)].filter((m) => !accepted.has(m[1])).length;
   }

@@ -1,3 +1,11 @@
+## [3.2.13] - 2026-12-24
+
+### Added
+
+- Tag an acceptance criterion with `[live]` when someone needs to observe it on real devices. A checked box, a completed task or a waiver can no longer stand in for that observation.
+- Use `specweave complete --ship-pending-proof` to track outstanding observations in status, doctor and pickup. Record the observer, time, devices, receipt and their own words with `specweave ac prove`.
+- Verification now flags criteria that defer proof without a live tag.
+
 ## [3.2.12] - 2026-12-24
 
 ### Security
