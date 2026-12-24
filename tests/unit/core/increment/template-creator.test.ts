@@ -258,6 +258,8 @@ describe('template-creator', () => {
       // The loop, in order: write the spec (with its tasks), work them, close.
       expect(result.nextSteps).toHaveLength(4);
       expect(result.nextSteps[0]).toContain('## Decisions');
+      expect(result.nextSteps[0]).toContain('take the recommended option yourself');
+      expect(result.nextSteps[0]).toContain('hard to undo');
       expect(result.nextSteps[1]).toContain('spec.md');
       expect(result.nextSteps[1]).toContain('Tasks');
       expect(result.nextSteps[2]).toContain('specweave task next 0001-test-feature');

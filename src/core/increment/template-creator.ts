@@ -341,7 +341,7 @@ export async function createIncrementTemplates(
           `Start working: sw:auto ${incrementId}`,
         ]
       : [
-          `Decide: ask the user only their critical decisions, one at a time with a recommended answer; record them under ## Decisions (sw-increment; sw-grill-me for a full interview)`,
+          `Decide: take the recommended option yourself and list it under ## Decisions; ask the user only for an important decision that is hard to undo (sw-increment; sw-grill-me for a full interview)`,
           `Fill in spec.md — Problem, Scope, ACs (- [ ] AC-01 …), Approach and Tasks (### T-01 … + "- AC: … | Files: … | Test: …")`,
           ...(planned ? [`Start it: specweave start ${incrementId} (or claim its first task directly)`] : []),
           `Work it: specweave task next ${incrementId}, do the task, commit as "${incrementId.match(/^\d{3,}[A-Za-z]?(?=-)/)?.[0] ?? incrementId}: what changed", then specweave task done ${incrementId} T-01 --run "<its Test>" (it claims and auto-starts the increment)`,

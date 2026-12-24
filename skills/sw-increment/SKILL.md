@@ -35,10 +35,14 @@ writing ACs. `planning.deepInterview` sets the depth: `critical` (default) as be
 
 1. **Think first.** Read the code and config; settle every fact yourself.
 2. **Triage** each open decision: *fact* (look it up, never ask), *my call*
-   (reversible or low impact: pick a default), *theirs* (hard to reverse, costly, taste).
+   (reversible: take your recommendation, even when it is a matter of taste), *theirs*
+   (hard to undo and important: money, public posts, data, access, unique work, or a
+   goal that reads two ways with no clear better one).
 3. **Ask** only "theirs", at most 5, highest impact first. Each gets one clause on why
    it matters and 2 to 4 options, your recommendation first; "yes" accepts it. Use your
    tool's structured question tool when it has one. A clear request asks nothing.
+   Never ask to approve the plan, a task, a review or the next step. Plan and build
+   everything that does not depend on the answer while you wait.
 4. **Record** in `## Decisions`: Asked, Defaulted (list every default: one the user
    never saw is one they could not reject) and Open. Keep a line only when a later
    change could contradict it: hard to reverse, surprising without context, or a real

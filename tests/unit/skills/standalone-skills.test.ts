@@ -109,6 +109,15 @@ describe('standalone skills (skills/)', () => {
     }
   });
 
+  it('sw-increment takes its own recommendation and asks only what is hard to undo', () => {
+    const decide = read('sw-increment').split('## Decide')[1]!.split('## Create it')[0]!.replace(/\s+/g, ' ');
+    expect(decide).toContain('reversible: take your recommendation');
+    expect(decide).toContain('hard to undo and important: money, public posts, data, access, unique work');
+    expect(decide).toContain('Never ask to approve the plan, a task, a review or the next step.');
+    expect(decide).toContain('Plan and build everything that does not depend on the answer');
+    expect(decide).toContain('list every default');
+  });
+
   it('sw-handoff teaches the two-word handoff and pickup', () => {
     const handoff = read('sw-handoff');
     expect(handoff).toContain('specweave handoff --reason');
