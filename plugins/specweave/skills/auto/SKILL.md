@@ -3,7 +3,7 @@ description: Run a SpecWeave increment unattended until every task is done, then
 argument-hint: "[increment-ids...] [--dry-run|--reset]"
 disable-model-invocation: true
 metadata:
-  version: "3.1.0"
+  version: "3.1.1"
 ---
 <!-- Generated from skills/sw-auto/SKILL.md by scripts/build/generate-skills.mjs. Edit the source, then npm run build. -->
 
