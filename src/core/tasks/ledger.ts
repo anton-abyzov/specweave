@@ -106,19 +106,22 @@ export interface AcceptedSkip {
   at: string;
 }
 
-/** Fields an `accept-skip` must carry, in ledger key order. */
+/** Fields a `live-proof` must carry, in ledger key order. */
 export const LIVE_PROOF_FIELDS = ['observedBy', 'observedAt', 'devices', 'evidence', 'words'] as const;
 
 export function receiptPath(dir: string, file: string): string | undefined {
   try {
     const real = fs.realpathSync(path.resolve(dir, file));
     const rel = path.relative(fs.realpathSync(dir), real);
-    if (rel.startsWith('..' + path.sep) || path.isAbsolute(rel) || !fs.statSync(real).isFile()) return;
-    if (/\.(md|markdown|txt|rst)$/i.test(real) || !fs.statSync(real).size) return;
+    if (rel.startsWith('..' + path.sep) || path.isAbsolute(rel) || rel === '..') return;
+    const stat = fs.statSync(real);
+    if (!stat.isFile() || !stat.size || /\.(md|markdown|txt|rst)$/i.test(real)) return;
+    if (['metadata.json', 'ledger.jsonl', 'reports/verify.json'].includes(rel.split(path.sep).join('/'))) return;
     return rel;
   } catch { return; }
 }
 
+/** Required accepted skip fields in ledger order. */
 export const ACCEPT_SKIP_FIELDS = ['check', 'reason', 'acceptedBy', 'acceptedAt', 'authorization'] as const;
 
 /** Longest card line kept in the ledger; longer text is truncated with `…`. */

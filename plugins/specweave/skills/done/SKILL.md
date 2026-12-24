@@ -8,8 +8,7 @@ metadata:
 
 # sw-done: close an increment
 
-Closing is verify, review, complete. The one hard gate is a passing
-`reports/verify.json`; everything else is evidence.
+Closing is verify, review, complete. Closure checks the verification report and current live evidence.
 
 ## Steps
 
@@ -19,7 +18,7 @@ Closing is verify, review, complete. The one hard gate is a passing
    with exit 2 and nothing is recorded.
 2. **Verify.** `specweave verify` runs the project's test, lint and build commands
    (config `testing.commands`, else detected), checks every acceptance criterion
-   against the ledger (an AC is met when all its tasks are done) and writes
+   against the ledger and writes
    `reports/verify.md` and `reports/verify.json`. For heavy `testing.ownerCommands`,
    `verify` accepts green GitHub CI on the owning repo's clean `HEAD` SHA or a
    `specweave-studio checks run` receipt (`--checks-receipt <path>`); pass

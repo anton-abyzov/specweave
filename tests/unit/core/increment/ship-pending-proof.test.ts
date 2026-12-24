@@ -2,6 +2,7 @@ import { it, expect, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { buildPickup } from '../../../../src/core/session/pickup.js';
 import { completeIncrement } from '../../../../src/core/increment/status-commands.js';
 import { runVerify } from '../../../../src/core/tasks/verify-runner.js';
 import { checkClosureGate } from '../../../../src/core/tasks/closure-gate.js';
@@ -33,6 +34,7 @@ it('ships once, stays discoverable, then closes on proof without repeating passi
     expect(metadata().status).toBe('shipped_awaiting_proof');
     expect(resolveIncrement(root).id).toBe(id);
     expect(pendingListings(root)[0]).toContain('(0d): AC-01');
+    expect(buildPickup(root).text).toContain('T-PROOF-AC-01');
     const board = loadTaskBoard(dir);
     expect(board.tasks).toHaveLength(1);
     expect(nextTask(board)?.id).toBe('T-PROOF-AC-01');
