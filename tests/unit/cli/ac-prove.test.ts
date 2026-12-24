@@ -13,9 +13,10 @@ it('requires every field, an actual live AC and a device receipt contained in th
     fs.writeFileSync(path.join(cwd, '.specweave/config.json'), '{}');
     fs.writeFileSync(path.join(dir, 'metadata.json'), '{"status":"active"}');
     fs.writeFileSync(path.join(dir, 'spec.md'), '- AC-01 [live]: Unlock\n- AC-02: Ordinary');
-    fs.writeFileSync(path.join(dir, 'device.json'), '{"unlocked":true}');
+    fs.mkdirSync(path.join(dir, 'reports'));
+    fs.writeFileSync(path.join(dir, 'reports/device.json'), '{"unlocked":true}');
     fs.symlinkSync(path.join(cwd, '.specweave/config.json'), path.join(dir, 'escape.json'));
-    const opts = { cwd, observedBy: 'Pat', observedAt: '2026-12-24', devices: 'a,b', evidence: 'device.json', words: 'It unlocked' };
+    const opts = { cwd, observedBy: 'Pat', observedAt: '2026-12-24', devices: 'a,b', evidence: 'reports\\device.json', words: 'It unlocked' };
     for (const key of LIVE_PROOF_FIELDS) {
       expect(await acCommand('prove', '0001', 'AC-01', { ...opts, [key]: ' ' })).not.toBe(0);
     }
@@ -25,6 +26,6 @@ it('requires every field, an actual live AC and a device receipt contained in th
     expect(await acCommand('prove', '0001', 'AC-02', opts)).not.toBe(0);
     expect(fs.existsSync(ledgerPath(dir))).toBe(false);
     expect(await acCommand('prove', '0001', 'AC-01', opts)).toBe(0);
-    expect(foldLedgerFile(ledgerPath(dir)).liveProofs?.[0]).toMatchObject({ e: 'live-proof', words: opts.words, devices: opts.devices });
+    expect(foldLedgerFile(ledgerPath(dir)).liveProofs?.[0]).toMatchObject({ e: 'live-proof', evidence: 'reports/device.json', words: opts.words, devices: opts.devices });
   } finally { fs.rmSync(cwd, { recursive: true, force: true }); }
 });

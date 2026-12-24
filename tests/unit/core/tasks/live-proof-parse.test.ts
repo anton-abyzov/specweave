@@ -9,3 +9,7 @@ it('preserves the marker when criteria are moved to story groups and renumbered'
   expect(parseSpecAcs(moved)[1]).toEqual({ ...original, id: 'AC-US2-03' });
   expect(parseSpecAcs('- AC-04 [live] — observed')[0].text).toBe('observed');
 });
+
+it.each(['**AC-US1-01** (P0) [live]', '**AC-01 [live]**'])('recognizes %s', id => {
+  expect(parseSpecAcs(`- [x] ${id}: Unlock`)[0]).toMatchObject({ proof: 'live', text: 'Unlock', done: false });
+});

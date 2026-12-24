@@ -12,7 +12,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { readVerifyReport, describeUncheckedAcs, specDeclaresAcs, deriveAcStatus, readSpecAcs, detectVerifyCommands } from './verify-runner.js';
 import { readGitRepoState } from './ci-proof.js';
-import { MAX_RECOMMENDED_ACS } from './spec-ac-lint.js';
+import { lintSpecAcs, MAX_RECOMMENDED_ACS } from './spec-ac-lint.js';
 import { readStrictClose, resolveOwnerChecks } from './strict-close.js';
 import { deriveAcAcceptance, acCloses } from './accepted-skip.js';
 import { loadTaskBoard } from './task-board.js';
@@ -59,7 +59,7 @@ function validateProofEntry(
   return null;
 }
 
-export function checkClosureGate(incrementDir: string, incrementId: string, opts: { reason?: string } = {}): ClosureGateResult {
+export function checkClosureGate(incrementDir: string, incrementId: string, opts: { reason?: string; shipPendingProof?: boolean } = {}): ClosureGateResult {
   const errors: string[] = [];
   const notices: string[] = [];
   const info: string[] = [];
@@ -72,15 +72,23 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
   // A receipt may have arrived after verify. Reuse passing checks only when
   // live evidence was the sole failure and every current criterion now closes.
   const spec = readSpecAcs(incrementDir);
+  const shipping = opts.shipPendingProof === true && spec.some(a => a.proof);
+  const eligible = (a: ReturnType<typeof deriveAcAcceptance>[number]) =>
+    acCloses(a) || (shipping && a.acceptance === 'awaiting-proof');
   if (spec.some(a => a.proof)) {
     const board = loadTaskBoard(incrementDir);
     const current = deriveAcAcceptance(deriveAcStatus(spec, board), board);
     const pending = current.filter(a => a.acceptance === 'awaiting-proof');
-    if (pending.length) errors.push('Awaiting live proof: ' + pending.map(a => a.id).join(', '));
-    if (verify?.onlyMissingProof && verify.increment === incrementId && current.every(acCloses) &&
+    if (shipping) {
+      for (const w of lintSpecAcs(spec)) if (w.code === 'deferred-proof-ac') errors.push(w.message);
+      const unmet = current.filter(a => !eligible(a));
+      if (unmet.length) errors.push('Unmet criteria: ' + unmet.map(a => a.id).join(', '));
+    }
+    if (pending.length && !shipping) errors.push('Awaiting live proof: ' + pending.map(a => a.id).join(', '));
+    if (verify?.onlyMissingProof && verify.increment === incrementId && current.every(eligible) &&
         verify.commands.every(c => c.exit === 0) && !verify.strictClose?.errors.length &&
         verify.acs.items?.filter(a => a.acceptance === 'awaiting-proof').every(old =>
-          current.some(a => a.proof && a.id === old.id && a.done))) {
+          current.some(a => a.proof && a.id === old.id && eligible(a)))) {
       verify.ok = true;
       verify.acs.done = current.filter(a => a.done).length;
     }
@@ -96,6 +104,7 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
     // criteria. "not ok (failed)" sent people hunting for a broken test that
     // did not exist when the real blocker was 0 of 2 ACs.
     const parts: string[] = [];
+    for (const w of verify.acWarnings ?? []) if (w.code === 'deferred-proof-ac') parts.push(w.code + ': ' + w.message);
     const failed = verify.commands.filter((c) => c.exit !== 0).map((c) => `${c.cmd} (exit ${c.exit})`).join(', ');
     if (failed) parts.push(failed);
     const unchecked = describeUncheckedAcs(verify.acs);
@@ -119,7 +128,7 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
     // An `ok` report that still has open ACs can only come from a spec with no
     // AC lines at all, or a hand-edited verify.json. Say so out loud.
     const unchecked = describeUncheckedAcs(verify.acs);
-    if (unchecked) notices.push(`${unchecked} — verify.json still reports ok; check reports/verify.json`);
+    if (unchecked && !shipping) notices.push(`${unchecked} — verify.json still reports ok; check reports/verify.json`);
 
     // Re-verify external CI/checks-receipt proofs against the checkout's
     // current clean Git HEAD so new commits or uncommitted edits after
@@ -162,11 +171,11 @@ export function checkClosureGate(incrementDir: string, incrementId: string, opts
 
   try {
     const board = loadTaskBoard(incrementDir);
-    const open = board.tasks.filter((t) => t.state.status !== 'done' && t.state.status !== 'skipped');
-    if (open.length) (strict ? errors : notices).push(`${open.length} task(s) not done: ${open.map((t) => `${t.id} (${t.state.status})`).join(', ')}`);
+    const open = board.tasks.filter((t) => !(shipping && t.id.startsWith('T-PROOF-')) && t.state.status !== 'done' && t.state.status !== 'skipped');
+    if (open.length) (strict || shipping ? errors : notices).push(`${open.length} task(s) not done: ${open.map((t) => `${t.id} (${t.state.status})`).join(', ')}`);
     if (strict) {
       if (board.fold.malformed) errors.push('Fix malformed task ledger entries before closing');
-      if (!deriveAcAcceptance(deriveAcStatus(readSpecAcs(incrementDir), board), board).every(acCloses)) {
+      if (!deriveAcAcceptance(deriveAcStatus(readSpecAcs(incrementDir), board), board).every(eligible)) {
         errors.push('Current acceptance criteria are not met');
       }
       const owners = resolveOwnerChecks(root, board, strict);

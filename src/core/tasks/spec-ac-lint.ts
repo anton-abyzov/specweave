@@ -3,9 +3,9 @@
  *
  * Keeps `## Acceptance Criteria` focused on verifiable product outcomes
  * (<= 8 ACs) instead of process ceremony (PR merge, release/publish, deploy,
- * screenshots, owner sign-off), which belongs in the standard closure gate.
+ * screenshots and owner sign-off).
  *
- * Non-blocking: returns warnings surfaced in `verify.md`, `verify.json`, and
+ * Returns deferred-proof errors and advisory warnings surfaced in `verify.md`, `verify.json`, and
  * CLI output.
  *
  * @module core/tasks/spec-ac-lint

@@ -111,13 +111,13 @@ export const LIVE_PROOF_FIELDS = ['observedBy', 'observedAt', 'devices', 'eviden
 
 export function receiptPath(dir: string, file: string): string | undefined {
   try {
-    const real = fs.realpathSync(path.resolve(dir, file));
+    const real = fs.realpathSync(path.resolve(dir, file.replace(/\\/g, '/')));
     const rel = path.relative(fs.realpathSync(dir), real);
     if (rel.startsWith('..' + path.sep) || path.isAbsolute(rel) || rel === '..') return;
     const stat = fs.statSync(real);
     if (!stat.isFile() || !stat.size || /\.(md|markdown|txt|rst)$/i.test(real)) return;
     if (['metadata.json', 'ledger.jsonl', 'reports/verify.json'].includes(rel.split(path.sep).join('/'))) return;
-    return rel;
+    return rel.split(path.sep).join('/');
   } catch { return; }
 }
 

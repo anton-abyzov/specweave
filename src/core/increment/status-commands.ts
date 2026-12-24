@@ -10,7 +10,7 @@ import * as fs from 'fs';
 import * as nodePath from 'path';
 import chalk from 'chalk';
 import { MetadataManager } from './metadata-manager.js';
-import { IncrementStatus, IncrementType, computeTransitionPath, countsTowardWipLimit } from '../types/increment-metadata.js';
+import { IncrementStatus, IncrementType, computeTransitionPath, countsTowardWipLimit, isValidTransition } from '../types/increment-metadata.js';
 import { DisciplineChecker, buildWipNote } from './discipline-checker.js';
 import { resolveEffectiveRoot } from '../../utils/find-project-root.js';
 import { readStrictClose } from '../tasks/strict-close.js';
@@ -418,6 +418,18 @@ async function runCompleteIncrement(options: CompleteOptions): Promise<boolean> 
           return false;
         }
         const shipped = IncrementStatus.SHIPPED_AWAITING_PROOF;
+        if (metadata.status !== shipped && !isValidTransition(metadata.status, shipped)) {
+          console.error(`Cannot ship ${incrementId} from ${metadata.status}. Start or resume it first.`);
+          return false;
+        }
+        if (!skipValidation || readStrictClose(effectiveRoot)) {
+          const { IncrementCompletionValidator } = await import('./completion-validator.js');
+          const validation = await IncrementCompletionValidator.validateCompletion(incrementId, { shipPendingProof: true });
+          if (!validation.isValid) {
+            console.error(validation.errors.join('\n'));
+            return false;
+          }
+        }
         const steps = appendProofTasks(incrementDir, incrementId, pending);
         const updated = metadata.status === shipped ? metadata : MetadataManager.updateStatus(incrementId, shipped);
         updated.pendingProof = { since: metadata.pendingProof?.since ?? new Date().toISOString(), acs: ids };

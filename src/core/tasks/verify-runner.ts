@@ -144,7 +144,7 @@ export function deriveAcStatus(acs: AcEntry[], board: TaskBoard): AcEntry[] {
 /** Parse checkbox and legacy plain-bullet criteria from spec.md. */
 export function parseSpecAcs(specContent: string): AcEntry[] {
   const acs: AcEntry[] = [];
-  const re = /^\s*[-*]\s+(?:\[([ xX])\]\s+)?\*{0,2}(AC-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\*{0,2}(?:\s+(\[live\]))?(?::|\s+[—–-])?\s*(.*)$/;
+  const re = /^\s*[-*]\s+(?:\[([ xX])\]\s+)?\*{0,2}(AC-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\*{0,2}(?:\s+(?:\([^()]*\)\s+)?(\[live\])\*{0,2})?(?::|\s+[—–-])?\s*(.*)$/;
   for (const line of specContent.split(/\r?\n/)) {
     const m = line.match(re);
     if (m) acs.push({ id: m[2], done: !m[3] && m[1]?.toLowerCase() === 'x', text: m[4].trim(),
@@ -368,13 +368,20 @@ export function renderVerifyMd(report: VerifyReport, results: VerifyCommandResul
   if (acs.length) {
     L.push('| AC | Met | Acceptance | Text |');
     L.push('|---|---|---|---|');
-    for (const a of acs) L.push(`| ${a.id} | ${a.done ? (a.via === 'ledger' ? 'x (tasks)' : 'x') : ' '} | ${a.acceptance ?? (a.done ? 'met' : 'open')} | ${a.text.replace(/\|/g, '\\|')} |`);
+    for (const a of acs) L.push(`| ${a.id} | ${a.done ? (a.proof ? 'x (live proof)' : a.via === 'ledger' ? 'x (tasks)' : 'x') : ' '} | ${a.acceptance ?? (a.done ? 'met' : 'open')} | ${a.text.replace(/\|/g, '\\|')} |`);
     L.push('');
   }
-  if (report.acWarnings?.length) {
+  const lintErrors = report.acWarnings?.filter(w => w.code === 'deferred-proof-ac');
+  if (lintErrors?.length) {
+    L.push('### AC errors (blocking)', '');
+    for (const w of lintErrors) L.push(`- ${w.code}: ${w.message}`);
+    L.push('');
+  }
+  const guidance = report.acWarnings?.filter(w => w.code !== 'deferred-proof-ac');
+  if (guidance?.length) {
     L.push('### AC guidance warnings (non-blocking)');
     L.push('');
-    for (const w of report.acWarnings) L.push(`- ${w.message}`);
+    for (const w of guidance) L.push(`- ${w.message}`);
     L.push('');
   }
   if (report.acceptedSkips?.length) {

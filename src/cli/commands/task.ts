@@ -270,6 +270,10 @@ export async function taskCommand(action: string, a?: string, b?: string, opts: 
   const known = board.tasks.map((t) => t.id);
   const taskId = normalizeTaskId(taskArg, known);
   if (!taskId) { err(`Task "${taskArg}" not found in ${inc.id}/${tasksFileName(inc.dir)}. Known: ${known.join(', ') || '(none)'}`); return 1; }
+  if (taskId.startsWith('T-PROOF-') && (action === 'done' || action === 'skip')) {
+    err(`Only a live observation retires this task. Run specweave ac prove ${inc.id} ${taskId.slice(8)}`);
+    return 2;
+  }
   const task = board.tasks.find((t) => t.id === taskId)!;
 
   switch (action) {
