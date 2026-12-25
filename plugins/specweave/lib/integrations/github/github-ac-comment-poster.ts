@@ -9,9 +9,10 @@
  */
 
 import { readFile } from 'fs/promises';
-import { existsSync } from 'fs';
-import * as path from 'path';
+import type { ACState } from '../../../../../src/core/ac-checkbox-formatter.js';
+import { parseACStatesForUS } from '../../../../../src/core/ac-state-parser.js';
 import { execFileNoThrow } from '../../../../../src/utils/execFileNoThrow.js';
+import { parseIssueLinks } from './github-issue-links.js';
 import { buildFingerprint, extractFingerprint } from './github-body-utils.js';
 
 export interface CommentPostOptions {
@@ -25,22 +26,11 @@ export interface CommentPostResult {
   errors: Array<{ usId: string; error: string }>;
 }
 
-interface ParsedACState {
-  id: string;
-  description: string;
-  completed: boolean;
-}
-
-interface ParsedUSIssueLink {
-  issueNumber: number;
-  issueUrl: string;
-}
-
 /**
  * Post AC progress comments to GitHub issues for affected user stories.
  *
  * For each affected US:
- * 1. Look up GitHub issue link from spec.md frontmatter
+ * 1. Look up GitHub issue link from metadata.json
  * 2. Extract AC states for that US
  * 3. Build progress comment
  * 4. Post via `gh issue comment`
@@ -153,119 +143,13 @@ export async function postACProgressComments(
 }
 
 /**
- * Parse issue links from metadata.json (sibling of spec.md).
- *
- * Supports TWO formats:
- * - OLD: metadata.github.issues[] with { userStory, number, url }
- * - NEW: metadata.externalLinks.github.issues with { [US-XXX]: { issueNumber, issueUrl } }
- *
- * Falls back to empty if metadata.json is missing or invalid.
- */
-async function parseIssueLinks(specPath: string): Promise<Record<string, ParsedUSIssueLink>> {
-  const links: Record<string, ParsedUSIssueLink> = {};
-
-  try {
-    const metadataPath = path.join(path.dirname(specPath), 'metadata.json');
-    if (!existsSync(metadataPath)) return links;
-
-    const raw = await readFile(metadataPath, 'utf-8');
-    const metadata = JSON.parse(raw);
-
-    // OLD format: metadata.github.issues[] array
-    if (metadata.github?.issues && Array.isArray(metadata.github.issues)) {
-      for (const entry of metadata.github.issues) {
-        if (entry.userStory && entry.number) {
-          links[entry.userStory] = {
-            issueNumber: entry.number,
-            issueUrl: entry.url || '',
-          };
-        }
-      }
-    }
-
-    // NEW format: metadata.externalLinks.github.issues object
-    if (metadata.externalLinks?.github?.issues) {
-      const issues = metadata.externalLinks.github.issues;
-      for (const [usId, data] of Object.entries(issues)) {
-        const issueData = data as { issueNumber?: number; issueUrl?: string };
-        if (issueData.issueNumber) {
-          // NEW format entries override OLD format for the same US
-          links[usId] = {
-            issueNumber: issueData.issueNumber,
-            issueUrl: issueData.issueUrl || '',
-          };
-        }
-      }
-    }
-  } catch {
-    // Graceful fallback: return empty if metadata.json is missing or invalid
-  }
-
-  return links;
-}
-
-/**
- * Parse a US ID into parts for AC matching.
- * US-001 → { prefix: undefined, num: 1 }
- * US-SPE-001 → { prefix: 'SPE', num: 1 }
- */
-function parseUSIdParts(usId: string): { prefix?: string; num: number } {
-  const compoundMatch = usId.match(/^US-([A-Z]+)-(\d+)$/);
-  if (compoundMatch) {
-    return { prefix: compoundMatch[1], num: parseInt(compoundMatch[2], 10) };
-  }
-  const simpleMatch = usId.match(/^US-(\d+)$/);
-  if (simpleMatch) {
-    return { num: parseInt(simpleMatch[1], 10) };
-  }
-  const fallback = usId.match(/(\d+)$/);
-  return { num: fallback ? parseInt(fallback[1], 10) : 0 };
-}
-
-/**
- * Build the AC ID prefix for a given US ID.
- * US-001 → "AC-US1-", US-SPE-001 → "AC-SPE-US1-"
- */
-function buildACPrefix(usId: string): string {
-  const { prefix, num } = parseUSIdParts(usId);
-  return prefix ? `AC-${prefix}-US${num}-` : `AC-US${num}-`;
-}
-
-/**
- * Extract AC states for a specific user story from spec.md content.
- * Supports both simple (AC-US1-01) and compound (AC-SPE-US1-01) AC ID formats.
- */
-function parseACStatesForUS(content: string, usId: string): ParsedACState[] {
-  const states: ParsedACState[] = [];
-  const acPrefix = buildACPrefix(usId);
-  const escapedPrefix = acPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-  // Support both bold (**AC-...**:) and plain (AC-...:) formats
-  const acPattern = new RegExp(
-    `- \\[([ x])\\] (?:\\*\\*)?${escapedPrefix}(\\d+)(?:\\*\\*)?:\\s*(.+)`,
-    'g',
-  );
-
-  let match;
-  while ((match = acPattern.exec(content)) !== null) {
-    states.push({
-      id: `${acPrefix}${match[2]}`,
-      description: match[3].trim(),
-      completed: match[1] === 'x',
-    });
-  }
-
-  return states;
-}
-
-/**
  * Build a progress comment for a specific user story.
  * Follows ProgressCommentBuilder format: percentage, AC checkboxes, timestamp.
  */
 function buildProgressCommentForUS(
   incrementId: string,
   usId: string,
-  acStates: ParsedACState[],
+  acStates: ACState[],
 ): string {
   const total = acStates.length;
   const completed = acStates.filter(ac => ac.completed).length;
@@ -303,7 +187,7 @@ function buildProgressCommentForUS(
  */
 async function patchIssueBodyCheckboxes(
   issueNumber: number,
-  acStates: ParsedACState[],
+  acStates: ACState[],
   repoSlug: string,
   env?: NodeJS.ProcessEnv,
 ): Promise<void> {

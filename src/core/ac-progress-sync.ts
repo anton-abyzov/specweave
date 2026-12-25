@@ -13,11 +13,11 @@
 
 import { readFile } from 'fs/promises';
 import { formatACCheckboxes, type ACState } from './ac-checkbox-formatter.js';
+import { parseACStatesForUS } from './ac-state-parser.js';
 import { SyncCircuitBreaker } from './increment/sync-circuit-breaker.js';
 import type { SyncProvider } from './types/sync-profile.js';
 
-// Lazy imports for provider modules (resolved at call time)
-// This avoids hard dependency on plugins that may not be installed
+export { buildACPrefix, parseUSIdParts } from './ac-state-parser.js';
 
 // ============================================================================
 // Types
@@ -451,68 +451,4 @@ export async function buildACProgressContext(
     specContent: content,
     userStories,
   };
-}
-
-/**
- * Parse a US ID into its parts for AC matching.
- * Handles both simple (US-001) and compound (US-SPE-001) formats.
- *
- * US-001 → { prefix: undefined, num: 1 }
- * US-SPE-001 → { prefix: 'SPE', num: 1 }
- */
-export function parseUSIdParts(usId: string): { prefix?: string; num: number } {
-  // Compound: US-SPE-001, US-VSK-001, US-VPL-001
-  const compoundMatch = usId.match(/^US-([A-Z]+)-(\d+)$/);
-  if (compoundMatch) {
-    return { prefix: compoundMatch[1], num: parseInt(compoundMatch[2], 10) };
-  }
-  // Simple: US-001
-  const simpleMatch = usId.match(/^US-(\d+)$/);
-  if (simpleMatch) {
-    return { num: parseInt(simpleMatch[1], 10) };
-  }
-  // Fallback: try to extract trailing number
-  const fallback = usId.match(/(\d+)$/);
-  return { num: fallback ? parseInt(fallback[1], 10) : 0 };
-}
-
-/**
- * Build the AC ID prefix for a given US ID.
- * US-001 → "AC-US1-"
- * US-SPE-001 → "AC-SPE-US1-"
- */
-export function buildACPrefix(usId: string): string {
-  const { prefix, num } = parseUSIdParts(usId);
-  if (prefix) {
-    return `AC-${prefix}-US${num}-`;
-  }
-  return `AC-US${num}-`;
-}
-
-/**
- * Extract AC states for a specific user story from spec.md content.
- * Supports both simple (AC-US1-01) and compound (AC-SPE-US1-01) AC ID formats.
- */
-function parseACStatesForUS(content: string, usId: string): ACState[] {
-  const states: ACState[] = [];
-  const acPrefix = buildACPrefix(usId);
-  // Escape the prefix for regex (hyphens are safe, but be defensive)
-  const escapedPrefix = acPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-  // Support both bold (**AC-...**:) and plain (AC-...:) formats
-  const acPattern = new RegExp(
-    `- \\[([ x])\\] (?:\\*\\*)?${escapedPrefix}(\\d+)(?:\\*\\*)?:\\s*(.+)`,
-    'g',
-  );
-
-  let match;
-  while ((match = acPattern.exec(content)) !== null) {
-    states.push({
-      id: `${acPrefix}${match[2]}`,
-      description: match[3].trim(),
-      completed: match[1] === 'x',
-    });
-  }
-
-  return states;
 }

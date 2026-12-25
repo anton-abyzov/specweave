@@ -9,9 +9,10 @@
  */
 
 import { readFile } from 'fs/promises';
-import { existsSync } from 'fs';
-import * as path from 'path';
+import type { ACState } from '../../../../../src/core/ac-checkbox-formatter.js';
+import { parseACStatesForUS } from '../../../../../src/core/ac-state-parser.js';
 import { execFileNoThrow } from '../../../../../src/utils/execFileNoThrow.js';
+import { parseIssueLinks } from './github-issue-links.js';
 
 export interface AutoCloseOptions {
   owner: string;
@@ -25,24 +26,13 @@ export interface AutoCloseResult {
   errors: Array<{ usId: string; error: string }>;
 }
 
-interface ParsedACState {
-  id: string;
-  description: string;
-  completed: boolean;
-}
-
-interface ParsedUSIssueLink {
-  issueNumber: number;
-  issueUrl: string;
-}
-
 /**
  * Auto-close GitHub issues for user stories with all ACs complete.
  *
  * For each affected US:
  * 1. Parse AC states from spec.md
  * 2. Skip if not all ACs complete
- * 3. Look up GitHub issue link from frontmatter
+ * 3. Look up GitHub issue link from metadata.json
  * 4. Check if issue already closed (idempotent)
  * 5. Post completion comment
  * 6. Close issue via `gh issue close`
@@ -160,7 +150,7 @@ export async function autoCloseCompletedUserStories(
 function buildCompletionComment(
   incrementId: string,
   usId: string,
-  acStates: ParsedACState[],
+  acStates: ACState[],
 ): string {
   const total = acStates.length;
 
@@ -177,57 +167,6 @@ function buildCompletionComment(
   comment += `Auto-closed by SpecWeave | ${new Date().toISOString().split('T')[0]}\n`;
 
   return comment;
-}
-
-/**
- * Parse issue links from metadata.json (sibling of spec.md).
- *
- * Supports TWO formats:
- * - OLD: metadata.github.issues[] with { userStory, number, url }
- * - NEW: metadata.externalLinks.github.issues with { [US-XXX]: { issueNumber, issueUrl } }
- *
- * Falls back to empty if metadata.json is missing or invalid.
- */
-async function parseIssueLinks(specPath: string): Promise<Record<string, ParsedUSIssueLink>> {
-  const links: Record<string, ParsedUSIssueLink> = {};
-
-  try {
-    const metadataPath = path.join(path.dirname(specPath), 'metadata.json');
-    if (!existsSync(metadataPath)) return links;
-
-    const raw = await readFile(metadataPath, 'utf-8');
-    const metadata = JSON.parse(raw);
-
-    // OLD format: metadata.github.issues[] array
-    if (metadata.github?.issues && Array.isArray(metadata.github.issues)) {
-      for (const entry of metadata.github.issues) {
-        if (entry.userStory && entry.number) {
-          links[entry.userStory] = {
-            issueNumber: entry.number,
-            issueUrl: entry.url || '',
-          };
-        }
-      }
-    }
-
-    // NEW format: metadata.externalLinks.github.issues object
-    if (metadata.externalLinks?.github?.issues) {
-      const issues = metadata.externalLinks.github.issues;
-      for (const [usId, data] of Object.entries(issues)) {
-        const issueData = data as { issueNumber?: number; issueUrl?: string };
-        if (issueData.issueNumber) {
-          links[usId] = {
-            issueNumber: issueData.issueNumber,
-            issueUrl: issueData.issueUrl || '',
-          };
-        }
-      }
-    }
-  } catch {
-    // Graceful fallback: return empty if metadata.json is missing or invalid
-  }
-
-  return links;
 }
 
 /**
@@ -265,49 +204,4 @@ async function ensureLabelExists(
     // Permission error or other failure — log warning and continue
     console.warn(`⚠️  Could not create label "${labelName}": ${createResult.stderr || 'unknown error'} (continuing without label)`);
   }
-}
-
-/**
- * Build the AC ID prefix for a given US ID.
- * US-001 → "AC-US1-", US-SPE-001 → "AC-SPE-US1-"
- */
-function buildACPrefix(usId: string): string {
-  const compoundMatch = usId.match(/^US-([A-Z]+)-(\d+)$/);
-  if (compoundMatch) {
-    return `AC-${compoundMatch[1]}-US${parseInt(compoundMatch[2], 10)}-`;
-  }
-  const simpleMatch = usId.match(/^US-(\d+)$/);
-  if (simpleMatch) {
-    return `AC-US${parseInt(simpleMatch[1], 10)}-`;
-  }
-  const fallback = usId.match(/(\d+)$/);
-  const num = fallback ? parseInt(fallback[1], 10) : 0;
-  return `AC-US${num}-`;
-}
-
-/**
- * Extract AC states for a specific user story from spec.md content.
- * Supports both simple (AC-US1-01) and compound (AC-SPE-US1-01) AC ID formats.
- */
-function parseACStatesForUS(content: string, usId: string): ParsedACState[] {
-  const states: ParsedACState[] = [];
-  const acPrefix = buildACPrefix(usId);
-  const escapedPrefix = acPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-  // Support both bold (**AC-...**:) and plain (AC-...:) formats
-  const acPattern = new RegExp(
-    `- \\[([ x])\\] (?:\\*\\*)?${escapedPrefix}(\\d+)(?:\\*\\*)?:\\s*(.+)`,
-    'g',
-  );
-
-  let match;
-  while ((match = acPattern.exec(content)) !== null) {
-    states.push({
-      id: `${acPrefix}${match[2]}`,
-      description: match[3].trim(),
-      completed: match[1] === 'x',
-    });
-  }
-
-  return states;
 }
