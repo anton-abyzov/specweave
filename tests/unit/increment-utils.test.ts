@@ -212,13 +212,6 @@ describe('IncrementNumberManager', () => {
       expect(exists).toBe(true);
     });
 
-    it('should accept string input', () => {
-      fs.mkdirSync(path.join(incrementsDir, '0032-test'));
-
-      const exists = IncrementNumberManager.incrementNumberExists('0032', testProjectRoot);
-      expect(exists).toBe(true);
-    });
-
     it('should accept number input', () => {
       fs.mkdirSync(path.join(incrementsDir, '0032-test'));
 

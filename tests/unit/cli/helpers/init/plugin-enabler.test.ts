@@ -119,7 +119,7 @@ describe('claude-plugin-enabler', () => {
     });
 
     it('should use default marketplace', () => {
-      const result = enablePlugin('sw', 'specweave', settingsPath);
+      const result = enablePlugin('sw', undefined, settingsPath);
 
       expect(result).toBe(true);
 

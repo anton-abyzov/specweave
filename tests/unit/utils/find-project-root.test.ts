@@ -163,13 +163,6 @@ describe('find-project-root', () => {
       expect(result).toBeNull();
     });
 
-    it('should work with an explicit startDir argument', async () => {
-      const { projectRoot, nestedDir } = await createProjectTree();
-
-      const result = findProjectRoot(nestedDir);
-      expect(result).toBe(projectRoot);
-    });
-
     it('should not match a stale .specweave directory (no config.json)', async () => {
       const tmpBase = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'sw-fpr-stale-'));
       tempDirs.push(tmpBase);

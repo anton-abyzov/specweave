@@ -3612,22 +3612,6 @@ title: Multi US
   });
 
   // =========================================================================
-  // getIncrementSpecContent
-  // =========================================================================
-
-  describe('getIncrementSpecContent behavior', () => {
-    const incrementId = '0035-spec-content';
-
-    it('should return empty string when spec.md does not exist', async () => {
-      // No increment folder - getIncrementSpecContent is called in resolveProjectPath
-      // when it falls through to board matching. This is tested indirectly.
-      // The method catches errors and returns '' - this path is covered
-      // by tests where spec.md doesn't exist for reading.
-      expect(true).toBe(true); // Placeholder - covered by other tests
-    });
-  });
-
-  // =========================================================================
   // External sync error handling
   // =========================================================================
 
