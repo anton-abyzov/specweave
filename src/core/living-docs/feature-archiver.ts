@@ -13,7 +13,7 @@
 
 import * as fs from '../../utils/fs-native.js';
 import * as path from 'path';
-import { glob } from 'glob';
+import { glob } from '../../utils/glob-native.js';
 import { IncrementArchiver } from '../increment/increment-archiver.js';
 import { HierarchyMapper } from './hierarchy-mapper.js';
 import { FeatureIDManager } from './feature-id-manager.js';
