@@ -21,7 +21,7 @@ Every release ships `studio-<version>-linux-x64-….tar.gz` and `studio-<version
 ## What you need
 
 - Linux on x64 or arm64 with glibc and a systemd user session: Debian 12, Ubuntu 22.04 or later, or Fedora 40 or later. AWS Graviton, Hetzner CAX and Azure Dpsv5 machines are arm64.
-- Node.js 22.20 or a later 22.x release.
+- Node.js 22.20 or a later 22.x release, only if you install by hand. `install.sh` brings its own.
 - A Persi Connect account, the same one your main computer is signed in to. Connect includes 3 machines; see [how many machines](/docs/studio/connect#how-many-machines).
 - The provider CLIs you want to run there (`claude`, `codex` and others), signed in with your subscriptions on a machine you own, or with API keys on a rented server (see [Subscriptions or API keys](#subscriptions-or-api-keys)).
 
@@ -29,11 +29,15 @@ The server opens the Connect link outward, so the machine needs no open inbound 
 
 ## Install the server
 
-Since 1.0.44 the release also carries `install.sh`, which does the steps below in one line and starts the background service. Then link Connect and make the line, as below:
+From the desktop app you can use **Settings > Machines > Cloud environments > Connect via SSH**, which sets the server up for you.
+
+On the server itself, `install.sh` does the steps below in one line and starts the background service. Then link Connect and make the line, as below:
 
 ```bash
 curl -fsSL https://github.com/anton-abyzov/persi/releases/latest/download/install.sh | bash
 ```
+
+`install.sh` also links the command under the name `persi`.
 
 To install by hand instead, download the archive and its checksums, and verify them:
 
@@ -116,15 +120,21 @@ On the server, run:
 specwithcode fleet invite --coordinator '<main-machine-environment-id>' --via connect --label "Hetzner VPS"
 ```
 
-It prints one line starting with `swc-machine-`. Treat it like a password. With Connect linked, the line carries the machine's Connect address and works once, within an hour. On your main computer, paste it under **Settings > Machines > Add a machine** and choose **Add machine**, or run `specwithcode fleet add <that line>`. Then, on the new machine's row, choose **Allow** to allow workers. Reaching the machine does not let anyone use it: the line and allowing workers are what grant access. [Add a machine](/docs/studio/add-a-machine) covers the rest, including the one-subscription-per-machine recommendation.
+It prints one line starting with `swc-machine-`. Treat it like a password. With Connect linked, the line carries the machine's Connect address and works once, within an hour. On your main computer, open **Settings > Machines**, choose **Show** next to **Another account, or no Connect**, paste the line under **Add a machine** and choose **Add machine**, or run `specwithcode fleet add <that line>`. Then, on the new machine's row, choose **Allow** to allow workers. Reaching the machine does not let anyone use it: the line and allowing workers are what grant access. [Add a machine](/docs/studio/add-a-machine) covers the rest, including the one-subscription-per-machine recommendation.
 
-If your main computer cannot reach the worker, **Machines** shows a banner that it is not on Persi Connect. Run `specwithcode connect` on the worker again and make a new line.
+If your main computer cannot reach the worker, **Machines** shows a banner that it isn't on Persi. Run `specwithcode connect` on the worker again and make a new line.
 
 From then on a coordinator starts work there when you ask, for example "run the tests on the Hetzner VPS".
 
 ## Optional: Tailscale as a fallback route
 
 You do not need Tailscale. If the server and your main computer are also on the same tailnet, a new line carries the private `*.ts.net` address too, and the main computer uses it only when Connect does not answer. [Add a machine](/docs/studio/add-a-machine#optional-tailscale-as-a-fallback-route) shows how to set it up.
+
+The installer can also set up Tailscale and print the line to paste on your main computer. Copy the ID from **Settings > Machines** on your main computer:
+
+```bash
+curl -fsSL https://github.com/anton-abyzov/persi/releases/latest/download/install.sh | bash -s -- --join --coordinator '<main-machine-environment-id>'
+```
 
 ## Projects on the worker
 

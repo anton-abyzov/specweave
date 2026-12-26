@@ -18,16 +18,18 @@ When a thread fails, the first question is whose fault it is: the provider, GitH
 | Codex | status.openai.com and what this machine saw | Codex threads, ChatGPT sign-in, Codex usage limits |
 | GitHub Copilot | githubstatus.com | Copilot threads and model access |
 | Gemini | status.cloud.google.com | Gemini and Antigravity threads |
-| Grok | status.x.ai | Grok threads |
+| Grok Build | status.x.ai | Grok Build threads |
 | GitHub | githubstatus.com: Git operations, API requests, pull requests, Actions | Code Review and pull requests, clone and publish, app updates |
 | Tailscale | This machine and status.tailscale.com | The optional Tailscale route to remote machines, phone and browser |
+| Persi | This machine's link for remote access | Phone and browser access |
+| Your other machines, one row each | This machine's connection to each | Workers on and handoffs to that machine |
 | Updates | The Persi release feed and the GitHub API | App updates, service updates on paired machines |
 
 A provider's level combines its public status page with what this app saw in the last hour: sign-in, usage limits and failed turns. So trouble that only your account hits still shows up, even when the provider's page says everything is fine.
 
 ## Reading it
 
-Each service shows one of **Operational**, **Needs attention**, **Partial outage**, **Major outage**, **Maintenance** or **Unknown**, always as a word. Under it, 90 bars show the last 90 days, one bar per day in the worst status seen that day; a single failed check among many shows as Needs attention. Hover a bar, or move through the bars with the arrow keys, to read that day.
+Each service shows one of **Operational**, **Needs attention**, **Partial outage**, **Major outage**, **Maintenance** or **Unknown**, always as a word. Under it, 90 bars show the last 90 days, one bar per day in the worst status seen that day; a single failed check among many shows as Needs attention. Hover a bar, or move through the bars with the arrow keys, to read that day. On a phone or in a narrow window you see the last 30 days.
 
 Incidents list what is open now and in the last seven days, each marked **Provider status page** or **Seen by this machine**, with what it affects.
 

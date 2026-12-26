@@ -1,14 +1,14 @@
 ---
 title: "Persi Connect: reach your machines from anywhere"
 sidebar_label: Connect
-description: "Persi Connect links each of your machines to your account through a hosted relay, so your other Macs, a Linux server, a browser or your iPhone reach it from anywhere with no router setup. How to set it up, add a machine, what the plans include, and how to fix a machine that shows as offline."
+description: "Persi Connect links each of your machines to your account through a hosted relay, so your other Macs, a Linux server, a browser or your phone reach it from anywhere with no router setup. How to set it up, add a machine, what the plans include, and how to fix a machine that shows as offline."
 ---
 
 import TutorialEmbed from '@site/src/components/TutorialVideo/TutorialEmbed';
 
 # Persi Connect
 
-Connect is how your devices reach a machine running Persi from anywhere: another Mac, a Linux server, a browser or your iPhone. Each machine you link gets a private address on a hosted relay. Nothing on your router changes and nothing is exposed to the public internet without your sign-in.
+Connect is how your devices reach a machine running Persi from anywhere: another Mac, a Linux server, a browser or your phone. Each machine you link gets a private address on a hosted relay. Nothing on your router changes and nothing is exposed to the public internet without your sign-in.
 
 It is the default route. Persi Connect is separate from MCP tool integrations, and Tailscale remains an optional direct fallback rather than a requirement.
 
@@ -30,8 +30,8 @@ You do this once on **each machine** you want to reach, either sitting at it or 
 ### In the desktop app
 
 1. On the machine, open **Settings > Machines**.
-2. Choose **Sign in to Persi Connect** at the bottom of the Settings sidebar and finish the sign-in in your browser.
-3. Turn on **Persi Connect** for this machine's environment.
+2. Choose **Sign in to Persi** in the account menu at the bottom of the sidebar and finish the sign-in in your browser.
+3. Turn on **Persi remote access** for this machine, under **Advanced**, if it is not on already.
 
 The machine is linked when it shows as online in the Connect list. It keeps the same address from then on, through restarts, sleep and updates.
 
@@ -49,17 +49,19 @@ If you skipped the service, start the server yourself with `specwithcode serve`.
 
 ## Open a linked machine from another device
 
-On your other device (the desktop app on another computer, a browser, or the iPhone app), sign in to the same Connect account and choose the machine. Projects, threads, terminals and agents stay on that machine and run with its own provider sign-ins; your device only drives them.
+On your other device (the desktop app on another computer, a browser, or the phone app), sign in to the same Connect account and choose the machine. Projects, threads, terminals and agents stay on that machine and run with its own provider sign-ins; your device only drives them.
 
-### Add your iPhone, or a second one
+**Add a device or machine** in the account menu shows the steps for a phone or a computer. A new device may show a six-character code. On the machine it wants to reach, enter that code and choose **Allow**. Allow only a code you can read on the device yourself.
 
-1. On the computer, open **Settings > Machines**. Under **Your phones**, sign in and choose **Turn on**. It then says the computer is ready for your iPhone.
-2. On the iPhone, install Persi, open it and sign in with the same account.
-3. The computer appears in the iPhone's list. Tap it to start.
+### Add your phone, or a second one
 
-For another iPhone, repeat steps 2 and 3 on it. Every iPhone signs in on its own and sees the same machines; phones do not count toward the machine limit below. Signing out on one iPhone leaves the others connected.
+1. On the computer, open **Settings > Machines**. Under **Your phone**, sign in, and choose **Turn on** if it asks. Once a phone is linked, the section is called **Phones**.
+2. On the phone, install Persi from the App Store or Google Play, open it and sign in with the same account.
+3. The computer appears in the phone's list. Tap it to start.
 
-**Pair a phone** in the same settings opens this guide first. Its **Use a private QR code instead** option is a fallback for when you can't use Connect: the iPhone must then reach the computer directly, on the same network or over Tailscale, and scan a one-time code.
+For another phone, repeat steps 2 and 3 on it. Every phone signs in on its own and sees the same machines; phones do not count toward the machine limit below. Signing out on one phone leaves the others connected.
+
+**Pair with a private QR code**, in the same section, is a fallback for when you can't use Connect: the phone must then reach the computer directly, on the same network or over Tailscale, and scan a one-time code.
 
 When both devices are also on the same local network, Persi learns the machine's local address through Connect and uses it while you are at home, then falls back to Connect when you leave. You do not set this up.
 
@@ -75,7 +77,7 @@ Phones and local network or SSH routes do not count. Need more than 10? Ask and 
 
 ## Remove a machine
 
-Open your account menu's **Persi Connect** page (on the iPhone, **Settings > Persi Connect**) and choose **Deregister**. That revokes the machine's access and frees its place even when the machine is offline or wiped. Removing a machine from one device's connection list only forgets it on that device.
+On a computer, open the account menu, choose **Manage account > Machines**, then **Deregister**. You cannot do this from the iPhone app. That revokes the machine's access and frees its place even when the machine is offline or wiped. Removing a machine from one device's connection list only forgets it on that device.
 
 On a command-line host, `specwithcode connect unlink` stops publishing the machine but keeps your sign-in; `specwithcode connect logout` also signs out.
 

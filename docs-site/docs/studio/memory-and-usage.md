@@ -10,7 +10,7 @@ import TutorialEmbed from '@site/src/components/TutorialVideo/TutorialEmbed';
 Share durable facts across your project. Keep each worker's conversation and provider cache with the provider that owns it.
 
 :::info Early access
-These features have been in every Persi build since 0.2.0. Persi is free for every developer and team ([what stays free](/pricing)) and in early access ([download for macOS, Windows or Linux](https://persi.dev/)); each machine that runs work needs the current version installed. See [Persi projects](./projects.md) for availability.
+Persi is free for every developer and team ([what stays free](/pricing)) and in early access ([download for macOS, Windows or Linux](https://persi.dev/)); each machine that runs work needs the current version installed. See [Persi projects](./projects.md) for availability.
 :::
 
 | Kind of context | What belongs there |
@@ -23,11 +23,13 @@ These features have been in every Persi build since 0.2.0. Persi is free for eve
 
 ## Keep memory small and useful
 
-Open **Settings → Memory**. Add a Markdown file, edit its contents and save. Use `MEMORY.md` as a short index, with topic files such as `architecture.md` for details. Include the source and date for facts that can change. Store a link to a test receipt rather than pasting an entire log into every thread.
+Open **Project settings > Instructions** and go to **Project memory**. Add a Markdown file, edit its contents and save. Use `MEMORY.md` as a short index, with topic files such as `architecture.md` for details. Include the source and date for facts that can change. Store a link to a test receipt rather than pasting an entire log into every thread.
+
+Every thread receives `CORE.md`, up to 4,500 characters. Keep the standing rules there. A project without one gives threads the start of `MEMORY.md`. Agents find the other files by search.
 
 Files are scoped to this Persi project. Saving checks the revision you edited; a conflicting change is rejected so another writer's work is preserved. Read the current version and reconcile the changes before retrying. The same revision check protects deletion.
 
-The current limits are 64 KiB per memory file and 256 KiB per project. Memory names must be plain Markdown filenames, not directory paths. Context sent to a provider is bounded, so a large memory collection does not mean every file is loaded into every turn.
+The current limits are 256 KiB per memory file, 16 MiB per project and 4,096 files. Memory names must be plain Markdown filenames, not directory paths. Context sent to a provider is bounded, so a large memory collection does not mean every file is loaded into every turn.
 
 Memory records context, not permission or proof. A note saying “approved” does not answer a pending tool approval. A note saying “finished” does not verify a task.
 
@@ -39,13 +41,15 @@ Reuse a relevant thread for related work, keep standing instructions concise and
 
 ## Read the usage breakdown
 
-Click **Usage** in the project header. The page shows recorded tokens by model, the coordinator's share and clickable thread rows. A model change does not reattribute old turns to the thread's current model.
+Open the **More** menu in the project header and choose **Usage**. The page shows recorded tokens by model, the coordinator's share and clickable thread rows. A model change does not reattribute old turns to the thread's current model.
+
+For all projects, open **Usage** from the account menu. It has **Cost**, **Tokens**, **Limits**, **Accounts**, **Machines** and **Delivered**.
 
 **Input** includes cache reads and cache writes. Those columns describe subsets of input; adding them again would double-count usage. Output is separate. The cache read ratio is weighted by input tokens and shown only when the required reporting is complete.
 
 **Not reported** means the provider or stored turn did not supply enough information. Incomplete-usage notices identify missing threads or turns; totals cover known data. Separate subagent usage is excluded from the displayed main-agent totals. An empty synthetic thread has no usage evidence, rather than proof that execution was free.
 
-**Estimated equivalent API cost** is an estimate based on available per-turn usage and pricing information. It is not your subscription bill, money paid or remaining plan allowance. Unknown estimates stay unknown. Check the provider's own billing and quota controls for those quantities.
+**Equivalent API cost** is an estimate based on available per-turn usage and pricing information. It is not your subscription bill, money paid or remaining plan allowance. Unknown estimates stay unknown. Check the provider's own billing and quota controls for those quantities.
 
 Return to [Persi projects](./projects.md) or continue with [plans and routines](./plans-and-routines.md).
 

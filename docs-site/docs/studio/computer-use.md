@@ -1,14 +1,14 @@
 ---
 title: "Computer use in Persi: let agents see and control your Mac"
 sidebar_label: Computer use
-description: "From Persi 1.0.43, agents on every provider can take screenshots, click, type and scroll on the Mac the app runs on. It is a per-machine setting and needs the macOS Screen Recording and Accessibility permissions."
+description: "Agents on every provider can take screenshots, click, type and scroll on the Mac the app runs on. It is a per-machine setting and needs the macOS Screen Recording and Accessibility permissions."
 ---
 
 # Computer use
 
 Agents in Persi can see and control the desktop of the Mac the app runs on. Ask in any thread for something like "make my mouse a little faster" or "turn on Night Shift": the agent opens System Settings, looks at the screen and clicks through it the way you would. It works in any native app. For websites, agents use the [browser](/docs/studio/browser) instead.
 
-Computer use arrived in Persi 1.0.43 (18 October 2026, [release notes](https://github.com/anton-abyzov/persi/releases/tag/v1.0.43)). Only macOS is supported.
+Only macOS is supported.
 
 ## Every provider gets it
 
@@ -29,6 +29,7 @@ The grant belongs to the desktop app, which takes the screenshots and posts the 
 
 ## What agents do and do not do
 
+- A thread with full access uses ordinary apps without asking. Any other thread asks before it uses an app. Choose **Always on this machine** to stop it asking again. **Settings > Integrations > Agent access** lists those apps, each with a **Remove** button.
 - One action runs at a time, so two threads cannot fight over the pointer.
 - Agents type text by pasting it, then put back what you had copied.
 - Agents ask before deleting data, sending messages, buying anything or changing security settings.
