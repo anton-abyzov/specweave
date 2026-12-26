@@ -1,7 +1,7 @@
 ---
 title: "Add a machine to Persi: link Connect, join the main machine, allow workers"
 sidebar_label: Add a machine
-description: "Let coordinators on your main computer start workers on a second Mac, a Linux box or a VPS. Sign in to Persi Connect on both machines, choose Let another of your machines run work here in Settings > Machines (or Join one of your machines for another account), approve the 6-character code, and allow workers. Tailscale is an optional fallback."
+description: "Let coordinators on your main computer start workers on a second Mac, a Linux box or a VPS. Sign in to Persi on both machines, choose Let another of your machines run work here in Settings > Machines (or Join one of your machines for another account), approve the 6-character code, and allow workers. Tailscale is an optional fallback."
 ---
 
 import TutorialEmbed from '@site/src/components/TutorialVideo/TutorialEmbed';
@@ -11,6 +11,8 @@ import TutorialEmbed from '@site/src/components/TutorialVideo/TutorialEmbed';
 Coordinators on your main machine can start workers on your other computers: a second Mac, a Windows PC, a Linux box at home or a rented VPS. Each worker runs in its own checkout on that machine, with that machine's own provider sign-ins.
 
 Machines reach each other through [Persi Connect](/docs/studio/connect), so it does not matter which network each one is on, and nothing on your router changes. Everything below is in **Settings > Machines**; you never need a terminal on a Mac with the desktop app.
+
+The shortest way: open the account menu at the bottom of the sidebar and choose **Add a device or machine**, then **A computer**. It shows the three steps for the new computer.
 
 Adding a machine with Persi Connect has two routes depending on whether both computers share the same Connect account:
 
@@ -24,7 +26,7 @@ Adding a machine with Persi Connect has two routes depending on whether both com
 
 ### Main machine on another account or signed out of Connect
 
-Link Persi Connect on the joining (worker) machine first, then open **Settings > Machines > Join one of your machines > Make a join line** and paste that `swc-machine-…` line into **Add a machine > Use a join line** on your main machine (detailed below). The main machine does not need to be signed in to Connect or to the same account.
+Link the joining (worker) machine first. There, open **Settings > Machines**, choose **Show** next to **Another account, or no Connect**, then choose **Make a join line**. On your main machine, open the same section and paste that `swc-machine-…` line under **Add a machine** (detailed below). The main machine does not need to be signed in to Connect or to the same account.
 
 Only want to open a machine from your phone, a browser or another computer, without starting workers on it? Sign in to Connect and approve the one-time six-character device code once per machine (valid for 30 minutes): see [Connect](/docs/studio/connect).
 
@@ -36,7 +38,7 @@ Start with [Connect your devices with Persi Connect](/tutorials/connect-devices/
 
 ## 1. Link Connect on the worker
 
-On the worker, choose **Sign in to Persi Connect** at the bottom of the Settings sidebar, then turn on **Persi Connect** under **Settings > Machines**. On a server without the desktop app, run `specwithcode connect` there instead. [Connect](/docs/studio/connect#link-a-machine) has the details.
+On the worker, choose **Sign in to Persi** in the account menu at the bottom of the sidebar. Then turn on **Persi remote access** under **Settings > Machines > Advanced**, if it is not on already. On a server without the desktop app, run `specwithcode connect` there instead. [Connect](/docs/studio/connect#link-a-machine) has the details.
 
 Only the worker needs Connect. The main machine does not have to be signed in to Connect, or to the same account: the line works because the worker checks that the main machine's environment ID matches the one you enter in step 2. If the main machine cannot reach a machine, **Machines** shows a banner that says which machine is not linked yet.
 
@@ -48,18 +50,18 @@ The line holds a management credential for the worker. Treat it like a password:
 
 ### With the desktop app
 
-**On a new install**, the first screen asks how you will use this machine. Choose **Connect to an existing one**; it skips setting up agents and projects on the worker. **Start as a main machine** sets them up here instead.
+**On a new install**, the first screen is **Sign in to Persi**. Sign in with the same account as your main machine, then pick that machine under **Join one of your machines** and press **Allow**. No line is needed. If your main machine is on another account, finish the setup, then make the line as below.
 
-**On a machine that is already set up**, open **Settings > Machines** and, next to **Join one of your machines**, choose **Make a join line**.
+**On a machine that is already set up**, open **Settings > Machines**, choose **Show** next to **Another account, or no Connect**, then choose **Make a join line** next to **Join one of your machines**.
 
 Then:
 
-1. The app checks that Connect is linked here. If not, it shows **Link Persi Connect first** and clears on its own once you sign in and turn Connect on.
-2. Paste your main machine's environment ID under **Main machine environment ID**. The main machine shows it in its **Add a machine** steps under **Settings > Machines**. This approves that machine, and only that one, to manage this worker.
+1. The app checks that Connect is linked here. If not, it shows **Link Persi first** and clears on its own once this machine is linked.
+2. Pick your main machine under **Main machine**. If it is not listed, choose **Another machine** and paste its ID under **Main machine ID**. The main machine shows its ID in its **Add a machine** steps under **Settings > Machines**. This approves that machine, and only that one, to manage this worker.
 3. Optionally type a name under **Name on the main machine**. Left empty, the machine's own name is used.
 4. Choose **Make the line**, then **Copy** the `swc-machine-…` line. A line with a Connect address works once, within an hour.
 
-The line is shown only once: copy it before you close the dialog, or make a new one. **Revoke this line** turns it off. Only a session with **Manage access** on that machine can make the line. Version 1.0.43 and earlier have no button for this, so update the app first.
+The line is shown only once: copy it before you close the dialog, or make a new one. **Revoke this line** turns it off. Only a session with **Manage access** on that machine can make the line.
 
 ### Without the desktop app
 
@@ -71,7 +73,7 @@ curl -fsSL https://github.com/anton-abyzov/persi/releases/latest/download/instal
 
 The installer checks the archive against `SHA256SUMS` and brings its own Node.js 22.20; `--node /path/to/node` uses yours instead (22.20 or a later 22.x). Add `--dry-run` (`bash -s -- --dry-run`) to see what it would do. On that machine, run `specwithcode connect` to link Connect, then `specwithcode fleet invite --coordinator '<main-machine-environment-id>' --via connect` to print a fresh line.
 
-For a Linux server or VPS that should keep running after you log out, follow [Linux worker](/docs/studio/linux-worker) instead.
+For a Linux server you reach over SSH, use **Settings > Machines > Cloud environments > Connect via SSH**. You read the plan before it runs, and it uses your own SSH key. To set up a server or VPS by hand, follow [Linux worker](/docs/studio/linux-worker).
 
 ## Historical walkthrough (Persi 1.0.47)
 
@@ -79,7 +81,7 @@ This earlier recording from Persi 1.0.47 shows the manual join-line flow over Ta
 
 <TutorialEmbed slug="add-a-machine" />
 
-Setting up a new Mac from scratch? [Join a new Mac to your main machine](/tutorials/join-a-mac/) shows the line made from the welcome screen (now **Connect to an existing one**).
+Setting up a new Mac from scratch? [Join a new Mac to your main machine](/tutorials/join-a-mac/) shows the older flow, where the line was made from the welcome screen.
 
 ## One machine per subscription
 
@@ -96,9 +98,9 @@ You do not need Tailscale. If both machines are also on the same tailnet, the ma
 ## Add it on the main machine
 
 1. Open **Settings > Machines**.
-2. Paste the line into **Add a machine** within an hour and choose **Add machine**. The main machine checks that the address answers as that machine before saving it. A line made for a different main machine stops with "made for a different main machine": make a new line on the worker with this machine's environment ID.
+2. Choose **Show** next to **Another account, or no Connect**, paste the line into **Add a machine** within an hour and choose **Add machine**. The main machine checks that the address answers as that machine before saving it. A line made for a different main machine stops with "made for a different main machine": make a new line on the worker with this machine's environment ID.
 3. With **Connect automatically** on, the main machine pairs with the worker within a minute. Otherwise choose **Connect machine** on its row. With Connect only, this browser pairing waits; see [With Connect only](#with-connect-only).
-4. On its row, choose **Allow** on the line about agents here starting work on it, and pick the most a worker there may do.
+4. On its card, find the line about this machine starting work there. Choose **Set up…**, pick the most access workers may have and choose **Allow**. If the line says to allow it on the other machine, do it there.
 
 From a terminal on the main machine, `specwithcode fleet add swc-machine-…` does the same. `specwithcode fleet list` shows every machine and whether it answers now; `specwithcode fleet remove <name>` takes one off the list.
 
@@ -133,7 +135,7 @@ A line works for a year unless you revoke it (`fleet invite --ttl` changes that)
 
 | You see | What to do |
 |---|---|
-| A banner says a machine "isn't on Persi Connect" | On that machine, open **Settings > Machines > Persi Connect** and link it. It then connects on its own. |
+| A banner says a machine "isn't on Persi" | On that machine, open **Settings > Machines > Persi remote access** and link it. It then connects on its own. |
 | The invite asks for Tailscale | Connect is not linked on this machine yet. Link it (step 1) and choose **Make a join line** again. |
 | "Tailscale is not installed", "no Tailscale name" or "could not publish on HTTPS port 443" | Only for the optional Tailscale route: install and sign in to Tailscale, turn on MagicDNS and HTTPS Certificates. Or skip Tailscale and use Connect. |
 | "No running Persi server found." | Open the desktop app, or start `specwithcode serve`, then run `fleet invite` again. |

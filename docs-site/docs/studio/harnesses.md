@@ -42,7 +42,7 @@ Each harness keeps what it owns: its sign-in, its tools, its skills and plugins,
 | OpenCode | OpenCode HTTP API |
 | Pi | Pi RPC |
 | Antigravity | ACP |
-| Muse Code | Muse SDK (`muse serve`) |
+| Muse Code (Preview) | Muse SDK (`muse serve`) |
 | Other ACP agents | ACP Registry |
 
 Install and sign in to each harness on the machine where it runs. An ACP Registry entry is a candidate, not proof: Providers settings shows whether the agent is installed, signed in and ready on that machine.

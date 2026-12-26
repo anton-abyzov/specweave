@@ -11,7 +11,7 @@ Most agent apps run on the prompt: you type what you want, the agent writes its 
 
 Persi can run a thread on a SpecWeave increment instead. The increment's `spec.md` holds the acceptance criteria (ACs) and the tasks that cover them, and its `ledger.jsonl` records who claimed each task and the evidence that finished it. The thread shows that state at the top, and so do the sidebar, the project's thread list and the coordinator's worker cards. The chat is still there for questions and steering; the spec is what the work is measured against.
 
-Increments are recommended, never required. A thread without one works as plain chat and shows the agent's own checklist. Persi also has its own optional plan, **Plan → Add a plan**, which keeps a short spec, ACs and tasks in the app; see [Plans and project routines](./plans-and-routines.md). This page covers the other plan source: a SpecWeave increment, which the app reads but never rewrites.
+Increments are recommended, never required. A thread without one works as plain chat and shows the agent's own checklist. Persi also has its own optional plan, **Plan → Add a plan**, which keeps a short spec, ACs and tasks in the app; see [Plans and project routines](./plans-and-routines.md). This page covers the other plan source: a SpecWeave increment, which stays in your repository.
 
 ## What the thread shows
 
@@ -24,7 +24,7 @@ The **plan card** sits at the top of the thread, collapsed to one line:
 
 Expand the card to see every task (done, current, open, blocked, skipped), with the thread's own task marked **this thread** and the agent's live todo list nested under it. The **Acceptance criteria** list below it is open by default and shows each AC, how far it is proven (verified, evidence not verified, declared only, open, no task, or skipped; an AC with an accepted skip reads **Skipped (accepted)** or **Mixed acceptance** and never counts as verified), the tasks that cover it and its user story. **Open spec** opens `spec.md` in the app's viewer.
 
-In lists, the same state reads as `0930 · 2/5`; the AC count is on the card only. A thread that changed code with no increment is marked in the Threads pane so you can link one or say none is needed.
+In lists, the same state reads as `0930 · 2/5 · AC 1/4`; the sidebar and narrow rows leave out the AC count. A thread that changed code with no increment is marked in the Threads pane so you can link one or say none is needed.
 
 ## How a thread gets its increment
 
@@ -35,15 +35,16 @@ You rarely link by hand. Strongest first:
 3. **Increment branch.** The thread's worktree is on an increment branch such as `inc/0930-plan-card`.
 4. **Checkpoint.** SpecWeave's session checkpoint for the thread names the increment.
 5. **Name.** The increment's number or folder is in the thread's title or branch, such as `feat/0930-plan-card`.
+6. **Written spec.** The thread itself wrote the increment's `spec.md`. This counts only when nothing above names an increment.
 
-When the coordinator launches a worker on an increment, Persi binds the new thread to it right away, and the worker's brief asks it to run `specweave pickup <id>` first. Persi does not run the CLI itself; the worker does. Its first claim then marks the task it holds.
+When the coordinator launches a worker on an increment, Persi binds the new thread to it right away, and the worker's brief asks it to run `specweave pickup <id>` first. Persi does not run `pickup` itself; the worker does. Its first claim then marks the task it holds.
 
 ## Why the ledger and not the chat
 
 - **Done means evidence.** `specweave task done` needs evidence: a passing `--run "<command>"`, `--evidence "<commit or output>"`, or, with neither, a passing run of the task's own `Test:` command from the spec. A skip needs a reason. The app never ticks a task from a todo event.
 - **No two agents take the same task.** A claim leases a task for two hours by default (`tasks.leaseHours` in `.specweave/config.json`). Another agent is refused until the lease runs out, unless someone deliberately overrides it with `--force`.
 - **The record outlives the thread.** The spec and ledger live in git, so every tool, machine and teammate sees the same state, and a new thread picks up where the last one stopped.
-- **The app only reads.** Persi never writes your spec, checkboxes or ledger. Claiming and finishing stay with the agent and the CLI.
+- **The app never marks work done.** Persi changes the ledger only when a full-access agent asks it to claim, release or block a task, and it does that through the SpecWeave CLI. Finishing a task stays with the agent and the CLI.
 
 ## Tutorial: run a thread on tasks and ACs (5 minutes)
 

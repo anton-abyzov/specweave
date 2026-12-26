@@ -58,11 +58,11 @@
       },
       "legacyNameNote": true,
       "steps": [
-        "Open Settings and Account on your first computer, then sign in to Persi Connect so the machine registers and comes online automatically.",
+        "On your first computer, open the account menu at the bottom of the sidebar and choose Sign in to Persi, so the machine registers and comes online automatically.",
         "On your second computer with the same Connect account, open Settings and Machines, go to Let another of your machines run work here, and pick your main machine.",
         "If this desktop has not been approved on that main machine yet, type the one-time six-character code (valid for 30 minutes) on the main machine first so Allow unlocks, then press Allow and confirm.",
-        "If your main machine is on another Connect account or signed out, link Connect on the worker first, then open Settings, Machines, Join one of your machines, and Make a join line to paste on the main machine.",
-        "Open Settings, Machines and Your phone, sign in on your iPhone with the same Connect account, and approve the device code on each machine you want to reach."
+        "If your main machine is on another Connect account or signed out, link the worker first, then open Settings, Machines, choose Show next to Another account, or no Connect, and choose Make a join line to paste on the main machine.",
+        "Open Settings, Machines and Your phone, sign in on your iPhone with the same Connect account, and approve the device code on each machine you want to reach. The same steps work on an Android phone, with Persi from Google Play."
       ],
       "transcript": "captions",
       "note": "Narrated walkthrough with captions matching Persi 1.0.407. Example email, host names and six-character approval codes are redacted placeholders.",
@@ -183,6 +183,7 @@
       "steps": [
         "If you dismissed a join code dialog with Later, open Settings and Machines and click Show code to view or issue a fresh six-character code.",
         "Remember that device approval is per machine, so approving your phone or laptop on one computer does not automatically approve another.",
+        "Open Status from the account menu to see whether Persi and each paired machine are reachable.",
         "On an offline machine, run `specwithcode service status` and `specwithcode connect status`, renew your sign-in on auth errors, and update to the latest release.",
         "Use Persi Connect as your default route and reserve Tailscale or private QR pairing for direct private-network fallback."
       ],
@@ -338,7 +339,7 @@
       },
       "steps": [
         "Install the CLI with `npm i -g specweave`. It needs Node.js 20.12 or later; `specweave --version` prints the installed version.",
-        "In your repo, run `specweave init`. Add `--adapter claude` (or another tool) to name your coding agent, and `--quick` to accept the defaults. It writes CLAUDE.md and AGENTS.md, installs six SpecWeave skills in .claude/skills/ and .agents/skills/, and keeps its settings in .specweave/config.json.",
+        "In your repo, run `specweave init`. It asks no questions. Add `--adapter claude` (or another tool) to name your coding agent. It writes CLAUDE.md and AGENTS.md, installs seven SpecWeave skills in .claude/skills/ and .agents/skills/, and keeps its settings in .specweave/config.json.",
         "Run `specweave create-increment \"Personal greeting\"`. It creates .specweave/increments/0001-personal-greeting/ with a scaffolded spec.md and metadata.json.",
         "Decide first: at the default level (`planning.deepInterview: critical`) your agent's sw-increment skill asks only the decisions that are yours, one at a time with a recommended answer, and records them under ## Decisions as Asked, Defaulted and Open.",
         "Fill in spec.md, yourself or with the sw-increment skill: Problem, Scope, numbered acceptance criteria (`- [ ] AC-01: …`), Approach, Decisions, and tasks written as `### T-01 Title` followed by `- AC: AC-01 | Files: … | Test: …`.",
@@ -600,7 +601,7 @@
         "Read `reports/review-codex.md` in the increment folder. Every finding names a severity and a `path:line`. With any critical or high finding the verdict is `fix first` and `specweave review` exits 3.",
         "Fix every critical and high finding (or add a task for it), run the tests, and commit.",
         "Run `specweave review` again. With no critical or high finding left the verdict is `ship` and the exit code is 0. Each run appends a note to ledger.jsonl with the reviewer and its verdict, and `specweave pickup` shows the latest notes.",
-        "Each run keeps its own report in `reports/reviews/review-<reviewer>-<n>.md`, and `reports/review-<reviewer>.md` is always the latest; each ledger note names its own run's file. (In SpecWeave 3.1.0, as recorded, every run overwrote `reports/review-<reviewer>.md`; this changed in 3.1.1.)",
+        "Each run keeps its own report in `reports/reviews/review-<reviewer>-<n>.md`, and `reports/review-<reviewer>.md` is always the latest; each ledger note names its own run's file. (In SpecWeave 3.1.0, as recorded, every run overwrote `reports/review-<reviewer>.md`; this changed in 3.1.1.) If another tool wrote the review, save it with `specweave review --record <file> --model <id>`.",
         "Then run `specweave verify` and close the increment with `specweave complete`."
       ],
       "transcript": "captions",
@@ -778,7 +779,7 @@
         "Check your version in Settings, General, About.",
         "Click the plus next to Projects. New project starts one from a name; Local folder adopts a repo you already have. The project opens on its coordinator.",
         "Choose the project's permissions in the composer (Full access in this video); the choice applies to every chat in the project. Then ask the coordinator for the work: it does none of it itself, it starts worker threads and briefs each one with your words.",
-        "Watch the workers in the right panel, grouped as Waiting on you, Working, Idle and Resolved. They share one checkout, so give each its own files.",
+        "Watch the workers in the right panel, grouped by state, such as Needs you, Working, Waiting, Finished and Resolved. They share one checkout, so give each its own files.",
         "Open a worker. A final message with three headed sections becomes a report card, saved in the increment's reports folder; Open report reads it in full.",
         "Click the plan chip to see the increment's tasks and acceptance criteria, with Open spec and Open increment. Put the increment number in each worker's title (for example `0001 T-01`): in 1.0.45 a worker's chip finds its increment only by title."
       ],
@@ -799,7 +800,7 @@
       "product": "specwithcode",
       "title": "Keep working when a provider runs out",
       "seoTitle": "Claude Code hit its usage limit? Continue on Codex",
-      "summary": "A real run of Persi 1.0.43 on a sample repo. A thread on Claude Code has finished T-01 of the increment. The next request stops on a usage limit, simulated with the app's documented test switch. Under the project's default rule, Switch automatically, Persi hands the stopped turn to Codex with its context, in the same worktree, and Codex finishes T-02. The SpecWeave ledger then shows who did each task, and Project settings, Usage limits, shows where to choose the rule. The video also shows a known issue in this build: after the switch, the model picker returns to Claude Code.",
+      "summary": "A real run of Persi 1.0.43 on a sample repo. A thread on Claude Code has finished T-01 of the increment. The next request stops on a usage limit, simulated with the app's documented test switch. Under the project's default rule, Switch automatically, Persi hands the stopped turn to Codex with its context, in the same worktree, and Codex finishes T-02. The SpecWeave ledger then shows who did each task, and Project settings show where to choose the rule. The video also shows a known issue in this build: after the switch, the model picker returns to Claude Code.",
       "seoDescription": "A real run of Persi 1.0.43: a Claude Code thread stops on a simulated usage limit and, under the default rule, Codex finishes the work.",
       "outcome": "You end with a thread that continued on another provider under a rule you set for the project.",
       "prerequisites": [
@@ -865,11 +866,11 @@
         "Under the default rule, Switch automatically, Persi hands the stopped turn to Codex with its context, in the same worktree. The thread shows Context handoff and Claude Code limit reached, continued on Codex. The warning row then reads Usage limit resolved — chat continued: that means this chat continued, not that Claude Code's limit has reset.",
         "Before you send the next message, check the composer's model picker. In Persi 1.0.43 it returns to Claude Code a few seconds after the switched turn ends, so the next message would go to Claude Code, stop on the limit and hand off again.",
         "Run `specweave task list` in the repo. The By column shows which agent finished each task, with the test run that proved it, and `git log --oneline` shows both agents' commits.",
-        "Choose the rule in Project settings, Usage limits. When a provider runs out offers Switch automatically, Offer the fallback and Wait for the reset. With Offer the fallback, the thread waits until you click Continue with Codex.",
-        "Use Switch before the limit to move an idle thread early. The default is At 5% left."
+        "Choose the rule in Project settings, Models, When a limit hits. When a provider runs out offers Switch automatically, Offer the fallback and Wait for the reset. With Offer the fallback, the thread waits until you click Continue with Codex. The same place sets which models take over, in order, and Wait when the reset is close, which waits instead of switching.",
+        "Use Switch before the limit to move an idle thread early. The default is At 1% left."
       ],
       "transcript": "captions",
-      "note": "Recorded headlessly in one take on a private Persi 1.0.43 server with a disposable home and a sample repo, 18 October 2026. A real usage limit cannot be forced, so the limit is simulated with the app's documented test switch, STUDIO_SIMULATE_USAGE_LIMIT=claudeAgent, which makes every Claude Code turn stop with a limit that resets in one hour. T-01 was a real Claude Code turn, started off camera through the coordinator before the switch was turned on. T-02 was a real Codex turn, and the handoff, banner and ledger are the app's own. Both agents were signed in with the author's accounts through short-lived tokens copied into that home. Full access was chosen for the demo only. Nothing in Codex's turn is sped up; two still screens (the limit banner and the open plan list) play slower to fit the narration, and nothing moves in them. After the switch the composer's last frame is held for about 2 s, marked Still frame, and the walk to Project settings, Usage limits plays at 3×, marked Sped up 3×. The ledger beat is a captured terminal run of `specweave task list` and `git log --oneline -3`. Its first line, '0001-personal-greeting — agent cli@demo', is left out: cli@demo is the capture shell's own identity, not a third agent. Known issues in 1.0.43, shown in the video: the model picker returns to Claude Code after the automatic switch (the docs say it follows the switch), so the next message bounces back to Claude Code and hands off again; and the row 'Usage limit resolved — chat continued' does not mean Claude Code's limit has reset. Narration is an AI voice (ElevenLabs, the author's cloned voice); captions are timed from the voice service's character timestamps.",
+      "note": "Recorded headlessly in one take on a private Persi 1.0.43 server with a disposable home and a sample repo, 18 October 2026. A real usage limit cannot be forced, so the limit is simulated with the app's documented test switch, STUDIO_SIMULATE_USAGE_LIMIT=claudeAgent, which makes every Claude Code turn stop with a limit that resets in one hour. T-01 was a real Claude Code turn, started off camera through the coordinator before the switch was turned on. T-02 was a real Codex turn, and the handoff, banner and ledger are the app's own. Both agents were signed in with the author's accounts through short-lived tokens copied into that home. Full access was chosen for the demo only. Nothing in Codex's turn is sped up; two still screens (the limit banner and the open plan list) play slower to fit the narration, and nothing moves in them. After the switch the composer's last frame is held for about 2 s, marked Still frame, and the walk to Project settings, Usage limits (now Models, When a limit hits) plays at 3×, marked Sped up 3×. The ledger beat is a captured terminal run of `specweave task list` and `git log --oneline -3`. Its first line, '0001-personal-greeting — agent cli@demo', is left out: cli@demo is the capture shell's own identity, not a third agent. Known issues in 1.0.43, shown in the video: the model picker returns to Claude Code after the automatic switch (the docs say it follows the switch), so the next message bounces back to Claude Code and hands off again; and the row 'Usage limit resolved — chat continued' does not mean Claude Code's limit has reset. Narration is an AI voice (ElevenLabs, the author's cloned voice); captions are timed from the voice service's character timestamps.",
       "action": {
         "label": "Download Persi for Mac",
         "to": "/code"
@@ -1096,7 +1097,7 @@
         "If the base branch changed the same lines, the thread shows #2 conflicts with main; not merging. Nothing is merged or force-pushed.",
         "Set the rule per project: open the project's settings (Applying settings for greet-app) and, under Repositories, choose When a thread finishes: Leave branch, Open PR or Open PR and auto-merge. The same card sets Default merge method (Squash and merge here) and Remove agent credits when merging.",
         "Open Code Review to see the pull request. Its summary shows Blocked, Conflicts with the base, and the armed Auto-merge (squash and merge); the Code tab shows the changed files.",
-        "Send the conflict back to the thread that wrote the code, for example: main changed under this pull request. Merge main in, resolve the conflicts, run npm test, then commit and push.",
+        "Send the conflict back to the thread that wrote the code, for example: main changed under this pull request. Merge main in, resolve the conflicts, run npm test, then commit and push. Or choose Resolve conflicts on the thread's card, which sends the thread that request.",
         "Auto-merge stays on. When the required checks pass, GitHub merges the pull request and the thread shows Merged #2 into main."
       ],
       "transcript": "captions",
@@ -1171,7 +1172,7 @@
       },
       "legacyNameNote": true,
       "steps": [
-        "Open Settings, Integrations and turn on Agent browser access. Projects can override it, and the change applies when an agent session next starts.",
+        "Open Settings, Integrations, Agent access and turn on Agent browser access. Projects can override it, and the change applies when an agent session next starts.",
         "Serve your page locally (greet-app's demo page runs on port 5173 in this video).",
         "Ask the coordinator to check the page in the browser beside the thread, and say you want to watch; it starts a worker thread for the check.",
         "Open the thread. Its agent opens an isolated tab with the `preview_*` tools; dock the floating tab to keep it beside the thread while the agent types and clicks.",
@@ -1195,7 +1196,7 @@
       "product": "specwithcode",
       "title": "One Chrome extension for every agent",
       "seoTitle": "Persi Browser: one Chrome extension for every agent",
-      "summary": "A real run of Persi with Persi Browser 1.0.1 from the Chrome Web Store: Settings, Chrome links to the store, the extension pairs a Chrome profile named Work with a pairing code, GitHub Copilot opens greet-app's demo page in that Chrome, types Ada and reads back Hello, Ada, Codex does the same with Grace in a tab of its own, and Pause in the extension stops every agent from using the profile.",
+      "summary": "A real run of Persi with Persi Browser 1.0.1 from the Chrome Web Store: the Chrome page in Settings links to the store, the extension pairs a Chrome profile named Work with a pairing code, GitHub Copilot opens greet-app's demo page in that Chrome, types Ada and reads back Hello, Ada, Codex does the same with Grace in a tab of its own, and Pause in the extension stops every agent from using the profile.",
       "seoDescription": "Install Persi Browser from the Chrome Web Store, pair a Chrome profile, and watch GitHub Copilot and Codex use the same extension.",
       "outcome": "You end with one paired Chrome profile that every agent in Persi can use, in tabs of their own, and a Pause button that stops them all.",
       "prerequisites": [
@@ -1249,11 +1250,11 @@
       },
       "legacyNameNote": true,
       "steps": [
-        "Open Settings, Chrome and click Add to Chrome: it opens Persi Browser in the Chrome Web Store, and Chrome keeps it up to date.",
-        "Click Show pairing code and copy it.",
+        "Open Settings, Machines, Chrome and click Add to Chrome: it opens Persi Browser in the Chrome Web Store, and Chrome keeps it up to date.",
+        "Click Copy code.",
         "In Chrome, click the Persi icon, paste the code, name the profile (Work in this video) and click Pair this profile.",
         "Start a chat with any provider and ask it to use your Chrome. It opens its own tab in the blue Persi tab group, and each Chrome step shows in the chat.",
-        "Other chats and providers use the same extension, each in tabs of its own.",
+        "Other chats and providers use the same extension, each in tabs of its own. Threads on your other machines can use this Chrome only after you choose Allow for that machine.",
         "Drag a tab out of the group to take it back, or click Pause in the extension so no agent can use the profile."
       ],
       "transcript": "captions",
@@ -1407,7 +1408,7 @@
         "Run verification. A nonzero exit stays failed, and that receipt is kept unchanged.",
         "Fix the cause, then choose a new attempt. The new receipt records the successful exit; Recheck reads the same receipt without running it again.",
         "If the repository already has a SpecWeave ledger, it stays authoritative.",
-        "Routines keep their project and host. Pause the project to refuse new work; a turn already running is not killed.",
+        "Routines keep their project and host. The project's Routines tab lists them all, and a routine can also run only when you press Run now. Pause the project to refuse new work; a turn already running is not killed.",
         "Deleting a project needs its exact name and leaves its source folder intact."
       ],
       "transcript": "captions",
@@ -1472,7 +1473,7 @@
       "steps": [
         "Keep the project goal, instructions and durable facts together. Instructions guide future turns; they do not replace a provider’s own history.",
         "Give a lasting decision its own small Markdown file and save it. Persi checks the file revision before replacing it.",
-        "Reload and reopen the file to confirm the decision persisted. Another project keeps its own memory.",
+        "Reload and reopen the file to confirm the decision persisted. Another project keeps its own memory. Every thread receives CORE.md, up to 4,500 characters; agents find the other memory files by search.",
         "Read usage, which comes from recorded provider turns. Missing data stays visible, and a cost estimate is not a bill."
       ],
       "transcript": "captions",
