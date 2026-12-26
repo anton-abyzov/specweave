@@ -75,14 +75,6 @@ The installer checks the archive against `SHA256SUMS` and brings its own Node.js
 
 For a Linux server you reach over SSH, use **Settings > Machines > Cloud environments > Connect via SSH**. You read the plan before it runs, and it uses your own SSH key. To set up a server or VPS by hand, follow [Linux worker](/docs/studio/linux-worker).
 
-## Historical walkthrough (Persi 1.0.47)
-
-This earlier recording from Persi 1.0.47 shows the manual join-line flow over Tailscale: creating an invitation line on a Mac mini, pasting it on the main Mac, and entering the 1.0.47 pairing code when allowing workers. For the current Persi Connect flow, watch [Connect your devices with Persi Connect](/tutorials/connect-devices/) above.
-
-<TutorialEmbed slug="add-a-machine" />
-
-Setting up a new Mac from scratch? [Join a new Mac to your main machine](/tutorials/join-a-mac/) shows the older flow, where the line was made from the welcome screen.
-
 ## One machine per subscription
 
 We recommend one machine for each AI-provider subscription you pay for. Sign each machine in once, one account per provider, and leave it that way: for example, Claude Code signed in to one Anthropic account on the MacBook, and Codex signed in to another OpenAI account on the Mac mini.

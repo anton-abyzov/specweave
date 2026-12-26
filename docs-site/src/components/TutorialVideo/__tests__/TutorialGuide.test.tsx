@@ -10,7 +10,7 @@ const guide = (slug: string) => getTutorial(slug) as Tutorial;
 
 // A per-agent guide as its catalogue entry renders; the per-agent episodes are unpublished while they are re-recorded.
 const agentGuide: Tutorial = {
-  ...guide('join-a-mac'),
+  ...guide('connect-devices'),
   slug: 'persi-grok',
   title: 'Run your first task with Grok',
   agent: 'grok',
@@ -37,7 +37,7 @@ describe('GuideBody', () => {
   });
 
   it('keeps each step one grid item, so inline code stays in the text column', () => {
-    const {container} = render(<GuideBody tutorial={guide('join-a-mac')} />);
+    const {container} = render(<GuideBody tutorial={guide('connect-devices')} />);
     const steps = Array.from(container.querySelectorAll('ol li')).filter(li => li.querySelector('code'));
     expect(steps.length).toBeGreaterThan(0);
     for (const li of steps) {
@@ -57,11 +57,11 @@ describe('GuideBody', () => {
   });
 
   it('places the guide in its learning path with the guides before and after it', () => {
-    const {container} = render(<GuideBody tutorial={guide('projects-and-threads')} />);
+    const {container} = render(<GuideBody tutorial={guide('plans-and-routines')} />);
     expect(container.textContent).toMatch(/Step 3 of \d+ in Run Persi/);
     expect(screen.getByRole('link', {name: 'Run Persi'})).toHaveAttribute('href', '/tutorials/#path-run-persi');
     expect(container.querySelector('a[rel="prev"]')).toHaveAttribute('href', '/tutorials/start-persi/');
-    expect(container.querySelector('a[rel="next"]')).toHaveAttribute('href', '/tutorials/plans-and-routines/');
+    expect(container.querySelector('a[rel="next"]')).toHaveAttribute('href', '/tutorials/memory-and-usage/');
     expect(container.querySelector('.wv-thread')).toBeNull();
   });
 

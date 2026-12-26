@@ -125,7 +125,7 @@
   },
   "code.more.machines.link": {
     "message": "マシンを追加する",
-    "description": "Card link to the add-a-machine tutorial"
+    "description": "Card link to the connect-devices tutorial"
   },
   "code.more.builtWithItself.title": {
     "message": "自分自身で開発",

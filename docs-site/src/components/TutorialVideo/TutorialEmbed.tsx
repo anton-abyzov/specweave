@@ -8,7 +8,7 @@ import {getTutorial, guidePath} from '@site/src/data/tutorials';
  * the recording note and a link to the full guide. Media, captions and chapters come
  * from src/data/tutorials.json, so a doc never repeats them by hand.
  *
- * In MDX: <TutorialEmbed slug="projects-and-threads" />
+ * In MDX: <TutorialEmbed slug="start-persi" />
  */
 export default function TutorialEmbed({slug}: {slug: string}): ReactNode {
   const tutorial = getTutorial(slug);

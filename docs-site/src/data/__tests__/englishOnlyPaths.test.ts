@@ -7,7 +7,7 @@ describe('English-only sections', () => {
     for (const path of ['/', '/code/', '/code/download/', '/pricing/', '/product/', '/integrations/', '/tutorials/']) {
       expect(isEnglishOnlyPath(path)).toBe(false);
     }
-    for (const path of ['/docs/overview/introduction/', '/blog/', '/search/', '/privacy/', '/jev/', '/tutorials/join-a-mac/', '/code/compare/t3-code/']) {
+    for (const path of ['/docs/overview/introduction/', '/blog/', '/search/', '/privacy/', '/jev/', '/tutorials/start-persi/', '/code/compare/t3-code/']) {
       expect(isEnglishOnlyPath(path)).toBe(true);
     }
   });
@@ -15,7 +15,7 @@ describe('English-only sections', () => {
   it('drops untranslated copies from a translated sitemap only', () => {
     const ignored = createMatcher(englishOnlySitemapPatterns('ru'));
     expect(ignored('/ru/docs/overview/introduction/')).toBe(true);
-    expect(ignored('/ru/tutorials/join-a-mac/')).toBe(true);
+    expect(ignored('/ru/tutorials/start-persi/')).toBe(true);
     expect(ignored('/ru/blog')).toBe(true);
     expect(ignored('/ru/code/compare/t3-code/')).toBe(true);
     expect(ignored('/code/compare/t3-code/')).toBe(false);

@@ -4,17 +4,14 @@ import {readFileSync, realpathSync, statSync, existsSync} from 'node:fs';
 import {dirname, resolve, relative, isAbsolute, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {nativeProofScope, NATIVE_PROOF_NOTE} from './native-proof-scope.mjs';
 import {isHostedMedia, publishedBytes, publishedVideo} from '../../../scripts/media.mjs';
 
 const ownPath = fileURLToPath(import.meta.url);
 const defaultRoot = dirname(ownPath);
 const maxBytes = 100 * 1024 * 1024;
 const expectedTutorials = new Map([
-  ['projects-and-threads', {guide:'studio/projects.md', native:true}],
-  ['memory-and-usage', {guide:'studio/memory-and-usage.md', native:false}],
-  ['plans-and-routines', {guide:'studio/plans-and-routines.md', native:false}],
-  ['personal-and-connections', {guide:'studio/projects.md', native:false}],
+  ['memory-and-usage', {guide:'studio/memory-and-usage.md'}],
+  ['plans-and-routines', {guide:'studio/plans-and-routines.md'}],
 ]);
 const sha256 = data => createHash('sha256').update(data).digest('hex');
 function inside(root, name) {
@@ -51,11 +48,9 @@ export function verifyManifest(root, {release = false, probe = true} = {}) {
   for (const tutorial of manifest.tutorials) {
     assert(/^[a-z][a-z0-9-]+$/.test(tutorial.id));
     assert(tutorial.title && /^studio\/[a-z-]+\.md$/.test(tutorial.guide));
-    assert.equal(typeof tutorial.requiresNativeProof, 'boolean');
     const expected = expectedTutorials.get(tutorial.id);
     assert(expected, 'unexpected tutorial identity');
     assert.equal(tutorial.guide, expected.guide, 'tutorial guide mismatch');
-    assert.equal(tutorial.requiresNativeProof, expected.native, 'native proof requirement cannot be disabled');
     if (manifest.status === 'planned') {
       assert.equal(tutorial.media, null, 'planned tutorials must not imply finished media');
       continue;
@@ -82,16 +77,6 @@ export function verifyManifest(root, {release = false, probe = true} = {}) {
     assert.equal(receipt.videoSha256, tutorial.media.video.sha256);
     assert.equal(receipt.visualReviewPassed, true);
     assert.equal(receipt.captionsReviewed, true);
-    if (tutorial.id === 'personal-and-connections') {
-      assert.deepEqual(receipt.personalEnvironmentProof, {managedStorage:true, noGit:true, repositoryMatch:'passed', connectionDiscovery:'owned-inert-mcp', externalAccountAuthentication:'not_tested', toolInvocation:'not_requested'}, 'Personal walkthrough must use owned discovery without external account claims');
-    }
-    if (tutorial.requiresNativeProof) {
-      nativeProofScope(receipt);
-      assert.equal(receipt.nativeProofNote, NATIVE_PROOF_NOTE, 'Native receipt must retain its metadata-preservation limitation');
-      assert.equal(receipt.nativeProviders?.claude, 'passed', 'Claude execution proof required');
-      assert.equal(receipt.nativeProviders?.codex, 'passed', 'Codex execution proof required');
-      assert(/^[a-f0-9]{64}$/.test(receipt.nativeReceiptSha256), 'native proof needs its receipt hash');
-    }
     if (probe) {
       const result = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries',
         'stream=codec_type,width,height:format=duration', '-of', 'json', video], {encoding: 'utf8'});
@@ -127,7 +112,6 @@ export function verifyDocs(siteRoot, manifest, {built = false} = {}) {
       for (const tutorial of manifest.tutorials.filter(t => t.guide === page)) {
         assert(text.includes('<video') && text.includes(tutorial.media.video.file), `verified video not embedded: ${page}`);
         assert(text.includes('<track') && text.includes(tutorial.media.captions.file), `verified captions not embedded: ${page}`);
-        if (tutorial.requiresNativeProof) assert(text.includes(NATIVE_PROOF_NOTE), 'Native transcript must retain its metadata-preservation limitation');
       }
     }
     if (built) {

@@ -6,7 +6,6 @@ import {tmpdir} from 'node:os';
 import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {verifyManifest, verifyDocs, verifyGallery} from './verify-tutorials.mjs';
-import {NATIVE_PROOF_NOTE} from './native-proof-scope.mjs';
 const base = new URL('./manifest.json', import.meta.url);
 function fixture(fn) {
   const root = mkdtempSync(join(tmpdir(), '0888-tutorial-validation-'));
@@ -45,11 +44,8 @@ function readyFixture(root) {
       receipt: save(`${t.id}.json`, JSON.stringify({syntheticDataOnly: true, headless: true,
         actualApplication: true, acceptancePassed: true, privacyReviewed: true, version: '0.2.0',
         sourceCommit: 'a'.repeat(40), buildSha256:'b'.repeat(64), providerTurnsStartedByRecorder:0,
-        proofScope:'functional-project-coordination', wholeProfileBytePreservation:'not-established', fleetDeploymentVerified:false, nativeProofNote:NATIVE_PROOF_NOTE,
-        nativeReceiptSha256:'c'.repeat(64), recordedAt: '2026-10-09T00:00:00Z',
-        videoSha256: video.sha256, visualReviewPassed: true, captionsReviewed: true,
-        personalEnvironmentProof:{managedStorage:true, noGit:true, repositoryMatch:'passed', connectionDiscovery:'owned-inert-mcp', externalAccountAuthentication:'not_tested', toolInvocation:'not_requested'},
-        nativeProviders: {claude: 'passed', codex: 'passed'}}))};
+        recordedAt: '2026-10-09T00:00:00Z',
+        videoSha256: video.sha256, visualReviewPassed: true, captionsReviewed: true}))};
   }
   writeFileSync(join(root, 'manifest.json'), JSON.stringify(m));
   return m;
@@ -58,11 +54,6 @@ test('contract-valid receipts do not bypass real video probing', () => fixture(r
   readyFixture(root);
   assert.equal(verifyManifest(root, {release: true, probe: false}).status, 'ready');
   assert.throws(() => verifyManifest(root, {release: true}), /ffprobe/);
-}));
-test('mixed-provider proof cannot be bypassed by changing manifest metadata', () => fixture(root => {
-  const m = readyFixture(root); m.tutorials[0].requiresNativeProof = false;
-  writeFileSync(join(root, 'manifest.json'), JSON.stringify(m));
-  assert.throws(() => verifyManifest(root, {release:true, probe:false}), /cannot be disabled/);
 }));
 test('different runtime sources and builds cannot be combined into one release tutorial series', () => fixture(root => {
   for (const patch of [{sourceCommit:'d'.repeat(40)}, {buildSha256:'e'.repeat(64)}, {providerTurnsStartedByRecorder:1}]) {
@@ -81,68 +72,24 @@ test('rejects changed assets and symlink escape even if metadata claims readines
   symlinkSync(new URL('./manifest.json', import.meta.url), join(root, video.file));
   assert.throws(() => verifyManifest(root, {release: true, probe: false}), /escapes media/);
 }));
-test('unknown native acceptance cannot satisfy the mixed-provider demonstration', () => fixture(root => {
-  const m = readyFixture(root), entry = m.tutorials[0].media.receipt;
-  const receipt = JSON.parse(readFileSync(join(root, entry.file)));
-  receipt.nativeProviders.codex = 'not_requested';
-  const data = JSON.stringify(receipt); writeFileSync(join(root, entry.file), data);
-  entry.sha256 = createHash('sha256').update(data).digest('hex');
+test('the manifest cannot drop a verified walkthrough', () => fixture(root => {
+  const m = readyFixture(root); m.tutorials.pop();
   writeFileSync(join(root, 'manifest.json'), JSON.stringify(m));
-  assert.throws(() => verifyManifest(root, {release: true, probe: false}), /Codex execution proof/);
+  assert.throws(() => verifyManifest(root, {release: true, probe: false}));
 }));
 
-test('Personal walkthrough is required and shares exact source and build with the native cohort', () => fixture(root => {
-  let m = readyFixture(root); m.tutorials = m.tutorials.filter(t => t.id !== 'personal-and-connections');
-  writeFileSync(join(root, 'manifest.json'), JSON.stringify(m));
-  assert.throws(() => verifyManifest(root, {release:true, probe:false}));
-  for (const patch of [{sourceCommit:'d'.repeat(40)}, {buildSha256:'e'.repeat(64)}, {personalEnvironmentProof:{externalAccountAuthentication:'passed'}}]) {
-    m = readyFixture(root);
-    const entry = m.tutorials.find(t => t.id === 'personal-and-connections').media.receipt;
-    const data = JSON.stringify({...JSON.parse(readFileSync(join(root, entry.file))), ...patch});
-    writeFileSync(join(root, entry.file), data); entry.sha256=createHash('sha256').update(data).digest('hex');
-    writeFileSync(join(root,'manifest.json'), JSON.stringify(m));
-    assert.throws(() => verifyManifest(root, {release:true,probe:false}), /same release source|same accepted build|owned discovery/);
-  }
-}));
-
-test('a shared guide must embed both the native and Personal tutorials with captions', () => fixture(root => {
+test('a guide must embed its walkthrough with captions', () => fixture(root => {
   const m = readyFixture(root), pages = [...new Set([...m.tutorials.map(t => t.guide), 'guides/claude-code-projects.md'])];
-  for (const page of pages) {
-    const file = join(root, 'docs', page); mkdirSync(dirname(file), {recursive:true});
-    const videos = m.tutorials.filter(t => t.guide === page && t.id !== 'personal-and-connections').map(t => `<video src="${t.media.video.file}"><track src="${t.media.captions.file}"/></video>`).join('\n');
-    writeFileSync(file, `---\ntitle: ${page}\ndescription: Fixture metadata\n---\n# Guide\n${videos}\n${NATIVE_PROOF_NOTE}\n`);
-  }
-  writeFileSync(join(root,'sidebars.ts'), pages.map(page => `id: '${page.replace(/\.md$/, '')}'`).join('\n'));
-  assert.throws(() => verifyDocs(root,m), /verified video not embedded/);
-  const t = m.tutorials.find(t => t.id === 'personal-and-connections'), file=join(root,'docs',t.guide);
-  writeFileSync(file, readFileSync(file,'utf8')+`<video src="${t.media.video.file}"><track src="${t.media.captions.file}"/></video>\n`);
-  assert.equal(verifyDocs(root,m),4);
-}));
-
-test('hashed native receipts still refuse omitted scope or inflated profile/deployment claims', () => fixture(root => {
-  for (const [key, incorrect] of Object.entries({proofScope:'whole-account-verification', wholeProfileBytePreservation:'passed', fleetDeploymentVerified:true, nativeProofNote:'Account profile unchanged.'})) {
-    for (const omit of [false,true]) {
-      const m = readyFixture(root), entry = m.tutorials[0].media.receipt;
-      const receipt = JSON.parse(readFileSync(join(root,entry.file)));
-      if (omit) delete receipt[key]; else receipt[key]=incorrect;
-      const bytes=JSON.stringify(receipt); writeFileSync(join(root,entry.file),bytes);
-      entry.sha256=createHash('sha256').update(bytes).digest('hex');
-      writeFileSync(join(root,'manifest.json'),JSON.stringify(m));
-      assert.throws(() => verifyManifest(root,{release:true,probe:false}), /Native proof scope|metadata-preservation limitation/);
-    }
-  }
-}));
-test('published native transcript cannot omit the account-metadata limitation', () => fixture(root => {
-  const m=readyFixture(root), pages=[...new Set([...m.tutorials.map(t=>t.guide),'guides/claude-code-projects.md'])];
-  for (const page of pages) {
-    const file=join(root,'docs',page); mkdirSync(dirname(file),{recursive:true});
-    const videos=m.tutorials.filter(t=>t.guide===page).map(t=>`<video src="${t.media.video.file}"><track src="${t.media.captions.file}"/></video>`).join('\n');
-    writeFileSync(file,`---\ntitle: ${page}\ndescription: Fixture metadata\n---\n# Guide\n${videos}\n`);
-  }
-  writeFileSync(join(root,'sidebars.ts'),pages.map(page=>`id: '${page.replace(/\.md$/, '')}'`).join('\n'));
-  assert.throws(() => verifyDocs(root,m), /metadata-preservation limitation/);
-  const page=join(root,'docs/studio/projects.md'); writeFileSync(page,readFileSync(page,'utf8')+NATIVE_PROOF_NOTE+'\n');
-  assert.equal(verifyDocs(root,m),4);
+  const write = (page, videos) => {
+    const file = join(root, 'docs', page); mkdirSync(dirname(file), {recursive: true});
+    writeFileSync(file, `---\ntitle: ${page}\ndescription: Fixture metadata\n---\n# Guide\n${videos}\n`);
+  };
+  const embeds = page => m.tutorials.filter(t => t.guide === page).map(t => `<video src="${t.media.video.file}"><track src="${t.media.captions.file}"/></video>`).join('\n');
+  for (const page of pages) write(page, embeds(page));
+  writeFileSync(join(root, 'sidebars.ts'), pages.map(page => `id: '${page.replace(/\.md$/, '')}'`).join('\n'));
+  assert.equal(verifyDocs(root, m), pages.length);
+  write(m.tutorials[0].guide, '');
+  assert.throws(() => verifyDocs(root, m), /verified video not embedded/);
 }));
 
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -175,15 +122,15 @@ test('every required agent keeps a planned or published tutorial', () => gallery
   root => assert.throws(() => verifyGallery(root, realManifest(), {probe: false}), /missing the opencode tutorial/)));
 test('published gallery videos must be first-party, captioned and chaptered', () => {
   const cases = [
-    [g => {bySlug(g, 'persi-tour').src = 'https://postiz.easychamp.com/uploads/x.mp4';}, /first-party site path/],
-    [g => {bySlug(g, 'persi-tour').captionsVtt = null;}, /first-party site path/],
-    [g => {bySlug(g, 'persi-tour').src = '/video/missing.mp4';}, /ENOENT|no such file|not published/],
-    [g => {bySlug(g, 'persi-tour').chapters.reverse();}, /first chapter starts at 0|chapters must ascend/],
-    [g => {bySlug(g, 'persi-tour').chapters.push({start: 500, title: 'Late'});}, /chapter beyond the video/],
+    [g => {bySlug(g, 'start-persi').src = 'https://postiz.easychamp.com/uploads/x.mp4';}, /first-party site path/],
+    [g => {bySlug(g, 'start-persi').captionsVtt = null;}, /first-party site path/],
+    [g => {bySlug(g, 'start-persi').src = '/video/missing.mp4';}, /ENOENT|no such file|not published/],
+    [g => {bySlug(g, 'start-persi').chapters.reverse();}, /first chapter starts at 0|chapters must ascend/],
+    [g => {bySlug(g, 'start-persi').chapters.push({start: 500, title: 'Late'});}, /chapter beyond the video/],
     [g => {bySlug(g, 'memory-and-usage').agentsShown = ['codex'];}, /only a multi-agent tutorial/],
-    [g => {bySlug(g, 'persi-tour').publishedAt = '2026-10-10';}, /first public time with a zone/],
-    [g => {bySlug(g, 'persi-tour').publishedAt = '2026-10-10T05:08:31';}, /first public time with a zone/],
-    [g => {bySlug(g, 'persi-tour').publishedAt = '2099-01-01T00:00:00Z';}, /first public time with a zone/],
+    [g => {bySlug(g, 'start-persi').publishedAt = '2026-10-10';}, /first public time with a zone/],
+    [g => {bySlug(g, 'start-persi').publishedAt = '2026-10-10T05:08:31';}, /first public time with a zone/],
+    [g => {bySlug(g, 'start-persi').publishedAt = '2099-01-01T00:00:00Z';}, /first public time with a zone/],
   ];
   for (const [mutate, error] of cases) {
     galleryFixture(mutate, root => assert.throws(() => verifyGallery(root, realManifest(), {probe: false}), error));

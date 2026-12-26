@@ -5,9 +5,9 @@ import * as node from '../../../scripts/media.mjs';
 
 describe('mediaUrl', () => {
   it('serves rendered videos from R2 and leaves everything else on the site', () => {
-    expect(mediaUrl('/video/tutorials/join-a-mac.mp4')).toBe('https://media.spec-weave.com/video/tutorials/join-a-mac.mp4');
-    expect(mediaUrl('/video/tutorials/join-a-mac.vtt')).toBe('/video/tutorials/join-a-mac.vtt');
-    expect(mediaUrl('/video/tutorials/join-a-mac.jpg')).toBe('/video/tutorials/join-a-mac.jpg');
+    expect(mediaUrl('/video/tutorials/start-specwithcode.mp4')).toBe('https://media.spec-weave.com/video/tutorials/start-specwithcode.mp4');
+    expect(mediaUrl('/video/tutorials/start-specwithcode.vtt')).toBe('/video/tutorials/start-specwithcode.vtt');
+    expect(mediaUrl('/video/tutorials/start-specwithcode.jpg')).toBe('/video/tutorials/start-specwithcode.jpg');
     expect(mediaUrl('https://example.com/a.mp4')).toBe('https://example.com/a.mp4');
   });
 
