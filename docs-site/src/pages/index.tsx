@@ -79,7 +79,7 @@ function built(): Array<{ name: string; href: string; body: string }> {
 }
 
 /** Guides shown on the home page, in order; any other published guide fills a gap. */
-const FEATURED_TUTORIALS = ['how-persi-works', 'start-persi', 'persi-tour'];
+const FEATURED_TUTORIALS = ['how-persi-works', 'start-persi', 'provider-runs-out'];
 
 function featuredTutorials(): Tutorial[] {
   const published = TUTORIALS.filter((t) => t.status === 'published' && t.src);

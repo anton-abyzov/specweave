@@ -77,7 +77,7 @@
   },
   "code.more.machines.link": {
     "message": "Añadir una máquina",
-    "description": "Card link to the add-a-machine tutorial"
+    "description": "Card link to the connect-devices tutorial"
   },
   "code.more.builtWithItself.title": {
     "message": "Construido consigo mismo",

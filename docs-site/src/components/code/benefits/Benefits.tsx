@@ -97,7 +97,7 @@ function rows(): Row[] {
         <Translate id="code.b.machines.point2" description="Benefit row on the Persi page: point. Keep product names in English">A machine’s access setting caps every thread sent to it</Translate>,
         <Translate id="code.b.machines.point3" description="Benefit row on the Persi page: point. Keep product names in English">Hand a project to another machine with Git or a file copy</Translate>,
       ],
-      link: {to: '/tutorials/add-a-machine/', label: translate({id: 'code.more.machines.link', message: 'Add a machine', description: 'Card link to the add-a-machine tutorial'})},
+      link: {to: '/tutorials/connect-devices/', label: translate({id: 'code.more.machines.link', message: 'Add a machine', description: 'Card link to the connect-devices tutorial'})},
       visual: <Machines />,
     },
     {

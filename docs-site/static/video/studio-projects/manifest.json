@@ -4,34 +4,9 @@
   "status": "ready",
   "tutorials": [
     {
-      "id": "projects-and-threads",
-      "title": "One project, independent threads",
-      "guide": "studio/projects.md",
-      "requiresNativeProof": true,
-      "media": {
-        "video": {
-          "file": "projects-and-threads.mp4",
-          "sha256": "03e3f28606cc11723965ff3fe82a0184aeff701b3dc2c7b4d6946ce2221d5623"
-        },
-        "poster": {
-          "file": "projects-and-threads.jpg",
-          "sha256": "4ded5f79b71ba088fa4007f3d3a065086a826aff127cfde037336b8dda18a72a"
-        },
-        "captions": {
-          "file": "projects-and-threads.vtt",
-          "sha256": "811a53648943758169ec71b387e238692c7fc3150889b34e7d3145b63a95c479"
-        },
-        "receipt": {
-          "file": "projects-and-threads.receipt.json",
-          "sha256": "ded38e11ede12b8deea31352cce62fd47d20d5bf0051cc5db59b250101908882"
-        }
-      }
-    },
-    {
       "id": "memory-and-usage",
       "title": "Shared facts, honest usage",
       "guide": "studio/memory-and-usage.md",
-      "requiresNativeProof": false,
       "media": {
         "video": {
           "file": "memory-and-usage.mp4",
@@ -55,7 +30,6 @@
       "id": "plans-and-routines",
       "title": "Plan, verify and schedule",
       "guide": "studio/plans-and-routines.md",
-      "requiresNativeProof": false,
       "media": {
         "video": {
           "file": "plans-and-routines.mp4",
@@ -72,30 +46,6 @@
         "receipt": {
           "file": "plans-and-routines.receipt.json",
           "sha256": "e8fb9741d23e08d6d888fb31a2f19177bf146625da3632bccb532399cef46848"
-        }
-      }
-    },
-    {
-      "id": "personal-and-connections",
-      "title": "Personal projects, folders and tools",
-      "guide": "studio/projects.md",
-      "requiresNativeProof": false,
-      "media": {
-        "video": {
-          "file": "personal-and-connections.mp4",
-          "sha256": "449c4df76bf4b3e08c7049f4b1901a0662484e08c9138726af2b1b92e0a81b78"
-        },
-        "poster": {
-          "file": "personal-and-connections.jpg",
-          "sha256": "8d8398d6965e96574f5d5c841220f04a74b447fae4b4f717eb46cc05d6d1bdb4"
-        },
-        "captions": {
-          "file": "personal-and-connections.vtt",
-          "sha256": "942d12bab34e7fc680ce2ebf6fb88db4f5e61489b4e534503c132277841982c4"
-        },
-        "receipt": {
-          "file": "personal-and-connections.receipt.json",
-          "sha256": "baa515eab5219bf9912bdcaff15836358f902c884a18d9467a5773b09cad67ea"
         }
       }
     }

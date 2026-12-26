@@ -111,29 +111,9 @@ Resolving a thread organizes the conversation. It does not prove that tests pass
 
 If another window changed the settings, reload the current version before saving again. Review your retained draft instead of overwriting someone else's update.
 
-## Video walkthroughs
-
-### Start with a coordinator and two workers
+## Video walkthrough: a coordinator and two workers
 
 <TutorialEmbed slug="start-persi" />
-
-### One project, independent threads
-
-<TutorialEmbed slug="projects-and-threads" />
-
-Narrated walkthrough with English captions and synthetic project data. On a phone, use fullscreen or the guide page for the dense desktop interface.
-
-This walkthrough verifies native project coordination with Claude and Codex, including thread reuse, project memory and usage. It does not establish byte-for-byte preservation of global account metadata. Device deployment is checked separately.
-
-Steps and full transcript: [One project, independent threads](/tutorials/projects-and-threads/#transcript-title)
-
-### Personal projects, folders and tools
-
-<TutorialEmbed slug="personal-and-connections" />
-
-Narrated walkthrough with English captions and synthetic project data. On a phone, use fullscreen or the guide page for the dense desktop interface.
-
-Steps and full transcript: [Personal projects, folders and tools](/tutorials/personal-and-connections/#transcript-title)
 
 ## Next steps
 

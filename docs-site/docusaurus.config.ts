@@ -26,7 +26,7 @@ const weavePrismTheme: PrismTheme = {
 };
 
 // Same set the Persi app ships. English is the default and the fallback.
-const TUTORIAL_RENAMES: Record<string, string> = JSON.parse(readFileSync(join(__dirname, 'src/data/tutorials.json'), 'utf8')).renamed ?? {};
+const TUTORIAL_CATALOGUE: {renamed?: Record<string, string>; retired?: Record<string, string | null>} = JSON.parse(readFileSync(join(__dirname, 'src/data/tutorials.json'), 'utf8'));
 const TRANSLATED_LOCALES = ['de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN'];
 
 const config: Config = {
@@ -296,7 +296,9 @@ const config: Config = {
           // specwithcode.com/<path> forwards to /code/<path>; pricing lives at the site root.
           {from: ['/code/pricing'], to: '/pricing'},
           // Guides renamed from the app's earlier name to Persi (tutorials.json `renamed`), 11 December 2026.
-          ...Object.entries(TUTORIAL_RENAMES).map(([from, to]) => ({from: [`/tutorials/${from}`], to: `/tutorials/${to}`})),
+          ...Object.entries(TUTORIAL_CATALOGUE.renamed ?? {}).map(([from, to]) => ({from: [`/tutorials/${from}`], to: `/tutorials/${to}`})),
+          // Guides retired for the guide that covers them now, or the tutorials overview (tutorials.json `retired`), 26 December 2026.
+          ...Object.entries(TUTORIAL_CATALOGUE.retired ?? {}).map(([from, to]) => ({from: [`/tutorials/${from}`], to: to ? `/tutorials/${to}` : '/tutorials'})),
           // Per-agent first-task videos taken down for re-recording, 28 October 2026.
           {from: ['/tutorials/specwithcode-claude-code', '/tutorials/specwithcode-codex', '/tutorials/specwithcode-opencode', '/tutorials/specwithcode-grok', '/tutorials/specwithcode-antigravity'], to: '/tutorials'},
           {from: ['/download', '/code/downloads', '/specwithcode/download', '/studio/download'], to: PERSI_URL + '/download/'},

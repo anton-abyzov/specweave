@@ -5,6 +5,7 @@ import {
   PATHS,
   PLANNED,
   REQUIRED_AGENTS,
+  RETIRED_SLUGS,
   TUTORIALS,
   agentLabel,
   buildGuideJsonLd,
@@ -135,7 +136,7 @@ describe('tutorial catalogue v2', () => {
     expect(matchesQuery(workflow, 'hand off')).toBe(true);
     expect(matchesQuery(workflow, 'HAND clone')).toBe(true);
     expect(matchesQuery(workflow, 'grok')).toBe(false);
-    expect(agentLabel(getTutorial('persi-tour')!)).toBe('Claude Code and Codex');
+    expect(agentLabel(getTutorial('provider-runs-out')!)).toBe('Claude Code and Codex');
     expect(agentLabel(memory)).toBe('Any agent');
   });
 
@@ -151,17 +152,33 @@ describe('tutorial catalogue v2', () => {
 
 describe('guide URLs and old deep links', () => {
   it('gives each guide its own page and chapter URLs', () => {
-    expect(guidePath('persi-tour')).toBe('/tutorials/persi-tour/');
-    expect(tutorialUrl(origin, 'persi-tour', 4.6)).toBe('https://spec-weave.com/tutorials/persi-tour/?t=4');
+    expect(guidePath('start-persi')).toBe('/tutorials/start-persi/');
+    expect(tutorialUrl(origin, 'start-persi', 4.6)).toBe('https://spec-weave.com/tutorials/start-persi/?t=4');
   });
 
   it('redirects ?v=<slug>&t=<s> to the guide page, and ignores unknown slugs', () => {
-    expect(legacyRedirect('?v=persi-tour&t=31')).toBe('/tutorials/persi-tour/#t=31');
+    expect(legacyRedirect('?v=start-persi&t=31')).toBe('/tutorials/start-persi/#t=31');
     expect(legacyRedirect('?v=memory-and-usage')).toBe('/tutorials/memory-and-usage/');
-    expect(legacyRedirect('?v=specwithcode-tour&t=31')).toBe('/tutorials/persi-tour/#t=31');
+    expect(legacyRedirect('?v=start-specwithcode&t=31')).toBe('/tutorials/start-persi/#t=31');
     expect(legacyRedirect('?v=start-specwithcode')).toBe('/tutorials/start-persi/');
     expect(legacyRedirect('?v=specwithcode-cursor')).toBeNull();
     expect(legacyRedirect('?product=cli')).toBeNull();
+  });
+
+  it('sends a retired guide to the guide that covers it, without the old start time', () => {
+    expect(RETIRED_SLUGS).toEqual({
+      'join-a-mac': 'connect-devices',
+      'add-a-machine': 'connect-devices',
+      'projects-and-threads': 'start-persi',
+      'persi-tour': 'provider-runs-out',
+      'specwithcode-tour': 'provider-runs-out',
+      'personal-and-connections': null,
+    });
+    for (const [from, to] of Object.entries(RETIRED_SLUGS)) {
+      expect(getTutorial(from)).toBeUndefined();
+      if (to) expect(getTutorial(to)).toBeDefined();
+      expect(legacyRedirect(`?v=${from}&t=31`)).toBe(to ? `/tutorials/${to}/` : null);
+    }
   });
 
   it('reads a start time from the query or the hash', () => {
@@ -176,23 +193,23 @@ describe('structured data', () => {
   it('emits a VideoObject with chapter clips for tutorials with a first public time', () => {
     const data = buildVideoJsonLd(TUTORIALS, origin);
     expect(data['@graph']).toHaveLength(TUTORIALS.filter(t => t.publishedAt).length);
-    const tour = data['@graph'].find(v => v.name === getTutorial('persi-tour')!.title)!;
-    expect(tour.contentUrl).toBe('https://media.spec-weave.com/video/studio-tutorial.mp4');
-    expect(tour.thumbnailUrl).toEqual(['https://spec-weave.com/img/studio/poster-tour-20261015.jpg']);
-    expect(tour.duration).toBe('PT1M1S');
-    expect(tour).not.toHaveProperty('embedUrl');
-    expect(tour.description).toBe(getTutorial('persi-tour')!.seoDescription);
-    expect(tour.hasPart[1]).toMatchObject({'@type': 'Clip', startOffset: 4, endOffset: 15, url: 'https://spec-weave.com/tutorials/persi-tour/?t=4'});
-    expect(tour.uploadDate).toBe('2026-10-10T05:08:31Z');
+    const limit = data['@graph'].find(v => v.name === getTutorial('provider-runs-out')!.title)!;
+    expect(limit.contentUrl).toBe('https://media.spec-weave.com/video/tutorials/provider-runs-out.mp4');
+    expect(limit.thumbnailUrl).toEqual(['https://spec-weave.com/video/tutorials/provider-runs-out.jpg']);
+    expect(limit.duration).toBe('PT1M40S');
+    expect(limit).not.toHaveProperty('embedUrl');
+    expect(limit.description).toBe(getTutorial('provider-runs-out')!.seoDescription);
+    expect(limit.hasPart[1]).toMatchObject({'@type': 'Clip', startOffset: 3, endOffset: 11, url: 'https://spec-weave.com/tutorials/provider-runs-out/?t=3'});
+    expect(limit.uploadDate).toBe('2026-10-18T11:24:50Z');
     for (const video of data['@graph']) {
       expect(video.uploadDate).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/);
     }
   });
 
   it('leaves a video out of the schema until it has a first public time', () => {
-    const tour = getTutorial('persi-tour')!;
-    expect(buildVideoJsonLd([{...tour, publishedAt: null}], origin)['@graph']).toEqual([]);
-    const guide = buildGuideJsonLd({...tour, publishedAt: null}, origin);
+    const start = getTutorial('start-persi')!;
+    expect(buildVideoJsonLd([{...start, publishedAt: null}], origin)['@graph']).toEqual([]);
+    const guide = buildGuideJsonLd({...start, publishedAt: null}, origin);
     expect(guide['@graph'][0]).not.toHaveProperty('video');
   });
 

@@ -11,12 +11,11 @@
 // agent notes (src/data/tutorial-extras.json); the studio docs embed catalogued videos through
 // <TutorialEmbed> and leave the transcript to the guide page, so the two do not duplicate.
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync, realpathSync, statSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, realpathSync, statSync} from 'node:fs';
 import {dirname, isAbsolute, relative, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {verifyManifest} from '../static/video/studio-projects/verify-tutorials.mjs';
-import {NATIVE_PROOF_NOTE} from '../static/video/studio-projects/native-proof-scope.mjs';
 import {isHostedMedia, publishedVideo} from './media.mjs';
 
 const ownPath = fileURLToPath(import.meta.url);
@@ -39,7 +38,7 @@ export const MIN_UNIQUE_SHARE = 0.4;
 /** Studio docs that embed the studio-projects and Connect walkthroughs. */
 export const STUDIO_DOCS = {
   'studio/connect.md': ['connect-devices'],
-  'studio/projects.md': ['projects-and-threads', 'personal-and-connections'],
+  'studio/projects.md': ['start-persi'],
   'studio/plans-and-routines.md': ['plans-and-routines'],
   'studio/memory-and-usage.md': ['memory-and-usage'],
 };
@@ -186,6 +185,12 @@ export function verifyCatalogue(siteRoot = defaultSiteRoot, {probe = true} = {})
     assert(SLUG.test(from) && !all.has(from), `renamed ${from}: the old slug is still in use`);
     assert(published.has(to), `renamed ${from}: ${to} is not a published tutorial`);
   }
+  // Retired guides: the slug is free, and its old address goes to a published guide or the overview (null).
+  for (const [from, to] of Object.entries(catalogue.retired ?? {})) {
+    assert(SLUG.test(from) && !all.has(from), `retired ${from}: the slug is still in use`);
+    assert(!Object.hasOwn(catalogue.renamed ?? {}, from), `retired ${from}: also listed as renamed`);
+    assert(to === null || published.has(to), `retired ${from}: ${to} is not a published tutorial`);
+  }
   const extras = verifyExtras(siteRoot, catalogue);
 
   const descriptions = new Map();
@@ -254,8 +259,6 @@ export function verifyStudioDocs(siteRoot = defaultSiteRoot, catalogue, manifest
       assert.equal(bySlug.get(slug).guide, `/docs/${page.replace(/\.md$/, '')}`, `${slug}: guide must point at ${page}`);
     }
   }
-  const projects = readFileSync(resolve(siteRoot, 'docs/studio/projects.md'), 'utf8');
-  assert(projects.includes(NATIVE_PROOF_NOTE), 'studio/projects.md must keep the native proof limitation');
 
   if (manifest?.status === 'ready') {
     for (const item of manifest.tutorials) {
@@ -318,6 +321,16 @@ export function verifyBuilt(siteRoot = defaultSiteRoot, catalogue, origin = 'htt
     for (const [other, set] of pages) if (other !== slug) for (const s of set) others.add(s);
     const unique = [...own].filter(s => !others.has(s)).length / own.size;
     assert(unique >= MIN_UNIQUE_SHARE, `${slug}: only ${Math.round(unique * 100)}% of its 5-word phrases are on no other guide page`);
+  }
+  // Old addresses redirect in English and in every translated copy that was built.
+  const locales = readdirSync(resolve(siteRoot, 'i18n'), {withFileTypes: true}).filter(d => d.isDirectory()).map(d => d.name)
+    .filter(locale => existsSync(resolve(siteRoot, 'build', locale)));
+  for (const [from, to] of Object.entries({...catalogue.renamed, ...catalogue.retired})) {
+    for (const base of ['', ...locales.map(locale => `/${locale}`)]) {
+      const file = resolve(siteRoot, 'build', `.${base}/tutorials`, from, 'index.html');
+      assert(existsSync(file), `no redirect built: ${base}/tutorials/${from}/`);
+      assert(readFileSync(file, 'utf8').includes(`url=${base}/tutorials${to ? `/${to}` : ''}/"`), `${base}/tutorials/${from}/ redirects to the wrong page`);
+    }
   }
   for (const p of catalogue.planned) {
     const plannedFile = resolve(siteRoot, 'build/tutorials', p.slug, 'index.html');

@@ -59,9 +59,9 @@
       "legacyNameNote": true,
       "steps": [
         "On your first computer, open the account menu at the bottom of the sidebar and choose Sign in to Persi, so the machine registers and comes online automatically.",
-        "On your second computer with the same Connect account, open Settings and Machines, go to Let another of your machines run work here, and pick your main machine.",
+        "On your second computer with the same Connect account, open Settings and Machines, go to Let another of your machines run work here, and pick your main machine. On a new install, the first setup offers the same choice under Join one of your machines.",
         "If this desktop has not been approved on that main machine yet, type the one-time six-character code (valid for 30 minutes) on the main machine first so Allow unlocks, then press Allow and confirm.",
-        "If your main machine is on another Connect account or signed out, link the worker first, then open Settings, Machines, choose Show next to Another account, or no Connect, and choose Make a join line to paste on the main machine.",
+        "If your main machine is on another Connect account or signed out, link the worker first, then open Settings, Machines, choose Show next to Another account, or no Connect, and choose Make a join line to paste on the main machine. On a computer without the desktop app, run `specwithcode connect link` and then `specwithcode fleet invite --coordinator <main machine ID>` instead.",
         "Open Settings, Machines and Your phone, sign in on your iPhone with the same Connect account, and approve the device code on each machine you want to reach. The same steps work on an Android phone, with Persi from Google Play."
       ],
       "transcript": "captions",
@@ -709,8 +709,8 @@
       },
       "guide": "/docs/studio/projects",
       "related": [
-        "projects-and-threads",
-        "persi-tour"
+        "start-persi",
+        "provider-runs-out"
       ]
     },
     {
@@ -791,7 +791,7 @@
       },
       "guide": "/docs/studio/projects",
       "related": [
-        "projects-and-threads",
+        "plans-and-routines",
         "memory-and-usage"
       ]
     },
@@ -862,8 +862,8 @@
       "legacyNameNote": true,
       "steps": [
         "Open the thread in the project's right panel. Here it runs on Claude Code and has finished `T-01` of increment 0001.",
-        "Send the next request. When the provider stops on its usage limit, the thread shows a Usage limit reached banner with the reset time and what the project rule will do, for example Continuing with Codex by project rule.",
-        "Under the default rule, Switch automatically, Persi hands the stopped turn to Codex with its context, in the same worktree. The thread shows Context handoff and Claude Code limit reached, continued on Codex. The warning row then reads Usage limit resolved — chat continued: that means this chat continued, not that Claude Code's limit has reset.",
+        "Send the next request. When the provider stops on its usage limit, the thread shows a Usage limit reached banner with the reset time and what happens next, for example that the project will try Codex if it is available.",
+        "Under the default rule, Switch automatically, Persi hands the stopped turn to Codex with its context, in the same worktree. The thread shows a Switched model row with both models (Context handoff in the recording). The warning row then reads Usage limit resolved — chat continued: that means this chat continued, not that Claude Code's limit has reset.",
         "Before you send the next message, check the composer's model picker. In Persi 1.0.43 it returns to Claude Code a few seconds after the switched turn ends, so the next message would go to Claude Code, stop on the limit and hand off again.",
         "Run `specweave task list` in the repo. The By column shows which agent finished each task, with the test run that proved it, and `git log --oneline` shows both agents' commits.",
         "Choose the rule in Project settings, Models, When a limit hits. When a provider runs out offers Switch automatically, Offer the fallback and Wait for the reset. With Offer the fallback, the thread waits until you click Continue with Codex. The same place sets which models take over, in order, and Wait when the reset is close, which waits instead of switching.",
@@ -879,157 +879,6 @@
       "related": [
         "handoff-claude-to-codex",
         "memory-and-usage"
-      ]
-    },
-    {
-      "slug": "add-a-machine",
-      "product": "specwithcode",
-      "title": "Add a second machine",
-      "seoTitle": "Add a second machine to Persi (1.0.47)",
-      "summary": "A real run of Persi 1.0.47 on two Macs on one tailnet. On the Mac mini, Settings, Connections, Invite this machine makes a one-line invitation and publishes the app on the Mac mini's private Tailscale name. On the main Mac, the same page adds the machine from that line, checks it answers, and lists it as reachable. Allow workers then grants Full access for workers there; in 1.0.47 that also needs a one-time pairing code made on the Mac mini.",
-      "seoDescription": "Add a second Mac, Linux or Windows machine to Persi: link Connect on it, invite it with one line, add it on your main machine and allow workers.",
-      "outcome": "You end with your second machine listed as reachable and allowed to run workers.",
-      "prerequisites": [
-        "Persi on both machines (Mac, Windows 10 or 11 on x64, or Linux)",
-        "A Persi Connect account on the new machine; the main machine does not need one"
-      ],
-      "testedOn": "Persi 1.0.47 with SpecWeave 3.0.23, 18 October 2026",
-      "agent": "codex",
-      "agentsShown": [],
-      "video": {
-        "src": "/video/tutorials/add-a-machine.mp4",
-        "poster": "/video/tutorials/add-a-machine.jpg",
-        "thumbnail": "/video/tutorials/thumbs/add-a-machine.jpg",
-        "captionsVtt": "/video/tutorials/add-a-machine.en.vtt",
-        "captionsBurnedIn": true,
-        "audio": "narrated",
-        "durationSeconds": 73.4,
-        "uploadDate": "2026-10-18",
-        "publishedAt": "2026-10-18T18:49:18Z",
-        "chapters": [
-          {
-            "start": 0,
-            "title": "What you need"
-          },
-          {
-            "start": 11.0,
-            "title": "Make the line on the new machine"
-          },
-          {
-            "start": 32.6,
-            "title": "Add it on the main machine"
-          },
-          {
-            "start": 49.0,
-            "title": "Allow workers"
-          },
-          {
-            "start": 67.3,
-            "title": "Next: a Linux server"
-          }
-        ]
-      },
-      "legacyNameNote": true,
-      "steps": [
-        "On the new machine, sign in to Persi Connect at the bottom of the Settings sidebar and turn on Persi Connect under Settings, Machines. On a server, run `specwithcode connect`.",
-        "On the new machine, open Settings, Machines, choose Join a main machine and then Make a join line. Paste your main machine's environment ID, give it a name and choose Make the line.",
-        "Copy the line. It works like a password, so paste it only on your main machine. A Connect line works once, within an hour.",
-        "On the main machine, open Settings, Machines, paste the line under Add a machine and choose Add machine. It checks the address answers as that machine before saving it.",
-        "On the machine's row, choose Allow on the line about agents here starting work on it, and pick the most a worker there may do. Coordinators can now start threads there, and each one uses that machine's own sign-ins for Claude Code, Codex and the other agents."
-      ],
-      "transcript": "captions",
-      "note": "Recorded headlessly in one take on two disposable Persi 1.0.47 servers with disposable homes, a Mac (main) and a Mac mini (new machine) on one tailnet, 18 October 2026. The invitation line, the Mac mini's Tailscale address and the pairing code are blurred. The one-time pairing code was made off camera on the Mac mini with `specwithcode pair` (Operate threads scopes); the welcome wizard, adding the sample project and choosing Full access happened off camera, and Full access was chosen for the demo only. Navigation is sped up 2x where marked and one frame is held as a still. Known issues in 1.0.47: Allow workers asks for a pairing code although the guide describes one click; Connect machine fails with 'Could not pair this machine'; and a coordinator could not yet start a worker on the added machine ('no execution binding'), so the video ends at Allowed rather than a running worker. Narration is an AI voice (ElevenLabs, the author's cloned voice); captions are timed from the voice service's character timestamps. Since this recording, machines pair through Persi Connect: only the new machine links Connect, Tailscale is an optional fallback, and Allow workers no longer needs a pairing code. Workers on a Mac, Linux or Windows use each agent's own sign-in, subscriptions included.",
-      "action": {
-        "label": "Download Persi for Mac",
-        "to": "/code"
-      },
-      "guide": "/docs/studio/add-a-machine",
-      "related": [
-        "join-a-mac",
-        "start-persi",
-        "provider-runs-out"
-      ]
-    },
-    {
-      "slug": "join-a-mac",
-      "product": "specwithcode",
-      "title": "Join a new Mac to your main machine",
-      "seoTitle": "Join a new Mac to Persi with one line",
-      "summary": "Screenshots of Persi 1.0.47 on a new Mac: the welcome screen's Join my existing machines checks Tailscale and makes one line, the main machine pastes it under Settings, Connections, Add a machine, and Allow workers lets coordinators start work there. It also shows Invite this machine for a Mac that is already set up, and specwithcode fleet invite for a Mac without the desktop app.",
-      "seoDescription": "Join a new Mac to Persi from its welcome screen: make one line, paste it on your main machine, allow workers. Also the npm path.",
-      "outcome": "You end with the new Mac listed under Machines on your main machine and allowed to run workers.",
-      "prerequisites": [
-        "Persi on both Macs (the desktop app, or the npm package with Node.js 22.16 or later)",
-        "A Persi Connect account on the new Mac; the main machine does not need one"
-      ],
-      "testedOn": "Persi 1.0.47, 18 October 2026",
-      "agent": "any",
-      "agentsShown": [],
-      "video": {
-        "src": "/video/tutorials/join-a-mac.mp4",
-        "poster": "/video/tutorials/join-a-mac.jpg",
-        "thumbnail": "/video/tutorials/thumbs/join-a-mac.jpg",
-        "captionsVtt": "/video/tutorials/join-a-mac.en.vtt",
-        "captionsBurnedIn": false,
-        "audio": "narrated",
-        "durationSeconds": 86.6,
-        "uploadDate": "2026-10-19",
-        "publishedAt": "2026-10-19T13:33:12Z",
-        "chapters": [
-          {
-            "start": 0.0,
-            "title": "What you need"
-          },
-          {
-            "start": 13.17,
-            "title": "Join on the new Mac"
-          },
-          {
-            "start": 27.93,
-            "title": "Copy the line"
-          },
-          {
-            "start": 44.93,
-            "title": "Add it on the main machine"
-          },
-          {
-            "start": 52.47,
-            "title": "Allow workers"
-          },
-          {
-            "start": 63.13,
-            "title": "Already set up: Invite this machine"
-          },
-          {
-            "start": 69.8,
-            "title": "From a terminal: fleet invite"
-          },
-          {
-            "start": 80.47,
-            "title": "Recap"
-          }
-        ]
-      },
-      "legacyNameNote": true,
-      "steps": [
-        "On the new Mac, open Persi. On How will you use this Mac, choose Connect to an existing one.",
-        "Sign in to Persi Connect if it asks. Paste your main machine's environment ID, give this Mac the name your main machine will show, then choose Make the line.",
-        "Copy the line. It works like a password, so paste it only on your main machine. Revoke this line cancels it.",
-        "On your main machine, open Settings, Machines, paste the line under Add a machine and choose Add machine.",
-        "When the Mac appears under Machines, choose Allow on its row to allow workers. If it does not connect on its own, choose Connect machine first.",
-        "Back on the new Mac, choose I pasted it and leave Persi running.",
-        "Already set up the new Mac? Use Join a main machine under Settings, Machines. Without the desktop app, run `npm i -g specwithcode`, `specwithcode service install` and `specwithcode fleet invite`."
-      ],
-      "transcript": "captions",
-      "note": "Built in Remotion from real screenshots of the released Persi 1.0.47 npm package, run as a private headless test server with a disposable home, 18 October 2026. The invitation line is masked in every screenshot and was revoked right after capture; the owner's machine name and the version row are blurred. Two scenes are not screenshots and say so on screen: the machine card under Your private machines is drawn over a real Connections screenshot, and the terminal is a styled graphic with abridged output, a placeholder address and a hidden line. In 1.0.47, Allow workers can also ask for a one-time pairing code made on the new Mac; Add a second machine shows where it goes. Narration is an AI voice (ElevenLabs); captions are timed from the narration clips. The recording shows the 1.0.47 screens, which checked Tailscale and called the choice Join my existing machines. Since this recording, machines pair through Persi Connect: only the new machine links Connect, Tailscale is an optional fallback, and Allow workers no longer needs a pairing code. Workers on a Mac, Linux or Windows use each agent's own sign-in, subscriptions included.",
-      "action": {
-        "label": "Download Persi for Mac",
-        "to": "/code"
-      },
-      "guide": "/docs/studio/add-a-machine",
-      "related": [
-        "add-a-machine",
-        "start-persi"
       ]
     },
     {
@@ -1187,7 +1036,7 @@
       },
       "guide": "/docs/studio/browser",
       "related": [
-        "projects-and-threads",
+        "persi-browser",
         "start-persi"
       ]
     },
@@ -1270,84 +1119,6 @@
       ]
     },
     {
-      "slug": "projects-and-threads",
-      "product": "specwithcode",
-      "title": "Run a project with a coordinator and workers",
-      "seoTitle": "Persi projects: Codex coordinator, Claude worker",
-      "summary": "A Codex coordinator and a Claude worker in one project: model defaults, routing history, resolving and reopening threads, and token usage by model.",
-      "outcome": "You can tell the coordinator and worker models apart, follow the routing history, resolve and reopen a thread, and read token usage by model.",
-      "prerequisites": [
-        "Persi installed",
-        "Claude Code and Codex signed in"
-      ],
-      "testedOn": "Persi 0.2.0",
-      "agent": "multi",
-      "agentsShown": [
-        "claude-code",
-        "codex"
-      ],
-      "video": {
-        "src": "/video/studio-projects/projects-and-threads.mp4",
-        "poster": "/video/studio-projects/projects-and-threads.jpg",
-        "thumbnail": "/video/tutorials/thumbs/projects-and-threads.jpg",
-        "captionsVtt": "/video/studio-projects/projects-and-threads.vtt",
-        "audio": "narrated",
-        "durationSeconds": 89.9,
-        "uploadDate": "2026-10-09",
-        "publishedAt": "2026-10-10T22:59:42Z",
-        "chapters": [
-          {
-            "start": 0,
-            "title": "What this run verifies"
-          },
-          {
-            "start": 9.5,
-            "title": "Coordinator and worker models"
-          },
-          {
-            "start": 18.7,
-            "title": "The Codex coordinator"
-          },
-          {
-            "start": 30.8,
-            "title": "A Claude worker thread"
-          },
-          {
-            "start": 43.1,
-            "title": "Routing history and worker details"
-          },
-          {
-            "start": 53.2,
-            "title": "Resolve and reopen a thread"
-          },
-          {
-            "start": 69.5,
-            "title": "Usage by model"
-          }
-        ]
-      },
-      "legacyNameNote": true,
-      "steps": [
-        "Set the coordinator and worker defaults separately. Existing threads keep their own model choices.",
-        "Talk to the coordinator. Its conversation stays in the project and keeps the routing history.",
-        "Open a worker thread on the right to see its details while the coordinator stays in view.",
-        "Choose Resolve when work is finished. History is kept, and Reopen brings the same thread back when related work returns.",
-        "Open Usage to compare coordinator and worker token totals by model. Cache reporting can be incomplete, and an API-equivalent cost is not money paid."
-      ],
-      "transcript": "captions",
-      "note": "Actual application footage with synthetic projects, recorded headlessly on 9 October 2026. AI narration in Anton’s voice, with captions.",
-      "action": {
-        "label": "Read the projects guide",
-        "to": "/docs/studio/projects"
-      },
-      "guide": "/docs/studio/projects",
-      "related": [
-        "how-persi-works",
-        "memory-and-usage",
-        "personal-and-connections"
-      ]
-    },
-    {
       "slug": "plans-and-routines",
       "product": "specwithcode",
       "title": "Plan, verify and schedule project work",
@@ -1420,7 +1191,7 @@
       "guide": "/docs/studio/plans-and-routines",
       "related": [
         "specweave-workflow",
-        "projects-and-threads"
+        "start-persi"
       ]
     },
     {
@@ -1484,154 +1255,8 @@
       },
       "guide": "/docs/studio/memory-and-usage",
       "related": [
-        "projects-and-threads",
         "plans-and-routines",
-        "personal-and-connections"
-      ]
-    },
-    {
-      "slug": "persi-tour",
-      "product": "specwithcode",
-      "title": "Continue a thread on Codex at a usage limit",
-      "seoTitle": "Persi tour: a coordinator and its workers",
-      "summary": "A project coordinator splits work between Codex and Claude workers, the results come back to one conversation, and a Claude thread at its usage limit continues on Codex with its context.",
-      "seoDescription": "A coordinator splits work between Codex and Claude workers, results return to one conversation, and a Claude thread at its limit continues on Codex.",
-      "outcome": "You see a coordinator split work between Codex and Claude, and a Claude thread at its limit continue on Codex with its context.",
-      "prerequisites": [],
-      "testedOn": null,
-      "agent": "multi",
-      "agentsShown": [
-        "claude-code",
-        "codex"
-      ],
-      "video": {
-        "src": "/video/studio-tutorial.mp4",
-        "poster": "/img/studio/poster-tour-20261015.jpg",
-        "thumbnail": "/video/tutorials/thumbs/specwithcode-tour.jpg",
-        "captionsVtt": "/video/studio-tutorial.vtt",
-        "audio": "narrated",
-        "durationSeconds": 61,
-        "uploadDate": "2026-10-10",
-        "publishedAt": "2026-10-10T05:08:31Z",
-        "chapters": [
-          {
-            "start": 0,
-            "title": "Every agent, one workspace"
-          },
-          {
-            "start": 4,
-            "title": "A coordinator and its workers"
-          },
-          {
-            "start": 15,
-            "title": "Each job gets the model that fits"
-          },
-          {
-            "start": 25,
-            "title": "Results come back to one conversation"
-          },
-          {
-            "start": 31,
-            "title": "Hit a limit, continue on Codex"
-          },
-          {
-            "start": 48,
-            "title": "One record in git"
-          },
-          {
-            "start": 56,
-            "title": "Bring your agents"
-          }
-        ],
-        "captionsOn": true
-      },
-      "legacyNameNote": true,
-      "steps": [
-        "Give the coordinator a goal. It starts a worker for each part and lists them with the threads.",
-        "Each job gets the model that fits: in the recording, Codex writes tip.py while Claude writes the README.",
-        "Results come back to one conversation, where the coordinator checks each worker’s output against the goal.",
-        "When Claude runs out, Continue with Codex carries the conversation over."
-      ],
-      "transcript": "captions",
-      "note": "Screen recordings on a Mac, 10 October 2026, with AI narration in Anton’s voice and music by HoliznaCC0 (CC0). The usage limit in the handoff clip is simulated. Recorded before Persi 1.0.0, so some labels have changed.",
-      "action": {
-        "label": "Download Persi for Mac",
-        "to": "/code"
-      },
-      "guide": "/code",
-      "related": [
-        "how-persi-works",
-        "specweave-workflow",
-        "agent-result-walkthrough"
-      ]
-    },
-    {
-      "slug": "personal-and-connections",
-      "product": "specwithcode",
-      "title": "Set up a personal project with folders and tools",
-      "seoTitle": "Persi personal projects, folders and MCP tools",
-      "summary": "A Personal project with app-managed storage: add a folder, link a repository, discover a local MCP command and grant exactly the tools it may use.",
-      "outcome": "You create a personal project, add a folder and a repository, and grant a local MCP command exactly the tools it may use.",
-      "prerequisites": [
-        "Persi installed"
-      ],
-      "testedOn": "Persi 0.2.0",
-      "agent": "any",
-      "agentsShown": [],
-      "video": {
-        "src": "/video/studio-projects/personal-and-connections.mp4",
-        "poster": "/video/studio-projects/personal-and-connections.jpg",
-        "thumbnail": "/video/tutorials/thumbs/personal-and-connections.jpg",
-        "captionsVtt": "/video/studio-projects/personal-and-connections.vtt",
-        "audio": "narrated",
-        "durationSeconds": 81.6,
-        "uploadDate": "2026-10-09",
-        "publishedAt": "2026-10-10T22:59:42Z",
-        "chapters": [
-          {
-            "start": 0,
-            "title": "A Personal project"
-          },
-          {
-            "start": 14.8,
-            "title": "Storage and extra folders"
-          },
-          {
-            "start": 29.5,
-            "title": "Link a repository"
-          },
-          {
-            "start": 44.1,
-            "title": "Add a local MCP command"
-          },
-          {
-            "start": 58.8,
-            "title": "Grant and revoke tools"
-          },
-          {
-            "start": 73.5,
-            "title": "What ran on the device"
-          }
-        ]
-      },
-      "legacyNameNote": true,
-      "steps": [
-        "Start a Personal project. It uses app-managed storage on its device and needs no Git repository.",
-        "Add an existing folder and save its access grant. The folder is not moved.",
-        "Add a repository URL and associate your local checkout. Match checks the checkout’s actual remote.",
-        "Save a local MCP command, then choose Check to discover its tools. Check does not verify an external account.",
-        "Grant exactly the tools this project may use. Revoke removes future access; restoring needs a new check and new grants."
-      ],
-      "transcript": "captions",
-      "note": "Actual application footage with synthetic projects, recorded headlessly on 9 October 2026. AI narration in Anton’s voice, with captions.",
-      "action": {
-        "label": "Read the projects guide",
-        "to": "/docs/studio/projects"
-      },
-      "guide": "/docs/studio/projects",
-      "related": [
-        "projects-and-threads",
-        "memory-and-usage"
+        "provider-runs-out"
       ]
     },
     {
@@ -1696,8 +1321,8 @@
       },
       "guide": "/docs/overview/studio-architecture",
       "related": [
-        "projects-and-threads",
-        "persi-tour"
+        "start-persi",
+        "provider-runs-out"
       ]
     }
   ],
@@ -1895,13 +1520,9 @@
       "steps": [
         "how-persi-works",
         "start-persi",
-        "projects-and-threads",
         "plans-and-routines",
         "memory-and-usage",
-        "persi-tour",
         "provider-runs-out",
-        "add-a-machine",
-        "join-a-mac",
         "finish-a-thread",
         "agents-use-a-browser",
         "persi-browser",
@@ -1924,7 +1545,14 @@
   "renamed": {
     "how-specwithcode-works": "how-persi-works",
     "start-specwithcode": "start-persi",
-    "specwithcode-browser": "persi-browser",
-    "specwithcode-tour": "persi-tour"
+    "specwithcode-browser": "persi-browser"
+  },
+  "retired": {
+    "join-a-mac": "connect-devices",
+    "add-a-machine": "connect-devices",
+    "projects-and-threads": "start-persi",
+    "persi-tour": "provider-runs-out",
+    "specwithcode-tour": "provider-runs-out",
+    "personal-and-connections": null
   }
 }

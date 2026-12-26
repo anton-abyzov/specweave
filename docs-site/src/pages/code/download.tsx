@@ -138,7 +138,7 @@ function getNext(): {name: string; detail: React.ReactNode}[] {
     },
     {
       name: translate({id: 'code.download.next.machine.name', message: 'Add another machine', description: 'After-install item label'}),
-      detail: <Translate id="code.download.next.machine.detail" description="After-install item; {link} links to a tutorial. Keep product names in English" values={{link: <Link className="wv-link" to="/tutorials/add-a-machine/"><Translate id="code.download.next.machine.link" description="Link text: tutorial title">Add a second machine</Translate></Link>}}>{'Add a second Mac or a Linux worker over Persi Connect. See {link}.'}</Translate>,
+      detail: <Translate id="code.download.next.machine.detail" description="After-install item; {link} links to a tutorial. Keep product names in English" values={{link: <Link className="wv-link" to="/tutorials/connect-devices/"><Translate id="code.download.next.machine.link" description="Link text: tutorial title">Add a second machine</Translate></Link>}}>{'Add a second Mac or a Linux worker over Persi Connect. See {link}.'}</Translate>,
     },
   ];
 }

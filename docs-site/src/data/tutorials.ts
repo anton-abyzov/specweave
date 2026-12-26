@@ -172,6 +172,8 @@ interface Catalogue {
   paths: LearningPath[];
   /** Old slug -> current slug, for guides renamed after publication. The site redirects the old URLs. */
   renamed?: Record<string, string>;
+  /** Removed guide -> the guide that covers it now, or null for the tutorials overview. The site redirects the old URLs. */
+  retired?: Record<string, string | null>;
 }
 
 const catalogue = data as unknown as Catalogue;
@@ -201,6 +203,7 @@ export const PLANNED: readonly PlannedTutorial[] = catalogue.planned;
 export const PATHS: readonly LearningPath[] = catalogue.paths;
 export const REQUIRED_AGENTS: readonly AgentId[] = catalogue.requiredAgents;
 export const RENAMED_SLUGS: Readonly<Record<string, string>> = catalogue.renamed ?? {};
+export const RETIRED_SLUGS: Readonly<Record<string, string | null>> = catalogue.retired ?? {};
 
 /** The slug a guide had when its media was cut; renamed guides keep their media file names. */
 export function recordedSlug(slug: string): string {
@@ -312,9 +315,14 @@ export function parseStart(search: string, hash: string): number | undefined {
   return Number.isFinite(t) && t > 0 ? t : undefined;
 }
 
-/** Old hub deep links (`/tutorials/?v=<slug>&t=<s>`) now open the guide page, under its current slug. */
+/** Old hub deep links (`/tutorials/?v=<slug>&t=<s>`) now open the guide page, under its current slug.
+    A retired guide opens the one that covers it from the start: the old time belongs to another video. */
 export function legacyRedirect(search: string): string | null {
   const raw = new URLSearchParams(search).get('v');
+  if (raw && Object.hasOwn(RETIRED_SLUGS, raw)) {
+    const covering = RETIRED_SLUGS[raw];
+    return covering ? guidePath(covering) : null;
+  }
   const slug = raw ? (Object.hasOwn(RENAMED_SLUGS, raw) ? RENAMED_SLUGS[raw] : raw) : null;
   if (!slug || !getTutorial(slug)) return null;
   const t = parseStart(search, '');

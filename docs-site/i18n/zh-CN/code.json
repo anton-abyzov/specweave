@@ -125,7 +125,7 @@
   },
   "code.more.machines.link": {
     "message": "添加机器",
-    "description": "Card link to the add-a-machine tutorial"
+    "description": "Card link to the connect-devices tutorial"
   },
   "code.more.builtWithItself.title": {
     "message": "自己造自己",

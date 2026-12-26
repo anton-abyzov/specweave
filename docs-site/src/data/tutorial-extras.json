@@ -17,6 +17,12 @@
           "label": "Read how to add a machine"
         }
       ]
+    },
+    "connect-devices": {
+      "updatedAt": "2026-12-26"
+    },
+    "provider-runs-out": {
+      "updatedAt": "2026-12-26"
     }
   }
 }
