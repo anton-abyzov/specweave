@@ -15,7 +15,7 @@ Agents often need the web: a dashboard to read, a form to fill, a page to check 
 | Where it runs | Inside Persi, beside the thread | In your own Chrome profile |
 | Signed in as | An in-app profile: imported cookies or a fresh login | You, with that Chrome profile's logins |
 | Agents of | Every provider | Every provider |
-| Turn it on | **Settings > Integrations > Agent browser access**, for every project, with a per-project override | **Settings > Machines > Chrome**, per machine |
+| Turn it on | **Settings > Integrations > Agent access > Agent browser access**, for every project, with a per-project override | **Settings > Machines > Chrome**, per machine |
 
 ## Watch it
 
@@ -33,7 +33,7 @@ With agent browser access on, agents get the `preview_*` tools from Persi's MCP 
 
 Each browser profile keeps its own cookies and storage. Agent tabs use isolated storage unless you pick a profile for them.
 
-1. **Settings > Integrations > Preview and recording > Browser profiles > Import from**, then pick a browser and its profile, for example Chrome, "Work". Only cookies are copied, never saved passwords.
+1. Open **Settings > Integrations > Preview and recording > Browser profiles > Manage profiles > Add profile**. Under **Import from**, pick a browser and its profile, for example Chrome, "Work". Only cookies are copied, never saved passwords.
 2. In the new profile's menu, choose **Use for agents**.
 3. Repeat for each account, one in-app profile per account, so two logins to the same service never mix.
 

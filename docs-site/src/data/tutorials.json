@@ -1172,7 +1172,7 @@
       },
       "legacyNameNote": true,
       "steps": [
-        "Open Settings, Integrations and turn on Agent browser access. Projects can override it, and the change applies when an agent session next starts.",
+        "Open Settings, Integrations, Agent access and turn on Agent browser access. Projects can override it, and the change applies when an agent session next starts.",
         "Serve your page locally (greet-app's demo page runs on port 5173 in this video).",
         "Ask the coordinator to check the page in the browser beside the thread, and say you want to watch; it starts a worker thread for the check.",
         "Open the thread. Its agent opens an isolated tab with the `preview_*` tools; dock the floating tab to keep it beside the thread while the agent types and clicks.",

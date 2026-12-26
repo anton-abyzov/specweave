@@ -100,7 +100,7 @@ You do not need Tailscale. If both machines are also on the same tailnet, the ma
 1. Open **Settings > Machines**.
 2. Choose **Show** next to **Another account, or no Connect**, paste the line into **Add a machine** within an hour and choose **Add machine**. The main machine checks that the address answers as that machine before saving it. A line made for a different main machine stops with "made for a different main machine": make a new line on the worker with this machine's environment ID.
 3. With **Connect automatically** on, the main machine pairs with the worker within a minute. Otherwise choose **Connect machine** on its row. With Connect only, this browser pairing waits; see [With Connect only](#with-connect-only).
-4. On its row, choose **Allow** on the line about agents here starting work on it, and pick the most a worker there may do.
+4. On its card, find the line about this machine starting work there. Choose **Set up…**, pick the most access workers may have and choose **Allow**. If the line says to allow it on the other machine, do it there.
 
 From a terminal on the main machine, `specwithcode fleet add swc-machine-…` does the same. `specwithcode fleet list` shows every machine and whether it answers now; `specwithcode fleet remove <name>` takes one off the list.
 
