@@ -48,6 +48,20 @@ interface SchemaValidationResult {
   metadata: IncrementMetadata;
   corrected: boolean;
   warnings: string[];
+  /** The status on disk when this CLI does not know it (see unrecognizedStatus). */
+  unknownStatus?: string;
+}
+
+/**
+ * The status of a raw metadata.json when this CLI can neither use it nor map
+ * it from a legacy spelling: most likely one a newer SpecWeave wrote. Such a
+ * status is shown as UNKNOWN_STATUS_FALLBACK but stays on disk untouched.
+ */
+function unrecognizedStatus(raw: unknown): string | undefined {
+  const status = (raw as { status?: unknown } | null)?.status;
+  if (typeof status !== 'string' || status === '') return undefined;
+  if ((Object.values(IncrementStatus) as string[]).includes(status)) return undefined;
+  return migrateLegacyStatus({ status }).changed ? undefined : status;
 }
 
 /**
@@ -86,6 +100,9 @@ export class MetadataManager {
    * later. Set by completeIncrement() for the duration of the closure.
    */
   static suppressTransitionNotices = false;
+
+  /** Files already reported for an unrecognized status, so a command says it once. */
+  private static readonly reportedUnknownStatus = new Set<string>();
 
   /**
    * Set logger instance (primarily for testing with silentLogger)
@@ -186,10 +203,23 @@ export class MetadataManager {
       const rawMetadata: any = JSON.parse(content);
 
       // Validate & auto-correct schema issues (T-012/T-013)
-      const { metadata, corrected, warnings } = this.validateMetadataSchema(
+      const { metadata, corrected, warnings, unknownStatus } = this.validateMetadataSchema(
         rawMetadata,
         incrementId
       );
+
+      // Not a repair and never persisted, so it is the one schema note the
+      // user must see without SPECWEAVE_DEBUG: this CLI is showing a stand-in.
+      if (unknownStatus !== undefined) {
+        const reportKey = `${metadataPath}\0${unknownStatus}`;
+        if (!this.reportedUnknownStatus.has(reportKey)) {
+          this.reportedUnknownStatus.add(reportKey);
+          this.logger.warn(
+            `metadata(${incrementId}): status '${unknownStatus}' is not known to this SpecWeave version — ` +
+              `shown as '${UNKNOWN_STATUS_FALLBACK}', left unchanged on disk. Update SpecWeave to work with it.`,
+          );
+        }
+      }
 
       // Schema repairs are auto-applied AND persisted, so they are diagnostics,
       // not user-actionable warnings — printing them mid-command corrupted the
@@ -332,6 +362,11 @@ export class MetadataManager {
       );
     }
 
+    // A status this CLI does not know stays on disk through every write that
+    // carries only the in-memory stand-in (a schema repair, touch, a PR link).
+    // updateStatus() refuses such an increment, so no transition reaches here.
+    let preservedStatus: string | undefined;
+
     // Identity survives all status/schema updates, including callers passing a
     // legacy-shaped object. Never silently replace another increment's identity.
     if (fs.existsSync(metadataPath)) {
@@ -342,6 +377,7 @@ export class MetadataManager {
         }
         metadata = { ...metadata, uuid: previous.uuid };
       }
+      preservedStatus = unrecognizedStatus(previous);
     }
 
     // CRITICAL FIX (2025-11-24): Detect if this is a NEW active increment
@@ -363,7 +399,11 @@ export class MetadataManager {
       // Atomic write: temp file → rename. End with a newline like every other
       // JSON file in a repository, so a write does not show up as a diff.
       const tempPath = `${metadataPath}.tmp`;
-      fs.writeFileSync(tempPath, `${JSON.stringify(metadata, null, 2)}\n`, 'utf-8');
+      const onDisk =
+        preservedStatus !== undefined && metadata.status === UNKNOWN_STATUS_FALLBACK
+          ? { ...metadata, status: preservedStatus }
+          : metadata;
+      fs.writeFileSync(tempPath, `${JSON.stringify(onDisk, null, 2)}\n`, 'utf-8');
       fs.renameSync(tempPath, metadataPath);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
@@ -415,6 +455,17 @@ export class MetadataManager {
   ): IncrementMetadata {
     const metadata = this.read(incrementId, rootDir);
     const oldStatus = metadata.status; // ← Capture old status for sync trigger
+
+    // A transition out of a status this CLI cannot interpret would be judged
+    // against the stand-in and overwrite what a newer SpecWeave recorded.
+    const unknownStatus = this.readUnrecognizedStatus(incrementId, rootDir);
+    if (unknownStatus !== undefined) {
+      throw new MetadataError(
+        `Cannot change the status of ${incrementId}: its status '${unknownStatus}' is not known to this ` +
+          `SpecWeave version. Update SpecWeave, then retry.`,
+        incrementId
+      );
+    }
 
     // Validate transition
     if (!isValidTransition(metadata.status, newStatus)) {
@@ -597,6 +648,15 @@ export class MetadataManager {
     const tempPath = `${specPath}.tmp`;
     fs.writeFileSync(tempPath, updatedContent, 'utf-8');
     fs.renameSync(tempPath, specPath);
+  }
+
+  /** The raw on-disk status when this CLI does not know it, else undefined. */
+  private static readUnrecognizedStatus(incrementId: string, rootDir?: string): string | undefined {
+    try {
+      return unrecognizedStatus(JSON.parse(fs.readFileSync(this.getMetadataPath(incrementId, rootDir), 'utf-8')));
+    } catch {
+      return undefined;
+    }
   }
 
   /**
@@ -847,6 +907,7 @@ export class MetadataManager {
   ): SchemaValidationResult {
     const warnings: string[] = [];
     let corrected = false;
+    let unknownStatus: string | undefined;
     const metadata = { ...raw };
 
     // --- id: expand short numeric-only IDs to full slug ---
@@ -942,8 +1003,10 @@ export class MetadataManager {
             IncrementStatus,
           ).join(', ')})`,
         );
+        // In memory only: `corrected` stays as it was, and write() puts the
+        // original back if another repair does persist this object.
+        unknownStatus = metadata.status;
         metadata.status = UNKNOWN_STATUS_FALLBACK;
-        corrected = true;
       }
     }
 
@@ -977,7 +1040,7 @@ export class MetadataManager {
       corrected = true;
     }
 
-    return { metadata, corrected, warnings };
+    return { metadata, corrected, warnings, unknownStatus };
   }
 
   /**
