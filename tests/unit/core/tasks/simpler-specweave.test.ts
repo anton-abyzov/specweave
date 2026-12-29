@@ -287,6 +287,40 @@ describe('CI and checks-receipt proof', () => {
     expect(isWorkingTreeCleanForCiProof('?? untracked.ts\n')).toBe(false);
   });
 
+  it('links a required success in configured order, independent of GitHub response order', () => {
+    const runs = [
+      { name: 'Release watch', status: 'completed', conclusion: 'success', html_url: 'https://example.org/release' },
+      { name: 'Unit', status: 'completed', conclusion: 'skipped', html_url: 'https://example.org/skipped' },
+      { name: 'Unit', status: 'completed', conclusion: 'neutral', html_url: 'https://example.org/neutral' },
+      { name: ' Unit ', status: 'completed', conclusion: 'success', html_url: 'https://example.org/unit' },
+    ];
+    const status = { statuses: [{ context: 'BUILD', state: 'success', target_url: 'https://example.org/build' }] };
+    const proof = evaluateGithubChecks('o/r', 'abc', runs, status, [], ['unit', 'build']);
+    expect(proof?.url).toBe('https://example.org/unit');
+    expect(proof?.summary).toContain('https://example.org/unit');
+    expect(proof?.checksPassed).toBe(3);
+    expect(evaluateGithubChecks('o/r', 'abc', runs, status, [], [' build ', 'unit'])?.url)
+      .toBe('https://example.org/build');
+    expect(evaluateGithubChecks('o/r', 'abc', runs, status, [], ['unit', 'absent'])).toBeUndefined();
+    expect(evaluateGithubChecks('o/r', 'abc', runs, { statuses: [{ state: 'pending' }] }, [], ['unit']))
+      .toBeUndefined();
+  });
+
+  it('uses another required link or the commit checks when the first required success has no URL', () => {
+    const runs = [
+      { name: 'Release', status: 'completed', conclusion: 'success', html_url: 'https://example.org/release' },
+      { name: 'Unit', status: 'completed', conclusion: 'success' },
+    ];
+    const status = { statuses: [{ context: 'test', state: 'success', target_url: 'https://example.org/test' }] };
+    expect(evaluateGithubChecks('o/r', 'abc', runs, status, [], ['unit'])?.url)
+      .toBe('https://github.com/o/r/commit/abc/checks');
+    expect(evaluateGithubChecks('o/r', 'abc', runs, status, [], ['unit', 'test'])?.url)
+      .toBe('https://example.org/test');
+    const retry = { name: 'Unit', status: 'completed', conclusion: 'success', html_url: 'https://example.org/retry' };
+    expect(evaluateGithubChecks('o/r', 'abc', [...runs, retry], status, [], ['unit'])?.url)
+      .toBe('https://example.org/retry');
+  });
+
   it('fails closed without requiredChecks, ignores advisory checks, and requires positive check coverage', () => {
     const sha = 'abc1234567890abcdef1234567890abcdef12345';
 
