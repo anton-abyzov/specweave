@@ -34,7 +34,7 @@ function visit(search: string, type = 'navigate', hash = '', storage = new Map<s
     performance: { getEntriesByType: () => [{ type }] },
     sessionStorage: { getItem: storage.get.bind(storage), setItem: storage.set.bind(storage) },
   });
-  return { navigations, replacements, open, title: title.textContent };
+  return { navigations, replacements, open, title: title.textContent, lead: elements.lead.textContent };
 }
 
 describe('Persi Connect return page', () => {
@@ -46,8 +46,14 @@ describe('Persi Connect return page', () => {
   });
 
   it.each([
-    failure,
-    '__clerk_status=verified&rotating_token_nonce=unbound',
+    failure + '&next=unexpected',
+    '__clerk_status=verified&rotating_token_nonce=a&rotating_token_nonce=b',
+    '__clerk_status=failed&__clerk_error_code=',
+    '__clerk_status=failed&__clerk_status=failed',
+    '__clerk_status=failed&rotating_token_nonce=unexpected',
+    '__clerk_status=verified',
+    'persi_state=short&' + failure,
+    'persi_state=&rotating_token_nonce=legacy',
     'unrelated=1',
     'persi_state=short',
     state + '&%70ersi_state=duplicate',
@@ -56,6 +62,8 @@ describe('Persi Connect return page', () => {
     state + '&rotating_token_nonce=a&rotating_token_nonce=b',
     state + '&__clerk_status=verified',
     state + '&__clerk_status=unknown',
+    state + '&__clerk_status=failed&__clerk_error_code=',
+    state + '&__clerk_status=failed&__clerk_status=failed',
     state + '&__clerk_error_code=unexpected',
     state + '&' + failure + '&rotating_token_nonce=n',
   ])('scrubs and ignores an invalid return (%s)', (query) => {
@@ -63,6 +71,7 @@ describe('Persi Connect return page', () => {
     expect(result.replacements).toEqual(['/connect/return/']);
     expect(result.navigations).toEqual([]);
     expect(result.open.hidden).toBe(true);
+    expect(result.lead).toContain('try again');
   });
 
   it('does not turn a fragment into a legacy bare return', () => {
@@ -70,10 +79,17 @@ describe('Persi Connect return page', () => {
   });
 
   it.each([
+    // Released clients never send persi_state. Keep the supported Clerk
+    // combinations working while the updated app checks its own state.
+    ['rotating_token_nonce=abc%2B123%3D&__clerk_status=verified', 'Signed in. Return to Persi'],
+    [failure, 'Sign-in did not finish'],
+    ['__clerk_status=failed', 'Sign-in did not finish'],
+    ['__clerk_status=failed&__clerk_error_code=external_account_not_found', 'Almost done. Return to Persi'],
     [state, 'Return to Persi'],
     [state + '&rotating_token_nonce=abc%2B123%3D', 'Signed in. Return to Persi'],
     ['__clerk_status=verified&rotating_token_nonce=n&' + state, 'Signed in. Return to Persi'],
     [state + '&' + failure, 'Sign-in did not finish'],
+    [state + '&__clerk_status=failed', 'Sign-in did not finish'],
     [state + '&__clerk_status=failed&__clerk_error_code=external_account_not_found', 'Almost done. Return to Persi'],
   ])('preserves the exact query on a supported return (%s)', (query, title) => {
     const result = visit('?' + query);
@@ -93,7 +109,7 @@ describe('Persi Connect return page', () => {
 
   it('does not automatically reopen a stripped return in the same tab', () => {
     const storage = new Map<string, string>();
-    visit('?' + failure, 'navigate', '', storage);
+    visit('?' + failure + '&unknown=1', 'navigate', '', storage);
     expect(visit('', 'navigate', '', storage).navigations).toEqual([]);
   });
 });

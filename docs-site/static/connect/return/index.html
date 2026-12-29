@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-4XzCyW5NEUp/6Q6zm3tmXKjqdZs80jwLJmTIgwPx5qM='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-taQXbIAlqzI8W4HIEpDtHoRo2bXjxRRlDeVZ4om6Uz4='; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Persi sign-in</title>
 <link rel="icon" href="/favicon.ico?v=8e026b3c">
 <style>
@@ -43,7 +43,11 @@
     try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
     try { sessionStorage.setItem("persi-return", "1"); } catch (e) {}
   }
-  if (fragment) return;
+  function rejectReturn() {
+    title.textContent = "Persi couldn’t read this link";
+    lead.textContent = "If you started signing in, return to Persi and try again.";
+  }
+  if (fragment) return rejectReturn();
   if (!query || query === "?") {
     // Older apps used a fixed redirect. New accounts and cancellations can
     // arrive with no Clerk fields. Updated apps require their own state even
@@ -70,18 +74,17 @@
   var nonce = params.get("rotating_token_nonce");
   var status = params.get("__clerk_status");
   var error = params.get("__clerk_error_code");
-  // Only the app can verify the attempt. Match its field combinations here
-  // and count keys to reject duplicates and unexpected fields. Older apps
-  // can also receive a single rotating_token_nonce over HTTPS.
-  var hasState = state !== null && /^[a-f0-9]{64}$/.test(state);
-  var hasNonce = nonce !== null && /^[A-Za-z0-9._~+/=-]+$/.test(nonce);
-  var legacy = state === null && params.size === 1 && hasNonce;
-  var stateOnly = hasState && params.size === 1;
-  var success = hasState && hasNonce &&
-    ((params.size === 2 && status === null) || (params.size === 3 && status === "verified"));
-  var failure = hasState && params.size === 3 && status === "failed" &&
-    error !== null && /^[a-z0-9_]+$/.test(error);
-  if (!legacy && !stateOnly && !success && !failure) return;
+  // Older apps omit state. Never treat malformed state as a legacy return.
+  // Only the receiving desktop can match it to a waiting sign-in.
+  if (state !== null && !/^[a-f0-9]{64}$/.test(state)) return rejectReturn();
+  // Count each key, including duplicates, excluding just one valid state.
+  var fields = Array.from(params.keys()).length - (state === null ? 0 : 1);
+  var stateOnly = state !== null && fields === 0;
+  var success = nonce !== null && /^[A-Za-z0-9._~+/=-]+$/.test(nonce) &&
+    (status === null ? fields === 1 : fields === 2 && status === "verified");
+  var failure = status === "failed" &&
+    (error === null ? fields === 1 : fields === 2 && /^[a-z0-9_]+$/.test(error));
+  if (!stateOnly && !success && !failure) return rejectReturn();
 
   var target = "studio://app/" + query;
   // A Google or Apple identity with no account yet comes back "failed" with
@@ -92,7 +95,7 @@
   } else if (failure) {
     title.textContent = "Sign-in did not finish";
     lead.textContent = "Return to Persi to see why and try again. You can close this tab.";
-  } else if (success || legacy) {
+  } else if (success) {
     title.textContent = "Signed in. Return to Persi";
     lead.textContent = "Persi opens now. If it does not, press Open Persi. You can close this tab.";
   } else {
