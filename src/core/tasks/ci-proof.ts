@@ -596,41 +596,41 @@ export function evaluateGithubChecks(
   if (relevantRuns.length === 0 && relevantStatuses.length === 0) return undefined;
 
   let passedCount = 0;
-  let firstUrl: string | undefined;
-  const succeededNames = new Set<string>();
+  // A missing URL still proves success. Preserve the first usable link for a
+  // name when GitHub returns multiple runs or a matching commit status.
+  const successes = new Map<string, string | undefined>();
+  function recordSuccess(name?: string, url?: string): void {
+    passedCount++;
+    const key = name?.trim().toLowerCase();
+    if (key && !successes.get(key)) successes.set(key, url?.trim() || undefined);
+  }
 
   for (const run of relevantRuns) {
     if (run.status !== 'completed') return undefined;
     const conclusion = (run.conclusion ?? '').toLowerCase();
-    if (conclusion === 'success' || conclusion === 'neutral' || conclusion === 'skipped') {
-      if (conclusion === 'success') {
-        passedCount++;
-        if (run.name) succeededNames.add(run.name.trim().toLowerCase());
-      }
-      if (!firstUrl && run.html_url) firstUrl = run.html_url;
-    } else {
+    if (conclusion === 'success') {
+      recordSuccess(run.name, run.html_url);
+    } else if (conclusion !== 'neutral' && conclusion !== 'skipped') {
       return undefined;
     }
   }
 
   for (const st of relevantStatuses) {
     const state = (st.state ?? '').toLowerCase();
-    if (state === 'success') {
-      passedCount++;
-      if (st.context) succeededNames.add(st.context.trim().toLowerCase());
-      if (!firstUrl && st.target_url) firstUrl = st.target_url;
-    } else {
-      return undefined;
-    }
+    if (state !== 'success') return undefined;
+    recordSuccess(st.context, st.target_url);
   }
 
   if (passedCount === 0) return undefined;
 
+  let requiredUrl: string | undefined;
   for (const required of normalizedRequired) {
-    if (!succeededNames.has(required.toLowerCase())) return undefined;
+    const key = required.toLowerCase();
+    if (!successes.has(key)) return undefined;
+    requiredUrl ??= successes.get(key);
   }
 
-  const url = firstUrl ?? `https://github.com/${repo}/commit/${sha}/checks`;
+  const url = requiredUrl ?? `https://github.com/${repo}/commit/${sha}/checks`;
   return {
     kind: 'ci-proof',
     sha,
