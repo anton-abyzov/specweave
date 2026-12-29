@@ -244,6 +244,14 @@ export async function planIncrement(options: PlanOptions): Promise<void> {
   try {
     const run = () => {
       const metadata = MetadataManager.read(incrementId, rootDir);
+      const unknownStatus = MetadataManager.getUnrecognizedStatus(incrementId, rootDir);
+      if (unknownStatus !== undefined) {
+        // read() shows it as planned; "already planned" would be a false success.
+        console.log(chalk.red(`❌ Cannot plan ${incrementId}: its status "${unknownStatus}" is not known to this SpecWeave version`));
+        console.log(chalk.gray('   Update SpecWeave, then retry.'));
+        exitCode = 1;
+        return;
+      }
       if (metadata.status === IncrementStatus.PLANNED) {
         console.log(chalk.yellow(`ℹ️  Increment ${incrementId} is already planned`));
         return;

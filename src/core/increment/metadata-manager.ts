@@ -59,7 +59,7 @@ interface SchemaValidationResult {
  */
 function unrecognizedStatus(raw: unknown): string | undefined {
   const status = (raw as { status?: unknown } | null)?.status;
-  if (typeof status !== 'string' || status === '') return undefined;
+  if (typeof status !== 'string' || status.trim() === '') return undefined;
   if ((Object.values(IncrementStatus) as string[]).includes(status)) return undefined;
   return migrateLegacyStatus({ status }).changed ? undefined : status;
 }
@@ -378,6 +378,15 @@ export class MetadataManager {
         metadata = { ...metadata, uuid: previous.uuid };
       }
       preservedStatus = unrecognizedStatus(previous);
+      // Only the stand-in read() hands out may be written over a status this
+      // CLI cannot interpret; write() then puts the original back.
+      if (preservedStatus !== undefined && metadata.status !== UNKNOWN_STATUS_FALLBACK) {
+        throw new MetadataError(
+          `Cannot change the status of ${incrementId}: its status '${preservedStatus}' is not known to this ` +
+            `SpecWeave version. Update SpecWeave, then retry.`,
+          incrementId
+        );
+      }
     }
 
     // CRITICAL FIX (2025-11-24): Detect if this is a NEW active increment
@@ -453,12 +462,10 @@ export class MetadataManager {
     reason?: string,
     rootDir?: string
   ): IncrementMetadata {
-    const metadata = this.read(incrementId, rootDir);
-    const oldStatus = metadata.status; // ← Capture old status for sync trigger
-
     // A transition out of a status this CLI cannot interpret would be judged
     // against the stand-in and overwrite what a newer SpecWeave recorded.
-    const unknownStatus = this.readUnrecognizedStatus(incrementId, rootDir);
+    // Checked before read(), so a refused transition repairs nothing either.
+    const unknownStatus = this.getUnrecognizedStatus(incrementId, rootDir);
     if (unknownStatus !== undefined) {
       throw new MetadataError(
         `Cannot change the status of ${incrementId}: its status '${unknownStatus}' is not known to this ` +
@@ -466,6 +473,9 @@ export class MetadataManager {
         incrementId
       );
     }
+
+    const metadata = this.read(incrementId, rootDir);
+    const oldStatus = metadata.status; // ← Capture old status for sync trigger
 
     // Validate transition
     if (!isValidTransition(metadata.status, newStatus)) {
@@ -650,8 +660,11 @@ export class MetadataManager {
     fs.renameSync(tempPath, specPath);
   }
 
-  /** The raw on-disk status when this CLI does not know it, else undefined. */
-  private static readUnrecognizedStatus(incrementId: string, rootDir?: string): string | undefined {
+  /**
+   * The raw on-disk status when this CLI does not know it, else undefined.
+   * A missing or unreadable file gives undefined: read() reports those.
+   */
+  static getUnrecognizedStatus(incrementId: string, rootDir?: string): string | undefined {
     try {
       return unrecognizedStatus(JSON.parse(fs.readFileSync(this.getMetadataPath(incrementId, rootDir), 'utf-8')));
     } catch {
@@ -993,6 +1006,7 @@ export class MetadataManager {
         corrected = true;
       } else if (
         typeof metadata.status === 'string' &&
+        metadata.status.trim() !== '' &&
         !(Object.values(IncrementStatus) as string[]).includes(metadata.status)
       ) {
         // Not a known legacy spelling either. Keep the increment VISIBLE rather
@@ -1011,7 +1025,7 @@ export class MetadataManager {
     }
 
     // --- sensible defaults ---
-    if (!metadata.status) {
+    if (!metadata.status || (typeof metadata.status === 'string' && metadata.status.trim() === '')) {
       metadata.status = IncrementStatus.PLANNED;
       warnings.push(`Missing 'status' — defaulted to '${IncrementStatus.PLANNED}'`);
       corrected = true;

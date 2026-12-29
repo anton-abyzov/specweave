@@ -10,7 +10,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
 import { MetadataManager } from '../../../../src/core/increment/metadata-manager.js';
-import { completeIncrement } from '../../../../src/core/increment/status-commands.js';
+import { completeIncrement, planIncrement } from '../../../../src/core/increment/status-commands.js';
 import { IncrementStatus, UNKNOWN_STATUS_FALLBACK } from '../../../../src/core/types/increment-metadata.js';
 
 const FUTURE = '0001-from-a-newer-cli';
@@ -122,7 +122,7 @@ describe('an unrecognized status in metadata.json is never rewritten', () => {
     expect(onDisk.fieldFromTheFuture).toEqual({ keep: ['me'] });
   });
 
-  it('keeps the status through incidental writes (touch, type, PR link)', () => {
+  it('keeps the status through incidental writes (touch, a direct write)', () => {
     MetadataManager.touch(FUTURE);
     expect(JSON.parse(bytes(FUTURE)).status).toBe(FUTURE_STATUS);
     expect(JSON.parse(bytes(FUTURE)).lastActivity).not.toBe('2026-12-24T06:03:51.359Z'); // touch did write
@@ -140,6 +140,34 @@ describe('an unrecognized status in metadata.json is never rewritten', () => {
     for (const target of [IncrementStatus.ACTIVE, IncrementStatus.PLANNED, IncrementStatus.COMPLETED]) {
       expect(() => MetadataManager.updateStatus(FUTURE, target, undefined, root)).toThrow(/status_from_the_future/);
     }
+    expect(bytes(FUTURE)).toBe(before);
+  });
+
+  it('refuses a direct write that would replace it with another status', () => {
+    const metadata = MetadataManager.read(FUTURE, root);
+    const before = bytes(FUTURE);
+    for (const status of [IncrementStatus.ACTIVE, IncrementStatus.COMPLETED]) {
+      expect(() => MetadataManager.write(FUTURE, { ...metadata, status }, root)).toThrow(/status_from_the_future/);
+    }
+    expect(bytes(FUTURE)).toBe(before);
+    expect(fs.readdirSync(dir(FUTURE))).toEqual(['metadata.json']);
+  });
+
+  it('refuses a transition before repairing anything else in the file', () => {
+    const raw = JSON.parse(bytes(FUTURE));
+    delete raw.lastActivity;
+    fs.writeFileSync(metaPath(FUTURE), JSON.stringify(raw, null, 2));
+    const before = bytes(FUTURE);
+    expect(() => MetadataManager.updateStatus(FUTURE, IncrementStatus.ACTIVE, undefined, root)).toThrow(/status_from_the_future/);
+    expect(bytes(FUTURE)).toBe(before);
+  });
+
+  it('plan does not report a status it cannot read as already planned', async () => {
+    const before = bytes(FUTURE);
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const exit = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
+    await planIncrement({ incrementId: FUTURE, projectRoot: root });
+    expect(exit).toHaveBeenCalledWith(1);
     expect(bytes(FUTURE)).toBe(before);
   });
 
@@ -172,6 +200,21 @@ describe('an unrecognized status in metadata.json is never rewritten', () => {
       fs.writeFileSync(metaPath(FUTURE), `${JSON.stringify(raw, null, 2)}\n`);
       expect(MetadataManager.read(FUTURE, root).status).toBe(IncrementStatus.PLANNED);
       expect(JSON.parse(bytes(FUTURE)).status).toBe('planned');
+    });
+
+    it.each(['', '   '])('treats a blank status %j as missing and defaults it on disk', (blank) => {
+      fs.writeFileSync(metaPath(FUTURE), futureBytes({ status: blank }));
+      const warn = vi.fn();
+      MetadataManager.setLogger({ log: vi.fn(), warn, error: vi.fn() } as never);
+      try {
+        expect(MetadataManager.read(FUTURE, root).status).toBe(IncrementStatus.PLANNED);
+      } finally {
+        MetadataManager.setLogger(console as never);
+      }
+      expect(JSON.parse(bytes(FUTURE)).status).toBe('planned');
+      expect(warn.mock.calls.filter(([m]) => String(m).includes('left unchanged on disk'))).toEqual([]);
+      MetadataManager.updateStatus(FUTURE, IncrementStatus.ACTIVE, undefined, root);
+      expect(JSON.parse(bytes(FUTURE)).status).toBe('active');
     });
 
     it('leaves a known status and its file alone, and still transitions it', () => {
