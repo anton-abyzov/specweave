@@ -19,6 +19,7 @@ const mockOnIncrementDone = vi.fn().mockResolvedValue({ syncErrors: [], syncSucc
 vi.mock('../../../../src/core/increment/metadata-manager.js', () => ({
   MetadataManager: {
     read: (...args: unknown[]) => mockRead(...args),
+    assertStatusKnown: () => undefined, // every status here is a known one
     updateStatus: (...args: unknown[]) => mockUpdateStatus(...args),
     getActive: () => mockGetActive(),
     getAll: () => mockGetAll(),

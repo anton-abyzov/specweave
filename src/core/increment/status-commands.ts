@@ -78,6 +78,7 @@ export async function pauseIncrement(options: PauseOptions): Promise<void> {
   let exitCode = 0;
   try {
     const run = () => {
+      MetadataManager.assertStatusKnown(incrementId); // before read(): a refused command repairs nothing
       const metadata = MetadataManager.read(incrementId);
 
       if (metadata.status === IncrementStatus.PAUSED) {
@@ -129,6 +130,7 @@ export async function resumeIncrement(options: ResumeOptions): Promise<void> {
   let exitCode = 0;
   try {
     const run = () => {
+      MetadataManager.assertStatusKnown(incrementId); // before read(): a refused command repairs nothing
       const metadata = MetadataManager.read(incrementId);
 
       if (metadata.status === IncrementStatus.ACTIVE) {
@@ -197,6 +199,7 @@ export async function startIncrement(options: ResumeOptions): Promise<void> {
   let exitCode = 0;
   try {
     const run = () => {
+      MetadataManager.assertStatusKnown(incrementId); // before read(): a refused command repairs nothing
       const metadata = MetadataManager.read(incrementId);
 
       if (metadata.status === IncrementStatus.ACTIVE) {
@@ -243,6 +246,9 @@ export async function planIncrement(options: PlanOptions): Promise<void> {
   let exitCode = 0;
   try {
     const run = () => {
+      // Before read(): read() shows an unknown status as planned, so "already
+      // planned" would be a false success, and it may repair other fields.
+      MetadataManager.assertStatusKnown(incrementId, rootDir);
       const metadata = MetadataManager.read(incrementId, rootDir);
       if (metadata.status === IncrementStatus.PLANNED) {
         console.log(chalk.yellow(`ℹ️  Increment ${incrementId} is already planned`));
@@ -290,6 +296,7 @@ export async function abandonIncrement(options: AbandonOptions): Promise<void> {
   console.log(chalk.blue(`\n🗑️  Abandoning increment ${incrementId}...\n`));
 
   try {
+    MetadataManager.assertStatusKnown(incrementId); // before read(): a refused command repairs nothing
     // Check if increment exists
     const metadata = MetadataManager.read(incrementId);
 
@@ -400,6 +407,7 @@ async function runCompleteIncrement(options: CompleteOptions): Promise<boolean> 
   let transitionedToCompleted = false;
   try {
     const runLockedTransition = async (): Promise<boolean> => {
+      MetadataManager.assertStatusKnown(incrementId); // before read(): a refused command repairs nothing
       // Check if increment exists
       const metadata = MetadataManager.read(incrementId);
 
