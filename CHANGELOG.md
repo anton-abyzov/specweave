@@ -1,3 +1,22 @@
+## [3.2.15] - 2026-12-30
+
+### Changed
+
+- Keep an unknown increment status on disk instead of planned (#2417)
+- fix(connect): filter sign-in returns before opening Persi (#2414)
+- Link CI proof to a successful required check
+- 1725: publish the December 29 Persi changelog entries (#2416)
+- 1725: publish the December 28 Persi changelog entries (#2413)
+- Retire five outdated Persi tutorials and redirect them (#2412)
+- Correct the Persi pages against the shipped app (#2411)
+- 2054: Remove placeholder tests and exercise the default marketplace (#2410)
+- 2045: Share progress and issue link parsing (#2409)
+- 1725: publish the December 25 Persi changelog entries (#2408)
+- Bump versions of skills that changed since their last release (#2407)
+- 2027: plan with the recommended option, ask only hard-to-undo choices (#2406)
+- docs-site: follow the locale Persi redirects in links and sitemaps (#2405)
+- 1725: publish the December 24 Persi changelog entries (#2404)
+
 ## [3.2.14] - 2026-12-24
 
 ### Changed
