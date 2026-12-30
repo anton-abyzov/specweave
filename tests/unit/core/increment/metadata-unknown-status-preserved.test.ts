@@ -10,7 +10,14 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
 import { MetadataManager } from '../../../../src/core/increment/metadata-manager.js';
-import { completeIncrement, planIncrement } from '../../../../src/core/increment/status-commands.js';
+import {
+  abandonIncrement,
+  completeIncrement,
+  pauseIncrement,
+  planIncrement,
+  resumeIncrement,
+  startIncrement,
+} from '../../../../src/core/increment/status-commands.js';
 import { IncrementStatus, UNKNOWN_STATUS_FALLBACK } from '../../../../src/core/types/increment-metadata.js';
 
 const FUTURE = '0001-from-a-newer-cli';
@@ -169,6 +176,47 @@ describe('an unrecognized status in metadata.json is never rewritten', () => {
     await planIncrement({ incrementId: FUTURE, projectRoot: root });
     expect(exit).toHaveBeenCalledWith(1);
     expect(bytes(FUTURE)).toBe(before);
+  });
+
+  describe('a refused command repairs nothing else in the file', () => {
+    const commands: Array<[string, () => Promise<unknown>]> = [
+      ['plan', () => planIncrement({ incrementId: FUTURE, projectRoot: root })],
+      ['start', () => startIncrement({ incrementId: FUTURE })],
+      ['pause', () => pauseIncrement({ incrementId: FUTURE, reason: 'later' })],
+      ['resume', () => resumeIncrement({ incrementId: FUTURE })],
+      ['abandon', () => abandonIncrement({ incrementId: FUTURE, reason: 'no longer needed' })],
+      ['complete', () => completeIncrement({ incrementId: FUTURE, silent: true, skipValidation: true, skipSync: true })],
+    ];
+
+    it.each(commands)('%s', async (name, run) => {
+      const raw = JSON.parse(bytes(FUTURE));
+      delete raw.lastActivity; // read() would repair this and write the file back
+      fs.writeFileSync(metaPath(FUTURE), JSON.stringify(raw, null, 2));
+      const before = bytes(FUTURE);
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+      const exit = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
+
+      const result = await run();
+
+      if (name === 'complete') expect(result).toBe(false);
+      else expect(exit).toHaveBeenCalledWith(1);
+      expect(bytes(FUTURE)).toBe(before);
+      expect(fs.readdirSync(dir(FUTURE))).toEqual(['metadata.json']);
+    });
+
+    it('still repairs the file when the same command is allowed (control)', async () => {
+      const raw = JSON.parse(bytes(OTHER));
+      delete raw.lastActivity;
+      fs.writeFileSync(metaPath(OTHER), JSON.stringify(raw, null, 2));
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      const exit = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
+      await pauseIncrement({ incrementId: OTHER, reason: 'later' });
+      expect(exit).not.toHaveBeenCalled();
+      const onDisk = JSON.parse(bytes(OTHER));
+      expect(onDisk.status).toBe('paused');
+      expect(onDisk.lastActivity).toBeTruthy();
+    });
   });
 
   it('says so once, outside debug mode', () => {

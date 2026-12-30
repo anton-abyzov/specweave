@@ -364,7 +364,8 @@ export class MetadataManager {
 
     // A status this CLI does not know stays on disk through every write that
     // carries only the in-memory stand-in (a schema repair, touch, a PR link).
-    // updateStatus() refuses such an increment, so no transition reaches here.
+    // updateStatus() refuses such an increment, and any other status is
+    // refused below, so no transition is written over it.
     let preservedStatus: string | undefined;
 
     // Identity survives all status/schema updates, including callers passing a
@@ -462,17 +463,8 @@ export class MetadataManager {
     reason?: string,
     rootDir?: string
   ): IncrementMetadata {
-    // A transition out of a status this CLI cannot interpret would be judged
-    // against the stand-in and overwrite what a newer SpecWeave recorded.
     // Checked before read(), so a refused transition repairs nothing either.
-    const unknownStatus = this.getUnrecognizedStatus(incrementId, rootDir);
-    if (unknownStatus !== undefined) {
-      throw new MetadataError(
-        `Cannot change the status of ${incrementId}: its status '${unknownStatus}' is not known to this ` +
-          `SpecWeave version. Update SpecWeave, then retry.`,
-        incrementId
-      );
-    }
+    this.assertStatusKnown(incrementId, rootDir);
 
     const metadata = this.read(incrementId, rootDir);
     const oldStatus = metadata.status; // ← Capture old status for sync trigger
@@ -658,6 +650,23 @@ export class MetadataManager {
     const tempPath = `${specPath}.tmp`;
     fs.writeFileSync(tempPath, updatedContent, 'utf-8');
     fs.renameSync(tempPath, specPath);
+  }
+
+  /**
+   * Refuse a status change on an increment whose status this CLI cannot
+   * interpret: the transition would be judged against the stand-in and
+   * overwrite what a newer SpecWeave recorded. Commands call this before
+   * their first read(), so a refused command repairs nothing in the file.
+   */
+  static assertStatusKnown(incrementId: string, rootDir?: string): void {
+    const unknownStatus = this.getUnrecognizedStatus(incrementId, rootDir);
+    if (unknownStatus !== undefined) {
+      throw new MetadataError(
+        `Cannot change the status of ${incrementId}: its status '${unknownStatus}' is not known to this ` +
+          `SpecWeave version. Update SpecWeave, then retry.`,
+        incrementId
+      );
+    }
   }
 
   /**
