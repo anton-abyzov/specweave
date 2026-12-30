@@ -268,9 +268,13 @@ describe.skipIf(!distBuilt)('2.0 increment lifecycle through the CLI', () => {
     it('migrates legacy statuses on disk into the 2.0 vocabulary', () => {
       const dir = path.join(root, '.specweave', 'increments');
       const vocabulary = ['planned', 'active', 'paused', 'completed', 'abandoned'];
-      for (const id of fs.readdirSync(dir)) {
+      // A status this CLI cannot map may come from a newer SpecWeave: it is
+      // counted as planned (the test above) but stays on disk as written.
+      const unknown = '0105-nonsense';
+      for (const id of fs.readdirSync(dir).filter((id) => id !== unknown)) {
         expect(vocabulary, `${id} status`).toContain(readStatus(path.join(dir, id)));
       }
+      expect(readStatus(path.join(dir, unknown))).toBe('totally-made-up');
       expect(readStatus(path.join(dir, '0100-legacy-planning'))).toBe('planned');
       expect(readStatus(path.join(dir, '0102-legacy-closed'))).toBe('completed');
       expect(readStatus(path.join(dir, '0103-legacy-complete'))).toBe('completed');
