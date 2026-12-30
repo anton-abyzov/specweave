@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-/tgLEvfe6dpP47iAn7fiASB6SaJDdxF/jjFq/gySW+o='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-taQXbIAlqzI8W4HIEpDtHoRo2bXjxRRlDeVZ4om6Uz4='; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Persi sign-in</title>
 <link rel="icon" href="/favicon.ico?v=8e026b3c">
 <style>
@@ -37,12 +37,21 @@
   var title = document.getElementById("title");
   var lead = document.getElementById("lead");
   var open = document.getElementById("open");
+  // Scrub even a rejected return. Never retry it as a bare link on refresh.
+  var fragment = window.location.hash;
+  if (query || fragment) {
+    try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
+    try { sessionStorage.setItem("persi-return", "1"); } catch (e) {}
+  }
+  function rejectReturn() {
+    title.textContent = "Persi couldn’t read this link";
+    lead.textContent = "If you started signing in, return to Persi and try again.";
+  }
+  if (fragment) return rejectReturn();
   if (!query || query === "?") {
-    // Clerk adds __clerk_status only to a custom-scheme redirect, never to this
-    // https page, so a Google or Apple account that is new to Persi, or a
-    // cancelled sign-in, arrives here with no query. The app needs no more than
-    // the bare link: it reads the attempt again from Clerk and finishes it, and
-    // ignores the link when no sign-in is waiting.
+    // Older apps used a fixed redirect. New accounts and cancellations can
+    // arrive with no Clerk fields. Updated apps require their own state even
+    // in that case and ignore this legacy link.
     // Forwarded by itself only on a first arrival in this tab. A refresh, Back
     // or a restored tab keeps the button and opens nothing.
     var entry = performance.getEntriesByType("navigation")[0];
@@ -60,23 +69,33 @@
     if (first) window.location.href = "studio://app/";
     return;
   }
-  // The same tab, refreshed once the query is gone, must not forward again.
-  try { sessionStorage.setItem("persi-return", "1"); } catch (e) {}
   var params = new URLSearchParams(query);
-  // Fixed target: only the scheme, host and path of the Persi app.
-  // Every callback query is forwarded, so one that carries no Clerk field
-  // is never stranded; the app ignores a link when no sign-in is waiting.
-  var target = "studio://app/" + query;
+  var state = params.get("persi_state");
+  var nonce = params.get("rotating_token_nonce");
   var status = params.get("__clerk_status");
+  var error = params.get("__clerk_error_code");
+  // Older apps omit state. Never treat malformed state as a legacy return.
+  // Only the receiving desktop can match it to a waiting sign-in.
+  if (state !== null && !/^[a-f0-9]{64}$/.test(state)) return rejectReturn();
+  // Count each key, including duplicates, excluding just one valid state.
+  var fields = Array.from(params.keys()).length - (state === null ? 0 : 1);
+  var stateOnly = state !== null && fields === 0;
+  var success = nonce !== null && /^[A-Za-z0-9._~+/=-]+$/.test(nonce) &&
+    (status === null ? fields === 1 : fields === 2 && status === "verified");
+  var failure = status === "failed" &&
+    (error === null ? fields === 1 : fields === 2 && /^[a-z0-9_]+$/.test(error));
+  if (!stateOnly && !success && !failure) return rejectReturn();
+
+  var target = "studio://app/" + query;
   // A Google or Apple identity with no account yet comes back "failed" with
   // this code: it is the normal way to a new account, which the app finishes.
-  if (status === "failed" && params.get("__clerk_error_code") === "external_account_not_found") {
+  if (failure && error === "external_account_not_found") {
     title.textContent = "Almost done. Return to Persi";
     lead.textContent = "Persi opens now to finish creating your account. If it does not, press Open Persi. You can close this tab.";
-  } else if (status === "failed") {
+  } else if (failure) {
     title.textContent = "Sign-in did not finish";
     lead.textContent = "Return to Persi to see why and try again. You can close this tab.";
-  } else if (status !== null || params.has("rotating_token_nonce")) {
+  } else if (success) {
     title.textContent = "Signed in. Return to Persi";
     lead.textContent = "Persi opens now. If it does not, press Open Persi. You can close this tab.";
   } else {
@@ -85,8 +104,6 @@
   }
   open.href = target;
   open.hidden = false;
-  // Keep the one-time sign-in code out of the address bar and history.
-  try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
   window.location.href = target;
 })();
 </script>
