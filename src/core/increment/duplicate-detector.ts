@@ -13,7 +13,7 @@ import * as path from 'path';
 import * as nodePath from 'node:path';
 import * as nodeFs from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { glob } from 'glob';
+import { glob } from '../../utils/glob-native.js';
 import { IncrementStatus } from '../types/increment-metadata.js';
 
 /**
